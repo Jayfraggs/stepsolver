@@ -1,0 +1,39 @@
+# Capability matrix
+
+This matrix records the current established capability families from the existing tests and README
+syntax table.
+
+| Topic family | Status | Evidence |
+|---|---|---|
+| Algebra / rational expressions | demonstrated | `tests/test_domain_algebra_constraints.py`, `tests/test_mathsteps_regressions.py` |
+| Polynomials / polynomial division | demonstrated | `tests/test_algebra_polynomials_combinatorics.py`, `tests/test_domain_algebra_constraints.py` |
+| Combinatorics / counting | demonstrated | `tests/test_algebra_polynomials_combinatorics.py`; factorial, permutation, combination operations |
+| Calculus | demonstrated | README syntax table; `tests/test_derivation.py`, `tests/test_lhopital_pedagogy.py` |
+| Systems / equations | demonstrated | README syntax table; `tests/test_derivation.py`, `tests/test_domain_regressions.py` |
+| Numerical solving | demonstrated | README syntax table; `tests/test_numeric_solver.py` |
+| Domain reasoning | demonstrated | `tests/test_domain_algebra_constraints.py`, `tests/test_domain_regressions.py` |
+| Complex numbers | demonstrated | `tests/test_complex_numbers.py`, `tests/test_domain_algebra_constraints.py` |
+| Parser / input handling | demonstrated | `tests/test_parser.py`, `tests/test_mathjson.py` |
+| Formatting / serialization | demonstrated | `tests/test_formatter.py`, `tests/test_result_serialization.py` |
+| Pedagogy / explanation quality | partial | `tests/test_pedagogy.py`, `tests/test_fuzz_pedagogy.py` |
+| Integral families | partial | `tests/test_derivation.py` and integration-focused derivation tests |
+| Series / sums | partial | `tests/test_derivation.py`, `tests/test_real_log_antiderivatives.py` |
+| Matrix operations | partial | matrix-related derivation and solver tests |
+| Differential equations | partial | `tests/test_identity_nsolve_dsolve_syntax.py` |
+| Number theory | partial | README syntax table and targeted solver tests |
+| Limits / L'Hôpital | demonstrated | README syntax table; `tests/test_lhopital_pedagogy.py` |
+| Transforms | not established | listed in README syntax table, but not yet captured as dedicated tests |
+| Geometry / vectors | not established | not present in current test suite or README matrix |
+| Statistics | not established | not present in current test suite or README matrix |
+| Graph / function analysis | not established | not present in current test suite or README matrix |
+| Units | partial | `tests/test_units.py` exercises exact conversion API and dimensional consistency |
+| Visual scenes / graph engine | not established | not present in current test suite or README matrix |
+| Linear programming | not established | not present in current test suite or README matrix |
+| Multi-method derivations | demonstrated | `tests/test_multi_method_framework.py` (quadratics, GCD/LCM, Newton) |
+| Solution-set model | demonstrated | `tests/test_solution_set_model.py`; finite, empty, universal, parametric, complex, interval and compound variants |
+| Equations / extraneous roots | demonstrated | `tests/test_domain_regressions.py`, `tests/test_derivation_families_prompt9.py`, `tests/test_solver.py` |
+| Linear / nonlinear systems | demonstrated | `tests/test_solver.py`, `tests/test_derivation_families_prompt9.py` |
+| Inequalities | demonstrated | `tests/test_inequalities_part11.py`, `tests/test_valid_results_inequalities_integrals.py` |
+| Trigonometry / angles | demonstrated | `tests/test_trigonometry_angles.py`, exact sin/cos/tan, angle classification, triangle and SSA APIs |
+| Function analysis | demonstrated | `tests/test_function_analysis.py`; domain, roots, evaluation, composition, inverse and CLI analyze |
+| Graph engine core | demonstrated | `tests/test_graph_engine.py`; scene sampling, poles/holes, SVG/JSON export and CLI |

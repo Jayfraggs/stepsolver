@@ -36,16 +36,29 @@ result. An exact answer without a substantive, understandable derivation is a pr
 - Fuzz or systematically vary coefficients, shifts, bounds, functions, and equivalent forms when
   extending a derivation family.
 
-## Frontend preferences
+## V2 working agreement
 
-- Mathematical content must use the math renderer, including formulas embedded in explanations.
-- Prefer accessible SVG icons over Unicode glyphs used as interface icons.
-- Loading progress should only appear when relevant, describe real work, and disappear when the
-  work completes.
-- Preserve responsive layouts, keyboard behavior, readable spacing, and accessible labels.
+- Keep the engine as the primary product surface on `main`; treat the browser UI as a separate
+  runtime branch and do not merge web-only dependencies into the library core.
+- Preserve the existing public APIs. Extend them in-place rather than rewriting working modules.
+- Prefer small, reviewable patches with a direct regression or proof for the behavior being changed.
+- Document any protocol or serialization changes in the docs tree and keep the contract stable
+  across engine and UI layers.
+- Be honest about uncertainty, untested behavior, and legal provenance. Do not claim that an
+  implementation is complete without verifying it with the relevant tests or measurements.
+- Keep runtime overhead in check: avoid unnecessary imports, network calls, and heavy operations in
+  the import path; keep solver startup and JSON conversion lightweight.
+
+## Hard constraints
+
+- No network access in the test suite; failing sockets or outbound HTTP calls are a regression.
+- No browser, FastAPI, or UI frameworks may be imported from `src/stepsolver` on the engine branch.
+- Keep the package import name as `stepsolver` and do not change the engine's public surface unless
+  the compatibility contract is explicitly updated.
+- Keep license and provenance records accurate. If ownership confirmation has not been provided,
+  leave the license line intact and document that uncertainty instead of rewriting it.
 
 ## Quality gate
 
-Before committing, run the relevant focused regressions, the complete Python suite with the
-coverage threshold, frontend tests and production build, Ruff, mypy, Pyright, ty, Poetry package
-validation, and `git diff --check`.
+Before committing, run the relevant focused regressions, the full Python suite when feasible, Ruff,
+mypy, Pyright, ty, Poetry metadata validation, and `git diff --check`.

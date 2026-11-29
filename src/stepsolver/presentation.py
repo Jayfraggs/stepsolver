@@ -10,13 +10,16 @@ from stepsolver.results import (
     DivergenceKind,
     DivergentResult,
     ExactResult,
+    ExplanationCompleteness,
     MappingValue,
     MathValue,
     NumericResult,
+    ScalarValue,
     SequenceValue,
     SingularMatrixResult,
     SolveResult,
     UndefinedResult,
+    UnsolvedResult,
 )
 
 
@@ -65,6 +68,21 @@ class StepPayload:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class PreviewPayload:
+    """Result-only representation of a solver request without step objects."""
+
+    status: Literal["exact", "numeric", "divergent", "undefined", "singular", "unsolved"]
+    result_latex: str | None
+    alternative_latex: str | None = None
+    reason: str | None = None
+    reason_code: str | None = None
+
+    def as_dict(self) -> dict[str, object]:
+        """Convert the preview payload to a JSON-friendly dictionary."""
+        return asdict(self)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class SolvePayload:
     """Runtime-neutral representation of a completed solver request."""
 
@@ -74,6 +92,8 @@ class SolvePayload:
     result_latex: str | None
     reason: str | None
     steps: tuple[StepPayload, ...]
+    reason_code: str | None = None
+    explanation_completeness: ExplanationCompleteness = ExplanationCompleteness.partial
 
     def as_dict(self) -> dict[str, object]:
         """Convert this payload into standard JSON-compatible containers."""
@@ -199,9 +219,93 @@ def _step_payloads(result: SolveResult) -> tuple[StepPayload, ...]:
     )
 
 
+def _explanation_completeness_for_result(result: SolveResult) -> ExplanationCompleteness:
+    if isinstance(result, UnsolvedResult):
+        return ExplanationCompleteness.partial
+    if result.steps:
+        return ExplanationCompleteness.complete
+    return ExplanationCompleteness.answer_only
+
+
+def _alternative_latex(result: SolveResult) -> str | None:
+    """Return a 6-significant-figure decimal approximation when it is helpful."""
+    if not isinstance(result, ExactResult):
+        return None
+    value = result.value
+    if not isinstance(value, ScalarValue):
+        return None
+    expr = value.expression
+    if isinstance(expr, Number):
+        if expr.value.denominator == 1:
+            return None
+    try:
+        approximation = float(format_expression(expr).replace("^", "**"))
+    except Exception:
+        return None
+    if not (approximation.is_integer() if hasattr(approximation, "is_integer") else False):
+        return f"{approximation:.6g}"
+    return None
+
+
+def preview_payload(result: SolveResult) -> PreviewPayload:
+    """Render the result-only view of a completed solver request."""
+    if isinstance(result, ExactResult):
+        return PreviewPayload(
+            status="exact",
+            result_latex=_exact_result_latex(result),
+            alternative_latex=_alternative_latex(result),
+            reason=None,
+            reason_code=None,
+        )
+    if isinstance(result, NumericResult):
+        return PreviewPayload(
+            status="numeric",
+            result_latex=_numeric_result_latex(result),
+            alternative_latex=_alternative_latex(result),
+            reason=None,
+            reason_code=None,
+        )
+    if isinstance(result, DivergentResult):
+        return PreviewPayload(
+            status="divergent",
+            result_latex={
+                DivergenceKind.POSITIVE_INFINITY: r"\text{Diverges to }+\infty",
+                DivergenceKind.NEGATIVE_INFINITY: r"\text{Diverges to }-\infty",
+                DivergenceKind.NONFINITE: r"\text{Does not converge}",
+            }[result.kind],
+            alternative_latex=None,
+            reason=result.reason,
+            reason_code=None,
+        )
+    if isinstance(result, UndefinedResult):
+        return PreviewPayload(
+            status="undefined",
+            result_latex=r"\text{Undefined}",
+            alternative_latex=None,
+            reason=result.reason,
+            reason_code=None,
+        )
+    if isinstance(result, SingularMatrixResult):
+        return PreviewPayload(
+            status="singular",
+            result_latex=r"\text{No inverse: singular matrix}",
+            alternative_latex=None,
+            reason=result.reason,
+            reason_code=None,
+        )
+    return PreviewPayload(
+        status="unsolved",
+        result_latex=None,
+        alternative_latex=None,
+        reason=result.reason,
+        reason_code=getattr(result, "reason_code", None),
+    )
+
+
 def solve_payload(result: SolveResult) -> SolvePayload:
     """Render a solver result for either the HTTP or in-browser runtime."""
     steps = _step_payloads(result)
+    completeness = _explanation_completeness_for_result(result)
     if isinstance(result, ExactResult):
         return SolvePayload(
             status="exact",
@@ -210,6 +314,7 @@ def solve_payload(result: SolveResult) -> SolvePayload:
             result_latex=_exact_result_latex(result),
             reason=None,
             steps=steps,
+            explanation_completeness=completeness,
         )
     if isinstance(result, NumericResult):
         return SolvePayload(
@@ -219,6 +324,7 @@ def solve_payload(result: SolveResult) -> SolvePayload:
             result_latex=_numeric_result_latex(result),
             reason=None,
             steps=steps,
+            explanation_completeness=completeness,
         )
     if isinstance(result, DivergentResult):
         divergence_latex = {
@@ -233,6 +339,7 @@ def solve_payload(result: SolveResult) -> SolvePayload:
             result_latex=divergence_latex[result.kind],
             reason=result.reason,
             steps=steps,
+            explanation_completeness=completeness,
         )
     if isinstance(result, UndefinedResult):
         return SolvePayload(
@@ -242,6 +349,7 @@ def solve_payload(result: SolveResult) -> SolvePayload:
             result_latex=r"\text{Undefined}",
             reason=result.reason,
             steps=steps,
+            explanation_completeness=completeness,
         )
     if isinstance(result, SingularMatrixResult):
         return SolvePayload(
@@ -251,6 +359,7 @@ def solve_payload(result: SolveResult) -> SolvePayload:
             result_latex=r"\text{No inverse: singular matrix}",
             reason=result.reason,
             steps=steps,
+            explanation_completeness=completeness,
         )
     return SolvePayload(
         status="unsolved",
@@ -259,4 +368,6 @@ def solve_payload(result: SolveResult) -> SolvePayload:
         result_latex=None,
         reason=result.reason,
         steps=steps,
+        reason_code=getattr(result, "reason_code", None),
+        explanation_completeness=completeness,
     )

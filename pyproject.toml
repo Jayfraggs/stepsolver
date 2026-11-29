@@ -13,21 +13,13 @@ dependencies = [
     "sympy (>=1.14.0,<2.0.0)",
 ]
 
-[project.optional-dependencies]
-web = [
-    "fastapi (>=0.141.1,<0.142.0)",
-    "pydantic (>=2.9.0,<3.0.0)",
-    "uvicorn[standard] (>=0.52.3,<0.53.0)",
-]
-
 [project.scripts]
 stepsolver = "stepsolver.cli:main"
-stepsolver-web = "stepsolver.web_entry:main"
 stepsolver-isolated = "stepsolver.isolated_runner:main"
 
 [tool.poetry]
 packages = [{ include = "stepsolver", from = "src" }]
-include = ["src/stepsolver/py.typed", "src/stepsolver/web_assets/**/*"]
+include = ["src/stepsolver/py.typed"]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
@@ -42,9 +34,6 @@ dev = [
     "pre-commit (>=4.6.2,<5.0.0)",
     "pyright (>=1.1.411,<2.0.0)",
     "ty (>=0.0.72,<0.0.73)",
-    "httpx2 (>=2.10.0,<3.0.0)",
-    "fastapi (>=0.141.1,<0.142.0)",
-    "uvicorn[standard] (>=0.52.3,<0.53.0)",
 ]
 
 [tool.ruff]
@@ -205,7 +194,6 @@ strict = true
 python_version = "3.12"
 mypy_path = "src:typings"
 files = ["src/stepsolver", "tests"]
-plugins = ["pydantic.mypy"]
 exclude_gitignore = true
 follow_imports = "silent"
 follow_untyped_imports = true
@@ -229,11 +217,6 @@ strict_bytes = true
 warn_incomplete_stub = true
 warn_unused_configs = true
 enable_error_code = ["deprecated", "exhaustive-match"]
-
-[tool.pydantic-mypy]
-init_forbid_extra = true
-init_typed = true
-warn_required_dynamic_aliases = true
 
 [tool.pyright]
 stubPath = "typings"
