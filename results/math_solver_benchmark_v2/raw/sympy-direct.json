@@ -2,40 +2,40 @@
  "solver": "sympy-direct",
  "cold_start": [
   {
-   "spawn_to_ready_ms": 464.7260410019953,
-   "first_solve_wall_ms": 72.81948200034094,
-   "first_solve_inner_ms": 72.01887000337592,
+   "spawn_to_ready_ms": 475.6636790043558,
+   "first_solve_wall_ms": 74.40527700236998,
+   "first_solve_inner_ms": 68.75788300385466,
    "status": "ok"
   },
   {
-   "spawn_to_ready_ms": 458.7020159997337,
-   "first_solve_wall_ms": 71.82458600073005,
-   "first_solve_inner_ms": 70.23405300424201,
+   "spawn_to_ready_ms": 483.7762759998441,
+   "first_solve_wall_ms": 76.41751500341343,
+   "first_solve_inner_ms": 72.00961100170389,
    "status": "ok"
   },
   {
-   "spawn_to_ready_ms": 467.305148999003,
-   "first_solve_wall_ms": 74.16818600177066,
-   "first_solve_inner_ms": 72.49476500146557,
+   "spawn_to_ready_ms": 483.90199999994365,
+   "first_solve_wall_ms": 77.20694100135006,
+   "first_solve_inner_ms": 72.13693900121143,
    "status": "ok"
   },
   {
-   "spawn_to_ready_ms": 468.1196169985924,
-   "first_solve_wall_ms": 73.38755399905494,
-   "first_solve_inner_ms": 71.71396699777688,
+   "spawn_to_ready_ms": 479.12970399920596,
+   "first_solve_wall_ms": 75.6528259953484,
+   "first_solve_inner_ms": 70.07748400064884,
    "status": "ok"
   },
   {
-   "spawn_to_ready_ms": 464.34442100144224,
-   "first_solve_wall_ms": 73.15513000139617,
-   "first_solve_inner_ms": 72.24004499948933,
+   "spawn_to_ready_ms": 481.998889001261,
+   "first_solve_wall_ms": 75.46170800196705,
+   "first_solve_inner_ms": 74.3695469936938,
    "status": "ok"
   }
  ],
  "rows": {
   "A01": {
    "case_id": "A01",
-   "wall_ms": 1.8236540017824154,
+   "wall_ms": 1.4179479985614307,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -45,7 +45,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 0.6281700007093605,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "14",
     "answer": {
@@ -55,12 +55,12 @@
     "input_sent": "2 + 3 * 4",
     "native_status": "ok",
     "req_id": "A01",
-    "maxrss_kb": 46984
+    "maxrss_kb": 46980
    },
    "hash": "89710465c1c05b68",
    "warm_times_ms": [
-    0.3496910067042336,
-    0.30233000143198296
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "89710465c1c05b68",
@@ -70,7 +70,7 @@
   },
   "A02": {
    "case_id": "A02",
-   "wall_ms": 0.4011329983768519,
+   "wall_ms": 0.8313200014526956,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -80,7 +80,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 0.3984499999205582,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "20",
     "answer": {
@@ -90,12 +90,12 @@
     "input_sent": "(2 + 3) * 4",
     "native_status": "ok",
     "req_id": "A02",
-    "maxrss_kb": 46984
+    "maxrss_kb": 46980
    },
    "hash": "eb21fc777b565822",
    "warm_times_ms": [
-    0.30539900035364553,
-    0.3068470032303594
+    0.32289699447574094,
+    0.40389199421042576
    ],
    "repeat_hashes": [
     "eb21fc777b565822",
@@ -105,7 +105,7 @@
   },
   "A03": {
    "case_id": "A03",
-   "wall_ms": 0.6135410003480501,
+   "wall_ms": 0.6994509967626072,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -115,7 +115,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 0.24188599854824133,
+    "time_ms": 0.2186069978051819,
     "outcome": "answer",
     "raw_output": "31/36",
     "answer": {
@@ -125,12 +125,12 @@
     "input_sent": "7/12 + 5/18",
     "native_status": "ok",
     "req_id": "A03",
-    "maxrss_kb": 46984
+    "maxrss_kb": 46980
    },
    "hash": "f77096830ffb2bbb",
    "warm_times_ms": [
-    0.20902599862893112,
-    0.19994800095446408
+    0.22069699480198324,
+    0.21000899869250134
    ],
    "repeat_hashes": [
     "f77096830ffb2bbb",
@@ -140,7 +140,7 @@
   },
   "A04": {
    "case_id": "A04",
-   "wall_ms": 230.9259989997372,
+   "wall_ms": 240.31187400396448,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -150,7 +150,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 229.21528299775673,
+    "time_ms": 239.5772579984623,
     "outcome": "answer",
     "raw_output": "6*sqrt(2)",
     "answer": {
@@ -160,12 +160,12 @@
     "input_sent": "sqrt(72)",
     "native_status": "ok",
     "req_id": "A04",
-    "maxrss_kb": 50440
+    "maxrss_kb": 50436
    },
    "hash": "b1bb3758c34fb213",
    "warm_times_ms": [
-    7.951701001729816,
-    7.7983019982639235
+    8.119869999063667,
+    5.313540998031385
    ],
    "repeat_hashes": [
     "b1bb3758c34fb213",
@@ -175,7 +175,7 @@
   },
   "A05": {
    "case_id": "A05",
-   "wall_ms": 0.43999500121572055,
+   "wall_ms": 1.2590699989232235,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -185,7 +185,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 0.7135690029826947,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "64",
     "answer": {
@@ -195,12 +195,12 @@
     "input_sent": "(2^3)^2",
     "native_status": "ok",
     "req_id": "A05",
-    "maxrss_kb": 50440
+    "maxrss_kb": 50436
    },
    "hash": "cacaec2f1c53844a",
    "warm_times_ms": [
-    0.9939929987012874,
-    0.7291260008059908
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "cacaec2f1c53844a",
@@ -210,7 +210,7 @@
   },
   "A06": {
    "case_id": "A06",
-   "wall_ms": 1.0989869988407008,
+   "wall_ms": 1.0250709965475835,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -220,7 +220,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 0.568623003346147,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "10.0000000000000",
     "answer": {
@@ -230,12 +230,12 @@
     "input_sent": "0.125 * 80",
     "native_status": "ok",
     "req_id": "A06",
-    "maxrss_kb": 50568
+    "maxrss_kb": 50564
    },
    "hash": "18c48a2d9a5a1c39",
    "warm_times_ms": [
-    0.35292399843456224,
-    0.3929089980374556
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "18c48a2d9a5a1c39",
@@ -245,7 +245,7 @@
   },
   "A07": {
    "case_id": "A07",
-   "wall_ms": 0.8212200009438675,
+   "wall_ms": 0.963655998930335,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -255,7 +255,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 0.4144490012549795,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "0",
     "answer": {
@@ -265,12 +265,12 @@
     "input_sent": "(-3)^2 - 3^2",
     "native_status": "ok",
     "req_id": "A07",
-    "maxrss_kb": 50568
+    "maxrss_kb": 50564
    },
    "hash": "416cde284b8c16d6",
    "warm_times_ms": [
-    0.665321003907593,
-    0.7015120027062949
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "416cde284b8c16d6",
@@ -280,7 +280,7 @@
   },
   "A08": {
    "case_id": "A08",
-   "wall_ms": 1.2113550001231488,
+   "wall_ms": 1.1894460039911792,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -290,7 +290,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 0.7732849990134127,
+    "time_ms": 0.7896380047895946,
     "outcome": "answer",
     "raw_output": "13",
     "answer": {
@@ -300,12 +300,12 @@
     "input_sent": "abs(-7) + abs(3-9)",
     "native_status": "ok",
     "req_id": "A08",
-    "maxrss_kb": 50568
+    "maxrss_kb": 50564
    },
    "hash": "2f3114712544c45e",
    "warm_times_ms": [
-    0.8763749974605162,
-    0.8473839989164844
+    0.14480099343927577,
+    0.0
    ],
    "repeat_hashes": [
     "2f3114712544c45e",
@@ -315,7 +315,7 @@
   },
   "B01": {
    "case_id": "B01",
-   "wall_ms": 5.045269997935975,
+   "wall_ms": 5.274950002785772,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -325,7 +325,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 4.474585999560077,
+    "time_ms": 6.379307000315748,
     "outcome": "answer",
     "raw_output": "6*x",
     "answer": {
@@ -335,12 +335,12 @@
     "input_sent": "3*x + 5*x - 2*x",
     "native_status": "ok",
     "req_id": "B01",
-    "maxrss_kb": 50568
+    "maxrss_kb": 50564
    },
    "hash": "601fe0191104530f",
    "warm_times_ms": [
-    6.012781996105332,
-    5.905973001063103
+    5.105408999952488,
+    4.211594998196233
    ],
    "repeat_hashes": [
     "601fe0191104530f",
@@ -350,7 +350,7 @@
   },
   "B02": {
    "case_id": "B02",
-   "wall_ms": 7.16212000043015,
+   "wall_ms": 7.232415002363268,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -360,7 +360,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 6.2224319990491495,
+    "time_ms": 5.483059001562651,
     "outcome": "answer",
     "raw_output": "x + 6",
     "answer": {
@@ -370,12 +370,12 @@
     "input_sent": "2*(x + 3) - x",
     "native_status": "ok",
     "req_id": "B02",
-    "maxrss_kb": 50568
+    "maxrss_kb": 50564
    },
    "hash": "d7a152df1965ab7f",
    "warm_times_ms": [
-    8.455010996840429,
-    7.965580000018235
+    6.425202001992147,
+    4.184474004432559
    ],
    "repeat_hashes": [
     "d7a152df1965ab7f",
@@ -385,7 +385,7 @@
   },
   "B03": {
    "case_id": "B03",
-   "wall_ms": 1.9183439981134143,
+   "wall_ms": 2.2771020012442023,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -395,7 +395,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.expand(parse(expr))",
-    "time_ms": 1.0643729983712547,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "x**2 + 5*x + 6",
     "answer": {
@@ -405,12 +405,12 @@
     "input_sent": "(x + 2)*(x + 3)",
     "native_status": "ok",
     "req_id": "B03",
-    "maxrss_kb": 50568
+    "maxrss_kb": 50564
    },
    "hash": "dc35e3c1c2ce8a1c",
    "warm_times_ms": [
-    1.7863369976112153,
-    1.7786249991331715
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "dc35e3c1c2ce8a1c",
@@ -420,7 +420,7 @@
   },
   "B04": {
    "case_id": "B04",
-   "wall_ms": 6.029729000147199,
+   "wall_ms": 5.429856995760929,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -430,7 +430,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.factor(parse(expr))",
-    "time_ms": 3.7701869950979017,
+    "time_ms": 0.5965550008113496,
     "outcome": "answer",
     "raw_output": "(x + 2)*(x + 3)",
     "answer": {
@@ -440,12 +440,12 @@
     "input_sent": "x^2 + 5*x + 6",
     "native_status": "ok",
     "req_id": "B04",
-    "maxrss_kb": 50568
+    "maxrss_kb": 50564
    },
    "hash": "62e7fd0db06bcaa2",
    "warm_times_ms": [
-    2.970893998281099,
-    2.853594000043813
+    2.9414069940685295,
+    0.25992500013671815
    ],
    "repeat_hashes": [
     "62e7fd0db06bcaa2",
@@ -455,7 +455,7 @@
   },
   "B05": {
    "case_id": "B05",
-   "wall_ms": 2.241575002699392,
+   "wall_ms": 3.266398998675868,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -465,7 +465,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.factor(parse(expr))",
-    "time_ms": 1.90466300045955,
+    "time_ms": 0.06807500176364556,
     "outcome": "answer",
     "raw_output": "(x - 3)*(x + 3)",
     "answer": {
@@ -475,12 +475,12 @@
     "input_sent": "x^2 - 9",
     "native_status": "ok",
     "req_id": "B05",
-    "maxrss_kb": 50568
+    "maxrss_kb": 50564
    },
    "hash": "8bdc9a7187fa2d44",
    "warm_times_ms": [
-    2.1370779977587517,
-    2.0398450033098925
+    0.47303099563578144,
+    4.000417000497691
    ],
    "repeat_hashes": [
     "8bdc9a7187fa2d44",
@@ -490,7 +490,7 @@
   },
   "B06": {
    "case_id": "B06",
-   "wall_ms": 17.71697000003769,
+   "wall_ms": 17.0687080026255,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -500,7 +500,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 16.19944499907433,
+    "time_ms": 13.576600002124906,
     "outcome": "answer",
     "raw_output": "x + 1",
     "answer": {
@@ -510,12 +510,12 @@
     "input_sent": "(x^2 - 1)/(x - 1)",
     "native_status": "ok",
     "req_id": "B06",
-    "maxrss_kb": 50696
+    "maxrss_kb": 50692
    },
    "hash": "f66a35da16dc8dbd",
    "warm_times_ms": [
-    17.863723998743808,
-    17.85025999924983
+    18.003226003202144,
+    14.307187004305888
    ],
    "repeat_hashes": [
     "f66a35da16dc8dbd",
@@ -525,7 +525,7 @@
   },
   "B07": {
    "case_id": "B07",
-   "wall_ms": 0.2126180006598588,
+   "wall_ms": 0.744838995160535,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -535,7 +535,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 0.3608549995988142,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "1",
     "answer": {
@@ -545,12 +545,12 @@
     "input_sent": "x/x",
     "native_status": "ok",
     "req_id": "B07",
-    "maxrss_kb": 50696
+    "maxrss_kb": 50692
    },
    "hash": "414adb29b85c863e",
    "warm_times_ms": [
-    0.3306139988126233,
-    0.3130749973934144
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "414adb29b85c863e",
@@ -560,7 +560,7 @@
   },
   "B08": {
    "case_id": "B08",
-   "wall_ms": 9.299076999013778,
+   "wall_ms": 9.50712600024417,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -570,7 +570,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 8.616887000243878,
+    "time_ms": 8.212572000047658,
     "outcome": "answer",
     "raw_output": "x/(2*y)",
     "answer": {
@@ -580,12 +580,12 @@
     "input_sent": "(2*x^2*y)/(4*x*y^2)",
     "native_status": "ok",
     "req_id": "B08",
-    "maxrss_kb": 50696
+    "maxrss_kb": 50692
    },
    "hash": "ff68601af02e1c27",
    "warm_times_ms": [
-    10.343023001041729,
-    10.72222199945827
+    9.770892997039482,
+    6.123660001321696
    ],
    "repeat_hashes": [
     "ff68601af02e1c27",
@@ -595,7 +595,7 @@
   },
   "C01": {
    "case_id": "C01",
-   "wall_ms": 14.3791959999362,
+   "wall_ms": 14.337199994770344,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -605,7 +605,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 13.506029001291608,
+    "time_ms": 10.665592999430373,
     "outcome": "answer",
     "raw_output": "{4}",
     "answer": {
@@ -617,12 +617,12 @@
     "input_sent": "2*x + 3 = 11",
     "native_status": "ok",
     "req_id": "C01",
-    "maxrss_kb": 50696
+    "maxrss_kb": 50692
    },
    "hash": "3c13920ef31fe450",
    "warm_times_ms": [
-    6.7853370019292925,
-    6.4872410002863035
+    2.3791769999661483,
+    2.3256839995156042
    ],
    "repeat_hashes": [
     "3c13920ef31fe450",
@@ -632,7 +632,7 @@
   },
   "C02": {
    "case_id": "C02",
-   "wall_ms": 4.000373002781998,
+   "wall_ms": 3.6556390041369013,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -642,7 +642,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 3.1322250033554155,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "{4}",
     "answer": {
@@ -654,12 +654,12 @@
     "input_sent": "2*(x + 3) = 14",
     "native_status": "ok",
     "req_id": "C02",
-    "maxrss_kb": 50824
+    "maxrss_kb": 50820
    },
    "hash": "3c13920ef31fe450",
    "warm_times_ms": [
-    6.707653996272711,
-    6.5130199982377235
+    2.1004340014769696,
+    1.9428930027061142
    ],
    "repeat_hashes": [
     "3c13920ef31fe450",
@@ -669,7 +669,7 @@
   },
   "C03": {
    "case_id": "C03",
-   "wall_ms": 8.147054999426473,
+   "wall_ms": 8.543545001884922,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -679,7 +679,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 7.867053998779738,
+    "time_ms": 3.0048939952393994,
     "outcome": "answer",
     "raw_output": "{6}",
     "answer": {
@@ -691,12 +691,12 @@
     "input_sent": "3*x - 7 = x + 5",
     "native_status": "ok",
     "req_id": "C03",
-    "maxrss_kb": 50824
+    "maxrss_kb": 50820
    },
    "hash": "f5a00f3d3a9ae94f",
    "warm_times_ms": [
-    10.855827000341378,
-    10.964106000756146
+    7.0975780035951175,
+    7.7403579998645
    ],
    "repeat_hashes": [
     "f5a00f3d3a9ae94f",
@@ -706,7 +706,7 @@
   },
   "C04": {
    "case_id": "C04",
-   "wall_ms": 6.500152998341946,
+   "wall_ms": 6.554970997967757,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -716,7 +716,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 5.945471999439178,
+    "time_ms": 1.6306949983118102,
     "outcome": "answer",
     "raw_output": "{9}",
     "answer": {
@@ -728,12 +728,12 @@
     "input_sent": "x/3 + 2 = 5",
     "native_status": "ok",
     "req_id": "C04",
-    "maxrss_kb": 50824
+    "maxrss_kb": 50820
    },
    "hash": "a69dbecbe7b9ac0b",
    "warm_times_ms": [
-    7.426140997267794,
-    7.28968999828794
+    4.638395999791101,
+    5.370938997657504
    ],
    "repeat_hashes": [
     "a69dbecbe7b9ac0b",
@@ -743,7 +743,7 @@
   },
   "C05": {
    "case_id": "C05",
-   "wall_ms": 16.083546997833764,
+   "wall_ms": 15.129849998629652,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -753,7 +753,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 15.246342001773883,
+    "time_ms": 12.776237002981361,
     "outcome": "answer",
     "raw_output": "{2, 3}",
     "answer": {
@@ -766,12 +766,12 @@
     "input_sent": "x^2 - 5*x + 6 = 0",
     "native_status": "ok",
     "req_id": "C05",
-    "maxrss_kb": 50824
+    "maxrss_kb": 50820
    },
    "hash": "ae6b4dca73edde94",
    "warm_times_ms": [
-    18.249757999001304,
-    17.683554997347528
+    17.251627999939956,
+    16.464407999592368
    ],
    "repeat_hashes": [
     "ae6b4dca73edde94",
@@ -781,7 +781,7 @@
   },
   "C06": {
    "case_id": "C06",
-   "wall_ms": 5.876860999705968,
+   "wall_ms": 5.986953998217359,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -791,7 +791,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 5.174551999516552,
+    "time_ms": 2.8399689981597476,
     "outcome": "answer",
     "raw_output": "{-2, 2}",
     "answer": {
@@ -804,12 +804,12 @@
     "input_sent": "x^2 - 4 = 0",
     "native_status": "ok",
     "req_id": "C06",
-    "maxrss_kb": 50824
+    "maxrss_kb": 50820
    },
    "hash": "d11c7e21f3582247",
    "warm_times_ms": [
-    7.689605998166371,
-    7.61013499868568
+    5.544116000237409,
+    6.380447994160932
    ],
    "repeat_hashes": [
     "d11c7e21f3582247",
@@ -819,7 +819,7 @@
   },
   "C07": {
    "case_id": "C07",
-   "wall_ms": 17.65236700157402,
+   "wall_ms": 18.091142002958804,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -829,7 +829,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Complexes)",
-    "time_ms": 16.856807000294793,
+    "time_ms": 12.848890000896063,
     "outcome": "answer",
     "raw_output": "{-I, I}",
     "answer": {
@@ -842,12 +842,12 @@
     "input_sent": "x^2 + 1 = 0",
     "native_status": "ok",
     "req_id": "C07",
-    "maxrss_kb": 50952
+    "maxrss_kb": 50948
    },
    "hash": "06e356cc556c6ae6",
    "warm_times_ms": [
-    13.45263400071417,
-    13.282936997711658
+    9.438647000933997,
+    12.653502999455668
    ],
    "repeat_hashes": [
     "06e356cc556c6ae6",
@@ -857,7 +857,7 @@
   },
   "C08": {
    "case_id": "C08",
-   "wall_ms": 11.036582000087947,
+   "wall_ms": 11.36678499460686,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -867,7 +867,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 10.427154000353767,
+    "time_ms": 8.422547994996421,
     "outcome": "answer",
     "raw_output": "{-1}",
     "answer": {
@@ -879,12 +879,12 @@
     "input_sent": "x^2 + 2*x + 1 = 0",
     "native_status": "ok",
     "req_id": "C08",
-    "maxrss_kb": 50952
+    "maxrss_kb": 50948
    },
    "hash": "b2fff496362bde8a",
    "warm_times_ms": [
-    15.090109995071543,
-    15.09165999959805
+    13.227094998001121,
+    15.18641800066689
    ],
    "repeat_hashes": [
     "b2fff496362bde8a",
@@ -894,7 +894,7 @@
   },
   "C09": {
    "case_id": "C09",
-   "wall_ms": 1.0133670002687722,
+   "wall_ms": 0.9877160046016797,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -904,7 +904,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 0.4989640001440421,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "EmptySet",
     "answer": {
@@ -913,12 +913,12 @@
     "input_sent": "2*x + 1 = 2*x + 3",
     "native_status": "ok",
     "req_id": "C09",
-    "maxrss_kb": 50952
+    "maxrss_kb": 50948
    },
    "hash": "b7bc045f18975b0e",
    "warm_times_ms": [
-    1.123230998928193,
-    1.030657997034723
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "b7bc045f18975b0e",
@@ -928,7 +928,7 @@
   },
   "C10": {
    "case_id": "C10",
-   "wall_ms": 1.1939159994653892,
+   "wall_ms": 0.7444299990311265,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -938,7 +938,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 0.29311899925232865,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "Reals",
     "answer": {
@@ -948,12 +948,12 @@
     "input_sent": "2*x + 1 = 2*x + 1",
     "native_status": "ok",
     "req_id": "C10",
-    "maxrss_kb": 50952
+    "maxrss_kb": 50948
    },
    "hash": "c2c3968c942047e3",
    "warm_times_ms": [
-    0.6406169995898381,
-    0.5988799966871738
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "c2c3968c942047e3",
@@ -963,7 +963,7 @@
   },
   "D01": {
    "case_id": "D01",
-   "wall_ms": 10.012230999564053,
+   "wall_ms": 10.503362005692907,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -973,7 +973,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solve(eqs, [x, y], dict=True)",
-    "time_ms": 4.984248997061513,
+    "time_ms": 4.687868000473827,
     "outcome": "answer",
     "raw_output": "[{x: 4, y: 3}]",
     "answer": {
@@ -991,12 +991,12 @@
     ],
     "native_status": "ok",
     "req_id": "D01",
-    "maxrss_kb": 50952
+    "maxrss_kb": 50948
    },
    "hash": "722db57cd6a286fe",
    "warm_times_ms": [
-    5.513482999958796,
-    5.646234003506834
+    5.284803002723493,
+    4.984500999853481
    ],
    "repeat_hashes": [
     "722db57cd6a286fe",
@@ -1006,7 +1006,7 @@
   },
   "D02": {
    "case_id": "D02",
-   "wall_ms": 6.618593997700373,
+   "wall_ms": 6.819119000283536,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1016,7 +1016,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solve(eqs, [x, y], dict=True)",
-    "time_ms": 4.21076799830189,
+    "time_ms": 3.756638994673267,
     "outcome": "answer",
     "raw_output": "[{x: 3, y: 2}]",
     "answer": {
@@ -1034,12 +1034,12 @@
     ],
     "native_status": "ok",
     "req_id": "D02",
-    "maxrss_kb": 50952
+    "maxrss_kb": 50948
    },
    "hash": "41c163e7983cc8d1",
    "warm_times_ms": [
-    6.602724995900644,
-    6.247254994377727
+    5.7742080025491305,
+    5.39583000499988
    ],
    "repeat_hashes": [
     "41c163e7983cc8d1",
@@ -1049,7 +1049,7 @@
   },
   "D03": {
    "case_id": "D03",
-   "wall_ms": 7.253048999700695,
+   "wall_ms": 7.458600994141307,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1059,7 +1059,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solve(eqs, [x, y], dict=True)",
-    "time_ms": 3.438982996158302,
+    "time_ms": 3.7939800022286363,
     "outcome": "answer",
     "raw_output": "[]",
     "answer": {
@@ -1071,12 +1071,12 @@
     ],
     "native_status": "ok",
     "req_id": "D03",
-    "maxrss_kb": 50952
+    "maxrss_kb": 51076
    },
    "hash": "9a3df5c8ab2a67ff",
    "warm_times_ms": [
-    4.836234998947475,
-    4.9681860000418965
+    4.662189006921835,
+    2.845460010576062
    ],
    "repeat_hashes": [
     "9a3df5c8ab2a67ff",
@@ -1086,7 +1086,7 @@
   },
   "D04": {
    "case_id": "D04",
-   "wall_ms": 20.168422001006547,
+   "wall_ms": 19.97554799891077,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1096,7 +1096,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solve_univariate_inequality(rel, x, relational=False)",
-    "time_ms": 18.872614000429166,
+    "time_ms": 18.762047999189235,
     "outcome": "answer",
     "raw_output": "Interval.open(-oo, 4)",
     "answer": {
@@ -1113,12 +1113,12 @@
     "input_sent": "2*x + 3 < 11",
     "native_status": "ok",
     "req_id": "D04",
-    "maxrss_kb": 51080
+    "maxrss_kb": 51076
    },
    "hash": "a9fededb7876c065",
    "warm_times_ms": [
-    20.940047998010414,
-    20.7984580010816
+    21.116743999300525,
+    21.684480998374056
    ],
    "repeat_hashes": [
     "a9fededb7876c065",
@@ -1128,7 +1128,7 @@
   },
   "D05": {
    "case_id": "D05",
-   "wall_ms": 20.587802999216365,
+   "wall_ms": 20.820343001105357,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1138,7 +1138,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solve_univariate_inequality(rel, x, relational=False)",
-    "time_ms": 19.485472002997994,
+    "time_ms": 16.123164001328405,
     "outcome": "answer",
     "raw_output": "Interval.open(-oo, -3)",
     "answer": {
@@ -1155,12 +1155,12 @@
     "input_sent": "-2*x > 6",
     "native_status": "ok",
     "req_id": "D05",
-    "maxrss_kb": 51080
+    "maxrss_kb": 51076
    },
    "hash": "3bed74dadaa81030",
    "warm_times_ms": [
-    21.21272200383828,
-    22.017503997631138
+    21.52462599769933,
+    22.43985499808332
    ],
    "repeat_hashes": [
     "3bed74dadaa81030",
@@ -1170,7 +1170,7 @@
   },
   "D06": {
    "case_id": "D06",
-   "wall_ms": 23.217820998979732,
+   "wall_ms": 23.623768000106793,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1180,7 +1180,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solve_univariate_inequality(rel, x, relational=False)",
-    "time_ms": 20.765588003996527,
+    "time_ms": 19.617231999291107,
     "outcome": "answer",
     "raw_output": "Union(Interval.open(-oo, -2), Interval.open(2, oo))",
     "answer": {
@@ -1203,12 +1203,12 @@
     "input_sent": "x^2 - 4 > 0",
     "native_status": "ok",
     "req_id": "D06",
-    "maxrss_kb": 51208
+    "maxrss_kb": 51204
    },
    "hash": "f63dfa6388f56477",
    "warm_times_ms": [
-    23.709714998403797,
-    24.315807997481897
+    24.00250299979234,
+    27.090349001809955
    ],
    "repeat_hashes": [
     "f63dfa6388f56477",
@@ -1218,7 +1218,7 @@
   },
   "E01": {
    "case_id": "E01",
-   "wall_ms": 4.217957000946626,
+   "wall_ms": 4.380509999464266,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1228,7 +1228,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 3.70823700359324,
+    "time_ms": 0.3793900032178499,
     "outcome": "answer",
     "raw_output": "x**7",
     "answer": {
@@ -1238,12 +1238,12 @@
     "input_sent": "x^3 * x^4",
     "native_status": "ok",
     "req_id": "E01",
-    "maxrss_kb": 51208
+    "maxrss_kb": 51204
    },
    "hash": "0850f7c983974c68",
    "warm_times_ms": [
-    5.720231005398091,
-    5.514833999768598
+    5.016524002712686,
+    4.192330998193938
    ],
    "repeat_hashes": [
     "0850f7c983974c68",
@@ -1253,7 +1253,7 @@
   },
   "E02": {
    "case_id": "E02",
-   "wall_ms": 3.7895639979979023,
+   "wall_ms": 3.8963469996815547,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1263,7 +1263,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 3.305739999632351,
+    "time_ms": 0.37294600042514503,
     "outcome": "answer",
     "raw_output": "x**4",
     "answer": {
@@ -1273,12 +1273,12 @@
     "input_sent": "x^6 / x^2",
     "native_status": "ok",
     "req_id": "E02",
-    "maxrss_kb": 51208
+    "maxrss_kb": 51204
    },
    "hash": "2fb794099c6d2935",
    "warm_times_ms": [
-    5.5355180011247285,
-    5.884256002900656
+    3.475638004601933,
+    4.0004179973038845
    ],
    "repeat_hashes": [
     "2fb794099c6d2935",
@@ -1288,7 +1288,7 @@
   },
   "E03": {
    "case_id": "E03",
-   "wall_ms": 1.2474309987737797,
+   "wall_ms": 1.2416489989846013,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1298,7 +1298,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 0.77438099833671,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "Abs(x)",
     "answer": {
@@ -1308,12 +1308,12 @@
     "input_sent": "sqrt(x^2)",
     "native_status": "ok",
     "req_id": "E03",
-    "maxrss_kb": 51208
+    "maxrss_kb": 51204
    },
    "hash": "5afbff6b80318334",
    "warm_times_ms": [
-    1.3416749970929231,
-    1.434939000318991
+    1.363108996883966,
+    1.3125910045346245
    ],
    "repeat_hashes": [
     "5afbff6b80318334",
@@ -1323,7 +1323,7 @@
   },
   "E04": {
    "case_id": "E04",
-   "wall_ms": 2.2460210020653903,
+   "wall_ms": 1.4302479976322502,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1333,7 +1333,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 1.2744050000037532,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "3",
     "answer": {
@@ -1343,12 +1343,12 @@
     "input_sent": "log(1000, 10)",
     "native_status": "ok",
     "req_id": "E04",
-    "maxrss_kb": 51208
+    "maxrss_kb": 51204
    },
    "hash": "20979b2e5f7c78d1",
    "warm_times_ms": [
-    1.8906879959104117,
-    1.7032389987434726
+    1.8781149992719293,
+    1.7466669960413128
    ],
    "repeat_hashes": [
     "20979b2e5f7c78d1",
@@ -1358,7 +1358,7 @@
   },
   "E05": {
    "case_id": "E05",
-   "wall_ms": 0.14338799883262254,
+   "wall_ms": 0.655222000204958,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1368,7 +1368,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 0.32740499955252744,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "x",
     "answer": {
@@ -1378,12 +1378,12 @@
     "input_sent": "ln(e^x)",
     "native_status": "ok",
     "req_id": "E05",
-    "maxrss_kb": 51208
+    "maxrss_kb": 51204
    },
    "hash": "227309e9eae0a626",
    "warm_times_ms": [
-    0.4605020003509708,
-    0.6498940019810107
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "227309e9eae0a626",
@@ -1393,7 +1393,7 @@
   },
   "E06": {
    "case_id": "E06",
-   "wall_ms": 4.277390999050112,
+   "wall_ms": 4.352140000264626,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1403,7 +1403,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 3.8667680018988904,
+    "time_ms": 3.9808930014260113,
     "outcome": "answer",
     "raw_output": "1/2",
     "answer": {
@@ -1413,12 +1413,12 @@
     "input_sent": "sin(pi/6)",
     "native_status": "ok",
     "req_id": "E06",
-    "maxrss_kb": 51208
+    "maxrss_kb": 51204
    },
    "hash": "ba1bef36621b2a53",
    "warm_times_ms": [
-    4.827547003515065,
-    4.544310999335721
+    4.000417000497691,
+    2.4970540034701116
    ],
    "repeat_hashes": [
     "ba1bef36621b2a53",
@@ -1428,7 +1428,7 @@
   },
   "E07": {
    "case_id": "E07",
-   "wall_ms": 0.6910970005264971,
+   "wall_ms": 0.6100350001361221,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1438,7 +1438,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 0.3051739986403845,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "1/2",
     "answer": {
@@ -1448,12 +1448,12 @@
     "input_sent": "cos(pi/3)",
     "native_status": "ok",
     "req_id": "E07",
-    "maxrss_kb": 51208
+    "maxrss_kb": 51204
    },
    "hash": "ba1bef36621b2a53",
    "warm_times_ms": [
-    2.542801998060895,
-    2.3683499966864474
+    0.0,
+    0.5069279941380955
    ],
    "repeat_hashes": [
     "ba1bef36621b2a53",
@@ -1463,7 +1463,7 @@
   },
   "E08": {
    "case_id": "E08",
-   "wall_ms": 2.773076997982571,
+   "wall_ms": 2.5813329993980005,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1473,7 +1473,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 2.2801550003350712,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "1",
     "answer": {
@@ -1483,12 +1483,12 @@
     "input_sent": "tan(pi/4)",
     "native_status": "ok",
     "req_id": "E08",
-    "maxrss_kb": 51208
+    "maxrss_kb": 51204
    },
    "hash": "414adb29b85c863e",
    "warm_times_ms": [
-    3.464203000476118,
-    3.4453580010449514
+    0.9097320071305148,
+    4.000417000497691
    ],
    "repeat_hashes": [
     "414adb29b85c863e",
@@ -1498,7 +1498,7 @@
   },
   "F01": {
    "case_id": "F01",
-   "wall_ms": 2.3595580023538787,
+   "wall_ms": 2.491357001417782,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1508,7 +1508,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.diff(expr, x)",
-    "time_ms": 1.8556159993750043,
+    "time_ms": 1.8323760086786933,
     "outcome": "answer",
     "raw_output": "3*x**2",
     "answer": {
@@ -1518,12 +1518,12 @@
     "input_sent": "x^3",
     "native_status": "ok",
     "req_id": "F01",
-    "maxrss_kb": 51336
+    "maxrss_kb": 51332
    },
    "hash": "8885a684116fcbe6",
    "warm_times_ms": [
-    3.7478040030691773,
-    3.649566999229137
+    1.8783999985316768,
+    0.0
    ],
    "repeat_hashes": [
     "8885a684116fcbe6",
@@ -1533,7 +1533,7 @@
   },
   "F02": {
    "case_id": "F02",
-   "wall_ms": 5.604699999821605,
+   "wall_ms": 5.527517998416442,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1543,7 +1543,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.diff(expr, x)",
-    "time_ms": 4.319318002671935,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "20*x**3 - 2",
     "answer": {
@@ -1553,12 +1553,12 @@
     "input_sent": "5*x^4 - 2*x + 7",
     "native_status": "ok",
     "req_id": "F02",
-    "maxrss_kb": 51336
+    "maxrss_kb": 51332
    },
    "hash": "f43d089f74817700",
    "warm_times_ms": [
-    7.295561001228634,
-    7.392450999759603
+    3.0167849981808104,
+    4.0751859996817075
    ],
    "repeat_hashes": [
     "f43d089f74817700",
@@ -1568,7 +1568,7 @@
   },
   "F03": {
    "case_id": "F03",
-   "wall_ms": 5.519378999451874,
+   "wall_ms": 6.598717001907062,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1578,7 +1578,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.diff(expr, x)",
-    "time_ms": 4.465318997972645,
+    "time_ms": 1.2519230003817938,
     "outcome": "answer",
     "raw_output": "x**2*cos(x) + 2*x*sin(x)",
     "answer": {
@@ -1588,12 +1588,12 @@
     "input_sent": "x^2 * sin(x)",
     "native_status": "ok",
     "req_id": "F03",
-    "maxrss_kb": 51336
+    "maxrss_kb": 51332
    },
    "hash": "896ccb692fe1338e",
    "warm_times_ms": [
-    7.218177001050208,
-    6.782756001484813
+    4.920225997921079,
+    5.9206940059084445
    ],
    "repeat_hashes": [
     "896ccb692fe1338e",
@@ -1603,7 +1603,7 @@
   },
   "F04": {
    "case_id": "F04",
-   "wall_ms": 2.4381580005865544,
+   "wall_ms": 2.234114996099379,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1613,7 +1613,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.diff(expr, x)",
-    "time_ms": 1.5502299975196365,
+    "time_ms": 0.32876699697226286,
     "outcome": "answer",
     "raw_output": "2*x*cos(x**2)",
     "answer": {
@@ -1623,12 +1623,12 @@
     "input_sent": "sin(x^2)",
     "native_status": "ok",
     "req_id": "F04",
-    "maxrss_kb": 51336
+    "maxrss_kb": 51332
    },
    "hash": "d9c035324d7b63fd",
    "warm_times_ms": [
-    3.9479000006394926,
-    4.0490309984306805
+    0.15545199858024716,
+    1.478559999668505
    ],
    "repeat_hashes": [
     "d9c035324d7b63fd",
@@ -1638,7 +1638,7 @@
   },
   "F05": {
    "case_id": "F05",
-   "wall_ms": 0.7099430004018359,
+   "wall_ms": 0.900439998076763,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1648,7 +1648,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.diff(expr, x)",
-    "time_ms": 0.44346600043354556,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "1/x",
     "answer": {
@@ -1658,12 +1658,12 @@
     "input_sent": "ln(x)",
     "native_status": "ok",
     "req_id": "F05",
-    "maxrss_kb": 51336
+    "maxrss_kb": 51332
    },
    "hash": "5a74d23345707348",
    "warm_times_ms": [
-    0.8561229988117702,
-    0.853995999932522
+    0.0,
+    0.9041799930855632
    ],
    "repeat_hashes": [
     "5a74d23345707348",
@@ -1673,7 +1673,7 @@
   },
   "F06": {
    "case_id": "F06",
-   "wall_ms": 3.472103002422955,
+   "wall_ms": 3.611920001276303,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1683,7 +1683,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.diff(expr, x)",
-    "time_ms": 2.344221000385005,
+    "time_ms": 0.4614189965650439,
     "outcome": "answer",
     "raw_output": "x**x*(log(x) + 1)",
     "answer": {
@@ -1693,12 +1693,12 @@
     "input_sent": "x^x",
     "native_status": "ok",
     "req_id": "F06",
-    "maxrss_kb": 51336
+    "maxrss_kb": 51332
    },
    "hash": "2be53b1f6a732dbb",
    "warm_times_ms": [
-    3.6600900020857807,
-    3.700380999362096
+    5.843832994287368,
+    3.126029005215969
    ],
    "repeat_hashes": [
     "2be53b1f6a732dbb",
@@ -1708,7 +1708,7 @@
   },
   "G01": {
    "case_id": "G01",
-   "wall_ms": 58.50550899776863,
+   "wall_ms": 60.858127995743416,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1731,7 +1731,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.integrate(expr, x)",
-    "time_ms": 46.818089998851065,
+    "time_ms": 45.76358399935998,
     "outcome": "answer",
     "raw_output": "x**3",
     "answer": {
@@ -1741,12 +1741,12 @@
     "input_sent": "3*x^2",
     "native_status": "ok",
     "req_id": "G01",
-    "maxrss_kb": 52360
+    "maxrss_kb": 52356
    },
    "hash": "ddbbf0b0b4bada87",
    "warm_times_ms": [
-    3.69996299923514,
-    3.942973999073729
+    0.5628579965559766,
+    0.0
    ],
    "repeat_hashes": [
     "ddbbf0b0b4bada87",
@@ -1756,7 +1756,7 @@
   },
   "G02": {
    "case_id": "G02",
-   "wall_ms": 6.753682999260491,
+   "wall_ms": 6.841786002041772,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1779,7 +1779,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.integrate(expr, x)",
-    "time_ms": 1.5572020020044874,
+    "time_ms": 0.20226199558237568,
     "outcome": "answer",
     "raw_output": "x**2 + 5*x",
     "answer": {
@@ -1789,12 +1789,12 @@
     "input_sent": "2*x + 5",
     "native_status": "ok",
     "req_id": "G02",
-    "maxrss_kb": 52360
+    "maxrss_kb": 52356
    },
    "hash": "dac92aa970eee328",
    "warm_times_ms": [
-    3.8608909999311436,
-    3.8087409993750043
+    0.0,
+    0.7258289988385513
    ],
    "repeat_hashes": [
     "dac92aa970eee328",
@@ -1804,7 +1804,7 @@
   },
   "G03": {
    "case_id": "G03",
-   "wall_ms": 8.17635400017025,
+   "wall_ms": 8.223664000979625,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1827,7 +1827,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.integrate(expr, x)",
-    "time_ms": 3.3754989999579266,
+    "time_ms": 0.9386589954374358,
     "outcome": "answer",
     "raw_output": "sin(x)",
     "answer": {
@@ -1837,12 +1837,12 @@
     "input_sent": "cos(x)",
     "native_status": "ok",
     "req_id": "G03",
-    "maxrss_kb": 52488
+    "maxrss_kb": 52484
    },
    "hash": "d2b3c7508a77d8a1",
    "warm_times_ms": [
-    4.892785000265576,
-    4.706394003733294
+    3.6878950049867854,
+    2.4928700004238635
    ],
    "repeat_hashes": [
     "d2b3c7508a77d8a1",
@@ -1852,7 +1852,7 @@
   },
   "G04": {
    "case_id": "G04",
-   "wall_ms": 3.9607529979548417,
+   "wall_ms": 4.180681993602775,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1875,7 +1875,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.integrate(expr, x)",
-    "time_ms": 2.1543910006585065,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "log(x)",
     "answer": {
@@ -1885,12 +1885,12 @@
     "input_sent": "1/x",
     "native_status": "ok",
     "req_id": "G04",
-    "maxrss_kb": 52488
+    "maxrss_kb": 52484
    },
    "hash": "815d965f25b9d440",
    "warm_times_ms": [
-    2.6214749996142928,
-    2.644530999532435
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "815d965f25b9d440",
@@ -1900,7 +1900,7 @@
   },
   "G05": {
    "case_id": "G05",
-   "wall_ms": 131.69126699722256,
+   "wall_ms": 130.8540520039969,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1923,7 +1923,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.integrate(expr, x)",
-    "time_ms": 35.00544400230865,
+    "time_ms": 30.90261699981056,
     "outcome": "answer",
     "raw_output": "exp(x**2)/2",
     "answer": {
@@ -1933,12 +1933,12 @@
     "input_sent": "x*exp(x^2)",
     "native_status": "ok",
     "req_id": "G05",
-    "maxrss_kb": 53000
+    "maxrss_kb": 52996
    },
    "hash": "3105f8c1139c8656",
    "warm_times_ms": [
-    34.56432699749712,
-    33.34036500018556
+    31.367279996629804,
+    31.37829499610234
    ],
    "repeat_hashes": [
     "3105f8c1139c8656",
@@ -1948,7 +1948,7 @@
   },
   "G06": {
    "case_id": "G06",
-   "wall_ms": 8.141856000293046,
+   "wall_ms": 8.038614003453404,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -1971,7 +1971,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.integrate(expr, (x, lo, hi))",
-    "time_ms": 6.190830004925374,
+    "time_ms": 3.377067005203571,
     "outcome": "answer",
     "raw_output": "9",
     "answer": {
@@ -1981,12 +1981,12 @@
     "input_sent": "x^2",
     "native_status": "ok",
     "req_id": "G06",
-    "maxrss_kb": 53000
+    "maxrss_kb": 52996
    },
    "hash": "ac001ef7c6f88e2d",
    "warm_times_ms": [
-    8.766997005295707,
-    8.595701001468115
+    6.378687001415528,
+    8.036127001105342
    ],
    "repeat_hashes": [
     "ac001ef7c6f88e2d",
@@ -1996,7 +1996,7 @@
   },
   "H01": {
    "case_id": "H01",
-   "wall_ms": 2.97180599955027,
+   "wall_ms": 2.914561002398841,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2006,7 +2006,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.limit(expr, x, point, dir='+-')",
-    "time_ms": 2.4312179994012695,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "1",
     "answer": {
@@ -2016,12 +2016,12 @@
     "input_sent": "sin(x)/x",
     "native_status": "ok",
     "req_id": "H01",
-    "maxrss_kb": 53000
+    "maxrss_kb": 52996
    },
    "hash": "414adb29b85c863e",
    "warm_times_ms": [
-    3.267281997977989,
-    3.0336389972944744
+    1.2315109997871332,
+    1.7186660043080337
    ],
    "repeat_hashes": [
     "414adb29b85c863e",
@@ -2031,7 +2031,7 @@
   },
   "H02": {
    "case_id": "H02",
-   "wall_ms": 31.001585000922205,
+   "wall_ms": 31.58370500023011,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2041,7 +2041,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.limit(expr, x, point, dir='+-')",
-    "time_ms": 29.625252998812357,
+    "time_ms": 31.836299007409252,
     "outcome": "answer",
     "raw_output": "4",
     "answer": {
@@ -2051,12 +2051,12 @@
     "input_sent": "(x^2 - 4)/(x - 2)",
     "native_status": "ok",
     "req_id": "H02",
-    "maxrss_kb": 53128
+    "maxrss_kb": 53124
    },
    "hash": "8852a7ec949e527e",
    "warm_times_ms": [
-    38.23474099408486,
-    36.419572003069334
+    36.86694600037299,
+    36.05593000247609
    ],
    "repeat_hashes": [
     "8852a7ec949e527e",
@@ -2066,7 +2066,7 @@
   },
   "H03": {
    "case_id": "H03",
-   "wall_ms": 8.01199699708377,
+   "wall_ms": 8.884349001164082,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2076,7 +2076,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.limit(expr, x, point, dir='+-')",
-    "time_ms": 8.183731999451993,
+    "time_ms": 8.202237986552063,
     "outcome": "answer",
     "raw_output": "3",
     "answer": {
@@ -2086,12 +2086,12 @@
     "input_sent": "(3*x^2 + 1)/(x^2 - 5)",
     "native_status": "ok",
     "req_id": "H03",
-    "maxrss_kb": 53128
+    "maxrss_kb": 53124
    },
    "hash": "20979b2e5f7c78d1",
    "warm_times_ms": [
-    11.936834995140089,
-    11.822279004263692
+    9.378300994285382,
+    10.887622003792785
    ],
    "repeat_hashes": [
     "20979b2e5f7c78d1",
@@ -2101,7 +2101,7 @@
   },
   "H04": {
    "case_id": "H04",
-   "wall_ms": 43.9235159974487,
+   "wall_ms": 40.69170100410702,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2111,7 +2111,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.limit(expr, x, point, dir='+-')",
-    "time_ms": 42.880330998741556,
+    "time_ms": 36.83650200400734,
     "outcome": "answer",
     "raw_output": "1/2",
     "answer": {
@@ -2121,12 +2121,12 @@
     "input_sent": "(1 - cos(x))/x^2",
     "native_status": "ok",
     "req_id": "H04",
-    "maxrss_kb": 53256
+    "maxrss_kb": 53252
    },
    "hash": "ba1bef36621b2a53",
    "warm_times_ms": [
-    50.99847700330429,
-    51.81492699921364
+    55.81082299613627,
+    52.47523599973647
    ],
    "repeat_hashes": [
     "ba1bef36621b2a53",
@@ -2136,7 +2136,7 @@
   },
   "I01": {
    "case_id": "I01",
-   "wall_ms": 4.00037299914402,
+   "wall_ms": 4.414001996337902,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2146,7 +2146,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solve(eqs, [x, y], dict=True)",
-    "time_ms": 3.470050000032643,
+    "time_ms": 1.4019139998708852,
     "outcome": "answer",
     "raw_output": "[{x: 3, y: 2}]",
     "answer": {
@@ -2164,12 +2164,12 @@
     ],
     "native_status": "ok",
     "req_id": "I01",
-    "maxrss_kb": 53256
+    "maxrss_kb": 53252
    },
    "hash": "41c163e7983cc8d1",
    "warm_times_ms": [
-    7.31150000137859,
-    5.747748997237068
+    5.551046007894911,
+    5.741683999076486
    ],
    "repeat_hashes": [
     "41c163e7983cc8d1",
@@ -2179,7 +2179,7 @@
   },
   "I02": {
    "case_id": "I02",
-   "wall_ms": 0.42347400085418485,
+   "wall_ms": 0.6175200032885186,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2189,7 +2189,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.Matrix(...).det()",
-    "time_ms": 0.038297999708447605,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "-2",
     "answer": {
@@ -2208,12 +2208,12 @@
     ],
     "native_status": "ok",
     "req_id": "I02",
-    "maxrss_kb": 53256
+    "maxrss_kb": 53252
    },
    "hash": "cd786dd0137fc9ad",
    "warm_times_ms": [
-    0.036522997106658295,
-    0.11249100134591572
+    0.039018996176309884,
+    0.03157299943268299
    ],
    "repeat_hashes": [
     "cd786dd0137fc9ad",
@@ -2223,7 +2223,7 @@
   },
   "I03": {
    "case_id": "I03",
-   "wall_ms": 1.1209609983779956,
+   "wall_ms": 1.135733000410255,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2233,7 +2233,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.Matrix(...).inv()",
-    "time_ms": 0.4028149996884167,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "Matrix([[-2, 1], [3/2, -1/2]])",
     "answer": {
@@ -2261,12 +2261,12 @@
     ],
     "native_status": "ok",
     "req_id": "I03",
-    "maxrss_kb": 53256
+    "maxrss_kb": 53252
    },
    "hash": "29695b81fba0ebcf",
    "warm_times_ms": [
-    0.40660200102138333,
-    0.32049400033429265
+    0.4680499987443909,
+    0.3424019960220903
    ],
    "repeat_hashes": [
     "29695b81fba0ebcf",
@@ -2276,7 +2276,7 @@
   },
   "I04": {
    "case_id": "I04",
-   "wall_ms": 0.929837999137817,
+   "wall_ms": 0.9699369984446093,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2286,7 +2286,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.Matrix(...).rref()[0]",
-    "time_ms": 0.12811900160158984,
+    "time_ms": 4.000417000497691,
     "outcome": "answer",
     "raw_output": "Matrix([[1, 2, 3], [0, 0, 0]])",
     "answer": {
@@ -2318,12 +2318,12 @@
     ],
     "native_status": "ok",
     "req_id": "I04",
-    "maxrss_kb": 53256
+    "maxrss_kb": 53252
    },
    "hash": "d8a5a7344ffb2733",
    "warm_times_ms": [
-    0.12678599887294695,
-    0.11928800086025149
+    0.12905499897897243,
+    0.11848500435007736
    ],
    "repeat_hashes": [
     "d8a5a7344ffb2733",
@@ -2333,7 +2333,7 @@
   },
   "J01": {
    "case_id": "J01",
-   "wall_ms": 54.1234379998059,
+   "wall_ms": 54.82644400035497,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2343,7 +2343,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.dsolve(ode, y(x))",
-    "time_ms": 52.89571600224008,
+    "time_ms": 50.719405997369904,
     "outcome": "answer",
     "raw_output": "Eq(y(x), C1*exp(3*x))",
     "answer": {
@@ -2353,12 +2353,12 @@
     "input_sent": "Derivative(y(x), x) - 3*y(x)",
     "native_status": "ok",
     "req_id": "J01",
-    "maxrss_kb": 53256
+    "maxrss_kb": 53252
    },
    "hash": "b525fbf1359e45cc",
    "warm_times_ms": [
-    60.033866997400764,
-    56.630760002008174
+    51.57675699592801,
+    53.941685997415334
    ],
    "repeat_hashes": [
     "b525fbf1359e45cc",
@@ -2368,7 +2368,7 @@
   },
   "J02": {
    "case_id": "J02",
-   "wall_ms": 44.81561699867598,
+   "wall_ms": 45.91393099690322,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2378,7 +2378,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.dsolve(ode, y(x))",
-    "time_ms": 43.46707299919217,
+    "time_ms": 40.34136999689508,
     "outcome": "answer",
     "raw_output": "Eq(y(x), C1*sin(x) + C2*cos(x))",
     "answer": {
@@ -2388,12 +2388,12 @@
     "input_sent": "Derivative(y(x), (x, 2)) + y(x)",
     "native_status": "ok",
     "req_id": "J02",
-    "maxrss_kb": 53384
+    "maxrss_kb": 53380
    },
    "hash": "609f463c2a1f4c95",
    "warm_times_ms": [
-    51.59589100003359,
-    50.526275001175236
+    48.66968700662255,
+    52.095974002440926
    ],
    "repeat_hashes": [
     "609f463c2a1f4c95",
@@ -2403,7 +2403,7 @@
   },
   "J03": {
    "case_id": "J03",
-   "wall_ms": 3.4320169979764614,
+   "wall_ms": 3.9485570014221594,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2413,7 +2413,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.diff(expr, x)",
-    "time_ms": 2.598130002297694,
+    "time_ms": 0.8516120069543831,
     "outcome": "answer",
     "raw_output": "y*exp(x*y)",
     "answer": {
@@ -2423,12 +2423,12 @@
     "input_sent": "exp(x*y)",
     "native_status": "ok",
     "req_id": "J03",
-    "maxrss_kb": 53384
+    "maxrss_kb": 53380
    },
    "hash": "27626f84fda95b3d",
    "warm_times_ms": [
-    4.03642499804846,
-    4.102270999283064
+    1.9573879981180653,
+    0.0
    ],
    "repeat_hashes": [
     "27626f84fda95b3d",
@@ -2438,7 +2438,7 @@
   },
   "J04": {
    "case_id": "J04",
-   "wall_ms": 4.953686999215279,
+   "wall_ms": 5.115984000440221,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2448,7 +2448,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "[sympy.diff(expr, v) for v in vars]",
-    "time_ms": 3.444339999987278,
+    "time_ms": 1.3296380056999624,
     "outcome": "answer",
     "raw_output": "[2*x + y, x + 2*y]",
     "answer": {
@@ -2461,12 +2461,12 @@
     "input_sent": "x^2 + x*y + y^2",
     "native_status": "ok",
     "req_id": "J04",
-    "maxrss_kb": 53384
+    "maxrss_kb": 53380
    },
    "hash": "7bc79044adb747a0",
    "warm_times_ms": [
-    6.82108199907816,
-    6.552774000738282
+    2.863219997379929,
+    3.576041002816055
    ],
    "repeat_hashes": [
     "7bc79044adb747a0",
@@ -2476,7 +2476,7 @@
   },
   "K01": {
    "case_id": "K01",
-   "wall_ms": 10.565865999524249,
+   "wall_ms": 10.613096004817635,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2486,7 +2486,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.apart(expr, x)",
-    "time_ms": 8.10660299976007,
+    "time_ms": 3.143843001453206,
     "outcome": "answer",
     "raw_output": "-1/(2*(x + 1)) + 1/(2*(x - 1))",
     "answer": {
@@ -2496,12 +2496,12 @@
     "input_sent": "1/(x^2 - 1)",
     "native_status": "ok",
     "req_id": "K01",
-    "maxrss_kb": 53384
+    "maxrss_kb": 53380
    },
    "hash": "0dd5624a57b539a0",
    "warm_times_ms": [
-    10.345353999582585,
-    11.070893000578508
+    9.031374000187498,
+    7.531823001045268
    ],
    "repeat_hashes": [
     "0dd5624a57b539a0",
@@ -2511,7 +2511,7 @@
   },
   "K02": {
    "case_id": "K02",
-   "wall_ms": 59.38840100134257,
+   "wall_ms": 59.438547999889124,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2521,7 +2521,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Complexes)",
-    "time_ms": 56.871347998821875,
+    "time_ms": 54.57268299505813,
     "outcome": "answer",
     "raw_output": "{1, -1/2 - sqrt(3)*I/2, -1/2 + sqrt(3)*I/2}",
     "answer": {
@@ -2535,12 +2535,12 @@
     "input_sent": "x^3 - 1 = 0",
     "native_status": "ok",
     "req_id": "K02",
-    "maxrss_kb": 53512
+    "maxrss_kb": 53508
    },
    "hash": "6e9588e6ce7510ca",
    "warm_times_ms": [
-    63.69739299771027,
-    63.28120000398485
+    64.00667399429949,
+    63.470774999586865
    ],
    "repeat_hashes": [
     "6e9588e6ce7510ca",
@@ -2550,7 +2550,7 @@
   },
   "K03": {
    "case_id": "K03",
-   "wall_ms": 23.679570000240346,
+   "wall_ms": 11.399324997910298,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2560,7 +2560,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.nsolve(lhs-rhs, x, guess, prec=30)",
-    "time_ms": 22.80754200182855,
+    "time_ms": 7.8416790056508034,
     "outcome": "answer",
     "raw_output": "0.739085133215160641655312087674",
     "answer": {
@@ -2572,12 +2572,12 @@
     "input_sent": "cos(x) = x",
     "native_status": "ok",
     "req_id": "K03",
-    "maxrss_kb": 56072
+    "maxrss_kb": 53892
    },
    "hash": "979d86d0e87952f8",
    "warm_times_ms": [
-    2.432602006592788,
-    2.1442370052682236
+    2.0232539900462143,
+    0.0
    ],
    "repeat_hashes": [
     "979d86d0e87952f8",
@@ -2587,7 +2587,7 @@
   },
   "K04": {
    "case_id": "K04",
-   "wall_ms": 14.762123999389587,
+   "wall_ms": 15.135691006435081,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2597,7 +2597,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.Poly(lhs-rhs, x).nroots(n=30)",
-    "time_ms": 10.457698001118843,
+    "time_ms": 7.3486339970259,
     "outcome": "answer",
     "raw_output": "[1.16730397826141868425604589985, -0.764884433600584726029823187709 - 0.352471546031726249317947091403*I, -0.764884433600584726029823187709 + 0.352471546031726249317947091403*I, 0.181232444469875383901800237781 - 1.08395410131771066843034449298*I, 0.181232444469875383901800237781 + 1.08395410131771066843034449298*I]",
     "answer": {
@@ -2613,12 +2613,12 @@
     "input_sent": "x^5 - x - 1 = 0",
     "native_status": "ok",
     "req_id": "K04",
-    "maxrss_kb": 56072
+    "maxrss_kb": 53892
    },
    "hash": "ae0516d3e064d56b",
    "warm_times_ms": [
-    10.610297995299334,
-    10.43471799857798
+    9.319229997345246,
+    8.90860499930568
    ],
    "repeat_hashes": [
     "ae0516d3e064d56b",
@@ -2628,7 +2628,7 @@
   },
   "L01": {
    "case_id": "L01",
-   "wall_ms": 20.008429000881733,
+   "wall_ms": 21.19126899924595,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2638,7 +2638,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 20.443126995814964,
+    "time_ms": 16.27705399732804,
     "outcome": "answer",
     "raw_output": "{-1}",
     "answer": {
@@ -2650,12 +2650,12 @@
     "input_sent": "(x^2 - 1)/(x - 1) = 0",
     "native_status": "ok",
     "req_id": "L01",
-    "maxrss_kb": 56072
+    "maxrss_kb": 53892
    },
    "hash": "b2fff496362bde8a",
    "warm_times_ms": [
-    26.493442001083167,
-    25.99879199624411
+    24.770859999989625,
+    24.797109996143263
    ],
    "repeat_hashes": [
     "b2fff496362bde8a",
@@ -2665,7 +2665,7 @@
   },
   "L02": {
    "case_id": "L02",
-   "wall_ms": 26.275662999978522,
+   "wall_ms": 28.219719999469817,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2675,7 +2675,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 25.66227899660589,
+    "time_ms": 24.549230001866817,
     "outcome": "answer",
     "raw_output": "{3}",
     "answer": {
@@ -2687,12 +2687,12 @@
     "input_sent": "sqrt(x + 1) = x - 1",
     "native_status": "ok",
     "req_id": "L02",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54020
    },
    "hash": "3fa9843c70778d6b",
    "warm_times_ms": [
-    32.31631199741969,
-    31.725695000204723
+    31.490447996475268,
+    29.075693993945606
    ],
    "repeat_hashes": [
     "3fa9843c70778d6b",
@@ -2702,7 +2702,7 @@
   },
   "L03": {
    "case_id": "L03",
-   "wall_ms": 1.5790520010341424,
+   "wall_ms": 1.0477100004209206,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2712,7 +2712,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 0.478754001960624,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "Abs(x)",
     "answer": {
@@ -2722,12 +2722,12 @@
     "input_sent": "sqrt(x^2)",
     "native_status": "ok",
     "req_id": "L03",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54020
    },
    "hash": "5afbff6b80318334",
    "warm_times_ms": [
-    1.4541959972120821,
-    1.3305159991432447
+    4.000417000497691,
+    0.0
    ],
    "repeat_hashes": [
     "5afbff6b80318334",
@@ -2737,7 +2737,7 @@
   },
   "L04": {
    "case_id": "L04",
-   "wall_ms": 0.1565629972901661,
+   "wall_ms": 0.8159429999068379,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2747,7 +2747,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 0.38182499338290654,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "EmptySet",
     "answer": {
@@ -2756,12 +2756,12 @@
     "input_sent": "1/(x - x) = 2",
     "native_status": "ok",
     "req_id": "L04",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54020
    },
    "hash": "b7bc045f18975b0e",
    "warm_times_ms": [
-    0.35424899760982953,
-    0.31608700010110624
+    0.0,
+    0.32344600913347676
    ],
    "repeat_hashes": [
     "b7bc045f18975b0e",
@@ -2771,7 +2771,7 @@
   },
   "A09": {
    "case_id": "A09",
-   "wall_ms": 0.6949469971004874,
+   "wall_ms": 0.790730002336204,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2781,7 +2781,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 0.3695960003824439,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "4096",
     "answer": {
@@ -2791,12 +2791,12 @@
     "input_sent": "(2^3)^(2^2)",
     "native_status": "ok",
     "req_id": "A09",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54020
    },
    "hash": "20e6eb4d58f988f3",
    "warm_times_ms": [
-    1.190875998872798,
-    1.0333469981560484
+    0.9906409977702424,
+    1.049719998263754
    ],
    "repeat_hashes": [
     "20e6eb4d58f988f3",
@@ -2806,7 +2806,7 @@
   },
   "A10": {
    "case_id": "A10",
-   "wall_ms": 0.5267369997454807,
+   "wall_ms": 0.5685889991582371,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2816,7 +2816,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 0.20173100347165018,
+    "time_ms": 0.20850300643360242,
     "outcome": "answer",
     "raw_output": "0",
     "answer": {
@@ -2826,12 +2826,12 @@
     "input_sent": "-2^2 + (-2)^2",
     "native_status": "ok",
     "req_id": "A10",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54020
    },
    "hash": "416cde284b8c16d6",
    "warm_times_ms": [
-    0.7311159970413428,
-    0.6448359999922104
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "416cde284b8c16d6",
@@ -2841,7 +2841,7 @@
   },
   "A11": {
    "case_id": "A11",
-   "wall_ms": 0.706318998709321,
+   "wall_ms": 0.6837679975433275,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2851,7 +2851,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 0.37698899905080907,
+    "time_ms": 0.3328500024508685,
     "outcome": "answer",
     "raw_output": "-32",
     "answer": {
@@ -2861,12 +2861,12 @@
     "input_sent": "(-2)^5",
     "native_status": "ok",
     "req_id": "A11",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54020
    },
    "hash": "21b26a2c7124131b",
    "warm_times_ms": [
-    0.8688739981153049,
-    0.8565339994675014
+    0.9274559997720644,
+    0.9195950042339973
    ],
    "repeat_hashes": [
     "21b26a2c7124131b",
@@ -2876,7 +2876,7 @@
   },
   "A12": {
    "case_id": "A12",
-   "wall_ms": 1.762359999702312,
+   "wall_ms": 1.2494100010371767,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2886,7 +2886,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 0.8081539999693632,
+    "time_ms": 0.8788770064711571,
     "outcome": "answer",
     "raw_output": "729/64",
     "answer": {
@@ -2896,12 +2896,12 @@
     "input_sent": "((3/2)^2)^3",
     "native_status": "ok",
     "req_id": "A12",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54020
    },
    "hash": "2dfdde3cc8c27248",
    "warm_times_ms": [
-    1.0555190019658767,
-    0.9696409979369491
+    1.008568004181143,
+    0.0
    ],
    "repeat_hashes": [
     "2dfdde3cc8c27248",
@@ -2911,7 +2911,7 @@
   },
   "A13": {
    "case_id": "A13",
-   "wall_ms": 0.32818500039866194,
+   "wall_ms": 0.938680001127068,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2921,7 +2921,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 0.5661139948642813,
+    "time_ms": 0.6106300061219372,
     "outcome": "answer",
     "raw_output": "6",
     "answer": {
@@ -2931,12 +2931,12 @@
     "input_sent": "sqrt(12)*sqrt(3)",
     "native_status": "ok",
     "req_id": "A13",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54020
    },
    "hash": "321da2b9bb4bcad7",
    "warm_times_ms": [
-    1.332175001152791,
-    1.1579199999687262
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "321da2b9bb4bcad7",
@@ -2946,7 +2946,7 @@
   },
   "B09": {
    "case_id": "B09",
-   "wall_ms": 4.255583000485785,
+   "wall_ms": 4.372893003164791,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2956,7 +2956,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.factor(parse(expr))",
-    "time_ms": 3.0074240021349397,
+    "time_ms": 3.0736179905943573,
     "outcome": "answer",
     "raw_output": "(x - 1)*(x**2 + 2)",
     "answer": {
@@ -2966,12 +2966,12 @@
     "input_sent": "x^3 - x^2 + 2*x - 2",
     "native_status": "ok",
     "req_id": "B09",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54020
    },
    "hash": "e1a6b329c8c861f0",
    "warm_times_ms": [
-    3.9876689988886937,
-    3.8635970013274346
+    4.000418004579842,
+    2.01035200007027
    ],
    "repeat_hashes": [
     "e1a6b329c8c861f0",
@@ -2981,7 +2981,7 @@
   },
   "B10": {
    "case_id": "B10",
-   "wall_ms": 31.354593000287423,
+   "wall_ms": 31.871330000285525,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -2991,7 +2991,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 30.157952998706605,
+    "time_ms": 26.70623900485225,
     "outcome": "answer",
     "raw_output": "(x - 1)/(x + 1)",
     "answer": {
@@ -3001,12 +3001,12 @@
     "input_sent": "(x^2 - 1)/(x^2 + 2*x + 1)",
     "native_status": "ok",
     "req_id": "B10",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54020
    },
    "hash": "af5404528f45ff55",
    "warm_times_ms": [
-    38.92840800108388,
-    36.116003000643104
+    36.54454299976351,
+    36.73746400454547
    ],
    "repeat_hashes": [
     "af5404528f45ff55",
@@ -3016,7 +3016,7 @@
   },
   "B11": {
    "case_id": "B11",
-   "wall_ms": 3.919675000361167,
+   "wall_ms": 3.457605002040509,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3026,7 +3026,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.expand(parse(expr))",
-    "time_ms": 1.8135229984181933,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "2*x**3 - x**2 + 5*x - 12",
     "answer": {
@@ -3036,12 +3036,12 @@
     "input_sent": "(2*x - 3)*(x^2 + x + 4)",
     "native_status": "ok",
     "req_id": "B11",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54020
    },
    "hash": "dd886753bb139bf6",
    "warm_times_ms": [
-    3.371826001966838,
-    3.109706001851009
+    2.1553199985646643,
+    0.0
    ],
    "repeat_hashes": [
     "dd886753bb139bf6",
@@ -3051,7 +3051,7 @@
   },
   "B12": {
    "case_id": "B12",
-   "wall_ms": 12.302225000894396,
+   "wall_ms": 13.320070000190753,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3061,7 +3061,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 12.010913003905443,
+    "time_ms": 8.098701997369062,
     "outcome": "answer",
     "raw_output": "x + 1",
     "answer": {
@@ -3071,12 +3071,12 @@
     "input_sent": "(x^2 + 2*x + 1)/(x + 1)",
     "native_status": "ok",
     "req_id": "B12",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54020
    },
    "hash": "f66a35da16dc8dbd",
    "warm_times_ms": [
-    21.603278997645248,
-    22.224123000341933
+    20.59131699934369,
+    20.24778299528407
    ],
    "repeat_hashes": [
     "f66a35da16dc8dbd",
@@ -3086,7 +3086,7 @@
   },
   "B13": {
    "case_id": "B13",
-   "wall_ms": 5.261144000542117,
+   "wall_ms": 5.669656995451078,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3096,7 +3096,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.factor(parse(expr))",
-    "time_ms": 3.53699500192306,
+    "time_ms": 0.6620209969696589,
     "outcome": "answer",
     "raw_output": "(x - 2)*(x - 1)*(x + 1)*(x + 2)",
     "answer": {
@@ -3106,12 +3106,12 @@
     "input_sent": "x^4 - 5*x^2 + 4",
     "native_status": "ok",
     "req_id": "B13",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54020
    },
    "hash": "2505e0b4c4d16264",
    "warm_times_ms": [
-    4.256939002516447,
-    4.3022529971494805
+    2.245502000732813,
+    1.3747080010944046
    ],
    "repeat_hashes": [
     "2505e0b4c4d16264",
@@ -3121,7 +3121,7 @@
   },
   "C11": {
    "case_id": "C11",
-   "wall_ms": 8.259959999122657,
+   "wall_ms": 8.493021996400785,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3131,7 +3131,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 7.638389997737249,
+    "time_ms": 2.616430996567942,
     "outcome": "answer",
     "raw_output": "{-7}",
     "answer": {
@@ -3143,12 +3143,12 @@
     "input_sent": "3*x + 2 = 2*x - 5",
     "native_status": "ok",
     "req_id": "C11",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54020
    },
    "hash": "e33068f2fea172f2",
    "warm_times_ms": [
-    9.865433999948436,
-    9.880244000669336
+    6.455952003307175,
+    5.618750001303852
    ],
    "repeat_hashes": [
     "e33068f2fea172f2",
@@ -3158,7 +3158,7 @@
   },
   "C12": {
    "case_id": "C12",
-   "wall_ms": 12.243796001712326,
+   "wall_ms": 12.64542099670507,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3168,7 +3168,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 11.611734997131862,
+    "time_ms": 7.32581799820764,
     "outcome": "answer",
     "raw_output": "{-1, 2}",
     "answer": {
@@ -3181,12 +3181,12 @@
     "input_sent": "x^2 - x - 2 = 0",
     "native_status": "ok",
     "req_id": "C12",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54020
    },
    "hash": "c1eaca897a4b3e68",
    "warm_times_ms": [
-    16.060133999417303,
-    16.300713006785372
+    15.207666001515463,
+    12.88342299812939
    ],
    "repeat_hashes": [
     "c1eaca897a4b3e68",
@@ -3196,7 +3196,7 @@
   },
   "C13": {
    "case_id": "C13",
-   "wall_ms": 43.02418700171984,
+   "wall_ms": 43.51809000218054,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3206,7 +3206,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Complexes)",
-    "time_ms": 41.44720800104551,
+    "time_ms": 37.93565300293267,
     "outcome": "answer",
     "raw_output": "{1 - 2*I, 1 + 2*I}",
     "answer": {
@@ -3219,12 +3219,12 @@
     "input_sent": "x^2 - 2*x + 5 = 0",
     "native_status": "ok",
     "req_id": "C13",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54148
    },
    "hash": "ee06a97b441086e2",
    "warm_times_ms": [
-    51.38164300296921,
-    50.45883799903095
+    50.074166007107124,
+    48.08299800060922
    ],
    "repeat_hashes": [
     "ee06a97b441086e2",
@@ -3234,7 +3234,7 @@
   },
   "C14": {
    "case_id": "C14",
-   "wall_ms": 6.750929002009798,
+   "wall_ms": 7.605425998917781,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3244,7 +3244,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 6.1558189991046675,
+    "time_ms": 2.5953700023819692,
     "outcome": "answer",
     "raw_output": "Reals",
     "answer": {
@@ -3254,12 +3254,12 @@
     "input_sent": "(x + 1)^2 = x^2 + 2*x + 1",
     "native_status": "ok",
     "req_id": "C14",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54148
    },
    "hash": "c2c3968c942047e3",
    "warm_times_ms": [
-    10.61649999974179,
-    10.528412003623089
+    12.001251001493074,
+    9.204920999764
    ],
    "repeat_hashes": [
     "c2c3968c942047e3",
@@ -3269,7 +3269,7 @@
   },
   "C15": {
    "case_id": "C15",
-   "wall_ms": 1.1032859983970411,
+   "wall_ms": 1.1739379988284782,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3279,7 +3279,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 0.7028870022622868,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "EmptySet",
     "answer": {
@@ -3288,12 +3288,12 @@
     "input_sent": "x^2 + 4 = 0",
     "native_status": "ok",
     "req_id": "C15",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54148
    },
    "hash": "b7bc045f18975b0e",
    "warm_times_ms": [
-    2.5832760002231225,
-    3.048292997846147
+    4.000417000497691,
+    1.0529110004426911
    ],
    "repeat_hashes": [
     "b7bc045f18975b0e",
@@ -3303,7 +3303,7 @@
   },
   "C16": {
    "case_id": "C16",
-   "wall_ms": 22.647842997685075,
+   "wall_ms": 22.902588003489655,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3313,7 +3313,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 21.042188003775664,
+    "time_ms": 18.812065995007288,
     "outcome": "answer",
     "raw_output": "{-2}",
     "answer": {
@@ -3325,12 +3325,12 @@
     "input_sent": "(x^2 - 4)/(x - 2) = 0",
     "native_status": "ok",
     "req_id": "C16",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54148
    },
    "hash": "b381e20d2bb8ac4b",
    "warm_times_ms": [
-    25.13605700005428,
-    25.603545000194572
+    24.217885002144612,
+    22.87349000107497
    ],
    "repeat_hashes": [
     "b381e20d2bb8ac4b",
@@ -3340,7 +3340,7 @@
   },
   "D07": {
    "case_id": "D07",
-   "wall_ms": 12.00112000151421,
+   "wall_ms": 11.675346999254543,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3350,7 +3350,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solve(eqs, [x, y], dict=True)",
-    "time_ms": 5.20235400472302,
+    "time_ms": 4.226504999678582,
     "outcome": "answer",
     "raw_output": "[{x: 2, y: 1}]",
     "answer": {
@@ -3368,12 +3368,12 @@
     ],
     "native_status": "ok",
     "req_id": "D07",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54148
    },
    "hash": "e1a8c22ef6cbc4b3",
    "warm_times_ms": [
-    7.374235003226204,
-    6.899848005559761
+    6.444129998271819,
+    6.145883999124635
    ],
    "repeat_hashes": [
     "e1a8c22ef6cbc4b3",
@@ -3383,7 +3383,7 @@
   },
   "D08": {
    "case_id": "D08",
-   "wall_ms": 9.014881998155033,
+   "wall_ms": 10.637967003276572,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3393,7 +3393,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solve(eqs, [x, y], dict=True)",
-    "time_ms": 4.843049999180948,
+    "time_ms": 4.4202560020494275,
     "outcome": "answer",
     "raw_output": "[]",
     "answer": {
@@ -3405,12 +3405,12 @@
     ],
     "native_status": "ok",
     "req_id": "D08",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54148
    },
    "hash": "9a3df5c8ab2a67ff",
    "warm_times_ms": [
-    6.70791200172971,
-    6.391273003828246
+    6.030206008290406,
+    5.973804007226136
    ],
    "repeat_hashes": [
     "9a3df5c8ab2a67ff",
@@ -3420,7 +3420,7 @@
   },
   "D09": {
    "case_id": "D09",
-   "wall_ms": 53.2895450014621,
+   "wall_ms": 53.80744399735704,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3430,7 +3430,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solve_univariate_inequality(rel, x, relational=False)",
-    "time_ms": 50.258109004062135,
+    "time_ms": 50.25781400036067,
     "outcome": "answer",
     "raw_output": "Union(Interval.open(-oo, 2), Interval.open(3, oo))",
     "answer": {
@@ -3453,12 +3453,12 @@
     "input_sent": "x^2 - 5*x + 6 > 0",
     "native_status": "ok",
     "req_id": "D09",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54276
    },
    "hash": "70001ee68206d5c3",
    "warm_times_ms": [
-    53.71559099876322,
-    53.965861996402964
+    54.71781700180145,
+    54.89881300309207
    ],
    "repeat_hashes": [
     "70001ee68206d5c3",
@@ -3468,7 +3468,7 @@
   },
   "D10": {
    "case_id": "D10",
-   "wall_ms": 57.96082300003036,
+   "wall_ms": 58.506460998614784,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3478,7 +3478,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solve_univariate_inequality(rel, x, relational=False)",
-    "time_ms": 55.578832998435246,
+    "time_ms": 53.43733899644576,
     "outcome": "answer",
     "raw_output": "Union(Interval.open(-oo, -1), Interval.open(2, oo))",
     "answer": {
@@ -3501,12 +3501,12 @@
     "input_sent": "-(x - 2)*(x + 1) < 0",
     "native_status": "ok",
     "req_id": "D10",
-    "maxrss_kb": 56072
+    "maxrss_kb": 54276
    },
    "hash": "8a6de362b4539a31",
    "warm_times_ms": [
-    60.65769900305895,
-    60.291793997748755
+    61.16250200284412,
+    62.642059005156625
    ],
    "repeat_hashes": [
     "8a6de362b4539a31",
@@ -3516,7 +3516,7 @@
   },
   "D11": {
    "case_id": "D11",
-   "wall_ms": 23.535576001449954,
+   "wall_ms": 24.337242997717112,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3526,7 +3526,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solve_univariate_inequality(rel, x, relational=False)",
-    "time_ms": 21.37463500184822,
+    "time_ms": 21.785012999316677,
     "outcome": "answer",
     "raw_output": "Interval(-2, 2)",
     "answer": {
@@ -3543,12 +3543,12 @@
     "input_sent": "x^2 - 4 <= 0",
     "native_status": "ok",
     "req_id": "D11",
-    "maxrss_kb": 56200
+    "maxrss_kb": 54404
    },
    "hash": "8ca478d8de2b848c",
    "warm_times_ms": [
-    25.271940998209175,
-    25.521069001115393
+    26.07655099563999,
+    26.661313997465186
    ],
    "repeat_hashes": [
     "8ca478d8de2b848c",
@@ -3558,7 +3558,7 @@
   },
   "E09": {
    "case_id": "E09",
-   "wall_ms": 4.194692999590188,
+   "wall_ms": 3.9192740005091764,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3568,7 +3568,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 3.510389997245511,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "2*x",
     "answer": {
@@ -3578,12 +3578,12 @@
     "input_sent": "ln(exp(2*x))",
     "native_status": "ok",
     "req_id": "E09",
-    "maxrss_kb": 56200
+    "maxrss_kb": 54404
    },
    "hash": "5adbaede7baa35d1",
    "warm_times_ms": [
-    5.763400997238932,
-    5.48877899927902
+    4.399250996357296,
+    4.000417000497691
    ],
    "repeat_hashes": [
     "5adbaede7baa35d1",
@@ -3593,7 +3593,7 @@
   },
   "E10": {
    "case_id": "E10",
-   "wall_ms": 7.740081000520149,
+   "wall_ms": 8.241682997322641,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3603,7 +3603,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 6.840766000095755,
+    "time_ms": 2.1383700004662387,
     "outcome": "answer",
     "raw_output": "Abs(x - 1)",
     "answer": {
@@ -3613,12 +3613,12 @@
     "input_sent": "sqrt((x - 1)^2)",
     "native_status": "ok",
     "req_id": "E10",
-    "maxrss_kb": 56200
+    "maxrss_kb": 54404
    },
    "hash": "0f92413028278ef0",
    "warm_times_ms": [
-    9.510406998742837,
-    9.895350001897896
+    7.5111839978490025,
+    7.7368210040731356
    ],
    "repeat_hashes": [
     "0f92413028278ef0",
@@ -3628,7 +3628,7 @@
   },
   "E11": {
    "case_id": "E11",
-   "wall_ms": 64.08253499830607,
+   "wall_ms": 64.52952599647688,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3638,7 +3638,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 63.51198099946487,
+    "time_ms": 58.95828500069911,
     "outcome": "answer",
     "raw_output": "1",
     "answer": {
@@ -3648,12 +3648,12 @@
     "input_sent": "sin(2*x)^2 + cos(2*x)^2",
     "native_status": "ok",
     "req_id": "E11",
-    "maxrss_kb": 56200
+    "maxrss_kb": 54532
    },
    "hash": "414adb29b85c863e",
    "warm_times_ms": [
-    73.2297130052757,
-    73.54942799793207
+    71.99366699933307,
+    73.98966700566234
    ],
    "repeat_hashes": [
     "414adb29b85c863e",
@@ -3663,7 +3663,7 @@
   },
   "E12": {
    "case_id": "E12",
-   "wall_ms": 1.525852996564936,
+   "wall_ms": 1.4000240043969825,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3673,7 +3673,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 1.1004589941876475,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "12",
     "answer": {
@@ -3683,12 +3683,12 @@
     "input_sent": "log(8, 2) + sqrt(81)",
     "native_status": "ok",
     "req_id": "E12",
-    "maxrss_kb": 56200
+    "maxrss_kb": 54532
    },
    "hash": "32afd0f6ad69bfc0",
    "warm_times_ms": [
-    2.100236000842415,
-    2.0202159976179246
+    1.4810369975748472,
+    0.5503930005943403
    ],
    "repeat_hashes": [
     "32afd0f6ad69bfc0",
@@ -3698,7 +3698,7 @@
   },
   "E13": {
    "case_id": "E13",
-   "wall_ms": 6.271063000895083,
+   "wall_ms": 6.255526997847483,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3708,7 +3708,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 5.543631999898935,
+    "time_ms": 2.8107510006520897,
     "outcome": "answer",
     "raw_output": "sqrt(3)",
     "answer": {
@@ -3718,12 +3718,12 @@
     "input_sent": "tan(pi/3)",
     "native_status": "ok",
     "req_id": "E13",
-    "maxrss_kb": 56200
+    "maxrss_kb": 54532
    },
    "hash": "22b8acccd99c0827",
    "warm_times_ms": [
-    10.813147000590106,
-    10.853112002223497
+    9.003942992421798,
+    8.960710998508148
    ],
    "repeat_hashes": [
     "22b8acccd99c0827",
@@ -3733,7 +3733,7 @@
   },
   "F07": {
    "case_id": "F07",
-   "wall_ms": 8.000746001926018,
+   "wall_ms": 5.250661000900436,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3743,7 +3743,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.diff(expr, x)",
-    "time_ms": 6.136687999969581,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "exp(x)*sin(x) + exp(x)*cos(x)",
     "answer": {
@@ -3753,12 +3753,12 @@
     "input_sent": "exp(x)*sin(x)",
     "native_status": "ok",
     "req_id": "F07",
-    "maxrss_kb": 56200
+    "maxrss_kb": 54532
    },
    "hash": "9b18049746783d47",
    "warm_times_ms": [
-    6.65620499785291,
-    6.6892189970531035
+    4.83012999757193,
+    5.429657001513988
    ],
    "repeat_hashes": [
     "9b18049746783d47",
@@ -3768,7 +3768,7 @@
   },
   "F08": {
    "case_id": "F08",
-   "wall_ms": 4.00037299914402,
+   "wall_ms": 3.7104000002727844,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3778,7 +3778,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.diff(expr, x)",
-    "time_ms": 3.101752001384739,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "2*x/(x**2 + 1)",
     "answer": {
@@ -3788,12 +3788,12 @@
     "input_sent": "ln(x^2 + 1)",
     "native_status": "ok",
     "req_id": "F08",
-    "maxrss_kb": 56200
+    "maxrss_kb": 54532
    },
    "hash": "2f79165b98b54cea",
    "warm_times_ms": [
-    4.556449999654433,
-    4.497848000028171
+    0.0,
+    2.6197740007773973
    ],
    "repeat_hashes": [
     "2f79165b98b54cea",
@@ -3803,7 +3803,7 @@
   },
   "F09": {
    "case_id": "F09",
-   "wall_ms": 12.713869000435807,
+   "wall_ms": 12.619711000297684,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3813,7 +3813,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.diff(expr, x)",
-    "time_ms": 10.454366998601472,
+    "time_ms": 6.895853002788499,
     "outcome": "answer",
     "raw_output": "-sqrt(x)/(x + 1)**2 + 1/(2*sqrt(x)*(x + 1))",
     "answer": {
@@ -3823,12 +3823,12 @@
     "input_sent": "sqrt(x)/(x + 1)",
     "native_status": "ok",
     "req_id": "F09",
-    "maxrss_kb": 56200
+    "maxrss_kb": 54532
    },
    "hash": "6c66b91f8bf72728",
    "warm_times_ms": [
-    13.195717998314649,
-    12.948802999744657
+    9.6149949968094,
+    11.65803999901982
    ],
    "repeat_hashes": [
     "6c66b91f8bf72728",
@@ -3838,7 +3838,7 @@
   },
   "F10": {
    "case_id": "F10",
-   "wall_ms": 7.3212919996876735,
+   "wall_ms": 7.923004995973315,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3848,7 +3848,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.diff(expr, x)",
-    "time_ms": 5.413931998191401,
+    "time_ms": 3.257862997998018,
     "outcome": "answer",
     "raw_output": "(2*x + 3)*cos(x**2 + 3*x)",
     "answer": {
@@ -3858,12 +3858,12 @@
     "input_sent": "sin(x^2 + 3*x)",
     "native_status": "ok",
     "req_id": "F10",
-    "maxrss_kb": 56200
+    "maxrss_kb": 54532
    },
    "hash": "b73601a7adde70d9",
    "warm_times_ms": [
-    9.04722999985097,
-    35.72146900114603
+    9.916674003761727,
+    32.326276996172965
    ],
    "repeat_hashes": [
     "b73601a7adde70d9",
@@ -3873,7 +3873,7 @@
   },
   "F11": {
    "case_id": "F11",
-   "wall_ms": 8.926965998398373,
+   "wall_ms": 8.659302999149077,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3883,7 +3883,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.diff(expr, y)",
-    "time_ms": 7.500370003981516,
+    "time_ms": 4.281839006580412,
     "outcome": "answer",
     "raw_output": "3*x**2*y**2 + x*exp(x*y)",
     "answer": {
@@ -3893,12 +3893,12 @@
     "input_sent": "x^2*y^3 + exp(x*y)",
     "native_status": "ok",
     "req_id": "F11",
-    "maxrss_kb": 56200
+    "maxrss_kb": 54532
    },
    "hash": "c3911793270a046d",
    "warm_times_ms": [
-    11.646249000477837,
-    10.699877002480207
+    10.487219005881343,
+    10.116085002664477
    ],
    "repeat_hashes": [
     "c3911793270a046d",
@@ -3908,7 +3908,7 @@
   },
   "F12": {
    "case_id": "F12",
-   "wall_ms": 4.432049998285947,
+   "wall_ms": 4.3721370020648465,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3918,7 +3918,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "[sympy.diff(expr, v) for v in vars]",
-    "time_ms": 3.2083369987958577,
+    "time_ms": 0.8824840042507276,
     "outcome": "answer",
     "raw_output": "[2*x*y, x**2 + 3*y**2]",
     "answer": {
@@ -3931,12 +3931,12 @@
     "input_sent": "x^2*y + y^3",
     "native_status": "ok",
     "req_id": "F12",
-    "maxrss_kb": 56200
+    "maxrss_kb": 54532
    },
    "hash": "808bd5e6fcbcfd25",
    "warm_times_ms": [
-    8.181040997442324,
-    7.992088998435065
+    5.03413599653868,
+    6.9990870033507235
    ],
    "repeat_hashes": [
     "808bd5e6fcbcfd25",
@@ -3946,7 +3946,7 @@
   },
   "G07": {
    "case_id": "G07",
-   "wall_ms": 20.23018700128887,
+   "wall_ms": 20.3881889974582,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -3969,7 +3969,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.integrate(expr, x)",
-    "time_ms": 5.124408999108709,
+    "time_ms": 3.2970989996101707,
     "outcome": "answer",
     "raw_output": "x**4 - x**3 + x**2 - 7*x",
     "answer": {
@@ -3979,12 +3979,12 @@
     "input_sent": "4*x^3 - 3*x^2 + 2*x - 7",
     "native_status": "ok",
     "req_id": "G07",
-    "maxrss_kb": 56200
+    "maxrss_kb": 54532
    },
    "hash": "a41bc0632faa309b",
    "warm_times_ms": [
-    10.253258999000536,
-    9.967266003513942
+    7.180055996286683,
+    7.532584000728093
    ],
    "repeat_hashes": [
     "a41bc0632faa309b",
@@ -3994,7 +3994,7 @@
   },
   "G08": {
    "case_id": "G08",
-   "wall_ms": 56.078921999869635,
+   "wall_ms": 59.211658997810446,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4017,7 +4017,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.integrate(expr, x)",
-    "time_ms": 5.7015730017155875,
+    "time_ms": 4.422601996338926,
     "outcome": "answer",
     "raw_output": "log(2*x + 1)",
     "answer": {
@@ -4027,12 +4027,12 @@
     "input_sent": "2/(2*x + 1)",
     "native_status": "ok",
     "req_id": "G08",
-    "maxrss_kb": 56200
+    "maxrss_kb": 54660
    },
    "hash": "5b56cf541508d9ad",
    "warm_times_ms": [
-    8.294644998386502,
-    7.749559001240414
+    5.875260001630522,
+    6.5670109979691915
    ],
    "repeat_hashes": [
     "5b56cf541508d9ad",
@@ -4042,7 +4042,7 @@
   },
   "G09": {
    "case_id": "G09",
-   "wall_ms": 34.781991998897865,
+   "wall_ms": 36.59830700053135,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4065,7 +4065,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.integrate(expr, x)",
-    "time_ms": 3.72787499873084,
+    "time_ms": 2.1264109964249656,
     "outcome": "answer",
     "raw_output": "-cos(3*x)/3",
     "answer": {
@@ -4075,12 +4075,12 @@
     "input_sent": "sin(3*x)",
     "native_status": "ok",
     "req_id": "G09",
-    "maxrss_kb": 56200
+    "maxrss_kb": 54660
    },
    "hash": "413b1a00c1b63f1a",
    "warm_times_ms": [
-    7.396644999971613,
-    6.8037720011489
+    4.9846140027511865,
+    4.290347998903599
    ],
    "repeat_hashes": [
     "413b1a00c1b63f1a",
@@ -4090,7 +4090,7 @@
   },
   "G10": {
    "case_id": "G10",
-   "wall_ms": 43.0167429985886,
+   "wall_ms": 52.145286004815716,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4113,7 +4113,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.integrate(expr, x)",
-    "time_ms": 16.93952499772422,
+    "time_ms": 21.20156999444589,
     "outcome": "answer",
     "raw_output": "exp(2*x)/2",
     "answer": {
@@ -4123,12 +4123,12 @@
     "input_sent": "exp(2*x)",
     "native_status": "ok",
     "req_id": "G10",
-    "maxrss_kb": 56328
+    "maxrss_kb": 54660
    },
    "hash": "5b62eb2b27a9cda3",
    "warm_times_ms": [
-    20.644306001486257,
-    20.18204100022558
+    19.48127600189764,
+    18.74129600037122
    ],
    "repeat_hashes": [
     "5b62eb2b27a9cda3",
@@ -4138,7 +4138,7 @@
   },
   "G11": {
    "case_id": "G11",
-   "wall_ms": 188.75731400112272,
+   "wall_ms": 191.6782459957176,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4161,7 +4161,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.integrate(expr, x)",
-    "time_ms": 91.71987199806608,
+    "time_ms": 88.00917999906233,
     "outcome": "answer",
     "raw_output": "sin(x**2)/2",
     "answer": {
@@ -4171,12 +4171,12 @@
     "input_sent": "x*cos(x^2)",
     "native_status": "ok",
     "req_id": "G11",
-    "maxrss_kb": 56584
+    "maxrss_kb": 55172
    },
    "hash": "b2a1d6a634431b50",
    "warm_times_ms": [
-    87.39038699786761,
-    88.40510399750201
+    85.11525300127687,
+    93.69832000083989
    ],
    "repeat_hashes": [
     "b2a1d6a634431b50",
@@ -4186,7 +4186,7 @@
   },
   "G12": {
    "case_id": "G12",
-   "wall_ms": 15.13162899937015,
+   "wall_ms": 14.35279099678155,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4209,7 +4209,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.integrate(expr, (x, lo, hi))",
-    "time_ms": 10.036176998255542,
+    "time_ms": 4.823698000109289,
     "outcome": "answer",
     "raw_output": "20",
     "answer": {
@@ -4219,12 +4219,12 @@
     "input_sent": "2*x + 1",
     "native_status": "ok",
     "req_id": "G12",
-    "maxrss_kb": 56584
+    "maxrss_kb": 55172
    },
    "hash": "7c41d7753bc3a32c",
    "warm_times_ms": [
-    12.190812994958833,
-    13.030728998273844
+    15.089544998772908,
+    11.735113999748137
    ],
    "repeat_hashes": [
     "7c41d7753bc3a32c",
@@ -4234,7 +4234,7 @@
   },
   "G13": {
    "case_id": "G13",
-   "wall_ms": 36.61722900142195,
+   "wall_ms": 38.13344099762617,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4257,7 +4257,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.integrate(expr, x)",
-    "time_ms": 30.349920998560265,
+    "time_ms": 28.21201600454515,
     "outcome": "answer",
     "raw_output": "atan(x)",
     "answer": {
@@ -4267,12 +4267,12 @@
     "input_sent": "1/(x^2 + 1)",
     "native_status": "ok",
     "req_id": "G13",
-    "maxrss_kb": 56584
+    "maxrss_kb": 55300
    },
    "hash": "706f8a5b780df6f7",
    "warm_times_ms": [
-    38.255233001109445,
-    38.24204700140399
+    40.00492200430017,
+    37.82569499890087
    ],
    "repeat_hashes": [
     "706f8a5b780df6f7",
@@ -4282,7 +4282,7 @@
   },
   "H05": {
    "case_id": "H05",
-   "wall_ms": 19.30983400234254,
+   "wall_ms": 20.094624000194017,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4292,7 +4292,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.limit(expr, x, point, dir='+-')",
-    "time_ms": 18.051081002340652,
+    "time_ms": 14.812292996793985,
     "outcome": "answer",
     "raw_output": "2",
     "answer": {
@@ -4302,12 +4302,12 @@
     "input_sent": "(x^2 - 1)/(x - 1)",
     "native_status": "ok",
     "req_id": "H05",
-    "maxrss_kb": 56712
+    "maxrss_kb": 55300
    },
    "hash": "6a66339d74ecfb38",
    "warm_times_ms": [
-    31.02158899855567,
-    29.91790599844535
+    27.962562002358027,
+    30.755090003367513
    ],
    "repeat_hashes": [
     "6a66339d74ecfb38",
@@ -4317,7 +4317,7 @@
   },
   "H06": {
    "case_id": "H06",
-   "wall_ms": 76.00709200050915,
+   "wall_ms": 77.66390700271586,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4327,7 +4327,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.limit(expr, x, point, dir='+-')",
-    "time_ms": 75.93100799931563,
+    "time_ms": 72.53661600407213,
     "outcome": "answer",
     "raw_output": "1",
     "answer": {
@@ -4337,12 +4337,12 @@
     "input_sent": "(exp(x) - 1)/x",
     "native_status": "ok",
     "req_id": "H06",
-    "maxrss_kb": 56712
+    "maxrss_kb": 55428
    },
    "hash": "414adb29b85c863e",
    "warm_times_ms": [
-    86.0139690048527,
-    91.50014600163558
+    84.18104599695653,
+    87.05540400114842
    ],
    "repeat_hashes": [
     "414adb29b85c863e",
@@ -4352,7 +4352,7 @@
   },
   "H07": {
    "case_id": "H07",
-   "wall_ms": 4.0003739995881915,
+   "wall_ms": 3.5911590020987205,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4362,7 +4362,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.limit(expr, x, point, dir='+-')",
-    "time_ms": 3.000398999574827,
+    "time_ms": 0.32771099358797073,
     "outcome": "answer",
     "raw_output": "5",
     "answer": {
@@ -4372,12 +4372,12 @@
     "input_sent": "sin(5*x)/x",
     "native_status": "ok",
     "req_id": "H07",
-    "maxrss_kb": 56712
+    "maxrss_kb": 55428
    },
    "hash": "be0244731a731dad",
    "warm_times_ms": [
-    6.4060669974423945,
-    5.391516999225132
+    4.000418004579842,
+    4.557479995128233
    ],
    "repeat_hashes": [
     "be0244731a731dad",
@@ -4387,7 +4387,7 @@
   },
   "H08": {
    "case_id": "H08",
-   "wall_ms": 29.599182998936158,
+   "wall_ms": 31.65818799607223,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4397,7 +4397,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.limit(expr, x, point, dir='+-')",
-    "time_ms": 29.572147999715526,
+    "time_ms": 31.071126002643723,
     "outcome": "answer",
     "raw_output": "1/4",
     "answer": {
@@ -4407,12 +4407,12 @@
     "input_sent": "(sqrt(x + 4) - 2)/x",
     "native_status": "ok",
     "req_id": "H08",
-    "maxrss_kb": 56840
+    "maxrss_kb": 55428
    },
    "hash": "fa3eddcc64e9d3e2",
    "warm_times_ms": [
-    40.85998299342464,
-    44.73747699739761
+    38.66686300170841,
+    38.47925100126304
    ],
    "repeat_hashes": [
     "fa3eddcc64e9d3e2",
@@ -4422,7 +4422,7 @@
   },
   "H09": {
    "case_id": "H09",
-   "wall_ms": 6.3388340022356715,
+   "wall_ms": 5.836022995936219,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4432,7 +4432,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.limit(expr, x, point, dir='+-')",
-    "time_ms": 4.713285998150241,
+    "time_ms": 1.873774999694433,
     "outcome": "answer",
     "raw_output": "0",
     "answer": {
@@ -4442,12 +4442,12 @@
     "input_sent": "x*sin(1/x)",
     "native_status": "ok",
     "req_id": "H09",
-    "maxrss_kb": 56840
+    "maxrss_kb": 55428
    },
    "hash": "416cde284b8c16d6",
    "warm_times_ms": [
-    8.89808899955824,
-    8.183619996998459
+    4.000417000497691,
+    7.89680500747636
    ],
    "repeat_hashes": [
     "416cde284b8c16d6",
@@ -4457,7 +4457,7 @@
   },
   "I05": {
    "case_id": "I05",
-   "wall_ms": 0.0,
+   "wall_ms": 0.8273900020867586,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4467,7 +4467,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.Matrix(...).det()",
-    "time_ms": 0.0904219996300526,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "1",
     "answer": {
@@ -4493,12 +4493,12 @@
     ],
     "native_status": "ok",
     "req_id": "I05",
-    "maxrss_kb": 56840
+    "maxrss_kb": 55428
    },
    "hash": "414adb29b85c863e",
    "warm_times_ms": [
-    0.08848599827615544,
-    0.07846300286473706
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "414adb29b85c863e",
@@ -4508,7 +4508,7 @@
   },
   "I06": {
    "case_id": "I06",
-   "wall_ms": 0.7858209974074271,
+   "wall_ms": 1.2302090035518631,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4518,7 +4518,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.Matrix(...).inv()",
-    "time_ms": 0.3393850020074751,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "Matrix([[3, -1], [-5, 2]])",
     "answer": {
@@ -4546,12 +4546,12 @@
     ],
     "native_status": "ok",
     "req_id": "I06",
-    "maxrss_kb": 56840
+    "maxrss_kb": 55428
    },
    "hash": "0fdab6857dc18f4b",
    "warm_times_ms": [
-    0.33916699976543896,
-    0.3524040002957918
+    0.0,
+    0.17094999930122867
    ],
    "repeat_hashes": [
     "0fdab6857dc18f4b",
@@ -4561,7 +4561,7 @@
   },
   "I07": {
    "case_id": "I07",
-   "wall_ms": 1.790803999028867,
+   "wall_ms": 1.267788997211028,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4571,7 +4571,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.Matrix(...).rref()[0]",
-    "time_ms": 0.2813060018524993,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "Matrix([[1, 0, -1, -2], [0, 1, 2, 3], [0, 0, 0, 0]])",
     "answer": {
@@ -4619,12 +4619,12 @@
     ],
     "native_status": "ok",
     "req_id": "I07",
-    "maxrss_kb": 56840
+    "maxrss_kb": 55428
    },
    "hash": "abe661b2e7bcf6fe",
    "warm_times_ms": [
-    0.1779550002538599,
-    0.19036600133404136
+    0.18343100236961618,
+    0.16314100503223017
    ],
    "repeat_hashes": [
     "abe661b2e7bcf6fe",
@@ -4634,7 +4634,7 @@
   },
   "I08": {
    "case_id": "I08",
-   "wall_ms": 13.853749998816056,
+   "wall_ms": 16.696516002411954,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4644,7 +4644,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solve(eqs, [x, y], dict=True)",
-    "time_ms": 5.2955709979869425,
+    "time_ms": 10.652310993464198,
     "outcome": "answer",
     "raw_output": "[{x: 14/5, y: 9/5}]",
     "answer": {
@@ -4662,12 +4662,12 @@
     ],
     "native_status": "ok",
     "req_id": "I08",
-    "maxrss_kb": 56840
+    "maxrss_kb": 55556
    },
    "hash": "7ece25015f3b062b",
    "warm_times_ms": [
-    7.657265003217617,
-    7.591613004478859
+    6.271296995691955,
+    6.140141005744226
    ],
    "repeat_hashes": [
     "7ece25015f3b062b",
@@ -4677,7 +4677,7 @@
   },
   "I09": {
    "case_id": "I09",
-   "wall_ms": 2.0999879998271354,
+   "wall_ms": 1.19460400310345,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4687,7 +4687,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.Matrix(...).rref()[0]",
-    "time_ms": 0.16026600133045577,
+    "time_ms": 0.16270999913103878,
     "outcome": "answer",
     "raw_output": "Matrix([[1, 0, -1], [0, 1, 1], [0, 0, 0]])",
     "answer": {
@@ -4729,12 +4729,12 @@
     ],
     "native_status": "ok",
     "req_id": "I09",
-    "maxrss_kb": 56840
+    "maxrss_kb": 55556
    },
    "hash": "1d2a53643e2b7877",
    "warm_times_ms": [
-    0.1709950010990724,
-    0.1559509983053431
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "1d2a53643e2b7877",
@@ -4744,7 +4744,7 @@
   },
   "J05": {
    "case_id": "J05",
-   "wall_ms": 45.60949399819947,
+   "wall_ms": 50.40321600245079,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4754,7 +4754,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.dsolve(ode, y(x))",
-    "time_ms": 45.6446739990497,
+    "time_ms": 49.46823300269898,
     "outcome": "answer",
     "raw_output": "Eq(y(x), C1*exp(-2*x))",
     "answer": {
@@ -4764,12 +4764,12 @@
     "input_sent": "Derivative(y(x), x) + 2*y(x)",
     "native_status": "ok",
     "req_id": "J05",
-    "maxrss_kb": 56840
+    "maxrss_kb": 55556
    },
    "hash": "a1d65a7bf767d80c",
    "warm_times_ms": [
-    62.816540001222165,
-    57.241447997512296
+    52.117476996500045,
+    56.00583999330411
    ],
    "repeat_hashes": [
     "a1d65a7bf767d80c",
@@ -4779,7 +4779,7 @@
   },
   "J06": {
    "case_id": "J06",
-   "wall_ms": 151.0199910007941,
+   "wall_ms": 155.19362600025488,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4789,7 +4789,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.dsolve(ode, y(x))",
-    "time_ms": 149.5939160013222,
+    "time_ms": 149.35269499983406,
     "outcome": "answer",
     "raw_output": "Eq(y(x), (C1 + C2*exp(x))*exp(x))",
     "answer": {
@@ -4799,12 +4799,12 @@
     "input_sent": "Derivative(y(x), (x, 2)) - 3*Derivative(y(x), x) + 2*y(x)",
     "native_status": "ok",
     "req_id": "J06",
-    "maxrss_kb": 56968
+    "maxrss_kb": 55684
    },
    "hash": "da86989e445442e4",
    "warm_times_ms": [
-    170.2163859990833,
-    169.07185899617616
+    166.7900690008537,
+    167.45899699890288
    ],
    "repeat_hashes": [
     "da86989e445442e4",
@@ -4814,7 +4814,7 @@
   },
   "J07": {
    "case_id": "J07",
-   "wall_ms": 3.184113000315847,
+   "wall_ms": 2.8203679976286367,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4824,7 +4824,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.diff(expr, x)",
-    "time_ms": 2.032387001236202,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "y*cos(x*y)",
     "answer": {
@@ -4834,12 +4834,12 @@
     "input_sent": "sin(x*y)",
     "native_status": "ok",
     "req_id": "J07",
-    "maxrss_kb": 56968
+    "maxrss_kb": 55684
    },
    "hash": "64afa4cdd0a1786b",
    "warm_times_ms": [
-    3.038810995349195,
-    2.9137839992472436
+    1.3275199962663464,
+    3.716149993124418
    ],
    "repeat_hashes": [
     "64afa4cdd0a1786b",
@@ -4849,7 +4849,7 @@
   },
   "J08": {
    "case_id": "J08",
-   "wall_ms": 8.000746998732211,
+   "wall_ms": 9.363937002490275,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4859,7 +4859,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "[sympy.diff(expr, v) for v in vars]",
-    "time_ms": 6.295312996371649,
+    "time_ms": 5.154263999429531,
     "outcome": "answer",
     "raw_output": "[2*x*y + y*exp(x*y), x**2 + x*exp(x*y)]",
     "answer": {
@@ -4872,12 +4872,12 @@
     "input_sent": "exp(x*y) + x^2*y",
     "native_status": "ok",
     "req_id": "J08",
-    "maxrss_kb": 56968
+    "maxrss_kb": 55684
    },
    "hash": "6ef5087ab7b19d9a",
    "warm_times_ms": [
-    11.49751399861998,
-    11.54922499699751
+    8.918455998355057,
+    12.069022006471641
    ],
    "repeat_hashes": [
     "6ef5087ab7b19d9a",
@@ -4887,7 +4887,7 @@
   },
   "K05": {
    "case_id": "K05",
-   "wall_ms": 40.00373300004867,
+   "wall_ms": 39.92315600044094,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4897,7 +4897,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Complexes)",
-    "time_ms": 37.41265900316648,
+    "time_ms": 32.76205099973595,
     "outcome": "answer",
     "raw_output": "{-1 - I, -1 + I, 1 - I, 1 + I}",
     "answer": {
@@ -4912,12 +4912,12 @@
     "input_sent": "x^4 + 4 = 0",
     "native_status": "ok",
     "req_id": "K05",
-    "maxrss_kb": 57096
+    "maxrss_kb": 55684
    },
    "hash": "53e77c0344054209",
    "warm_times_ms": [
-    41.619984000135446,
-    47.75070899995626
+    45.54916299821343,
+    39.25166299450211
    ],
    "repeat_hashes": [
     "53e77c0344054209",
@@ -4927,7 +4927,7 @@
   },
   "K06": {
    "case_id": "K06",
-   "wall_ms": 18.505069998354884,
+   "wall_ms": 18.098046006343793,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4937,7 +4937,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 17.80750000034459,
+    "time_ms": 12.627932999748737,
     "outcome": "answer",
     "raw_output": "{-2, -1, 1, 2}",
     "answer": {
@@ -4952,12 +4952,12 @@
     "input_sent": "x^4 - 5*x^2 + 4 = 0",
     "native_status": "ok",
     "req_id": "K06",
-    "maxrss_kb": 57096
+    "maxrss_kb": 55684
    },
    "hash": "fa6510329b9c3829",
    "warm_times_ms": [
-    21.97223099938128,
-    21.164132002013503
+    19.978121999884024,
+    19.22773799742572
    ],
    "repeat_hashes": [
     "fa6510329b9c3829",
@@ -4967,7 +4967,7 @@
   },
   "K07": {
    "case_id": "K07",
-   "wall_ms": 11.181227000633953,
+   "wall_ms": 11.808655995992012,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -4977,7 +4977,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.apart(expr, x)",
-    "time_ms": 9.586866002791794,
+    "time_ms": 7.74738600011915,
     "outcome": "answer",
     "raw_output": "1/(x + 1) - 1/x + x**(-2)",
     "answer": {
@@ -4987,12 +4987,12 @@
     "input_sent": "1/(x^2*(x + 1))",
     "native_status": "ok",
     "req_id": "K07",
-    "maxrss_kb": 57096
+    "maxrss_kb": 55684
    },
    "hash": "8bfbf4aea424d642",
    "warm_times_ms": [
-    12.365982998744585,
-    11.874439001985593
+    9.814381999603938,
+    8.326294999278616
    ],
    "repeat_hashes": [
     "8bfbf4aea424d642",
@@ -5002,7 +5002,7 @@
   },
   "K08": {
    "case_id": "K08",
-   "wall_ms": 2.983201000461122,
+   "wall_ms": 3.19676299841376,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -5012,7 +5012,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.nsolve(lhs-rhs, x, guess, prec=30)",
-    "time_ms": 2.4267990011139773,
+    "time_ms": 0.023023996618576348,
     "outcome": "answer",
     "raw_output": "2.09455148154232659148238654058",
     "answer": {
@@ -5024,12 +5024,12 @@
     "input_sent": "x^3 - 2*x - 5 = 0",
     "native_status": "ok",
     "req_id": "K08",
-    "maxrss_kb": 57096
+    "maxrss_kb": 55684
    },
    "hash": "7cd8ff36e3676a7b",
    "warm_times_ms": [
-    3.0259170016506687,
-    2.8413760010153055
+    1.6987409981084056,
+    1.7010699957609177
    ],
    "repeat_hashes": [
     "7cd8ff36e3676a7b",
@@ -5039,7 +5039,7 @@
   },
   "K09": {
    "case_id": "K09",
-   "wall_ms": 3.1117140024434775,
+   "wall_ms": 2.780669994535856,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -5049,7 +5049,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.nsolve(lhs-rhs, x, guess, prec=30)",
-    "time_ms": 1.9814779989246745,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "0.567143290409783872999968662210",
     "answer": {
@@ -5061,12 +5061,12 @@
     "input_sent": "exp(-x) = x",
     "native_status": "ok",
     "req_id": "K09",
-    "maxrss_kb": 57096
+    "maxrss_kb": 55684
    },
    "hash": "e997750b028ced61",
    "warm_times_ms": [
-    2.7065860012953635,
-    2.6395830027468037
+    1.8039749993477017,
+    1.734823003062047
    ],
    "repeat_hashes": [
     "e997750b028ced61",
@@ -5076,7 +5076,7 @@
   },
   "K10": {
    "case_id": "K10",
-   "wall_ms": 1.9575579972297419,
+   "wall_ms": 2.4483779998263344,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -5086,7 +5086,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.nsolve(lhs-rhs, x, guess, prec=30)",
-    "time_ms": 1.8672460028028581,
+    "time_ms": 1.3834229976055212,
     "outcome": "answer",
     "raw_output": "0.523598775598298873077107230547",
     "answer": {
@@ -5098,12 +5098,12 @@
     "input_sent": "sin(x) = 1/2",
     "native_status": "ok",
     "req_id": "K10",
-    "maxrss_kb": 57096
+    "maxrss_kb": 55684
    },
    "hash": "a83388cb8913c50d",
    "warm_times_ms": [
-    2.227965000201948,
-    2.0144009940850083
+    0.9512250035186298,
+    0.15344600251410156
    ],
    "repeat_hashes": [
     "a83388cb8913c50d",
@@ -5113,7 +5113,7 @@
   },
   "K11": {
    "case_id": "K11",
-   "wall_ms": 2.374951000092551,
+   "wall_ms": 2.4802580010145903,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -5123,7 +5123,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.nsolve(lhs-rhs, x, guess, prec=30)",
-    "time_ms": 1.88262399751693,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "2.71828182845904523536028747135",
     "answer": {
@@ -5135,12 +5135,12 @@
     "input_sent": "ln(x) = 1",
     "native_status": "ok",
     "req_id": "K11",
-    "maxrss_kb": 57096
+    "maxrss_kb": 55684
    },
    "hash": "bca2aca1787f2cce",
    "warm_times_ms": [
-    2.024841000093147,
-    1.9774860047618859
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "bca2aca1787f2cce",
@@ -5150,7 +5150,7 @@
   },
   "K12": {
    "case_id": "K12",
-   "wall_ms": 129.64773600106128,
+   "wall_ms": 135.84803100093268,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -5160,7 +5160,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Complexes)",
-    "time_ms": 127.16909000300802,
+    "time_ms": 129.57896099396748,
     "outcome": "answer",
     "raw_output": "{-1, -1/2 - sqrt(3)*I/2, -1/2 + sqrt(3)*I/2}",
     "answer": {
@@ -5174,12 +5174,12 @@
     "input_sent": "x^3 + 2*x^2 + 2*x + 1 = 0",
     "native_status": "ok",
     "req_id": "K12",
-    "maxrss_kb": 57096
+    "maxrss_kb": 55812
    },
    "hash": "6f4a238ef0c50bea",
    "warm_times_ms": [
-    155.0879360002,
-    151.9627630004834
+    154.27952299796743,
+    153.95026600162964
    ],
    "repeat_hashes": [
     "6f4a238ef0c50bea",
@@ -5189,7 +5189,7 @@
   },
   "L05": {
    "case_id": "L05",
-   "wall_ms": 7.808084999851417,
+   "wall_ms": 7.190072996309027,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -5199,7 +5199,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 6.958145000680815,
+    "time_ms": 4.000417000497691,
     "outcome": "answer",
     "raw_output": "x + 2",
     "answer": {
@@ -5209,12 +5209,12 @@
     "input_sent": "((x - 2)*(x + 2))/(x - 2)",
     "native_status": "ok",
     "req_id": "L05",
-    "maxrss_kb": 57224
+    "maxrss_kb": 55812
    },
    "hash": "929fbacd5c82ed6c",
    "warm_times_ms": [
-    8.63793900134624,
-    8.214116001909133
+    6.953011004952714,
+    5.391735001467168
    ],
    "repeat_hashes": [
     "929fbacd5c82ed6c",
@@ -5224,7 +5224,7 @@
   },
   "L06": {
    "case_id": "L06",
-   "wall_ms": 34.54993299965281,
+   "wall_ms": 35.24178099905839,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -5234,7 +5234,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 33.88967999489978,
+    "time_ms": 34.10591499414295,
     "outcome": "answer",
     "raw_output": "{3, 4}",
     "answer": {
@@ -5247,12 +5247,12 @@
     "input_sent": "sqrt(x - 3) = x - 3",
     "native_status": "ok",
     "req_id": "L06",
-    "maxrss_kb": 57224
+    "maxrss_kb": 55812
    },
    "hash": "bc402f8230060323",
    "warm_times_ms": [
-    40.55499500100268,
-    40.323512999748345
+    40.24042299715802,
+    38.908639005967416
    ],
    "repeat_hashes": [
     "bc402f8230060323",
@@ -5262,7 +5262,7 @@
   },
   "L07": {
    "case_id": "L07",
-   "wall_ms": 28.16518600229756,
+   "wall_ms": 29.055810999125242,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -5272,7 +5272,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 27.49825000137207,
+    "time_ms": 23.330882999289315,
     "outcome": "answer",
     "raw_output": "EmptySet",
     "answer": {
@@ -5281,12 +5281,12 @@
     "input_sent": "(x^2 - 1)/(x - 1) = 2",
     "native_status": "ok",
     "req_id": "L07",
-    "maxrss_kb": 57224
+    "maxrss_kb": 55812
    },
    "hash": "b7bc045f18975b0e",
    "warm_times_ms": [
-    35.5219649936771,
-    35.28823300075601
+    32.00333599670557,
+    36.003754001285415
    ],
    "repeat_hashes": [
     "b7bc045f18975b0e",
@@ -5296,7 +5296,7 @@
   },
   "L08": {
    "case_id": "L08",
-   "wall_ms": 0.9605320010450669,
+   "wall_ms": 1.0312189988326281,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -5306,7 +5306,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 0.4182559969194699,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "Reals",
     "answer": {
@@ -5316,12 +5316,12 @@
     "input_sent": "1/(x - 1) = 1/(x - 1)",
     "native_status": "ok",
     "req_id": "L08",
-    "maxrss_kb": 57224
+    "maxrss_kb": 55812
    },
    "hash": "c2c3968c942047e3",
    "warm_times_ms": [
-    0.4909669987682719,
-    0.4242020004312508
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "c2c3968c942047e3",
@@ -5331,7 +5331,7 @@
   },
   "L09": {
    "case_id": "L09",
-   "wall_ms": 6.0930910003662575,
+   "wall_ms": 5.344963996321894,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -5341,7 +5341,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 4.398752997076372,
+    "time_ms": 4.000417000497691,
     "outcome": "answer",
     "raw_output": "EmptySet",
     "answer": {
@@ -5350,12 +5350,12 @@
     "input_sent": "1/(x^2 - 4) = 0",
     "native_status": "ok",
     "req_id": "L09",
-    "maxrss_kb": 57224
+    "maxrss_kb": 55812
    },
    "hash": "b7bc045f18975b0e",
    "warm_times_ms": [
-    6.706757005304098,
-    6.829586000094423
+    6.5377249993616715,
+    4.000417000497691
    ],
    "repeat_hashes": [
     "b7bc045f18975b0e",
@@ -5365,7 +5365,7 @@
   },
   "L10": {
    "case_id": "L10",
-   "wall_ms": 0.0,
+   "wall_ms": 0.8469590029562823,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -5375,7 +5375,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 0.35754600321524777,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "EmptySet",
     "answer": {
@@ -5384,12 +5384,12 @@
     "input_sent": "1/(x - x) = x",
     "native_status": "ok",
     "req_id": "L10",
-    "maxrss_kb": 57224
+    "maxrss_kb": 55812
    },
    "hash": "b7bc045f18975b0e",
    "warm_times_ms": [
-    0.38714799666195177,
-    0.373587005014997
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "b7bc045f18975b0e",
@@ -5399,7 +5399,7 @@
   },
   "L11": {
    "case_id": "L11",
-   "wall_ms": 0.2857020008377731,
+   "wall_ms": 0.6153340000309981,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -5409,7 +5409,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.simplify(parse(expr))",
-    "time_ms": 0.29455799813149497,
+    "time_ms": 0.0,
     "outcome": "answer",
     "raw_output": "x",
     "answer": {
@@ -5419,12 +5419,12 @@
     "input_sent": "x^3/x^2",
     "native_status": "ok",
     "req_id": "L11",
-    "maxrss_kb": 57224
+    "maxrss_kb": 55812
    },
    "hash": "227309e9eae0a626",
    "warm_times_ms": [
-    0.497709999763174,
-    0.4922620064462535
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "227309e9eae0a626",
@@ -5434,7 +5434,7 @@
   },
   "L12": {
    "case_id": "L12",
-   "wall_ms": 25.62674200089532,
+   "wall_ms": 25.186424994899426,
    "transport": "ok",
    "reply": {
     "solver": "sympy-direct",
@@ -5444,7 +5444,7 @@
     "domain_assumption_passed": true,
     "input_overrides_used": false,
     "api_call": "sympy.solveset(Eq(lhs, rhs), x, Reals)",
-    "time_ms": 25.036901999555994,
+    "time_ms": 24.528239999199286,
     "outcome": "answer",
     "raw_output": "{2}",
     "answer": {
@@ -5456,12 +5456,12 @@
     "input_sent": "sqrt(x + 2) = x",
     "native_status": "ok",
     "req_id": "L12",
-    "maxrss_kb": 57224
+    "maxrss_kb": 55940
    },
    "hash": "b8db36ccde8f8fff",
    "warm_times_ms": [
-    30.87956099989242,
-    30.956670994783053
+    27.960963001532946,
+    28.768621996277943
    ],
    "repeat_hashes": [
     "b8db36ccde8f8fff",
@@ -5493,9 +5493,9 @@
    "Poly.nroots"
   ],
   "req_id": null,
-  "maxrss_kb": 46984
+  "maxrss_kb": 46980
  },
- "maxrss_kb": 57224,
+ "maxrss_kb": 55940,
  "timeouts": 0,
  "crashes": 0,
  "protocol": {
@@ -5645,6 +5645,6 @@
    "L12"
   ],
   "cpu_count": 2,
-  "started_unix": 1796033342.3986142
+  "started_unix": 1796069092.282124
  }
 }

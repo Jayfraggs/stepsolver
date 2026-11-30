@@ -24,23 +24,10 @@
  ],
  "head_to_head": {
   "sympy-direct>stepsolver": {
-   "a_only_weight": 168,
+   "a_only_weight": 31,
    "b_only_weight": 15,
-   "margin": 153,
+   "margin": 16,
    "a_only_cases": [
-    "AN01",
-    "AN02",
-    "AN03",
-    "AN04",
-    "AN05",
-    "AN06",
-    "AN07",
-    "AN08",
-    "AN09",
-    "AN10",
-    "AN11",
-    "AN12",
-    "AN13",
     "CX07",
     "CX08",
     "CX09",
@@ -57,88 +44,15 @@
     "SG08",
     "SG13",
     "SG15",
-    "CB01",
-    "CB02",
-    "CB03",
-    "CB06",
-    "CB07",
-    "CB08",
-    "CB09",
-    "CB11",
-    "CB12",
-    "CB14",
-    "CB15",
-    "CB18",
-    "CB19",
-    "FN01",
-    "FN02",
-    "FN03",
-    "FN04",
-    "FN05",
-    "FN06",
-    "FN07",
-    "FN08",
-    "FN09",
-    "FN10",
-    "FN11",
-    "FN12",
-    "FN13",
-    "FN14",
-    "FN15",
-    "FN16",
-    "PC01",
-    "PC02",
-    "PC03",
-    "PC04",
-    "PC05",
-    "PC06",
-    "PC07",
-    "PC08",
-    "PC09",
-    "PC10",
-    "PC11",
-    "PC12",
-    "PC13",
-    "PC14",
-    "PC15",
-    "PC16",
-    "OD01",
-    "OD02",
-    "OD03",
-    "OD04",
-    "OD05",
-    "OD06",
-    "OD08",
-    "OD09",
-    "OD10",
-    "OD11",
-    "OD12",
-    "OD14",
-    "OD15",
-    "OD16",
     "IN03",
     "IN08",
-    "IN17",
-    "DM15",
-    "DM16",
-    "DM17",
-    "DM18",
-    "DM19",
-    "DM20",
-    "DM21",
-    "DM22",
-    "DM23",
-    "DM24",
-    "DM25",
-    "DM26",
-    "DM27",
-    "DM28"
+    "IN17"
    ]
   },
   "stepsolver>sympy-direct": {
    "a_only_weight": 15,
-   "b_only_weight": 168,
-   "margin": -153,
+   "b_only_weight": 31,
+   "margin": -16,
    "a_only_cases": [
     "SQ21",
     "LM34",
@@ -151,39 +65,39 @@
  "bootstrap": {
   "sympy-direct": {
    "rank_probability": [
-    0.0005,
-    0.9995
+    0.0,
+    1.0
    ],
    "overall_ci95": [
-    70.32172916886982,
-    76.00619920889626
+    70.33491651503175,
+    76.0193865550582
    ],
-   "overall_mean": 73.19571043603187
+   "overall_mean": 73.2088977821938
   },
   "stepsolver": {
    "rank_probability": [
-    0.9995,
-    0.0005
+    1.0,
+    0.0
    ],
    "overall_ci95": [
-    74.6020647408784,
-    80.64479997393721
+    85.04642432629831,
+    90.1149358091808
    ],
-   "overall_mean": 77.8061597239009
+   "overall_mean": 87.79681486589239
   }
  },
  "pairwise_prob_outranks": {
-  "sympy-direct>stepsolver": 0.0005,
-  "stepsolver>sympy-direct": 0.9995
+  "sympy-direct>stepsolver": 0.0,
+  "stepsolver>sympy-direct": 1.0
  },
  "weight_sensitivity_p_first": {
   "moderate reweighting (Dirichlet around the declared weights, concentration 20)": {
-   "sympy-direct": 0.2395,
-   "stepsolver": 0.7605
+   "sympy-direct": 0.0,
+   "stepsolver": 1.0
   },
   "arbitrary reweighting (uniform over all weight vectors)": {
-   "sympy-direct": 0.2815,
-   "stepsolver": 0.7185
+   "sympy-direct": 0.0375,
+   "stepsolver": 0.9625
   }
  },
  "primary_vs_copeland_agree": false

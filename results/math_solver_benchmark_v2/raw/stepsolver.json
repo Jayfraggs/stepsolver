@@ -2,40 +2,40 @@
  "solver": "stepsolver",
  "cold_start": [
   {
-   "spawn_to_ready_ms": 768.9711929997429,
-   "first_solve_wall_ms": 71.10193699918455,
-   "first_solve_inner_ms": 68.19441400148207,
+   "spawn_to_ready_ms": 788.4766499992111,
+   "first_solve_wall_ms": 72.66020799579564,
+   "first_solve_inner_ms": 68.71986400074093,
    "status": "ok"
   },
   {
-   "spawn_to_ready_ms": 764.0712930005975,
-   "first_solve_wall_ms": 68.33896899843239,
-   "first_solve_inner_ms": 69.06408500071848,
+   "spawn_to_ready_ms": 783.4101269982057,
+   "first_solve_wall_ms": 72.29470599850174,
+   "first_solve_inner_ms": 68.00708799710264,
    "status": "ok"
   },
   {
-   "spawn_to_ready_ms": 760.0709180005651,
-   "first_solve_wall_ms": 68.59389600140275,
-   "first_solve_inner_ms": 69.31719100248301,
+   "spawn_to_ready_ms": 783.4980940024252,
+   "first_solve_wall_ms": 71.42056400334695,
+   "first_solve_inner_ms": 68.92712799890433,
    "status": "ok"
   },
   {
-   "spawn_to_ready_ms": 777.4086799981887,
-   "first_solve_wall_ms": 71.78406300226925,
-   "first_solve_inner_ms": 70.6153089995496,
+   "spawn_to_ready_ms": 791.9436299998779,
+   "first_solve_wall_ms": 72.22154999908525,
+   "first_solve_inner_ms": 65.94590200256789,
    "status": "ok"
   },
   {
-   "spawn_to_ready_ms": 797.8302880001138,
-   "first_solve_wall_ms": 71.63612300064415,
-   "first_solve_inner_ms": 69.74234900189913,
+   "spawn_to_ready_ms": 804.2271899976186,
+   "first_solve_wall_ms": 72.2138300043298,
+   "first_solve_inner_ms": 67.75347700022394,
    "status": "ok"
   }
  ],
  "rows": {
   "A01": {
    "case_id": "A01",
-   "wall_ms": 9.77042500016978,
+   "wall_ms": 9.574092000548262,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -45,7 +45,7 @@
     "input_sent": [
      "simplify(2 + 3 * 4)"
     ],
-    "time_ms": 7.83520700133522,
+    "time_ms": 8.000834000995383,
     "steps": [
      {
       "rule": "Evaluate the arithmetic",
@@ -73,12 +73,12 @@
      "text": "14"
     },
     "req_id": "A01",
-    "maxrss_kb": 57012
+    "maxrss_kb": 57016
    },
    "hash": "e038ae2f1fe6e742",
    "warm_times_ms": [
-    0.7845510008337442,
-    0.6494779991044197
+    0.0,
+    0.5517109966604039
    ],
    "repeat_hashes": [
     "e038ae2f1fe6e742",
@@ -88,7 +88,7 @@
   },
   "A02": {
    "case_id": "A02",
-   "wall_ms": 0.40353100121137686,
+   "wall_ms": 1.419690997863654,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -98,7 +98,7 @@
     "input_sent": [
      "simplify((2 + 3) * 4)"
     ],
-    "time_ms": 0.7925710015115328,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Evaluate the arithmetic",
@@ -126,12 +126,12 @@
      "text": "20"
     },
     "req_id": "A02",
-    "maxrss_kb": 57012
+    "maxrss_kb": 57016
    },
    "hash": "1e8e4d532ea66657",
    "warm_times_ms": [
-    0.6159679978736676,
-    0.5414550032583065
+    0.5626860001939349,
+    0.6192789951455779
    ],
    "repeat_hashes": [
     "1e8e4d532ea66657",
@@ -141,7 +141,7 @@
   },
   "A03": {
    "case_id": "A03",
-   "wall_ms": 43.54159699869342,
+   "wall_ms": 46.700897997652646,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -151,7 +151,7 @@
     "input_sent": [
      "simplify(7/12 + 5/18)"
     ],
-    "time_ms": 42.41774300317047,
+    "time_ms": 42.79199900338426,
     "steps": [
      {
       "rule": "Use a common denominator",
@@ -179,12 +179,12 @@
      "text": "31/36"
     },
     "req_id": "A03",
-    "maxrss_kb": 58292
+    "maxrss_kb": 58168
    },
    "hash": "7f81bf5c3f9d7ece",
    "warm_times_ms": [
-    3.0542540007445496,
-    2.9729600028076675
+    4.010468001069967,
+    3.9889379986561835
    ],
    "repeat_hashes": [
     "7f81bf5c3f9d7ece",
@@ -194,7 +194,7 @@
   },
   "A04": {
    "case_id": "A04",
-   "wall_ms": 173.34792900146567,
+   "wall_ms": 178.9500040031271,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -204,7 +204,7 @@
     "input_sent": [
      "simplify(sqrt(72))"
     ],
-    "time_ms": 173.1067799992161,
+    "time_ms": 173.79660499864258,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -232,12 +232,12 @@
      "text": "6 * sqrt(2)"
     },
     "req_id": "A04",
-    "maxrss_kb": 60084
+    "maxrss_kb": 60088
    },
    "hash": "82685aabd19fbbd5",
    "warm_times_ms": [
-    9.250072998838732,
-    8.995477997814305
+    10.928527000942267,
+    5.526640001335181
    ],
    "repeat_hashes": [
     "82685aabd19fbbd5",
@@ -247,7 +247,7 @@
   },
   "A05": {
    "case_id": "A05",
-   "wall_ms": 2.5790049985516816,
+   "wall_ms": 1.5809600008651614,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -257,7 +257,7 @@
     "input_sent": [
      "simplify((2^3)^2)"
     ],
-    "time_ms": 0.9805360023165122,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Evaluate the arithmetic",
@@ -285,12 +285,12 @@
      "text": "64"
     },
     "req_id": "A05",
-    "maxrss_kb": 60084
+    "maxrss_kb": 60088
    },
    "hash": "daf1f926f0dd0169",
    "warm_times_ms": [
-    1.4160350001475308,
-    1.337630001216894
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "daf1f926f0dd0169",
@@ -300,7 +300,7 @@
   },
   "A06": {
    "case_id": "A06",
-   "wall_ms": 0.07869299952290021,
+   "wall_ms": 1.1028529988834634,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -310,7 +310,7 @@
     "input_sent": [
      "simplify(0.125 * 80)"
     ],
-    "time_ms": 0.5361000003176741,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Evaluate the arithmetic",
@@ -338,12 +338,12 @@
      "text": "10"
     },
     "req_id": "A06",
-    "maxrss_kb": 60084
+    "maxrss_kb": 60088
    },
    "hash": "95106cc77d5577aa",
    "warm_times_ms": [
-    0.5207419999351259,
-    0.49730799946701154
+    0.0,
+    0.5207860012887977
    ],
    "repeat_hashes": [
     "95106cc77d5577aa",
@@ -353,7 +353,7 @@
   },
   "A07": {
    "case_id": "A07",
-   "wall_ms": 1.0927969997283071,
+   "wall_ms": 1.291484004468657,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -363,7 +363,7 @@
     "input_sent": [
      "simplify((-3)^2 - 3^2)"
     ],
-    "time_ms": 0.6471070009865798,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Evaluate the arithmetic",
@@ -391,12 +391,12 @@
      "text": "0"
     },
     "req_id": "A07",
-    "maxrss_kb": 60084
+    "maxrss_kb": 60088
    },
    "hash": "c16ed7da09ff9af8",
    "warm_times_ms": [
-    1.1905879982805345,
-    1.0406159999547526
+    1.1185699986526743,
+    0.0
    ],
    "repeat_hashes": [
     "c16ed7da09ff9af8",
@@ -406,7 +406,7 @@
   },
   "A08": {
    "case_id": "A08",
-   "wall_ms": 2.719377000175882,
+   "wall_ms": 1.778289006324485,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -416,7 +416,7 @@
     "input_sent": [
      "simplify(abs(-7) + abs(3-9))"
     ],
-    "time_ms": 1.1065830003644805,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -444,12 +444,12 @@
      "text": "13"
     },
     "req_id": "A08",
-    "maxrss_kb": 60084
+    "maxrss_kb": 60088
    },
    "hash": "68130d8ab1faaa8e",
    "warm_times_ms": [
-    1.3355760020203888,
-    1.2432799994712695
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "68130d8ab1faaa8e",
@@ -459,7 +459,7 @@
   },
   "B01": {
    "case_id": "B01",
-   "wall_ms": 4.480855001020245,
+   "wall_ms": 6.430234003346413,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -469,7 +469,7 @@
     "input_sent": [
      "simplify(3*x + 5*x - 2*x)"
     ],
-    "time_ms": 5.065661000116961,
+    "time_ms": 4.000417000497691,
     "steps": [
      {
       "rule": "Combine like terms",
@@ -497,12 +497,12 @@
      "text": "6 * x"
     },
     "req_id": "B01",
-    "maxrss_kb": 60084
+    "maxrss_kb": 60088
    },
    "hash": "86c85e2b6509a723",
    "warm_times_ms": [
-    6.873574002383975,
-    6.982997001614422
+    3.6540720029734075,
+    3.7817340053152293
    ],
    "repeat_hashes": [
     "86c85e2b6509a723",
@@ -512,7 +512,7 @@
   },
   "B02": {
    "case_id": "B02",
-   "wall_ms": 8.145281000906834,
+   "wall_ms": 8.65126899589086,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -522,7 +522,7 @@
     "input_sent": [
      "simplify(2*(x + 3) - x)"
     ],
-    "time_ms": 7.629791998624569,
+    "time_ms": 8.00083300418919,
     "steps": [
      {
       "rule": "Expand and combine like terms",
@@ -550,12 +550,12 @@
      "text": "x + 6"
     },
     "req_id": "B02",
-    "maxrss_kb": 60084
+    "maxrss_kb": 60088
    },
    "hash": "a220cfa626b12127",
    "warm_times_ms": [
-    9.594197999831522,
-    10.033751001174096
+    7.033897003566381,
+    5.8565449944580905
    ],
    "repeat_hashes": [
     "a220cfa626b12127",
@@ -565,7 +565,7 @@
   },
   "B03": {
    "case_id": "B03",
-   "wall_ms": 3.3168920017487835,
+   "wall_ms": 3.8448109989985824,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -575,7 +575,7 @@
     "input_sent": [
      "expand((x + 2)*(x + 3))"
     ],
-    "time_ms": 2.8114769993408117,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Apply the distributive property",
@@ -603,12 +603,12 @@
      "text": "x ^ 2 + 5 * x + 6"
     },
     "req_id": "B03",
-    "maxrss_kb": 60212
+    "maxrss_kb": 60216
    },
    "hash": "018fe94bf1edd65a",
    "warm_times_ms": [
-    4.294701000617351,
-    4.126979998545721
+    3.0517509949277155,
+    0.05789999704575166
    ],
    "repeat_hashes": [
     "018fe94bf1edd65a",
@@ -618,7 +618,7 @@
   },
   "B04": {
    "case_id": "B04",
-   "wall_ms": 4.9077490002673585,
+   "wall_ms": 5.717987005482428,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -628,7 +628,7 @@
     "input_sent": [
      "factor(x^2 + 5*x + 6)"
     ],
-    "time_ms": 4.337239999586018,
+    "time_ms": 4.000417000497691,
     "steps": [
      {
       "rule": "Factor the expression",
@@ -656,12 +656,12 @@
      "text": "(x + 2) * (x + 3)"
     },
     "req_id": "B04",
-    "maxrss_kb": 60212
+    "maxrss_kb": 60216
    },
    "hash": "a823c6c3354d135d",
    "warm_times_ms": [
-    6.1719780023850035,
-    6.237950001377612
+    2.958379001938738,
+    1.8119910018867813
    ],
    "repeat_hashes": [
     "a823c6c3354d135d",
@@ -671,7 +671,7 @@
   },
   "B05": {
    "case_id": "B05",
-   "wall_ms": 6.935124001756776,
+   "wall_ms": 5.342293996363878,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -681,7 +681,7 @@
     "input_sent": [
      "factor(x^2 - 9)"
     ],
-    "time_ms": 4.163727000559447,
+    "time_ms": 2.1743010001955554,
     "steps": [
      {
       "rule": "Factor the expression",
@@ -709,12 +709,12 @@
      "text": "(x - 3) * (x + 3)"
     },
     "req_id": "B05",
-    "maxrss_kb": 60212
+    "maxrss_kb": 60216
    },
    "hash": "4c70bffaa22688f0",
    "warm_times_ms": [
-    5.708973003493156,
-    5.641159998049261
+    4.528440003923606,
+    2.8759699998772703
    ],
    "repeat_hashes": [
     "4c70bffaa22688f0",
@@ -724,7 +724,7 @@
   },
   "B06": {
    "case_id": "B06",
-   "wall_ms": 12.00111999787623,
+   "wall_ms": 12.399590996210463,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -734,7 +734,7 @@
     "input_sent": [
      "simplify((x^2 - 1)/(x - 1))"
     ],
-    "time_ms": 11.376197999197757,
+    "time_ms": 6.705613996018656,
     "steps": [
      {
       "rule": "Cancel common factors",
@@ -769,12 +769,12 @@
      "text": "x + 1"
     },
     "req_id": "B06",
-    "maxrss_kb": 60212
+    "maxrss_kb": 60216
    },
    "hash": "d06bbdd6fed638ab",
    "warm_times_ms": [
-    12.444542000594083,
-    12.23954599845456
+    8.455012997728772,
+    10.640758999215905
    ],
    "repeat_hashes": [
     "d06bbdd6fed638ab",
@@ -784,7 +784,7 @@
   },
   "B07": {
    "case_id": "B07",
-   "wall_ms": 4.000373002781998,
+   "wall_ms": 5.2674309990834445,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -794,7 +794,7 @@
     "input_sent": [
      "simplify(x/x)"
     ],
-    "time_ms": 4.194074997940334,
+    "time_ms": 0.06936299905646592,
     "steps": [
      {
       "rule": "Cancel common factors",
@@ -829,12 +829,12 @@
      "text": "1"
     },
     "req_id": "B07",
-    "maxrss_kb": 60212
+    "maxrss_kb": 60216
    },
    "hash": "d88db1a966f5bb6d",
    "warm_times_ms": [
-    4.87803400028497,
-    4.625059002137277
+    1.1651109962258488,
+    4.000415996415541
    ],
    "repeat_hashes": [
     "d88db1a966f5bb6d",
@@ -844,7 +844,7 @@
   },
   "B08": {
    "case_id": "B08",
-   "wall_ms": 8.8774010000634,
+   "wall_ms": 11.06999199691927,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -854,7 +854,7 @@
     "input_sent": [
      "simplify((2*x^2*y)/(4*x*y^2))"
     ],
-    "time_ms": 9.564593001414323,
+    "time_ms": 7.157148000260349,
     "steps": [
      {
       "rule": "Cancel common factors",
@@ -894,12 +894,12 @@
      "text": "x / (2 * y)"
     },
     "req_id": "B08",
-    "maxrss_kb": 60340
+    "maxrss_kb": 60344
    },
    "hash": "caf476b5983e6bcc",
    "warm_times_ms": [
-    11.783918002038263,
-    11.103925000497838
+    12.221928998769727,
+    9.365933998196851
    ],
    "repeat_hashes": [
     "caf476b5983e6bcc",
@@ -909,7 +909,7 @@
   },
   "C01": {
    "case_id": "C01",
-   "wall_ms": 23.058088998368476,
+   "wall_ms": 22.291722998488694,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -919,7 +919,7 @@
     "input_sent": [
      "solve(2*x + 3 = 11, x)"
     ],
-    "time_ms": 21.61567200164427,
+    "time_ms": 17.15926299948478,
     "steps": [
      {
       "rule": "Subtract the constant from both sides",
@@ -994,12 +994,12 @@
      ]
     },
     "req_id": "C01",
-    "maxrss_kb": 60340
+    "maxrss_kb": 60344
    },
    "hash": "214947097f8a8fe1",
    "warm_times_ms": [
-    16.573064000112936,
-    16.86633300050744
+    11.551482006325386,
+    13.711177998629864
    ],
    "repeat_hashes": [
     "214947097f8a8fe1",
@@ -1009,7 +1009,7 @@
   },
   "C02": {
    "case_id": "C02",
-   "wall_ms": 12.00112000151421,
+   "wall_ms": 12.636915002076421,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1019,7 +1019,7 @@
     "input_sent": [
      "solve(2*(x + 3) = 14, x)"
     ],
-    "time_ms": 11.173596998560242,
+    "time_ms": 9.91975700162584,
     "steps": [
      {
       "rule": "Subtract the constant from both sides",
@@ -1094,12 +1094,12 @@
      ]
     },
     "req_id": "C02",
-    "maxrss_kb": 60340
+    "maxrss_kb": 60344
    },
    "hash": "33ea4ce6e1e7e186",
    "warm_times_ms": [
-    16.991659002087545,
-    16.795324998383876
+    13.419959002931137,
+    15.667037005187012
    ],
    "repeat_hashes": [
     "33ea4ce6e1e7e186",
@@ -1109,7 +1109,7 @@
   },
   "C03": {
    "case_id": "C03",
-   "wall_ms": 24.002238998946268,
+   "wall_ms": 23.416732001351193,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1119,7 +1119,7 @@
     "input_sent": [
      "solve(3*x - 7 = x + 5, x)"
     ],
-    "time_ms": 21.479201001056936,
+    "time_ms": 17.21207600348862,
     "steps": [
      {
       "rule": "Subtract the variable term from both sides",
@@ -1221,12 +1221,12 @@
      ]
     },
     "req_id": "C03",
-    "maxrss_kb": 60468
+    "maxrss_kb": 60344
    },
    "hash": "a3a25de96f0a9fdf",
    "warm_times_ms": [
-    24.953238000307465,
-    24.388687997998204
+    22.136956999020185,
+    24.00249900529161
    ],
    "repeat_hashes": [
     "a3a25de96f0a9fdf",
@@ -1236,7 +1236,7 @@
   },
   "C04": {
    "case_id": "C04",
-   "wall_ms": 24.36759199918015,
+   "wall_ms": 25.15526599745499,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1246,7 +1246,7 @@
     "input_sent": [
      "solve(x/3 + 2 = 5, x)"
     ],
-    "time_ms": 24.242356998001924,
+    "time_ms": 22.75911800097674,
     "steps": [
      {
       "rule": "Multiply both sides by the denominator",
@@ -1321,12 +1321,12 @@
      ]
     },
     "req_id": "C04",
-    "maxrss_kb": 60468
+    "maxrss_kb": 60472
    },
    "hash": "49e9ed66a5e05514",
    "warm_times_ms": [
-    28.196289000334218,
-    27.09159200094291
+    24.002498998015653,
+    25.383909996889997
    ],
    "repeat_hashes": [
     "49e9ed66a5e05514",
@@ -1336,7 +1336,7 @@
   },
   "C05": {
    "case_id": "C05",
-   "wall_ms": 44.928104001883185,
+   "wall_ms": 45.83763999835355,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1346,7 +1346,7 @@
     "input_sent": [
      "solve(x^2 - 5*x + 6 = 0, x)"
     ],
-    "time_ms": 44.059321997337975,
+    "time_ms": 40.88367900112644,
     "steps": [
      {
       "rule": "Factor the quadratic",
@@ -1395,12 +1395,12 @@
      ]
     },
     "req_id": "C05",
-    "maxrss_kb": 60724
+    "maxrss_kb": 60728
    },
    "hash": "dfd2c26e5a4fbe5e",
    "warm_times_ms": [
-    38.28982599952724,
-    38.17951500241179
+    40.00416799681261,
+    35.60363999713445
    ],
    "repeat_hashes": [
     "dfd2c26e5a4fbe5e",
@@ -1410,7 +1410,7 @@
   },
   "C06": {
    "case_id": "C06",
-   "wall_ms": 30.515039998135762,
+   "wall_ms": 29.0540579953813,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1420,7 +1420,7 @@
     "input_sent": [
      "solve(x^2 - 4 = 0, x)"
     ],
-    "time_ms": 28.225635000126204,
+    "time_ms": 26.000680998549797,
     "steps": [
      {
       "rule": "Factor the quadratic",
@@ -1469,12 +1469,12 @@
      ]
     },
     "req_id": "C06",
-    "maxrss_kb": 60724
+    "maxrss_kb": 60728
    },
    "hash": "0dc74341b495b49a",
    "warm_times_ms": [
-    27.21030199973029,
-    26.505974998144666
+    23.84490199619904,
+    25.493130000540987
    ],
    "repeat_hashes": [
     "0dc74341b495b49a",
@@ -1484,7 +1484,7 @@
   },
   "C07": {
    "case_id": "C07",
-   "wall_ms": 16.215466002904577,
+   "wall_ms": 18.009468993113842,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1494,7 +1494,7 @@
     "input_sent": [
      "solve(x^2 + 1 = 0, x)"
     ],
-    "time_ms": 16.6417239997827,
+    "time_ms": 12.099771003704518,
     "steps": [
      {
       "rule": "Apply the quadratic formula",
@@ -1546,12 +1546,12 @@
      ]
     },
     "req_id": "C07",
-    "maxrss_kb": 60724
+    "maxrss_kb": 60728
    },
    "hash": "f9c4481b7af3f8f2",
    "warm_times_ms": [
-    21.91293299983954,
-    22.75082499909331
+    24.00249900529161,
+    18.20189600402955
    ],
    "repeat_hashes": [
     "f9c4481b7af3f8f2",
@@ -1561,7 +1561,7 @@
   },
   "C08": {
    "case_id": "C08",
-   "wall_ms": 31.705895999039058,
+   "wall_ms": 31.883577998087276,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1571,7 +1571,7 @@
     "input_sent": [
      "solve(x^2 + 2*x + 1 = 0, x)"
     ],
-    "time_ms": 30.892637998476857,
+    "time_ms": 28.05701600300381,
     "steps": [
      {
       "rule": "Factor the quadratic",
@@ -1619,12 +1619,12 @@
      ]
     },
     "req_id": "C08",
-    "maxrss_kb": 60724
+    "maxrss_kb": 60728
    },
    "hash": "efc3d77eb690c619",
    "warm_times_ms": [
-    30.20408899828908,
-    31.20060800210922
+    26.680338000005577,
+    26.683025003876537
    ],
    "repeat_hashes": [
     "efc3d77eb690c619",
@@ -1634,7 +1634,7 @@
   },
   "C09": {
    "case_id": "C09",
-   "wall_ms": 5.002572001103545,
+   "wall_ms": 5.045635996793862,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1644,7 +1644,7 @@
     "input_sent": [
      "solve(2*x + 1 = 2*x + 3, x)"
     ],
-    "time_ms": 4.416116000356851,
+    "time_ms": 1.4200279983924702,
     "steps": [
      {
       "rule": "Simplify the equation",
@@ -1680,12 +1680,12 @@
      "kind": "empty"
     },
     "req_id": "C09",
-    "maxrss_kb": 60724
+    "maxrss_kb": 60728
    },
    "hash": "526dabae3e9f9ef9",
    "warm_times_ms": [
-    5.498668000655016,
-    5.2466170018306
+    1.5595709992339835,
+    8.000832996913232
    ],
    "repeat_hashes": [
     "526dabae3e9f9ef9",
@@ -1695,7 +1695,7 @@
   },
   "C10": {
    "case_id": "C10",
-   "wall_ms": 2.845323997462401,
+   "wall_ms": 1.885748999484349,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1705,7 +1705,7 @@
     "input_sent": [
      "solve(2*x + 1 = 2*x + 1, x)"
     ],
-    "time_ms": 1.4701869986311067,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Subtract matching sides",
@@ -1743,12 +1743,12 @@
      "exclusions": []
     },
     "req_id": "C10",
-    "maxrss_kb": 60724
+    "maxrss_kb": 60728
    },
    "hash": "7b85648e0eb644c7",
    "warm_times_ms": [
-    1.5068339998833835,
-    1.5524429982178845
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "7b85648e0eb644c7",
@@ -1758,7 +1758,7 @@
   },
   "D01": {
    "case_id": "D01",
-   "wall_ms": 13.263254000776215,
+   "wall_ms": 15.048561996081844,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1768,7 +1768,7 @@
     "input_sent": [
      "solve([x + y = 7, x - y = 1], [x, y])"
     ],
-    "time_ms": 13.362224002776202,
+    "time_ms": 10.288982004567515,
     "steps": [
      {
       "rule": "Eliminate x",
@@ -1833,12 +1833,12 @@
      ]
     },
     "req_id": "D01",
-    "maxrss_kb": 60852
+    "maxrss_kb": 60856
    },
    "hash": "ab3bdbe1cd5667a2",
    "warm_times_ms": [
-    17.791637998016085,
-    17.277635997743346
+    11.833284996100701,
+    14.440607999858912
    ],
    "repeat_hashes": [
     "ab3bdbe1cd5667a2",
@@ -1848,7 +1848,7 @@
   },
   "D02": {
    "case_id": "D02",
-   "wall_ms": 14.660602999356342,
+   "wall_ms": 14.70595699356636,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1858,7 +1858,7 @@
     "input_sent": [
      "solve([2*x + y = 8, x - y = 1], [x, y])"
     ],
-    "time_ms": 13.161438000679482,
+    "time_ms": 9.018379998451564,
     "steps": [
      {
       "rule": "Eliminate x",
@@ -1923,12 +1923,12 @@
      ]
     },
     "req_id": "D02",
-    "maxrss_kb": 60852
+    "maxrss_kb": 60856
    },
    "hash": "84120e155c857404",
    "warm_times_ms": [
-    18.79190000181552,
-    18.758793001325103
+    14.665315997262951,
+    14.907021999533754
    ],
    "repeat_hashes": [
     "84120e155c857404",
@@ -1938,7 +1938,7 @@
   },
   "D03": {
    "case_id": "D03",
-   "wall_ms": 8.964966000348795,
+   "wall_ms": 9.632038003474008,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1948,7 +1948,7 @@
     "input_sent": [
      "solve([x + y = 2, x + y = 5], [x, y])"
     ],
-    "time_ms": 8.87765799780027,
+    "time_ms": 7.029619999229908,
     "steps": [
      {
       "rule": "Eliminate x",
@@ -1993,12 +1993,12 @@
      "kind": "empty"
     },
     "req_id": "D03",
-    "maxrss_kb": 60852
+    "maxrss_kb": 60856
    },
    "hash": "e6bc325a0971f3f4",
    "warm_times_ms": [
-    12.080959997547325,
-    12.146954002673738
+    8.51019199762959,
+    10.010756996052805
    ],
    "repeat_hashes": [
     "e6bc325a0971f3f4",
@@ -2008,7 +2008,7 @@
   },
   "D04": {
    "case_id": "D04",
-   "wall_ms": 50.96388699894305,
+   "wall_ms": 51.87723300332436,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2018,7 +2018,7 @@
     "input_sent": [
      "solve_inequality(2*x + 3 < 11, x)"
     ],
-    "time_ms": 49.581709998165024,
+    "time_ms": 46.83071000181371,
     "steps": [
      {
       "rule": "Move every term to one side",
@@ -2078,12 +2078,12 @@
      "text": "x < 4"
     },
     "req_id": "D04",
-    "maxrss_kb": 60980
+    "maxrss_kb": 60984
    },
    "hash": "6d618d5c8aa9f85d",
    "warm_times_ms": [
-    47.50113699992653,
-    47.15245699844672
+    44.49061999912374,
+    46.50983300234657
    ],
    "repeat_hashes": [
     "6d618d5c8aa9f85d",
@@ -2093,7 +2093,7 @@
   },
   "D05": {
    "case_id": "D05",
-   "wall_ms": 44.00410599919269,
+   "wall_ms": 44.4854960005614,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2103,7 +2103,7 @@
     "input_sent": [
      "solve_inequality(-2*x > 6, x)"
     ],
-    "time_ms": 42.33259199827444,
+    "time_ms": 40.00416799681261,
     "steps": [
      {
       "rule": "Move every term to one side",
@@ -2163,12 +2163,12 @@
      "text": "x < -3"
     },
     "req_id": "D05",
-    "maxrss_kb": 60980
+    "maxrss_kb": 60984
    },
    "hash": "c60b6e412f4f95e3",
    "warm_times_ms": [
-    50.29647900300915,
-    50.27524500110303
+    46.42080600024201,
+    44.96449999714969
    ],
    "repeat_hashes": [
     "c60b6e412f4f95e3",
@@ -2178,7 +2178,7 @@
   },
   "D06": {
    "case_id": "D06",
-   "wall_ms": 100.00933099945541,
+   "wall_ms": 102.26807399885729,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2188,7 +2188,7 @@
     "input_sent": [
      "solve_inequality(x^2 - 4 > 0, x)"
     ],
-    "time_ms": 98.47603399975924,
+    "time_ms": 97.75645999616245,
     "steps": [
      {
       "rule": "Move every term to one side",
@@ -2256,12 +2256,12 @@
      "text": "(2 < x) | (x < -2)"
     },
     "req_id": "D06",
-    "maxrss_kb": 61108
+    "maxrss_kb": 61112
    },
    "hash": "a63a8967c77f1e2e",
    "warm_times_ms": [
-    106.50241099938285,
-    105.82957299993723
+    102.48442900046939,
+    102.17626299709082
    ],
    "repeat_hashes": [
     "a63a8967c77f1e2e",
@@ -2271,7 +2271,7 @@
   },
   "E01": {
    "case_id": "E01",
-   "wall_ms": 4.00037299914402,
+   "wall_ms": 4.801949005923234,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2281,7 +2281,7 @@
     "input_sent": [
      "simplify(x^3 * x^4)"
     ],
-    "time_ms": 4.157524999754969,
+    "time_ms": 2.869808995455969,
     "steps": [
      {
       "rule": "Combine powers with the same base",
@@ -2309,12 +2309,12 @@
      "text": "x ^ 7"
     },
     "req_id": "E01",
-    "maxrss_kb": 61108
+    "maxrss_kb": 61112
    },
    "hash": "07392692f5b05278",
    "warm_times_ms": [
-    6.763847999536665,
-    6.810969000071054
+    2.784424999845214,
+    2.6396300017950125
    ],
    "repeat_hashes": [
     "07392692f5b05278",
@@ -2324,7 +2324,7 @@
   },
   "E02": {
    "case_id": "E02",
-   "wall_ms": 8.00074700237019,
+   "wall_ms": 9.993721003411338,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2334,7 +2334,7 @@
     "input_sent": [
      "simplify(x^6 / x^2)"
     ],
-    "time_ms": 8.389891998376697,
+    "time_ms": 4.874147001828533,
     "steps": [
      {
       "rule": "Cancel common factors",
@@ -2369,12 +2369,12 @@
      "text": "x ^ 4"
     },
     "req_id": "E02",
-    "maxrss_kb": 61236
+    "maxrss_kb": 61240
    },
    "hash": "ae9649e90de2235c",
    "warm_times_ms": [
-    12.676229001954198,
-    13.135241999407299
+    8.538021997082978,
+    10.75175200094236
    ],
    "repeat_hashes": [
     "ae9649e90de2235c",
@@ -2384,7 +2384,7 @@
   },
   "E03": {
    "case_id": "E03",
-   "wall_ms": 3.999735999968834,
+   "wall_ms": 1.699860004009679,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2394,7 +2394,7 @@
     "input_sent": [
      "simplify(sqrt(x^2))"
     ],
-    "time_ms": 1.1387369995645713,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -2422,12 +2422,12 @@
      "text": "abs(x)"
     },
     "req_id": "E03",
-    "maxrss_kb": 61236
+    "maxrss_kb": 61240
    },
    "hash": "792fcbc4a19d573e",
    "warm_times_ms": [
-    2.0694489976449404,
-    2.0108700009586755
+    0.0,
+    0.718450995918829
    ],
    "repeat_hashes": [
     "792fcbc4a19d573e",
@@ -2437,7 +2437,7 @@
   },
   "E04": {
    "case_id": "E04",
-   "wall_ms": 0.0,
+   "wall_ms": 1.906907004013192,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2447,7 +2447,7 @@
     "input_sent": [
      "simplify(log(1000, 10))"
     ],
-    "time_ms": 1.3299359998200089,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -2475,12 +2475,12 @@
      "text": "3"
     },
     "req_id": "E04",
-    "maxrss_kb": 61236
+    "maxrss_kb": 61240
    },
    "hash": "fa96d592de56be01",
    "warm_times_ms": [
-    2.2548339984496124,
-    2.039682000031462
+    2.424792997771874,
+    2.039370003330987
    ],
    "repeat_hashes": [
     "fa96d592de56be01",
@@ -2490,7 +2490,7 @@
   },
   "E05": {
    "case_id": "E05",
-   "wall_ms": 0.5796799996460322,
+   "wall_ms": 1.1541249987203628,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2500,7 +2500,7 @@
     "input_sent": [
      "simplify(ln(e^x))"
     ],
-    "time_ms": 0.5823079991387203,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -2528,12 +2528,12 @@
      "text": "x"
     },
     "req_id": "E05",
-    "maxrss_kb": 61236
+    "maxrss_kb": 61240
    },
    "hash": "f7d230072c110ec3",
    "warm_times_ms": [
-    1.0065419992315583,
-    0.9146080010395963
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "f7d230072c110ec3",
@@ -2543,7 +2543,7 @@
   },
   "E06": {
    "case_id": "E06",
-   "wall_ms": 7.372052998107392,
+   "wall_ms": 5.612975997792091,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2553,7 +2553,7 @@
     "input_sent": [
      "simplify(sin(pi/6))"
     ],
-    "time_ms": 4.522348997852532,
+    "time_ms": 3.48106100136647,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -2581,12 +2581,12 @@
      "text": "1/2"
     },
     "req_id": "E06",
-    "maxrss_kb": 61236
+    "maxrss_kb": 61240
    },
    "hash": "bfb30b060f295d19",
    "warm_times_ms": [
-    6.057802002032986,
-    5.664547999913339
+    0.7521190054831095,
+    3.4025770000880584
    ],
    "repeat_hashes": [
     "bfb30b060f295d19",
@@ -2596,7 +2596,7 @@
   },
   "E07": {
    "case_id": "E07",
-   "wall_ms": 0.0,
+   "wall_ms": 2.240349000203423,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2606,7 +2606,7 @@
     "input_sent": [
      "simplify(cos(pi/3))"
     ],
-    "time_ms": 1.4263769990066066,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -2634,12 +2634,12 @@
      "text": "1/2"
     },
     "req_id": "E07",
-    "maxrss_kb": 61236
+    "maxrss_kb": 61240
    },
    "hash": "81cbdae13b2554fb",
    "warm_times_ms": [
-    3.5683990026882384,
-    3.539712997735478
+    0.0,
+    3.6695119997602887
    ],
    "repeat_hashes": [
     "81cbdae13b2554fb",
@@ -2649,7 +2649,7 @@
   },
   "E08": {
    "case_id": "E08",
-   "wall_ms": 3.2161820017790888,
+   "wall_ms": 4.251765996741597,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2659,7 +2659,7 @@
     "input_sent": [
      "simplify(tan(pi/4))"
     ],
-    "time_ms": 3.1884310010354966,
+    "time_ms": 2.103800004988443,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -2687,12 +2687,12 @@
      "text": "1"
     },
     "req_id": "E08",
-    "maxrss_kb": 61236
+    "maxrss_kb": 61240
    },
    "hash": "a1077a6e62accfc8",
    "warm_times_ms": [
-    4.243244999088347,
-    4.369296002550982
+    4.206226003589109,
+    2.9199809941928834
    ],
    "repeat_hashes": [
     "a1077a6e62accfc8",
@@ -2702,7 +2702,7 @@
   },
   "F01": {
    "case_id": "F01",
-   "wall_ms": 4.739534000691492,
+   "wall_ms": 4.556723994028289,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2712,7 +2712,7 @@
     "input_sent": [
      "diff(x^3, x)"
     ],
-    "time_ms": 4.06269599989173,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Use the power rule",
@@ -2745,12 +2745,12 @@
      "text": "3 * x ^ 2"
     },
     "req_id": "F01",
-    "maxrss_kb": 61236
+    "maxrss_kb": 61240
    },
    "hash": "274ea96b00fd71d2",
    "warm_times_ms": [
-    6.331933000183199,
-    6.308733998594107
+    2.2092629951657727,
+    1.1546560053830035
    ],
    "repeat_hashes": [
     "274ea96b00fd71d2",
@@ -2760,7 +2760,7 @@
   },
   "F02": {
    "case_id": "F02",
-   "wall_ms": 20.174934001261136,
+   "wall_ms": 20.904012002574746,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2770,7 +2770,7 @@
     "input_sent": [
      "diff(5*x^4 - 2*x + 7, x)"
     ],
-    "time_ms": 19.439342002442572,
+    "time_ms": 15.295429002435412,
     "steps": [
      {
       "rule": "Differentiate term by term",
@@ -2815,12 +2815,12 @@
      "text": "20 * x ^ 3 - 2"
     },
     "req_id": "F02",
-    "maxrss_kb": 61364
+    "maxrss_kb": 61368
    },
    "hash": "a34dd595b6994c92",
    "warm_times_ms": [
-    25.787217997276457,
-    25.38390699919546
+    23.61858500080416,
+    22.022462995664682
    ],
    "repeat_hashes": [
     "a34dd595b6994c92",
@@ -2830,7 +2830,7 @@
   },
   "F03": {
    "case_id": "F03",
-   "wall_ms": 16.92928999909782,
+   "wall_ms": 17.202540002472233,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2840,7 +2840,7 @@
     "input_sent": [
      "diff(x^2 * sin(x), x)"
     ],
-    "time_ms": 15.990313000656897,
+    "time_ms": 12.691023999650497,
     "steps": [
      {
       "rule": "Apply the product rule",
@@ -2890,12 +2890,12 @@
      "text": "x ^ 2 * cos(x) + 2 * x * sin(x)"
     },
     "req_id": "F03",
-    "maxrss_kb": 61364
+    "maxrss_kb": 61368
    },
    "hash": "0ea97fcd054e1579",
    "warm_times_ms": [
-    20.312212000135332,
-    19.693270998686785
+    16.512071997567546,
+    19.051756004046183
    ],
    "repeat_hashes": [
     "0ea97fcd054e1579",
@@ -2905,7 +2905,7 @@
   },
   "F04": {
    "case_id": "F04",
-   "wall_ms": 14.72820700291777,
+   "wall_ms": 13.767948003078345,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2915,7 +2915,7 @@
     "input_sent": [
      "diff(sin(x^2), x)"
     ],
-    "time_ms": 13.199937002355,
+    "time_ms": 10.7188199981465,
     "steps": [
      {
       "rule": "Apply the chain rule",
@@ -2952,12 +2952,12 @@
      "text": "2 * x * cos(x ^ 2)"
     },
     "req_id": "F04",
-    "maxrss_kb": 61364
+    "maxrss_kb": 61368
    },
    "hash": "57ccd6b75734bae4",
    "warm_times_ms": [
-    18.326036999496864,
-    18.265684000652982
+    16.00166600110242,
+    14.464387997577433
    ],
    "repeat_hashes": [
     "57ccd6b75734bae4",
@@ -2967,7 +2967,7 @@
   },
   "F05": {
    "case_id": "F05",
-   "wall_ms": 4.00037299914402,
+   "wall_ms": 3.3661299967207015,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2977,7 +2977,7 @@
     "input_sent": [
      "diff(ln(x), x)"
     ],
-    "time_ms": 2.2856670002511237,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Differentiate the logarithm",
@@ -3017,12 +3017,12 @@
      "text": "1 / x"
     },
     "req_id": "F05",
-    "maxrss_kb": 61364
+    "maxrss_kb": 61368
    },
    "hash": "1fd56f4426850a9f",
    "warm_times_ms": [
-    3.572354999050731,
-    3.271550998761086
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "1fd56f4426850a9f",
@@ -3032,7 +3032,7 @@
   },
   "F06": {
    "case_id": "F06",
-   "wall_ms": 8.000746998732211,
+   "wall_ms": 8.421900995017495,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3042,7 +3042,7 @@
     "input_sent": [
      "diff(x^x, x)"
     ],
-    "time_ms": 7.438487999024801,
+    "time_ms": 8.000833993719425,
     "steps": [
      {
       "rule": "Use logarithmic differentiation",
@@ -3082,12 +3082,12 @@
      "text": "x ^ x * (log(x) + 1)"
     },
     "req_id": "F06",
-    "maxrss_kb": 61364
+    "maxrss_kb": 61368
    },
    "hash": "d1315078f57590b2",
    "warm_times_ms": [
-    9.186219998809975,
-    9.764594000444049
+    3.9187350048450753,
+    6.111983995651826
    ],
    "repeat_hashes": [
     "d1315078f57590b2",
@@ -3097,7 +3097,7 @@
   },
   "G01": {
    "case_id": "G01",
-   "wall_ms": 4.00037299914402,
+   "wall_ms": 4.97708599868929,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3107,7 +3107,7 @@
     "input_sent": [
      "integrate(3*x^2, x)"
     ],
-    "time_ms": 4.279992001102073,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Use the power rule",
@@ -3144,12 +3144,12 @@
      "text": "x ^ 3 + C"
     },
     "req_id": "G01",
-    "maxrss_kb": 61364
+    "maxrss_kb": 61368
    },
    "hash": "daf9acf24cc3b418",
    "warm_times_ms": [
-    5.221720002737129,
-    4.793494001205545
+    0.23608099581906572,
+    1.9063139989157207
    ],
    "repeat_hashes": [
     "daf9acf24cc3b418",
@@ -3159,7 +3159,7 @@
   },
   "G02": {
    "case_id": "G02",
-   "wall_ms": 5.0633500031835865,
+   "wall_ms": 6.473416004155297,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3169,7 +3169,7 @@
     "input_sent": [
      "integrate(2*x + 5, x)"
     ],
-    "time_ms": 4.4185020014992915,
+    "time_ms": 4.000417000497691,
     "steps": [
      {
       "rule": "Split the integral across the sum",
@@ -3220,12 +3220,12 @@
      "text": "x ^ 2 + 5 * x + C"
     },
     "req_id": "G02",
-    "maxrss_kb": 61364
+    "maxrss_kb": 61368
    },
    "hash": "501def9d32fd2d6d",
    "warm_times_ms": [
-    6.53691800107481,
-    6.6229249969183
+    1.259078002476599,
+    5.068261998530943
    ],
    "repeat_hashes": [
     "501def9d32fd2d6d",
@@ -3235,7 +3235,7 @@
   },
   "G03": {
    "case_id": "G03",
-   "wall_ms": 2.825228999427054,
+   "wall_ms": 3.039678995264694,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3245,7 +3245,7 @@
     "input_sent": [
      "integrate(cos(x), x)"
     ],
-    "time_ms": 2.1626249981636647,
+    "time_ms": 1.4939539978513494,
     "steps": [
      {
       "rule": "Use the cosine antiderivative",
@@ -3278,12 +3278,12 @@
      "text": "sin(x) + C"
     },
     "req_id": "G03",
-    "maxrss_kb": 61364
+    "maxrss_kb": 61368
    },
    "hash": "71c7fb861ff77247",
    "warm_times_ms": [
-    4.613201999745797,
-    4.431987999851117
+    2.661189006175846,
+    0.08214900299208239
    ],
    "repeat_hashes": [
     "71c7fb861ff77247",
@@ -3293,7 +3293,7 @@
   },
   "G04": {
    "case_id": "G04",
-   "wall_ms": 127.99057499796618,
+   "wall_ms": 128.0709209968336,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3303,7 +3303,7 @@
     "input_sent": [
      "integrate(1/x, x)"
     ],
-    "time_ms": 125.48402899847133,
+    "time_ms": 127.222355993581,
     "steps": [
      {
       "rule": "Substitute the linear denominator",
@@ -3379,12 +3379,12 @@
      "text": "log(abs(x)) + C"
     },
     "req_id": "G04",
-    "maxrss_kb": 62644
+    "maxrss_kb": 62648
    },
    "hash": "63893ec4732bb875",
    "warm_times_ms": [
-    37.513832001423,
-    38.291422999463975
+    35.249327003839426,
+    35.094307000690605
    ],
    "repeat_hashes": [
     "63893ec4732bb875",
@@ -3394,7 +3394,7 @@
   },
   "G05": {
    "case_id": "G05",
-   "wall_ms": 84.00783800243516,
+   "wall_ms": 86.4264439951512,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3404,7 +3404,7 @@
     "input_sent": [
      "integrate(x*exp(x^2), x)"
     ],
-    "time_ms": 82.47862099960912,
+    "time_ms": 83.8750600014464,
     "steps": [
      {
       "rule": "Substitute the inner function",
@@ -3459,12 +3459,12 @@
      "text": "exp(x ^ 2) / 2 + C"
     },
     "req_id": "G05",
-    "maxrss_kb": 63796
+    "maxrss_kb": 63800
    },
    "hash": "cad2e329d8233834",
    "warm_times_ms": [
-    48.9590870020038,
-    48.85880000074394
+    46.663158005685546,
+    43.67029000422917
    ],
    "repeat_hashes": [
     "cad2e329d8233834",
@@ -3474,7 +3474,7 @@
   },
   "G06": {
    "case_id": "G06",
-   "wall_ms": 17.1705180000572,
+   "wall_ms": 20.975266001187265,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3484,7 +3484,7 @@
     "input_sent": [
      "integrate(x^2, x, 0, 3)"
     ],
-    "time_ms": 18.216921998828184,
+    "time_ms": 16.958392996457405,
     "steps": [
      {
       "rule": "Apply the Fundamental Theorem of Calculus",
@@ -3548,12 +3548,12 @@
      "text": "9"
     },
     "req_id": "G06",
-    "maxrss_kb": 63796
+    "maxrss_kb": 63800
    },
    "hash": "1c3757ec1a9ba082",
    "warm_times_ms": [
-    19.605086999945343,
-    19.604091998189688
+    16.782976003014483,
+    17.567916002008133
    ],
    "repeat_hashes": [
     "1c3757ec1a9ba082",
@@ -3563,7 +3563,7 @@
   },
   "H01": {
    "case_id": "H01",
-   "wall_ms": 6.73356699917349,
+   "wall_ms": 5.666001001372933,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3573,7 +3573,7 @@
     "input_sent": [
      "limit(sin(x)/x, x, 0)"
     ],
-    "time_ms": 4.922780000924831,
+    "time_ms": 2.7735059993574396,
     "steps": [
      {
       "rule": "Check direct substitution",
@@ -3642,12 +3642,12 @@
      "text": "1"
     },
     "req_id": "H01",
-    "maxrss_kb": 63924
+    "maxrss_kb": 63800
    },
    "hash": "184571b6f379320f",
    "warm_times_ms": [
-    6.794051001634216,
-    6.238076999579789
+    5.649082995660137,
+    5.073163003544323
    ],
    "repeat_hashes": [
     "184571b6f379320f",
@@ -3657,7 +3657,7 @@
   },
   "H02": {
    "case_id": "H02",
-   "wall_ms": 40.00373300004867,
+   "wall_ms": 40.27822599891806,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3667,7 +3667,7 @@
     "input_sent": [
      "limit((x^2 - 4)/(x - 2), x, 2)"
     ],
-    "time_ms": 38.465957000880735,
+    "time_ms": 35.110548000375275,
     "steps": [
      {
       "rule": "Factor and cancel the common factor",
@@ -3709,12 +3709,12 @@
      "text": "4"
     },
     "req_id": "H02",
-    "maxrss_kb": 63924
+    "maxrss_kb": 63928
    },
    "hash": "47091e8d32afc50f",
    "warm_times_ms": [
-    45.47180000008666,
-    46.02457299915841
+    44.038525003998075,
+    42.953117001161445
    ],
    "repeat_hashes": [
     "47091e8d32afc50f",
@@ -3724,7 +3724,7 @@
   },
   "H03": {
    "case_id": "H03",
-   "wall_ms": 180.0167949986644,
+   "wall_ms": 179.8920450019068,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3734,7 +3734,7 @@
     "input_sent": [
      "limit((3*x^2 + 1)/(x^2 - 5), x, oo)"
     ],
-    "time_ms": 180.06058700120775,
+    "time_ms": 175.23800100025255,
     "steps": [
      {
       "rule": "Compare the leading powers",
@@ -3767,12 +3767,12 @@
      "text": "3"
     },
     "req_id": "H03",
-    "maxrss_kb": 64052
+    "maxrss_kb": 64056
    },
    "hash": "edca26d0119baf2a",
    "warm_times_ms": [
-    192.41404100102955,
-    190.10573100240435
+    183.39456000103382,
+    184.00438600656344
    ],
    "repeat_hashes": [
     "edca26d0119baf2a",
@@ -3782,7 +3782,7 @@
   },
   "H04": {
    "case_id": "H04",
-   "wall_ms": 48.15172199960216,
+   "wall_ms": 49.20833100186428,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3792,7 +3792,7 @@
     "input_sent": [
      "limit((1 - cos(x))/x^2, x, 0)"
     ],
-    "time_ms": 47.685019999335054,
+    "time_ms": 44.06307700264733,
     "steps": [
      {
       "rule": "Check direct substitution",
@@ -3879,12 +3879,12 @@
      "text": "1/2"
     },
     "req_id": "H04",
-    "maxrss_kb": 64180
+    "maxrss_kb": 64184
    },
    "hash": "0e13e2a27e9c8e35",
    "warm_times_ms": [
-    60.861267000291264,
-    64.09768799858284
+    57.86594699748093,
+    56.94416700134752
    ],
    "repeat_hashes": [
     "0e13e2a27e9c8e35",
@@ -3894,7 +3894,7 @@
   },
   "I01": {
    "case_id": "I01",
-   "wall_ms": 13.113874003465753,
+   "wall_ms": 13.53272899723379,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3904,7 +3904,7 @@
     "input_sent": [
      "solve([x + y = 5, x - y = 1], [x, y])"
     ],
-    "time_ms": 12.28749800065998,
+    "time_ms": 12.00125000468688,
     "steps": [
      {
       "rule": "Eliminate x",
@@ -3969,12 +3969,12 @@
      ]
     },
     "req_id": "I01",
-    "maxrss_kb": 64180
+    "maxrss_kb": 64184
    },
    "hash": "4cfa75b83c18bad8",
    "warm_times_ms": [
-    17.77679699807777,
-    17.087429001549026
+    16.2913780004601,
+    14.438974001677707
    ],
    "repeat_hashes": [
     "4cfa75b83c18bad8",
@@ -3984,7 +3984,7 @@
   },
   "I02": {
    "case_id": "I02",
-   "wall_ms": 2.533921000576811,
+   "wall_ms": 2.0689840021077543,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3994,7 +3994,7 @@
     "input_sent": [
      "det(matrix([[1, 2], [3, 4]]))"
     ],
-    "time_ms": 1.34262799838325,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Apply the 2 by 2 determinant formula",
@@ -4045,12 +4045,12 @@
      "text": "-2"
     },
     "req_id": "I02",
-    "maxrss_kb": 64180
+    "maxrss_kb": 64184
    },
    "hash": "e758021dd8390da6",
    "warm_times_ms": [
-    1.2868650010204874,
-    1.2559360002342146
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "e758021dd8390da6",
@@ -4060,7 +4060,7 @@
   },
   "I03": {
    "case_id": "I03",
-   "wall_ms": 4.0003739995881915,
+   "wall_ms": 4.714351998700295,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4070,7 +4070,7 @@
     "input_sent": [
      "inverse(matrix([[1, 2], [3, 4]]))"
     ],
-    "time_ms": 3.2240129985439125,
+    "time_ms": 0.8760249984334223,
     "steps": [
      {
       "rule": "Check that the matrix is invertible",
@@ -4149,12 +4149,12 @@
      ]
     },
     "req_id": "I03",
-    "maxrss_kb": 64180
+    "maxrss_kb": 64184
    },
    "hash": "15f95857c38a1c6e",
    "warm_times_ms": [
-    3.0356210008903872,
-    3.0276779980340507
+    3.184599998348858,
+    3.063727999688126
    ],
    "repeat_hashes": [
     "15f95857c38a1c6e",
@@ -4164,7 +4164,7 @@
   },
   "I04": {
    "case_id": "I04",
-   "wall_ms": 4.000371998699848,
+   "wall_ms": 2.9078320003463887,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4174,7 +4174,7 @@
     "input_sent": [
      "rref(matrix([[1, 2, 3], [2, 4, 6]]))"
     ],
-    "time_ms": 2.1231190003163647,
+    "time_ms": 0.05693500133929774,
     "steps": [
      {
       "rule": "Eliminate an entry in the pivot column",
@@ -4232,12 +4232,12 @@
      ]
     },
     "req_id": "I04",
-    "maxrss_kb": 64180
+    "maxrss_kb": 64184
    },
    "hash": "072c83aeaa558979",
    "warm_times_ms": [
-    2.156479000404943,
-    1.9757450027100276
+    2.216788998339325,
+    2.084170999296475
    ],
    "repeat_hashes": [
     "072c83aeaa558979",
@@ -4247,7 +4247,7 @@
   },
   "J01": {
    "case_id": "J01",
-   "wall_ms": 288.02687300049,
+   "wall_ms": 290.6125880035688,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4257,7 +4257,7 @@
     "input_sent": [
      "dsolve(diff(y(x), x) - 3*y(x) = 0, y(x))"
     ],
-    "time_ms": 286.61393099901034,
+    "time_ms": 286.61902400199324,
     "steps": [
      {
       "rule": "Identify the differential equation",
@@ -4322,12 +4322,12 @@
      "text": "Eq(y(x), C1 * exp(3 * x))"
     },
     "req_id": "J01",
-    "maxrss_kb": 64692
+    "maxrss_kb": 64696
    },
    "hash": "b2af818dc5a32b09",
    "warm_times_ms": [
-    296.2528639982338,
-    323.98227699741255
+    325.9915620001266,
+    291.75144500186434
    ],
    "repeat_hashes": [
     "b2af818dc5a32b09",
@@ -4337,7 +4337,7 @@
   },
   "J02": {
    "case_id": "J02",
-   "wall_ms": 260.0242599983176,
+   "wall_ms": 267.4551509990124,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4347,7 +4347,7 @@
     "input_sent": [
      "dsolve(diff(y(x), x, 2) + y(x) = 0, y(x))"
     ],
-    "time_ms": 258.9972089990624,
+    "time_ms": 262.08025599771645,
     "steps": [
      {
       "rule": "Identify the differential equation",
@@ -4412,12 +4412,12 @@
      "text": "Eq(y(x), C1 * sin(x) + C2 * cos(x))"
     },
     "req_id": "J02",
-    "maxrss_kb": 65076
+    "maxrss_kb": 64952
    },
    "hash": "d7662935741d8676",
    "warm_times_ms": [
-    283.04822300196975,
-    277.81359200162115
+    276.53844599990407,
+    279.93692900054157
    ],
    "repeat_hashes": [
     "d7662935741d8676",
@@ -4427,7 +4427,7 @@
   },
   "J03": {
    "case_id": "J03",
-   "wall_ms": 13.044447001448134,
+   "wall_ms": 13.249101000837982,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4437,7 +4437,7 @@
     "input_sent": [
      "diff(exp(x*y), x)"
     ],
-    "time_ms": 13.910424000641797,
+    "time_ms": 8.000834000995383,
     "steps": [
      {
       "rule": "Apply the chain rule",
@@ -4474,12 +4474,12 @@
      "text": "y * exp(x * y)"
     },
     "req_id": "J03",
-    "maxrss_kb": 65076
+    "maxrss_kb": 65080
    },
    "hash": "fdfa169555856520",
    "warm_times_ms": [
-    13.374579000810627,
-    12.796683000487974
+    13.702832002309151,
+    13.941512996098027
    ],
    "repeat_hashes": [
     "fdfa169555856520",
@@ -4489,7 +4489,7 @@
   },
   "J04": {
    "case_id": "J04",
-   "wall_ms": 39.862003999587614,
+   "wall_ms": 41.97159499744885,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4500,7 +4500,7 @@
      "diff(x^2 + x*y + y^2, x)",
      "diff(x^2 + x*y + y^2, y)"
     ],
-    "time_ms": 38.806316995760426,
+    "time_ms": 37.397749998490326,
     "steps": [
      {
       "rule": "Differentiate term by term",
@@ -4581,12 +4581,12 @@
      ]
     },
     "req_id": "J04",
-    "maxrss_kb": 65204
+    "maxrss_kb": 65080
    },
    "hash": "97d706be965f6a9e",
    "warm_times_ms": [
-    43.540271999518154,
-    45.226338999782456
+    39.867921004770324,
+    41.23714699380798
    ],
    "repeat_hashes": [
     "97d706be965f6a9e",
@@ -4596,7 +4596,7 @@
   },
   "K01": {
    "case_id": "K01",
-   "wall_ms": 19.040254002902657,
+   "wall_ms": 21.058486003312282,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4606,7 +4606,7 @@
     "input_sent": [
      "apart(1/(x^2 - 1), x)"
     ],
-    "time_ms": 18.31183100148337,
+    "time_ms": 18.855412999982946,
     "steps": [
      {
       "rule": "Decompose into partial fractions",
@@ -4646,12 +4646,12 @@
      "text": "-1 / (2 * (x + 1)) + 1 / (2 * (x - 1))"
     },
     "req_id": "K01",
-    "maxrss_kb": 65204
+    "maxrss_kb": 65208
    },
    "hash": "185a281bd0b5eee3",
    "warm_times_ms": [
-    22.116560001450125,
-    22.018989999196492
+    20.700574001239147,
+    20.914541004458442
    ],
    "repeat_hashes": [
     "185a281bd0b5eee3",
@@ -4661,7 +4661,7 @@
   },
   "K02": {
    "case_id": "K02",
-   "wall_ms": 171.81016199901933,
+   "wall_ms": 172.7595209958963,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4671,7 +4671,7 @@
     "input_sent": [
      "solve(x^3 - 1 = 0, x)"
     ],
-    "time_ms": 168.99616600130685,
+    "time_ms": 167.39839199726703,
     "steps": [
      {
       "rule": "Factor the polynomial",
@@ -4721,12 +4721,12 @@
      ]
     },
     "req_id": "K02",
-    "maxrss_kb": 65204
+    "maxrss_kb": 65208
    },
    "hash": "e471d4ccf955af6d",
    "warm_times_ms": [
-    43.31274499782012,
-    42.74312400229974
+    42.92811699997401,
+    40.357206999033224
    ],
    "repeat_hashes": [
     "e471d4ccf955af6d",
@@ -4736,7 +4736,7 @@
   },
   "K03": {
    "case_id": "K03",
-   "wall_ms": 12.001121001958381,
+   "wall_ms": 14.820142998360097,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4746,7 +4746,7 @@
     "input_sent": [
      "nsolve(cos(x) = x, x, 0.7)"
     ],
-    "time_ms": 12.282599000172922,
+    "time_ms": 10.580714006209746,
     "steps": [
      {
       "rule": "Form the residual equation",
@@ -4815,12 +4815,12 @@
      "converged": true
     },
     "req_id": "K03",
-    "maxrss_kb": 65204
+    "maxrss_kb": 65208
    },
    "hash": "4eb704f7ccf67057",
    "warm_times_ms": [
-    14.079264001338743,
-    13.961215001472738
+    12.13356700463919,
+    11.242685999604873
    ],
    "repeat_hashes": [
     "4eb704f7ccf67057",
@@ -4830,7 +4830,7 @@
   },
   "K04": {
    "case_id": "K04",
-   "wall_ms": 116.01082299966947,
+   "wall_ms": 124.59347000549315,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4840,7 +4840,7 @@
     "input_sent": [
      "solve(x^5 - x - 1 = 0, x)"
     ],
-    "time_ms": 115.22909999985131,
+    "time_ms": 119.35376600013115,
     "steps": [
      {
       "rule": "Approximate the real roots",
@@ -4875,12 +4875,12 @@
      ]
     },
     "req_id": "K04",
-    "maxrss_kb": 65332
+    "maxrss_kb": 65336
    },
    "hash": "bd01b9a11e488e0d",
    "warm_times_ms": [
-    42.88839699802338,
-    40.52436799975112
+    38.36654399492545,
+    36.273416997573804
    ],
    "repeat_hashes": [
     "bd01b9a11e488e0d",
@@ -4890,7 +4890,7 @@
   },
   "L01": {
    "case_id": "L01",
-   "wall_ms": 56.005225000262726,
+   "wall_ms": 58.65195299702464,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4900,7 +4900,7 @@
     "input_sent": [
      "solve((x^2 - 1)/(x - 1) = 0, x)"
     ],
-    "time_ms": 52.80562899861252,
+    "time_ms": 53.64215800364036,
     "steps": [
      {
       "rule": "Multiply both sides by the denominator",
@@ -4987,12 +4987,12 @@
      ]
     },
     "req_id": "L01",
-    "maxrss_kb": 65332
+    "maxrss_kb": 65336
    },
    "hash": "1c42b47b1b6b0ee5",
    "warm_times_ms": [
-    41.367953999724705,
-    41.0280590003822
+    38.444950005214196,
+    37.52679999888642
    ],
    "repeat_hashes": [
     "1c42b47b1b6b0ee5",
@@ -5002,7 +5002,7 @@
   },
   "L02": {
    "case_id": "L02",
-   "wall_ms": 76.337626996974,
+   "wall_ms": 93.78677199856611,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -5012,7 +5012,7 @@
     "input_sent": [
      "solve(sqrt(x + 1) = x - 1, x)"
     ],
-    "time_ms": 77.52468699982273,
+    "time_ms": 87.48395000293385,
     "steps": [
      {
       "rule": "Square both sides",
@@ -5103,12 +5103,12 @@
      ]
     },
     "req_id": "L02",
-    "maxrss_kb": 65332
+    "maxrss_kb": 65336
    },
    "hash": "9f4e69e807217a2f",
    "warm_times_ms": [
-    79.20542500141892,
-    78.69063699763501
+    74.74664299661526,
+    74.56576300319284
    ],
    "repeat_hashes": [
     "9f4e69e807217a2f",
@@ -5118,7 +5118,7 @@
   },
   "L03": {
    "case_id": "L03",
-   "wall_ms": 3.4864240005845204,
+   "wall_ms": 1.2853799998993054,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -5128,7 +5128,7 @@
     "input_sent": [
      "simplify(sqrt(x^2))"
     ],
-    "time_ms": 0.8478080017084721,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -5156,12 +5156,12 @@
      "text": "abs(x)"
     },
     "req_id": "L03",
-    "maxrss_kb": 65332
+    "maxrss_kb": 65336
    },
    "hash": "792fcbc4a19d573e",
    "warm_times_ms": [
-    2.2300819982774556,
-    1.908169000671478
+    0.0,
+    3.8912109957891516
    ],
    "repeat_hashes": [
     "792fcbc4a19d573e",
@@ -5171,7 +5171,7 @@
   },
   "L04": {
    "case_id": "L04",
-   "wall_ms": 0.0,
+   "wall_ms": 0.9951990068657324,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -5181,7 +5181,7 @@
     "input_sent": [
      "solve(1/(x - x) = 2, x)"
     ],
-    "time_ms": 0.4512049999902956,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Simplify the denominator",
@@ -5225,12 +5225,12 @@
      "reason": "This expression is undefined because a denominator is zero."
     },
     "req_id": "L04",
-    "maxrss_kb": 65332
+    "maxrss_kb": 65336
    },
    "hash": "f92fae1bf20f0b42",
    "warm_times_ms": [
-    0.4863949980062898,
-    0.5107209981360938
+    0.0,
+    0.5094699954497628
    ],
    "repeat_hashes": [
     "f92fae1bf20f0b42",
@@ -5240,7 +5240,7 @@
   },
   "A09": {
    "case_id": "A09",
-   "wall_ms": 0.20530999972834252,
+   "wall_ms": 1.1398450005799532,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -5250,7 +5250,7 @@
     "input_sent": [
      "simplify((2^3)^(2^2))"
     ],
-    "time_ms": 0.6844969975645654,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Evaluate the arithmetic",
@@ -5278,12 +5278,12 @@
      "text": "4096"
     },
     "req_id": "A09",
-    "maxrss_kb": 65332
+    "maxrss_kb": 65336
    },
    "hash": "0b0b9f2839907cab",
    "warm_times_ms": [
-    1.5556789985566866,
-    1.654449002671754
+    0.0,
+    1.7309319955529645
    ],
    "repeat_hashes": [
     "0b0b9f2839907cab",
@@ -5293,7 +5293,7 @@
   },
   "A10": {
    "case_id": "A10",
-   "wall_ms": 0.9212879995175172,
+   "wall_ms": 0.9785849979380146,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -5303,7 +5303,7 @@
     "input_sent": [
      "simplify(-2^2 + (-2)^2)"
     ],
-    "time_ms": 0.4410920009831898,
+    "time_ms": 0.4910479983664118,
     "steps": [
      {
       "rule": "Evaluate the arithmetic",
@@ -5331,12 +5331,12 @@
      "text": "0"
     },
     "req_id": "A10",
-    "maxrss_kb": 65332
+    "maxrss_kb": 65336
    },
    "hash": "d7a61fb21b1543b3",
    "warm_times_ms": [
-    1.096232001145836,
-    0.974639999185456
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "d7a61fb21b1543b3",
@@ -5346,7 +5346,7 @@
   },
   "A11": {
    "case_id": "A11",
-   "wall_ms": 2.767464000498876,
+   "wall_ms": 0.8944880028138869,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -5356,7 +5356,7 @@
     "input_sent": [
      "simplify((-2)^5)"
     ],
-    "time_ms": 0.6431709989556111,
+    "time_ms": 0.5638419970637187,
     "steps": [
      {
       "rule": "Evaluate the arithmetic",
@@ -5384,12 +5384,12 @@
      "text": "-32"
     },
     "req_id": "A11",
-    "maxrss_kb": 65332
+    "maxrss_kb": 65336
    },
    "hash": "1af244cc87a2b297",
    "warm_times_ms": [
-    1.2723649997496977,
-    2.654251999047119
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "1af244cc87a2b297",
@@ -5399,7 +5399,7 @@
   },
   "A12": {
    "case_id": "A12",
-   "wall_ms": 0.0,
+   "wall_ms": 2.080054000543896,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -5409,7 +5409,7 @@
     "input_sent": [
      "simplify(((3/2)^2)^3)"
     ],
-    "time_ms": 1.0941679975076113,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Evaluate the arithmetic",
@@ -5437,12 +5437,12 @@
      "text": "729/64"
     },
     "req_id": "A12",
-    "maxrss_kb": 65332
+    "maxrss_kb": 65336
    },
    "hash": "11bdb50cafd5c880",
    "warm_times_ms": [
-    2.1498450005310588,
-    2.208404999691993
+    0.8493450004607439,
+    1.9647410008474253
    ],
    "repeat_hashes": [
     "11bdb50cafd5c880",
@@ -5452,7 +5452,7 @@
   },
   "A13": {
    "case_id": "A13",
-   "wall_ms": 1.1103079996246379,
+   "wall_ms": 1.6583260003244504,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -5462,7 +5462,7 @@
     "input_sent": [
      "simplify(sqrt(12)*sqrt(3))"
     ],
-    "time_ms": 0.7778459985274822,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -5490,12 +5490,12 @@
      "text": "6"
     },
     "req_id": "A13",
-    "maxrss_kb": 65332
+    "maxrss_kb": 65336
    },
    "hash": "22277591caacacc9",
    "warm_times_ms": [
-    1.6515449970029294,
-    1.728159000776941
+    0.0,
+    0.27235099696554244
    ],
    "repeat_hashes": [
     "22277591caacacc9",
@@ -5505,7 +5505,7 @@
   },
   "B09": {
    "case_id": "B09",
-   "wall_ms": 6.845522999356035,
+   "wall_ms": 8.350778000021819,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -5515,7 +5515,7 @@
     "input_sent": [
      "factor(x^3 - x^2 + 2*x - 2)"
     ],
-    "time_ms": 5.626747002679622,
+    "time_ms": 6.045142996299546,
     "steps": [
      {
       "rule": "Factor the expression",
@@ -5543,12 +5543,12 @@
      "text": "(x - 1) * (x ^ 2 + 2)"
     },
     "req_id": "B09",
-    "maxrss_kb": 65332
+    "maxrss_kb": 65336
    },
    "hash": "a25a6e5536e121b9",
    "warm_times_ms": [
-    10.33713099968736,
-    8.745306000491837
+    7.244139000249561,
+    4.372770003101323
    ],
    "repeat_hashes": [
     "a25a6e5536e121b9",
@@ -5558,7 +5558,7 @@
   },
   "B10": {
    "case_id": "B10",
-   "wall_ms": 16.00149300065823,
+   "wall_ms": 15.279165003448725,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -5568,7 +5568,7 @@
     "input_sent": [
      "simplify((x^2 - 1)/(x^2 + 2*x + 1))"
     ],
-    "time_ms": 13.977006998175057,
+    "time_ms": 9.36190700303996,
     "steps": [
      {
       "rule": "Cancel common factors",
@@ -5603,12 +5603,12 @@
      "text": "(x - 1) / (x + 1)"
     },
     "req_id": "B10",
-    "maxrss_kb": 65460
+    "maxrss_kb": 65464
    },
    "hash": "182858d838db1343",
    "warm_times_ms": [
-    18.008073999226326,
-    17.97905700004776
+    14.964264002628624,
+    13.584041997091845
    ],
    "repeat_hashes": [
     "182858d838db1343",
@@ -5618,7 +5618,7 @@
   },
   "B11": {
    "case_id": "B11",
-   "wall_ms": 4.00037299914402,
+   "wall_ms": 5.5707549981889315,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -5628,7 +5628,7 @@
     "input_sent": [
      "expand((2*x - 3)*(x^2 + x + 4))"
     ],
-    "time_ms": 4.818110002815956,
+    "time_ms": 3.0281310027930886,
     "steps": [
      {
       "rule": "Apply the distributive property",
@@ -5656,12 +5656,12 @@
      "text": "2 * x ^ 3 - x ^ 2 + 5 * x - 12"
     },
     "req_id": "B11",
-    "maxrss_kb": 65460
+    "maxrss_kb": 65464
    },
    "hash": "007548260c0ee20b",
    "warm_times_ms": [
-    7.1184370026458055,
-    6.867911000881577
+    5.772409997007344,
+    5.762797001807485
    ],
    "repeat_hashes": [
     "007548260c0ee20b",
@@ -5671,7 +5671,7 @@
   },
   "B12": {
    "case_id": "B12",
-   "wall_ms": 12.00112000151421,
+   "wall_ms": 11.723278999852482,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -5681,7 +5681,7 @@
     "input_sent": [
      "simplify((x^2 + 2*x + 1)/(x + 1))"
     ],
-    "time_ms": 10.55149100284325,
+    "time_ms": 6.854232997284271,
     "steps": [
      {
       "rule": "Cancel common factors",
@@ -5716,12 +5716,12 @@
      "text": "x + 1"
     },
     "req_id": "B12",
-    "maxrss_kb": 65460
+    "maxrss_kb": 65464
    },
    "hash": "c3d691d1bab061dc",
    "warm_times_ms": [
-    14.212351001333445,
-    13.692313998035388
+    12.37995999690611,
+    12.001249997410923
    ],
    "repeat_hashes": [
     "c3d691d1bab061dc",
@@ -5731,7 +5731,7 @@
   },
   "B13": {
    "case_id": "B13",
-   "wall_ms": 8.00074599828804,
+   "wall_ms": 8.979213002021424,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -5741,7 +5741,7 @@
     "input_sent": [
      "factor(x^4 - 5*x^2 + 4)"
     ],
-    "time_ms": 7.228147002024343,
+    "time_ms": 3.8350040049408562,
     "steps": [
      {
       "rule": "Factor the expression",
@@ -5769,12 +5769,12 @@
      "text": "(x - 2) * (x - 1) * (x + 1) * (x + 2)"
     },
     "req_id": "B13",
-    "maxrss_kb": 65460
+    "maxrss_kb": 65464
    },
    "hash": "83d495c55988cdd1",
    "warm_times_ms": [
-    9.515759997157147,
-    9.576135002134833
+    5.591579996689688,
+    12.001249997410923
    ],
    "repeat_hashes": [
     "83d495c55988cdd1",
@@ -5784,7 +5784,7 @@
   },
   "C11": {
    "case_id": "C11",
-   "wall_ms": 16.187735000130488,
+   "wall_ms": 23.007196999969892,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -5794,7 +5794,7 @@
     "input_sent": [
      "solve(3*x + 2 = 2*x - 5, x)"
     ],
-    "time_ms": 16.222637001192197,
+    "time_ms": 18.473812997399364,
     "steps": [
      {
       "rule": "Subtract the variable term from both sides",
@@ -5869,12 +5869,12 @@
      ]
     },
     "req_id": "C11",
-    "maxrss_kb": 65460
+    "maxrss_kb": 65464
    },
    "hash": "21192b473d3f032c",
    "warm_times_ms": [
-    21.407987998827593,
-    21.316513000783743
+    19.445686004473828,
+    18.143697998311836
    ],
    "repeat_hashes": [
     "21192b473d3f032c",
@@ -5884,7 +5884,7 @@
   },
   "C12": {
    "case_id": "C12",
-   "wall_ms": 35.95128699816996,
+   "wall_ms": 37.63480400084518,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -5894,7 +5894,7 @@
     "input_sent": [
      "solve(x^2 - x - 2 = 0, x)"
     ],
-    "time_ms": 35.06595300132176,
+    "time_ms": 32.540437001443934,
     "steps": [
      {
       "rule": "Factor the quadratic",
@@ -5943,12 +5943,12 @@
      ]
     },
     "req_id": "C12",
-    "maxrss_kb": 65588
+    "maxrss_kb": 65592
    },
    "hash": "b355cfb73ad23984",
    "warm_times_ms": [
-    35.46306700081914,
-    37.82090499953483
+    32.2112899957574,
+    34.31485100009013
    ],
    "repeat_hashes": [
     "b355cfb73ad23984",
@@ -5958,7 +5958,7 @@
   },
   "C13": {
    "case_id": "C13",
-   "wall_ms": 67.79882699993323,
+   "wall_ms": 66.07412800076418,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -5968,7 +5968,7 @@
     "input_sent": [
      "solve(x^2 - 2*x + 5 = 0, x)"
     ],
-    "time_ms": 66.9340189997456,
+    "time_ms": 62.63709400082007,
     "steps": [
      {
       "rule": "Apply the quadratic formula",
@@ -6020,12 +6020,12 @@
      ]
     },
     "req_id": "C13",
-    "maxrss_kb": 65588
+    "maxrss_kb": 65592
    },
    "hash": "8c64c9005dd85248",
    "warm_times_ms": [
-    77.68455599943991,
-    78.40431499789702
+    73.83987399953185,
+    73.59995399747277
    ],
    "repeat_hashes": [
     "8c64c9005dd85248",
@@ -6035,7 +6035,7 @@
   },
   "C14": {
    "case_id": "C14",
-   "wall_ms": 3.790568000113126,
+   "wall_ms": 3.118073000223376,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -6045,7 +6045,7 @@
     "input_sent": [
      "solve((x + 1)^2 = x^2 + 2*x + 1, x)"
     ],
-    "time_ms": 1.8386129995633382,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Subtract matching sides",
@@ -6083,12 +6083,12 @@
      "exclusions": []
     },
     "req_id": "C14",
-    "maxrss_kb": 65588
+    "maxrss_kb": 65592
    },
    "hash": "d58fa50f06058a2b",
    "warm_times_ms": [
-    2.985330000228714,
-    2.7547569989110343
+    2.258044005429838,
+    0.0
    ],
    "repeat_hashes": [
     "d58fa50f06058a2b",
@@ -6098,7 +6098,7 @@
   },
   "C15": {
    "case_id": "C15",
-   "wall_ms": 16.00149300065823,
+   "wall_ms": 17.164682001748588,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -6108,7 +6108,7 @@
     "input_sent": [
      "solve(x^2 + 4 = 0, x)"
     ],
-    "time_ms": 15.628593999281293,
+    "time_ms": 15.185322001343593,
     "steps": [
      {
       "rule": "Calculate the discriminant",
@@ -6153,12 +6153,12 @@
      "kind": "empty"
     },
     "req_id": "C15",
-    "maxrss_kb": 65588
+    "maxrss_kb": 65592
    },
    "hash": "bb18a894acb9cd0b",
    "warm_times_ms": [
-    22.992211997916456,
-    22.931035000510747
+    17.921341997862328,
+    18.392167999991216
    ],
    "repeat_hashes": [
     "bb18a894acb9cd0b",
@@ -6168,7 +6168,7 @@
   },
   "C16": {
    "case_id": "C16",
-   "wall_ms": 52.00485199748073,
+   "wall_ms": 58.09290199977113,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -6178,7 +6178,7 @@
     "input_sent": [
      "solve((x^2 - 4)/(x - 2) = 0, x)"
     ],
-    "time_ms": 50.454681000701385,
+    "time_ms": 52.24691499461187,
     "steps": [
      {
       "rule": "Multiply both sides by the denominator",
@@ -6265,12 +6265,12 @@
      ]
     },
     "req_id": "C16",
-    "maxrss_kb": 65588
+    "maxrss_kb": 65592
    },
    "hash": "2384b03545c9487e",
    "warm_times_ms": [
-    42.00059199865791,
-    42.07945800226298
+    37.73013099998934,
+    37.19105100026354
    ],
    "repeat_hashes": [
     "2384b03545c9487e",
@@ -6280,7 +6280,7 @@
   },
   "D07": {
    "case_id": "D07",
-   "wall_ms": 16.00149300065823,
+   "wall_ms": 17.457521993492264,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -6290,7 +6290,7 @@
     "input_sent": [
      "solve([2*x + 3*y = 7, x - y = 1], [x, y])"
     ],
-    "time_ms": 14.708425998833263,
+    "time_ms": 16.001666997908615,
     "steps": [
      {
       "rule": "Eliminate x",
@@ -6355,12 +6355,12 @@
      ]
     },
     "req_id": "D07",
-    "maxrss_kb": 65588
+    "maxrss_kb": 65592
    },
    "hash": "1cfe2b0efba8699e",
    "warm_times_ms": [
-    20.247012998879654,
-    20.2870340035588
+    19.10040700022364,
+    20.002081997517962
    ],
    "repeat_hashes": [
     "1cfe2b0efba8699e",
@@ -6370,7 +6370,7 @@
   },
   "D08": {
    "case_id": "D08",
-   "wall_ms": 12.00112000151421,
+   "wall_ms": 14.47539500077255,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -6380,7 +6380,7 @@
     "input_sent": [
      "solve([x + 2*y = 4, 2*x + 4*y = 10], [x, y])"
     ],
-    "time_ms": 11.9363779995183,
+    "time_ms": 9.487775998422876,
     "steps": [
      {
       "rule": "Eliminate x",
@@ -6425,12 +6425,12 @@
      "kind": "empty"
     },
     "req_id": "D08",
-    "maxrss_kb": 65588
+    "maxrss_kb": 65592
    },
    "hash": "859947a644f791b6",
    "warm_times_ms": [
-    15.52163000087603,
-    15.472077000595164
+    13.680244999704883,
+    14.39155299885897
    ],
    "repeat_hashes": [
     "859947a644f791b6",
@@ -6440,7 +6440,7 @@
   },
   "D09": {
    "case_id": "D09",
-   "wall_ms": 132.5092789993505,
+   "wall_ms": 138.35126800404396,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -6450,7 +6450,7 @@
     "input_sent": [
      "solve_inequality(x^2 - 5*x + 6 > 0, x)"
     ],
-    "time_ms": 132.28366399926017,
+    "time_ms": 135.76963199739112,
     "steps": [
      {
       "rule": "Move every term to one side",
@@ -6518,12 +6518,12 @@
      "text": "(3 < x) | (x < 2)"
     },
     "req_id": "D09",
-    "maxrss_kb": 65716
+    "maxrss_kb": 65720
    },
    "hash": "bacfdd594f279655",
    "warm_times_ms": [
-    144.31685399904381,
-    142.5697679987934
+    141.18544400116662,
+    144.65130800090265
    ],
    "repeat_hashes": [
     "bacfdd594f279655",
@@ -6533,7 +6533,7 @@
   },
   "D10": {
    "case_id": "D10",
-   "wall_ms": 135.52009599879966,
+   "wall_ms": 140.46228700317442,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -6543,7 +6543,7 @@
     "input_sent": [
      "solve_inequality(-(x - 2)*(x + 1) < 0, x)"
     ],
-    "time_ms": 134.7521659990889,
+    "time_ms": 136.40865700290306,
     "steps": [
      {
       "rule": "Move every term to one side",
@@ -6611,12 +6611,12 @@
      "text": "(2 < x) | (x < -1)"
     },
     "req_id": "D10",
-    "maxrss_kb": 65844
+    "maxrss_kb": 65848
    },
    "hash": "90bc3769c296e07d",
    "warm_times_ms": [
-    146.87004500228795,
-    143.85959699939121
+    140.37351099977968,
+    146.33942000364186
    ],
    "repeat_hashes": [
     "90bc3769c296e07d",
@@ -6626,7 +6626,7 @@
   },
   "D11": {
    "case_id": "D11",
-   "wall_ms": 107.77172300004167,
+   "wall_ms": 113.83191400091164,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -6636,7 +6636,7 @@
     "input_sent": [
      "solve_inequality(x^2 - 4 <= 0, x)"
     ],
-    "time_ms": 104.73786000147811,
+    "time_ms": 110.21707599866204,
     "steps": [
      {
       "rule": "Move every term to one side",
@@ -6704,12 +6704,12 @@
      "text": "(-2 <= x) & (x <= 2)"
     },
     "req_id": "D11",
-    "maxrss_kb": 65972
+    "maxrss_kb": 65976
    },
    "hash": "0aaa64c6361aa3f5",
    "warm_times_ms": [
-    115.69823999889195,
-    113.58994500187691
+    114.85456200171029,
+    114.84707800264005
    ],
    "repeat_hashes": [
     "0aaa64c6361aa3f5",
@@ -6719,7 +6719,7 @@
   },
   "E09": {
    "case_id": "E09",
-   "wall_ms": 4.00037400322617,
+   "wall_ms": 6.451557004766073,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -6729,7 +6729,7 @@
     "input_sent": [
      "simplify(ln(exp(2*x)))"
     ],
-    "time_ms": 3.840433000732446,
+    "time_ms": 0.9189120028167963,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -6757,12 +6757,12 @@
      "text": "2 * x"
     },
     "req_id": "E09",
-    "maxrss_kb": 65972
+    "maxrss_kb": 65976
    },
    "hash": "7854da1c755a4c46",
    "warm_times_ms": [
-    6.728210999426665,
-    6.359813000017311
+    3.6632799965445884,
+    3.0505280010402203
    ],
    "repeat_hashes": [
     "7854da1c755a4c46",
@@ -6772,7 +6772,7 @@
   },
   "E10": {
    "case_id": "E10",
-   "wall_ms": 8.00074599828804,
+   "wall_ms": 11.34753799851751,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -6782,7 +6782,7 @@
     "input_sent": [
      "simplify(sqrt((x - 1)^2))"
     ],
-    "time_ms": 8.291882997582434,
+    "time_ms": 6.309985001280438,
     "steps": [
      {
       "rule": "Expand and combine like terms",
@@ -6810,12 +6810,12 @@
      "text": "abs(x - 1)"
     },
     "req_id": "E10",
-    "maxrss_kb": 65972
+    "maxrss_kb": 65976
    },
    "hash": "30066f9b7ced995b",
    "warm_times_ms": [
-    11.067168998124544,
-    11.49977599925478
+    7.340033997024875,
+    7.896681003330741
    ],
    "repeat_hashes": [
     "30066f9b7ced995b",
@@ -6825,7 +6825,7 @@
   },
   "E11": {
    "case_id": "E11",
-   "wall_ms": 96.5930689999368,
+   "wall_ms": 100.94218199810712,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -6835,7 +6835,7 @@
     "input_sent": [
      "simplify(sin(2*x)^2 + cos(2*x)^2)"
     ],
-    "time_ms": 96.20908199940459,
+    "time_ms": 97.49983400251949,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -6863,12 +6863,12 @@
      "text": "1"
     },
     "req_id": "E11",
-    "maxrss_kb": 65972
+    "maxrss_kb": 65976
    },
    "hash": "650c35acf9cda211",
    "warm_times_ms": [
-    105.63567400095053,
-    105.0088899974071
+    108.01124200224876,
+    103.38911299913889
    ],
    "repeat_hashes": [
     "650c35acf9cda211",
@@ -6878,7 +6878,7 @@
   },
   "E12": {
    "case_id": "E12",
-   "wall_ms": 3.335630000947276,
+   "wall_ms": 1.9353759998921305,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -6888,7 +6888,7 @@
     "input_sent": [
      "simplify(log(8, 2) + sqrt(81))"
     ],
-    "time_ms": 1.6507879990967922,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -6916,12 +6916,12 @@
      "text": "12"
     },
     "req_id": "E12",
-    "maxrss_kb": 65972
+    "maxrss_kb": 65976
    },
    "hash": "0f632b9abfe57a84",
    "warm_times_ms": [
-    2.513251998607302,
-    2.3085600005288143
+    0.3005679973284714,
+    2.6749789976747707
    ],
    "repeat_hashes": [
     "0f632b9abfe57a84",
@@ -6931,7 +6931,7 @@
   },
   "E13": {
    "case_id": "E13",
-   "wall_ms": 8.000746001926018,
+   "wall_ms": 8.428342000115663,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -6941,7 +6941,7 @@
     "input_sent": [
      "simplify(tan(pi/3))"
     ],
-    "time_ms": 6.17777300067246,
+    "time_ms": 4.0210829974967055,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -6969,12 +6969,12 @@
      "text": "sqrt(3)"
     },
     "req_id": "E13",
-    "maxrss_kb": 65972
+    "maxrss_kb": 65976
    },
    "hash": "c04fa2d15bd88043",
    "warm_times_ms": [
-    11.782172001403524,
-    11.538458002178231
+    9.138113004155457,
+    10.370384996349458
    ],
    "repeat_hashes": [
     "c04fa2d15bd88043",
@@ -6984,7 +6984,7 @@
   },
   "F07": {
    "case_id": "F07",
-   "wall_ms": 16.00149299702025,
+   "wall_ms": 15.879389000474475,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -6994,7 +6994,7 @@
     "input_sent": [
      "diff(exp(x)*sin(x), x)"
     ],
-    "time_ms": 14.794362999964505,
+    "time_ms": 11.793300000135787,
     "steps": [
      {
       "rule": "Apply the product rule",
@@ -7035,12 +7035,12 @@
      "text": "exp(x) * sin(x) + exp(x) * cos(x)"
     },
     "req_id": "F07",
-    "maxrss_kb": 65972
+    "maxrss_kb": 65976
    },
    "hash": "0ac12ffb3aa56343",
    "warm_times_ms": [
-    19.029164999665227,
-    17.839576001279056
+    14.92454500112217,
+    20.00208100071177
    ],
    "repeat_hashes": [
     "0ac12ffb3aa56343",
@@ -7050,7 +7050,7 @@
   },
   "F08": {
    "case_id": "F08",
-   "wall_ms": 12.001119001070037,
+   "wall_ms": 12.135571996623185,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -7060,7 +7060,7 @@
     "input_sent": [
      "diff(ln(x^2 + 1), x)"
     ],
-    "time_ms": 11.767580999730853,
+    "time_ms": 8.001777001481969,
     "steps": [
      {
       "rule": "Apply the chain rule",
@@ -7104,12 +7104,12 @@
      "text": "2 * x / (x ^ 2 + 1)"
     },
     "req_id": "F08",
-    "maxrss_kb": 65972
+    "maxrss_kb": 65976
    },
    "hash": "2f3f8b8787a2cc1a",
    "warm_times_ms": [
-    14.90518799982965,
-    15.030394999484997
+    12.393394004902802,
+    13.05529000092065
    ],
    "repeat_hashes": [
     "2f3f8b8787a2cc1a",
@@ -7119,7 +7119,7 @@
   },
   "F09": {
    "case_id": "F09",
-   "wall_ms": 64.00597199899494,
+   "wall_ms": 63.284394003858324,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -7129,7 +7129,7 @@
     "input_sent": [
      "diff(sqrt(x)/(x + 1), x)"
     ],
-    "time_ms": 62.49954799932311,
+    "time_ms": 59.07943399506621,
     "steps": [
      {
       "rule": "Apply the quotient rule",
@@ -7179,12 +7179,12 @@
      "text": "-sqrt(x) / (x + 1) ^ 2 + 1 / (2 * sqrt(x) * (x + 1))"
     },
     "req_id": "F09",
-    "maxrss_kb": 66100
+    "maxrss_kb": 66104
    },
    "hash": "2e4f9f46eaa45ab6",
    "warm_times_ms": [
-    69.81542699941201,
-    69.66323500091676
+    69.45061399892438,
+    70.05693300015992
    ],
    "repeat_hashes": [
     "2e4f9f46eaa45ab6",
@@ -7194,7 +7194,7 @@
   },
   "F10": {
    "case_id": "F10",
-   "wall_ms": 32.00298600131646,
+   "wall_ms": 34.41944199585123,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -7204,7 +7204,7 @@
     "input_sent": [
      "diff(sin(x^2 + 3*x), x)"
     ],
-    "time_ms": 31.221631998050725,
+    "time_ms": 29.76452899747528,
     "steps": [
      {
       "rule": "Apply the chain rule",
@@ -7241,12 +7241,12 @@
      "text": "(2 * x + 3) * cos(x ^ 2 + 3 * x)"
     },
     "req_id": "F10",
-    "maxrss_kb": 66100
+    "maxrss_kb": 66104
    },
    "hash": "a7c4c90aad51587e",
    "warm_times_ms": [
-    36.50850299891317,
-    37.15556599854608
+    33.65751600358635,
+    35.750189003010746
    ],
    "repeat_hashes": [
     "a7c4c90aad51587e",
@@ -7256,7 +7256,7 @@
   },
   "F11": {
    "case_id": "F11",
-   "wall_ms": 8.000746001926018,
+   "wall_ms": 11.892760994669516,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -7266,7 +7266,7 @@
     "input_sent": [
      "diff(x^2*y^3 + exp(x*y), y)"
     ],
-    "time_ms": 8.95465299981879,
+    "time_ms": 5.709711993404198,
     "steps": [
      {
       "rule": "Differentiate term by term",
@@ -7307,12 +7307,12 @@
      "text": "3 * x ^ 2 * y ^ 2 + x * exp(x * y)"
     },
     "req_id": "F11",
-    "maxrss_kb": 66100
+    "maxrss_kb": 66104
    },
    "hash": "a08902fb1672c270",
    "warm_times_ms": [
-    16.599475999100832,
-    14.816415998211596
+    12.403230997733772,
+    12.930155993672088
    ],
    "repeat_hashes": [
     "a08902fb1672c270",
@@ -7322,7 +7322,7 @@
   },
   "F12": {
    "case_id": "F12",
-   "wall_ms": 20.00186699660844,
+   "wall_ms": 22.97786599956453,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -7333,7 +7333,7 @@
      "diff(x^2*y + y^3, x)",
      "diff(x^2*y + y^3, y)"
     ],
-    "time_ms": 18.816006995621137,
+    "time_ms": 19.887722002749797,
     "steps": [
      {
       "rule": "Differentiate term by term",
@@ -7406,12 +7406,12 @@
      ]
     },
     "req_id": "F12",
-    "maxrss_kb": 66228
+    "maxrss_kb": 66232
    },
    "hash": "a9f671d499b394b9",
    "warm_times_ms": [
-    27.99288000096567,
-    28.113017997384304
+    27.40213300421601,
+    25.76310600124998
    ],
    "repeat_hashes": [
     "a9f671d499b394b9",
@@ -7421,7 +7421,7 @@
   },
   "G07": {
    "case_id": "G07",
-   "wall_ms": 12.00112000151421,
+   "wall_ms": 13.445327000226825,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -7431,7 +7431,7 @@
     "input_sent": [
      "integrate(4*x^3 - 3*x^2 + 2*x - 7, x)"
     ],
-    "time_ms": 10.4540749998705,
+    "time_ms": 10.074580000946298,
     "steps": [
      {
       "rule": "Split the integral across the sum",
@@ -7490,12 +7490,12 @@
      "text": "x ^ 4 - x ^ 3 + x ^ 2 - 7 * x + C"
     },
     "req_id": "G07",
-    "maxrss_kb": 66228
+    "maxrss_kb": 66232
    },
    "hash": "5e47a76ffc5865d8",
    "warm_times_ms": [
-    13.520243999664672,
-    13.34203499936848
+    9.258566999051254,
+    13.68256800196832
    ],
    "repeat_hashes": [
     "5e47a76ffc5865d8",
@@ -7505,7 +7505,7 @@
   },
   "G08": {
    "case_id": "G08",
-   "wall_ms": 40.0037319996045,
+   "wall_ms": 44.829432998085395,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -7515,7 +7515,7 @@
     "input_sent": [
      "integrate(2/(2*x + 1), x)"
     ],
-    "time_ms": 38.63014400121756,
+    "time_ms": 39.11410099681234,
     "steps": [
      {
       "rule": "Substitute the linear denominator",
@@ -7596,12 +7596,12 @@
      "text": "log(abs(2 * x + 1)) + C"
     },
     "req_id": "G08",
-    "maxrss_kb": 66356
+    "maxrss_kb": 66360
    },
    "hash": "9ef08caff7f551d2",
    "warm_times_ms": [
-    47.075125003175344,
-    47.24676600017119
+    45.25735499919392,
+    48.32216799695743
    ],
    "repeat_hashes": [
     "9ef08caff7f551d2",
@@ -7611,7 +7611,7 @@
   },
   "G09": {
    "case_id": "G09",
-   "wall_ms": 4.455857000721153,
+   "wall_ms": 7.220466999569908,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -7621,7 +7621,7 @@
     "input_sent": [
      "integrate(sin(3*x), x)"
     ],
-    "time_ms": 4.273056001693476,
+    "time_ms": 2.7345819980837405,
     "steps": [
      {
       "rule": "Apply the reverse chain rule for sine",
@@ -7662,12 +7662,12 @@
      "text": "-cos(3 * x) / 3 + C"
     },
     "req_id": "G09",
-    "maxrss_kb": 66484
+    "maxrss_kb": 66360
    },
    "hash": "9e04f26a52ec2182",
    "warm_times_ms": [
-    8.672079999087146,
-    8.53825699959998
+    7.078460999764502,
+    5.481860003783368
    ],
    "repeat_hashes": [
     "9e04f26a52ec2182",
@@ -7677,7 +7677,7 @@
   },
   "G10": {
    "case_id": "G10",
-   "wall_ms": 3.9337689995591063,
+   "wall_ms": 6.416023999918252,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -7687,7 +7687,7 @@
     "input_sent": [
      "integrate(exp(2*x), x)"
     ],
-    "time_ms": 3.301734999695327,
+    "time_ms": 1.2676280020968989,
     "steps": [
      {
       "rule": "Apply the reverse chain rule for the exponential",
@@ -7728,12 +7728,12 @@
      "text": "exp(2 * x) / 2 + C"
     },
     "req_id": "G10",
-    "maxrss_kb": 66484
+    "maxrss_kb": 66360
    },
    "hash": "d333023f4eec45ca",
    "warm_times_ms": [
-    8.336368002346717,
-    8.279331999801798
+    7.533444004366174,
+    5.499981998582371
    ],
    "repeat_hashes": [
     "d333023f4eec45ca",
@@ -7743,7 +7743,7 @@
   },
   "G11": {
    "case_id": "G11",
-   "wall_ms": 99.62259399981122,
+   "wall_ms": 100.24007000174606,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -7753,7 +7753,7 @@
     "input_sent": [
      "integrate(x*cos(x^2), x)"
     ],
-    "time_ms": 98.79261100286385,
+    "time_ms": 97.43969000555808,
     "steps": [
      {
       "rule": "Substitute the inner function",
@@ -7808,12 +7808,12 @@
      "text": "sin(x ^ 2) / 2 + C"
     },
     "req_id": "G11",
-    "maxrss_kb": 66612
+    "maxrss_kb": 66616
    },
    "hash": "ccf9cea8be53411f",
    "warm_times_ms": [
-    99.02702499675797,
-    99.6166639997682
+    99.22516000369797,
+    97.72018499643309
    ],
    "repeat_hashes": [
     "ccf9cea8be53411f",
@@ -7823,7 +7823,7 @@
   },
   "G12": {
    "case_id": "G12",
-   "wall_ms": 27.75701499922434,
+   "wall_ms": 24.785565001366194,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -7833,7 +7833,7 @@
     "input_sent": [
      "integrate(2*x + 1, x, 0, 4)"
     ],
-    "time_ms": 24.590217999502784,
+    "time_ms": 22.213195996300783,
     "steps": [
      {
       "rule": "Apply the Fundamental Theorem of Calculus",
@@ -7897,12 +7897,12 @@
      "text": "20"
     },
     "req_id": "G12",
-    "maxrss_kb": 66612
+    "maxrss_kb": 66616
    },
    "hash": "d7fb7be4125ca47e",
    "warm_times_ms": [
-    32.01724500104319,
-    29.864623000321444
+    30.758865003008395,
+    29.52330699918093
    ],
    "repeat_hashes": [
     "d7fb7be4125ca47e",
@@ -7912,7 +7912,7 @@
   },
   "G13": {
    "case_id": "G13",
-   "wall_ms": 69.2411890013318,
+   "wall_ms": 81.86811400082661,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -7922,7 +7922,7 @@
     "input_sent": [
      "integrate(1/(x^2 + 1), x)"
     ],
-    "time_ms": 70.57564200295019,
+    "time_ms": 75.20196200493956,
     "steps": [
      {
       "rule": "Use the basic arctangent rule",
@@ -7955,12 +7955,12 @@
      "text": "atan(x) + C"
     },
     "req_id": "G13",
-    "maxrss_kb": 66740
+    "maxrss_kb": 66616
    },
    "hash": "8fcc69aa8a0e02d1",
    "warm_times_ms": [
-    87.01872199890204,
-    87.27902799728326
+    89.21462499711197,
+    86.62136000202736
    ],
    "repeat_hashes": [
     "8fcc69aa8a0e02d1",
@@ -7970,7 +7970,7 @@
   },
   "H05": {
    "case_id": "H05",
-   "wall_ms": 24.002238998946268,
+   "wall_ms": 31.501630001002923,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -7980,7 +7980,7 @@
     "input_sent": [
      "limit((x^2 - 1)/(x - 1), x, 1)"
     ],
-    "time_ms": 25.59265600211802,
+    "time_ms": 28.002916995319538,
     "steps": [
      {
       "rule": "Factor and cancel the common factor",
@@ -8022,12 +8022,12 @@
      "text": "2"
     },
     "req_id": "H05",
-    "maxrss_kb": 66740
+    "maxrss_kb": 66616
    },
    "hash": "222c7ac67f8aa83a",
    "warm_times_ms": [
-    39.147060000686906,
-    40.611360000184504
+    40.00416200142354,
+    40.004164999118075
    ],
    "repeat_hashes": [
     "222c7ac67f8aa83a",
@@ -8037,7 +8037,7 @@
   },
   "H06": {
    "case_id": "H06",
-   "wall_ms": 84.00783900287934,
+   "wall_ms": 87.2570950014051,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -8047,7 +8047,7 @@
     "input_sent": [
      "limit((exp(x) - 1)/x, x, 0)"
     ],
-    "time_ms": 82.35177700044005,
+    "time_ms": 86.21465099713532,
     "steps": [
      {
       "rule": "Check direct substitution",
@@ -8116,12 +8116,12 @@
      "text": "1"
     },
     "req_id": "H06",
-    "maxrss_kb": 66740
+    "maxrss_kb": 66744
    },
    "hash": "cfb33fdc18401d35",
    "warm_times_ms": [
-    93.69730700200307,
-    92.44273000149406
+    88.8852490024874,
+    92.21669800172094
    ],
    "repeat_hashes": [
     "cfb33fdc18401d35",
@@ -8131,7 +8131,7 @@
   },
   "H07": {
    "case_id": "H07",
-   "wall_ms": 8.041279997996753,
+   "wall_ms": 14.243427001929376,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -8141,7 +8141,7 @@
     "input_sent": [
      "limit(sin(5*x)/x, x, 0)"
     ],
-    "time_ms": 7.99414799985243,
+    "time_ms": 8.82994999847142,
     "steps": [
      {
       "rule": "Check direct substitution",
@@ -8210,12 +8210,12 @@
      "text": "5"
     },
     "req_id": "H07",
-    "maxrss_kb": 66740
+    "maxrss_kb": 66744
    },
    "hash": "809794d2e6075747",
    "warm_times_ms": [
-    10.814799999934621,
-    11.196491999726277
+    11.217461003980134,
+    7.422087997838389
    ],
    "repeat_hashes": [
     "809794d2e6075747",
@@ -8225,7 +8225,7 @@
   },
   "H08": {
    "case_id": "H08",
-   "wall_ms": 71.87419100227999,
+   "wall_ms": 70.96444899798371,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -8235,7 +8235,7 @@
     "input_sent": [
      "limit((sqrt(x + 4) - 2)/x, x, 0)"
     ],
-    "time_ms": 69.59759899837081,
+    "time_ms": 68.73644000006607,
     "steps": [
      {
       "rule": "Multiply by the conjugate",
@@ -8277,12 +8277,12 @@
      "text": "1/4"
     },
     "req_id": "H08",
-    "maxrss_kb": 66868
+    "maxrss_kb": 66872
    },
    "hash": "c817f144da25b034",
    "warm_times_ms": [
-    82.93694199892343,
-    84.11988700026996
+    80.58635699853767,
+    80.72317500045756
    ],
    "repeat_hashes": [
     "c817f144da25b034",
@@ -8292,7 +8292,7 @@
   },
   "H09": {
    "case_id": "H09",
-   "wall_ms": 8.648953000374604,
+   "wall_ms": 9.9641109991353,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -8302,7 +8302,7 @@
     "input_sent": [
      "limit(x*sin(1/x), x, 0)"
     ],
-    "time_ms": 9.112093997828197,
+    "time_ms": 6.673983996734023,
     "steps": [
      {
       "rule": "Bound the oscillating factor",
@@ -8368,12 +8368,12 @@
      "text": "0"
     },
     "req_id": "H09",
-    "maxrss_kb": 66868
+    "maxrss_kb": 66872
    },
    "hash": "e2af41a61c32059b",
    "warm_times_ms": [
-    12.928385000122944,
-    12.607049000507686
+    12.427578003553208,
+    10.856613997020759
    ],
    "repeat_hashes": [
     "e2af41a61c32059b",
@@ -8383,7 +8383,7 @@
   },
   "I05": {
    "case_id": "I05",
-   "wall_ms": 3.254305996961193,
+   "wall_ms": 3.0741379960090853,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -8393,7 +8393,7 @@
     "input_sent": [
      "det(matrix([[1, 2, 3], [0, 1, 4], [5, 6, 0]]))"
     ],
-    "time_ms": 2.1462730001076125,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Expand along the first row",
@@ -8456,12 +8456,12 @@
      "text": "1"
     },
     "req_id": "I05",
-    "maxrss_kb": 66868
+    "maxrss_kb": 66872
    },
    "hash": "50bd43d96c711378",
    "warm_times_ms": [
-    2.150673000869574,
-    2.0309799983806442
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "50bd43d96c711378",
@@ -8471,7 +8471,7 @@
   },
   "I06": {
    "case_id": "I06",
-   "wall_ms": 4.000373002781998,
+   "wall_ms": 3.7471870018634945,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -8481,7 +8481,7 @@
     "input_sent": [
      "inverse(matrix([[2, 1], [5, 3]]))"
     ],
-    "time_ms": 2.898284001275897,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Check that the matrix is invertible",
@@ -8560,12 +8560,12 @@
      ]
     },
     "req_id": "I06",
-    "maxrss_kb": 66868
+    "maxrss_kb": 66872
    },
    "hash": "811548ed78f4b90e",
    "warm_times_ms": [
-    2.6256820019625593,
-    2.486555000359658
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "811548ed78f4b90e",
@@ -8575,7 +8575,7 @@
   },
   "I07": {
    "case_id": "I07",
-   "wall_ms": 8.000746998732211,
+   "wall_ms": 6.009124001138844,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -8585,7 +8585,7 @@
     "input_sent": [
      "rref(matrix([[1, 2, 3, 4], [2, 4, 6, 8], [1, 1, 1, 1]]))"
     ],
-    "time_ms": 4.6813749977445696,
+    "time_ms": 3.290487002232112,
     "steps": [
      {
       "rule": "Eliminate an entry in the pivot column",
@@ -8707,12 +8707,12 @@
      ]
     },
     "req_id": "I07",
-    "maxrss_kb": 66868
+    "maxrss_kb": 66872
    },
    "hash": "41b7ad93a4138427",
    "warm_times_ms": [
-    5.046999998739921,
-    4.4779870004276745
+    0.37820800207555294,
+    2.694261995202396
    ],
    "repeat_hashes": [
     "41b7ad93a4138427",
@@ -8722,7 +8722,7 @@
   },
   "I08": {
    "case_id": "I08",
-   "wall_ms": 20.00186599980225,
+   "wall_ms": 21.876776998396963,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -8732,7 +8732,7 @@
     "input_sent": [
      "solve([x/2 + y/3 = 2, x - y = 1], [x, y])"
     ],
-    "time_ms": 20.868185001745587,
+    "time_ms": 17.70399099768838,
     "steps": [
      {
       "rule": "Eliminate x",
@@ -8797,12 +8797,12 @@
      ]
     },
     "req_id": "I08",
-    "maxrss_kb": 66868
+    "maxrss_kb": 66872
    },
    "hash": "45cb4fdf805e7dec",
    "warm_times_ms": [
-    26.103100000909762,
-    26.112935000128346
+    23.294822000025306,
+    24.011681001866236
    ],
    "repeat_hashes": [
     "45cb4fdf805e7dec",
@@ -8812,7 +8812,7 @@
   },
   "I09": {
    "case_id": "I09",
-   "wall_ms": 5.018027000915026,
+   "wall_ms": 5.215785997279454,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -8822,7 +8822,7 @@
     "input_sent": [
      "rref(matrix([[1, 2, 1], [2, 4, 2], [1, 1, 0]]))"
     ],
-    "time_ms": 3.791287999774795,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Eliminate an entry in the pivot column",
@@ -8941,12 +8941,12 @@
      ]
     },
     "req_id": "I09",
-    "maxrss_kb": 66868
+    "maxrss_kb": 66872
    },
    "hash": "d3ab6ae7dc75a037",
    "warm_times_ms": [
-    4.00023499969393,
-    3.9180819985631388
+    1.8222479993710294,
+    0.0
    ],
    "repeat_hashes": [
     "d3ab6ae7dc75a037",
@@ -8956,7 +8956,7 @@
   },
   "J05": {
    "case_id": "J05",
-   "wall_ms": 271.12600699911127,
+   "wall_ms": 281.12282999791205,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -8966,7 +8966,7 @@
     "input_sent": [
      "dsolve(diff(y(x), x) + 2*y(x) = 0, y(x))"
     ],
-    "time_ms": 270.16304200151353,
+    "time_ms": 276.3110899977619,
     "steps": [
      {
       "rule": "Identify the differential equation",
@@ -9031,12 +9031,12 @@
      "text": "Eq(y(x), C1 * exp(-2 * x))"
     },
     "req_id": "J05",
-    "maxrss_kb": 67124
+    "maxrss_kb": 67000
    },
    "hash": "46c966ae7649719c",
    "warm_times_ms": [
-    286.05581800002255,
-    286.93608899993706
+    285.59843500261195,
+    293.17637399799423
    ],
    "repeat_hashes": [
     "46c966ae7649719c",
@@ -9046,7 +9046,7 @@
   },
   "J06": {
    "case_id": "J06",
-   "wall_ms": 459.66281199798686,
+   "wall_ms": 448.875340000086,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -9056,7 +9056,7 @@
     "input_sent": [
      "dsolve(diff(y(x), x, 2) - 3*diff(y(x), x) + 2*y(x) = 0, y(x))"
     ],
-    "time_ms": 458.4469790024741,
+    "time_ms": 445.1175830035936,
     "steps": [
      {
       "rule": "Identify the differential equation",
@@ -9121,12 +9121,12 @@
      "text": "Eq(y(x), (C1 + C2 * exp(x)) * exp(x))"
     },
     "req_id": "J06",
-    "maxrss_kb": 67380
+    "maxrss_kb": 67256
    },
    "hash": "ae1b58c772e06b1f",
    "warm_times_ms": [
-    472.81292700063204,
-    525.2785309967294
+    476.09656900021946,
+    517.5427869980922
    ],
    "repeat_hashes": [
     "ae1b58c772e06b1f",
@@ -9136,7 +9136,7 @@
   },
   "J07": {
    "case_id": "J07",
-   "wall_ms": 16.0014940011024,
+   "wall_ms": 14.56915600283537,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -9146,7 +9146,7 @@
     "input_sent": [
      "diff(sin(x*y), x)"
     ],
-    "time_ms": 13.932162000855897,
+    "time_ms": 16.001666997908615,
     "steps": [
      {
       "rule": "Apply the chain rule",
@@ -9183,12 +9183,12 @@
      "text": "y * cos(x * y)"
     },
     "req_id": "J07",
-    "maxrss_kb": 67380
+    "maxrss_kb": 67256
    },
    "hash": "f2db0c42bf24482b",
    "warm_times_ms": [
-    16.948417000094196,
-    16.711615997337503
+    16.72783699905267,
+    14.942669004085474
    ],
    "repeat_hashes": [
     "f2db0c42bf24482b",
@@ -9198,7 +9198,7 @@
   },
   "J08": {
    "case_id": "J08",
-   "wall_ms": 16.00149300065823,
+   "wall_ms": 14.44455699675018,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -9209,7 +9209,7 @@
      "diff(exp(x*y) + x^2*y, x)",
      "diff(exp(x*y) + x^2*y, y)"
     ],
-    "time_ms": 13.807659997837618,
+    "time_ms": 10.285866002959665,
     "steps": [
      {
       "rule": "Differentiate term by term",
@@ -9282,12 +9282,12 @@
      ]
     },
     "req_id": "J08",
-    "maxrss_kb": 67380
+    "maxrss_kb": 67256
    },
    "hash": "c0d1a3f854345b85",
    "warm_times_ms": [
-    21.676035998098087,
-    22.14766199904261
+    16.89420400361996,
+    20.449083000130486
    ],
    "repeat_hashes": [
     "c0d1a3f854345b85",
@@ -9297,7 +9297,7 @@
   },
   "K05": {
    "case_id": "K05",
-   "wall_ms": 152.01418099968578,
+   "wall_ms": 156.36417800124036,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -9307,7 +9307,7 @@
     "input_sent": [
      "solve(x^4 + 4 = 0, x)"
     ],
-    "time_ms": 150.9827439986111,
+    "time_ms": 150.6449760054238,
     "steps": [
      {
       "rule": "Factor the polynomial",
@@ -9358,12 +9358,12 @@
      ]
     },
     "req_id": "K05",
-    "maxrss_kb": 67380
+    "maxrss_kb": 67384
    },
    "hash": "fba8660e1dbe5b10",
    "warm_times_ms": [
-    48.15314399820636,
-    48.815197002113564
+    45.92252099973848,
+    44.452466994698625
    ],
    "repeat_hashes": [
     "fba8660e1dbe5b10",
@@ -9373,7 +9373,7 @@
   },
   "K06": {
    "case_id": "K06",
-   "wall_ms": 76.00709100006497,
+   "wall_ms": 77.09561599767767,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -9383,7 +9383,7 @@
     "input_sent": [
      "solve(x^4 - 5*x^2 + 4 = 0, x)"
     ],
-    "time_ms": 74.78163500127266,
+    "time_ms": 71.8959680016269,
     "steps": [
      {
       "rule": "Factor the polynomial",
@@ -9434,12 +9434,12 @@
      ]
     },
     "req_id": "K06",
-    "maxrss_kb": 67380
+    "maxrss_kb": 67384
    },
    "hash": "a3ab1d47ca5a657a",
    "warm_times_ms": [
-    53.70007199962856,
-    52.37354500059155
+    49.95231499924557,
+    47.811269003432244
    ],
    "repeat_hashes": [
     "a3ab1d47ca5a657a",
@@ -9449,7 +9449,7 @@
   },
   "K07": {
    "case_id": "K07",
-   "wall_ms": 16.0014940011024,
+   "wall_ms": 18.071920996590052,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -9459,7 +9459,7 @@
     "input_sent": [
      "apart(1/(x^2*(x + 1)), x)"
     ],
-    "time_ms": 17.14772500054096,
+    "time_ms": 14.453547999437433,
     "steps": [
      {
       "rule": "Decompose into partial fractions",
@@ -9499,12 +9499,12 @@
      "text": "1 / (x + 1) - 1 / x + x ^ (-2)"
     },
     "req_id": "K07",
-    "maxrss_kb": 67380
+    "maxrss_kb": 67384
    },
    "hash": "9e58305571d17180",
    "warm_times_ms": [
-    20.3463220022968,
-    20.611926000128733
+    18.46665399352787,
+    16.00166600110242
    ],
    "repeat_hashes": [
     "9e58305571d17180",
@@ -9514,7 +9514,7 @@
   },
   "K08": {
    "case_id": "K08",
-   "wall_ms": 12.464043000363745,
+   "wall_ms": 12.151675997301936,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -9524,7 +9524,7 @@
     "input_sent": [
      "nsolve(x^3 - 2*x - 5 = 0, x, 2)"
     ],
-    "time_ms": 11.743433999072295,
+    "time_ms": 6.696481999824755,
     "steps": [
      {
       "rule": "Apply Newton's method",
@@ -9575,12 +9575,12 @@
      "converged": true
     },
     "req_id": "K08",
-    "maxrss_kb": 67508
+    "maxrss_kb": 67384
    },
    "hash": "6c8aa2d6b9a969bf",
    "warm_times_ms": [
-    14.781576999666868,
-    14.95603100192966
+    13.820239000779111,
+    13.488705997588113
    ],
    "repeat_hashes": [
     "6c8aa2d6b9a969bf",
@@ -9590,7 +9590,7 @@
   },
   "K09": {
    "case_id": "K09",
-   "wall_ms": 15.430157000082545,
+   "wall_ms": 16.380050998122897,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -9600,7 +9600,7 @@
     "input_sent": [
      "nsolve(exp(-x) = x, x, 0.5)"
     ],
-    "time_ms": 14.585196000552969,
+    "time_ms": 11.06848399649607,
     "steps": [
      {
       "rule": "Form the residual equation",
@@ -9669,12 +9669,12 @@
      "converged": true
     },
     "req_id": "K09",
-    "maxrss_kb": 67508
+    "maxrss_kb": 67384
    },
    "hash": "5a0e78b2a1198dab",
    "warm_times_ms": [
-    16.67821100272704,
-    17.26370200049132
+    16.632523002044763,
+    17.25007499771891
    ],
    "repeat_hashes": [
     "5a0e78b2a1198dab",
@@ -9684,7 +9684,7 @@
   },
   "K10": {
    "case_id": "K10",
-   "wall_ms": 11.96089299992309,
+   "wall_ms": 9.535103999951389,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -9694,7 +9694,7 @@
     "input_sent": [
      "nsolve(sin(x) = 1/2, x, 0.5)"
     ],
-    "time_ms": 8.599836997746024,
+    "time_ms": 4.710783003247343,
     "steps": [
      {
       "rule": "Form the residual equation",
@@ -9763,12 +9763,12 @@
      "converged": true
     },
     "req_id": "K10",
-    "maxrss_kb": 67508
+    "maxrss_kb": 67384
    },
    "hash": "06348c156d8e8a89",
    "warm_times_ms": [
-    9.384977998706745,
-    9.56498800223926
+    7.909088999440428,
+    6.628178998653311
    ],
    "repeat_hashes": [
     "06348c156d8e8a89",
@@ -9778,7 +9778,7 @@
   },
   "K11": {
    "case_id": "K11",
-   "wall_ms": 8.494604000588879,
+   "wall_ms": 11.066396000387613,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -9788,7 +9788,7 @@
     "input_sent": [
      "nsolve(ln(x) = 1, x, 2.5)"
     ],
-    "time_ms": 9.983268999349093,
+    "time_ms": 7.975318003445864,
     "steps": [
      {
       "rule": "Form the residual equation",
@@ -9857,12 +9857,12 @@
      "converged": true
     },
     "req_id": "K11",
-    "maxrss_kb": 67508
+    "maxrss_kb": 67512
    },
    "hash": "cdd83ae30041d92c",
    "warm_times_ms": [
-    11.036241998226615,
-    10.918382999079768
+    6.527291996462736,
+    6.5379719962948
    ],
    "repeat_hashes": [
     "cdd83ae30041d92c",
@@ -9872,7 +9872,7 @@
   },
   "K12": {
    "case_id": "K12",
-   "wall_ms": 131.4147890007007,
+   "wall_ms": 132.18274200335145,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -9882,7 +9882,7 @@
     "input_sent": [
      "solve(x^3 + 2*x^2 + 2*x + 1 = 0, x)"
     ],
-    "time_ms": 128.35277800331824,
+    "time_ms": 127.84526599716628,
     "steps": [
      {
       "rule": "Factor the polynomial",
@@ -9932,12 +9932,12 @@
      ]
     },
     "req_id": "K12",
-    "maxrss_kb": 67508
+    "maxrss_kb": 67512
    },
    "hash": "d6fc639286aaa65a",
    "warm_times_ms": [
-    58.707347001472954,
-    60.41302700032247
+    54.48595699999714,
+    54.50588499661535
    ],
    "repeat_hashes": [
     "d6fc639286aaa65a",
@@ -9947,7 +9947,7 @@
   },
   "L05": {
    "case_id": "L05",
-   "wall_ms": 16.00149300065823,
+   "wall_ms": 17.68723499844782,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -9957,7 +9957,7 @@
     "input_sent": [
      "simplify(((x - 2)*(x + 2))/(x - 2))"
     ],
-    "time_ms": 16.58178300203872,
+    "time_ms": 14.122278997092508,
     "steps": [
      {
       "rule": "Cancel common factors",
@@ -9992,12 +9992,12 @@
      "text": "x + 2"
     },
     "req_id": "L05",
-    "maxrss_kb": 67508
+    "maxrss_kb": 67512
    },
    "hash": "3d6d5354dc680300",
    "warm_times_ms": [
-    20.56593799716211,
-    20.20405499933986
+    17.033112002536654,
+    18.593122003949247
    ],
    "repeat_hashes": [
     "3d6d5354dc680300",
@@ -10007,7 +10007,7 @@
   },
   "L06": {
    "case_id": "L06",
-   "wall_ms": 100.86124499866855,
+   "wall_ms": 99.76722599822097,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -10017,7 +10017,7 @@
     "input_sent": [
      "solve(sqrt(x - 3) = x - 3, x)"
     ],
-    "time_ms": 100.14046499782125,
+    "time_ms": 96.00999800022691,
     "steps": [
      {
       "rule": "Square both sides",
@@ -10109,12 +10109,12 @@
      ]
     },
     "req_id": "L06",
-    "maxrss_kb": 67636
+    "maxrss_kb": 67512
    },
    "hash": "bbbf54df80743835",
    "warm_times_ms": [
-    93.81697099888697,
-    92.10198499931721
+    92.009574000258,
+    88.69513800163986
    ],
    "repeat_hashes": [
     "bbbf54df80743835",
@@ -10124,7 +10124,7 @@
   },
   "L07": {
    "case_id": "L07",
-   "wall_ms": 66.92579599985038,
+   "wall_ms": 65.64915499620838,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -10134,7 +10134,7 @@
     "input_sent": [
      "solve((x^2 - 1)/(x - 1) = 2, x)"
     ],
-    "time_ms": 63.43724500038661,
+    "time_ms": 60.00624899752438,
     "steps": [
      {
       "rule": "Multiply both sides by the denominator",
@@ -10227,12 +10227,12 @@
      "kind": "empty"
     },
     "req_id": "L07",
-    "maxrss_kb": 67636
+    "maxrss_kb": 67640
    },
    "hash": "762a9eaf0adbd2e6",
    "warm_times_ms": [
-    47.31671199988341,
-    48.02605300210416
+    52.00541100202827,
+    45.281976999831386
    ],
    "repeat_hashes": [
     "762a9eaf0adbd2e6",
@@ -10242,7 +10242,7 @@
   },
   "L08": {
    "case_id": "L08",
-   "wall_ms": 4.00037299914402,
+   "wall_ms": 5.175641003006604,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -10252,7 +10252,7 @@
     "input_sent": [
      "solve(1/(x - 1) = 1/(x - 1), x)"
     ],
-    "time_ms": 4.500426999584306,
+    "time_ms": 1.0205299986409955,
     "steps": [
      {
       "rule": "Subtract matching sides",
@@ -10304,12 +10304,12 @@
      ]
     },
     "req_id": "L08",
-    "maxrss_kb": 67636
+    "maxrss_kb": 67640
    },
    "hash": "7001a4b2900da206",
    "warm_times_ms": [
-    5.7053159980569035,
-    5.620492000161903
+    5.138556000019889,
+    3.921928997442592
    ],
    "repeat_hashes": [
     "7001a4b2900da206",
@@ -10319,7 +10319,7 @@
   },
   "L09": {
    "case_id": "L09",
-   "wall_ms": 36.00335900046048,
+   "wall_ms": 34.989070998562966,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -10329,7 +10329,7 @@
     "input_sent": [
      "solve(1/(x^2 - 4) = 0, x)"
     ],
-    "time_ms": 33.427582999138394,
+    "time_ms": 32.00333200220484,
     "steps": [
      {
       "rule": "Multiply both sides by the denominator",
@@ -10391,12 +10391,12 @@
      "kind": "empty"
     },
     "req_id": "L09",
-    "maxrss_kb": 67636
+    "maxrss_kb": 67640
    },
    "hash": "ea2c26a1d835dcc3",
    "warm_times_ms": [
-    32.94349999850965,
-    31.471303998841904
+    29.28833899932215,
+    30.339643002662342
    ],
    "repeat_hashes": [
     "ea2c26a1d835dcc3",
@@ -10406,7 +10406,7 @@
   },
   "L10": {
    "case_id": "L10",
-   "wall_ms": 0.0,
+   "wall_ms": 0.9260310034733266,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -10416,7 +10416,7 @@
     "input_sent": [
      "solve(1/(x - x) = x, x)"
     ],
-    "time_ms": 0.3904069999407511,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Simplify the denominator",
@@ -10460,12 +10460,12 @@
      "reason": "This expression is undefined because a denominator is zero."
     },
     "req_id": "L10",
-    "maxrss_kb": 67636
+    "maxrss_kb": 67640
    },
    "hash": "8d7cadc85135e7f9",
    "warm_times_ms": [
-    0.5195420017116703,
-    0.47437000102945603
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
     "8d7cadc85135e7f9",
@@ -10475,7 +10475,7 @@
   },
   "L11": {
    "case_id": "L11",
-   "wall_ms": 4.4349029994918965,
+   "wall_ms": 5.883238998649176,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -10485,7 +10485,7 @@
     "input_sent": [
      "simplify(x^3/x^2)"
     ],
-    "time_ms": 5.358457001420902,
+    "time_ms": 3.2061399979284033,
     "steps": [
      {
       "rule": "Cancel common factors",
@@ -10520,12 +10520,12 @@
      "text": "x"
     },
     "req_id": "L11",
-    "maxrss_kb": 67636
+    "maxrss_kb": 67640
    },
    "hash": "81ab5e3b8b0bfbeb",
    "warm_times_ms": [
-    10.653263998392504,
-    10.977588997775456
+    9.734496001328807,
+    9.601050995115656
    ],
    "repeat_hashes": [
     "81ab5e3b8b0bfbeb",
@@ -10535,7 +10535,7 @@
   },
   "L12": {
    "case_id": "L12",
-   "wall_ms": 72.2560659996816,
+   "wall_ms": 72.11966499744449,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -10545,7 +10545,7 @@
     "input_sent": [
      "solve(sqrt(x + 2) = x, x)"
     ],
-    "time_ms": 71.1679389969504,
+    "time_ms": 68.00708200171357,
     "steps": [
      {
       "rule": "Square both sides",
@@ -10636,12 +10636,12 @@
      ]
     },
     "req_id": "L12",
-    "maxrss_kb": 67636
+    "maxrss_kb": 67640
    },
    "hash": "8bf8a9a1f6092a2d",
    "warm_times_ms": [
-    77.62772599744494,
-    77.64187499924446
+    74.12617900263285,
+    72.74424999923212
    ],
    "repeat_hashes": [
     "8bf8a9a1f6092a2d",
@@ -10702,9 +10702,9 @@
    "numeric"
   ],
   "req_id": null,
-  "maxrss_kb": 56884
+  "maxrss_kb": 57016
  },
- "maxrss_kb": 67636,
+ "maxrss_kb": 67640,
  "timeouts": 0,
  "crashes": 0,
  "protocol": {
@@ -10854,6 +10854,6 @@
    "L12"
   ],
   "cpu_count": 2,
-  "started_unix": 1796033354.5926657
+  "started_unix": 1796069104.8646767
  }
 }

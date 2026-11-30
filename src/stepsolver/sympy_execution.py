@@ -61,11 +61,12 @@ def _denest_numeric_radical(expression: sp.Basic) -> sp.Basic | None:
 
 def _simplify_expression(expression: sp.Basic) -> sp.Basic:
     """Simplify rational expressions without expanding ordinary polynomials."""
-    if expression.is_rational_function() and sp.denom(sp.together(expression)) != sp.Integer(1):
-        return sp.cancel(expression)
-    denested = _denest_numeric_radical(expression)
-    if denested is not None:
-        return denested
+    if isinstance(expression, sp.Expr):
+        if expression.is_rational_function() and sp.denom(sp.together(expression)) != sp.Integer(1):
+            return sp.cancel(expression)
+        denested = _denest_numeric_radical(expression)
+        if denested is not None:
+            return denested
     return sp.simplify(expression)
 
 

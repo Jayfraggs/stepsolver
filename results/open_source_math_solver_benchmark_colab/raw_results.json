@@ -4,36 +4,36 @@
     "category": "A",
     "operation": "evaluate",
     "solver": "StepSolver",
-    "query": "2 + 3 * 4",
+    "query": "simplify(2 + 3 * 4)",
     "expected": "14",
     "status": "completed",
     "actual": "14",
     "steps_count": 1,
-    "runtime_s": 0.007445
+    "runtime_s": 0.007249
   },
   {
     "id": "A02",
     "category": "A",
     "operation": "evaluate",
     "solver": "StepSolver",
-    "query": "(2 + 3) * 4",
+    "query": "simplify((2 + 3) * 4)",
     "expected": "20",
     "status": "completed",
     "actual": "20",
     "steps_count": 1,
-    "runtime_s": 0.000664
+    "runtime_s": 0.000748
   },
   {
     "id": "A03",
     "category": "A",
     "operation": "evaluate",
     "solver": "StepSolver",
-    "query": "7/12 + 5/18",
+    "query": "simplify(7/12 + 5/18)",
     "expected": "31/36",
     "status": "completed",
     "actual": "31/36",
     "steps_count": 1,
-    "runtime_s": 0.042833
+    "runtime_s": 0.043906
   },
   {
     "id": "A04",
@@ -45,55 +45,55 @@
     "status": "completed",
     "actual": "6 * sqrt(2)",
     "steps_count": 1,
-    "runtime_s": 0.176557
+    "runtime_s": 0.176918
   },
   {
     "id": "A05",
     "category": "A",
     "operation": "evaluate",
     "solver": "StepSolver",
-    "query": "(2^3)^2",
+    "query": "simplify((2^3)^2)",
     "expected": "64",
     "status": "completed",
     "actual": "64",
     "steps_count": 1,
-    "runtime_s": 0.000839
+    "runtime_s": 0.000865
   },
   {
     "id": "A06",
     "category": "A",
     "operation": "evaluate",
     "solver": "StepSolver",
-    "query": "0.125 * 80",
+    "query": "simplify(0.125 * 80)",
     "expected": "10",
     "status": "completed",
     "actual": "10",
     "steps_count": 1,
-    "runtime_s": 0.000409
+    "runtime_s": 0.000511
   },
   {
     "id": "A07",
     "category": "A",
     "operation": "evaluate",
     "solver": "StepSolver",
-    "query": "(-3)^2 - 3^2",
+    "query": "simplify((-3)^2 - 3^2)",
     "expected": "0",
     "status": "completed",
     "actual": "0",
     "steps_count": 1,
-    "runtime_s": 0.000645
+    "runtime_s": 0.000604
   },
   {
     "id": "A08",
     "category": "A",
     "operation": "evaluate",
     "solver": "StepSolver",
-    "query": "abs(-7) + abs(3-9)",
+    "query": "simplify(abs(-7) + abs(3-9))",
     "expected": "13",
     "status": "completed",
     "actual": "13",
     "steps_count": 1,
-    "runtime_s": 0.000895
+    "runtime_s": 0.000896
   },
   {
     "id": "B01",
@@ -105,7 +105,7 @@
     "status": "completed",
     "actual": "6 * x",
     "steps_count": 1,
-    "runtime_s": 0.004952
+    "runtime_s": 0.004941
   },
   {
     "id": "B02",
@@ -117,7 +117,7 @@
     "status": "completed",
     "actual": "x + 6",
     "steps_count": 1,
-    "runtime_s": 0.007518
+    "runtime_s": 0.007414
   },
   {
     "id": "B03",
@@ -129,7 +129,7 @@
     "status": "completed",
     "actual": "x ^ 2 + 5 * x + 6",
     "steps_count": 1,
-    "runtime_s": 0.002785
+    "runtime_s": 0.002773
   },
   {
     "id": "B04",
@@ -141,7 +141,7 @@
     "status": "completed",
     "actual": "(x + 2) * (x + 3)",
     "steps_count": 1,
-    "runtime_s": 0.004202
+    "runtime_s": 0.004277
   },
   {
     "id": "B05",
@@ -153,7 +153,7 @@
     "status": "completed",
     "actual": "(x - 3) * (x + 3)",
     "steps_count": 1,
-    "runtime_s": 0.004002
+    "runtime_s": 0.004009
   },
   {
     "id": "B06",
@@ -165,7 +165,7 @@
     "status": "completed",
     "actual": "x + 1",
     "steps_count": 1,
-    "runtime_s": 0.01085
+    "runtime_s": 0.010875
   },
   {
     "id": "B07",
@@ -177,7 +177,7 @@
     "status": "completed",
     "actual": "1",
     "steps_count": 1,
-    "runtime_s": 0.00398
+    "runtime_s": 0.00389
   },
   {
     "id": "B08",
@@ -189,199 +189,199 @@
     "status": "completed",
     "actual": "x / (2 * y)",
     "steps_count": 1,
-    "runtime_s": 0.0091
+    "runtime_s": 0.009018
   },
   {
     "id": "C01",
     "category": "C",
     "operation": "solve_equation",
     "solver": "StepSolver",
-    "query": "2*x + 3 = 11",
+    "query": "solve(2*x + 3 = 11, x)",
     "expected": "x = 4",
-    "status": "error",
-    "actual": "AttributeError: 'Equality' object has no attribute 'is_rational_function'",
-    "steps_count": 0,
-    "runtime_s": 0.000233
+    "status": "completed",
+    "actual": "[{x: 4}]",
+    "steps_count": 6,
+    "runtime_s": 0.020156
   },
   {
     "id": "C02",
     "category": "C",
     "operation": "solve_equation",
     "solver": "StepSolver",
-    "query": "2*(x + 3) = 14",
+    "query": "solve(2*(x + 3) = 14, x)",
     "expected": "x = 4",
-    "status": "error",
-    "actual": "AttributeError: 'Equality' object has no attribute 'is_rational_function'",
-    "steps_count": 0,
-    "runtime_s": 0.000246
+    "status": "completed",
+    "actual": "[{x: 4}]",
+    "steps_count": 6,
+    "runtime_s": 0.011486
   },
   {
     "id": "C03",
     "category": "C",
     "operation": "solve_equation",
     "solver": "StepSolver",
-    "query": "3*x - 7 = x + 5",
+    "query": "solve(3*x - 7 = x + 5, x)",
     "expected": "x = 6",
-    "status": "error",
-    "actual": "AttributeError: 'Equality' object has no attribute 'is_rational_function'",
-    "steps_count": 0,
-    "runtime_s": 0.00022
+    "status": "completed",
+    "actual": "[{x: 6}]",
+    "steps_count": 9,
+    "runtime_s": 0.021409
   },
   {
     "id": "C04",
     "category": "C",
     "operation": "solve_equation",
     "solver": "StepSolver",
-    "query": "x/3 + 2 = 5",
+    "query": "solve(x/3 + 2 = 5, x)",
     "expected": "x = 9",
-    "status": "error",
-    "actual": "AttributeError: 'Equality' object has no attribute 'is_rational_function'",
-    "steps_count": 0,
-    "runtime_s": 0.000238
+    "status": "completed",
+    "actual": "[{x: 9}]",
+    "steps_count": 6,
+    "runtime_s": 0.023845
   },
   {
     "id": "C05",
     "category": "C",
     "operation": "solve_equation",
     "solver": "StepSolver",
-    "query": "x^2 - 5*x + 6 = 0",
+    "query": "solve(x^2 - 5*x + 6 = 0, x)",
     "expected": "x = 2, 3",
-    "status": "error",
-    "actual": "AttributeError: 'Equality' object has no attribute 'is_rational_function'",
-    "steps_count": 0,
-    "runtime_s": 0.000282
+    "status": "completed",
+    "actual": "[{x: 2}, {x: 3}]",
+    "steps_count": 3,
+    "runtime_s": 0.0448
   },
   {
     "id": "C06",
     "category": "C",
     "operation": "solve_equation",
     "solver": "StepSolver",
-    "query": "x^2 - 4 = 0",
+    "query": "solve(x^2 - 4 = 0, x)",
     "expected": "x = -2, 2",
-    "status": "error",
-    "actual": "AttributeError: 'Equality' object has no attribute 'is_rational_function'",
-    "steps_count": 0,
-    "runtime_s": 0.000245
+    "status": "completed",
+    "actual": "[{x: -2}, {x: 2}]",
+    "steps_count": 3,
+    "runtime_s": 0.027814
   },
   {
     "id": "C07",
     "category": "C",
     "operation": "solve_equation",
     "solver": "StepSolver",
-    "query": "x^2 + 1 = 0",
+    "query": "solve(x^2 + 1 = 0, x)",
     "expected": "complex: x = i, -i; no real solutions",
-    "status": "error",
-    "actual": "AttributeError: 'Equality' object has no attribute 'is_rational_function'",
-    "steps_count": 0,
-    "runtime_s": 0.000167
+    "status": "completed",
+    "actual": "[{x: -i}, {x: i}]",
+    "steps_count": 1,
+    "runtime_s": 0.01627
   },
   {
     "id": "C08",
     "category": "C",
     "operation": "solve_equation",
     "solver": "StepSolver",
-    "query": "x^2 + 2*x + 1 = 0",
+    "query": "solve(x^2 + 2*x + 1 = 0, x)",
     "expected": "x = -1 (repeated root)",
-    "status": "error",
-    "actual": "AttributeError: 'Equality' object has no attribute 'is_rational_function'",
-    "steps_count": 0,
-    "runtime_s": 0.00026
+    "status": "completed",
+    "actual": "[{x: -1}]",
+    "steps_count": 3,
+    "runtime_s": 0.030808
   },
   {
     "id": "C09",
     "category": "C",
     "operation": "solve_equation",
     "solver": "StepSolver",
-    "query": "2*x + 1 = 2*x + 3",
+    "query": "solve(2*x + 1 = 2*x + 3, x)",
     "expected": "no solution",
-    "status": "error",
-    "actual": "AttributeError: 'Equality' object has no attribute 'is_rational_function'",
-    "steps_count": 0,
-    "runtime_s": 0.000192
+    "status": "completed",
+    "actual": "No solution",
+    "steps_count": 2,
+    "runtime_s": 0.004277
   },
   {
     "id": "C10",
     "category": "C",
     "operation": "solve_equation",
     "solver": "StepSolver",
-    "query": "2*x + 1 = 2*x + 1",
+    "query": "solve(2*x + 1 = 2*x + 1, x)",
     "expected": "all admissible x",
-    "status": "error",
-    "actual": "AttributeError: 'Equality' object has no attribute 'is_rational_function'",
-    "steps_count": 0,
-    "runtime_s": 0.000233
+    "status": "completed",
+    "actual": "all real numbers",
+    "steps_count": 2,
+    "runtime_s": 0.001076
   },
   {
     "id": "D01",
     "category": "D",
     "operation": "solve_system",
     "solver": "StepSolver",
-    "query": "x + y = 7; x - y = 1",
+    "query": "solve([x + y = 7, x - y = 1], [x,y])",
     "expected": "x = 4, y = 3",
-    "status": "error",
-    "actual": "ParseError: unexpected character ';' at position 9",
-    "steps_count": 0,
-    "runtime_s": 3.1e-05
+    "status": "completed",
+    "actual": "[{x: 4, y: 3}]",
+    "steps_count": 3,
+    "runtime_s": 0.013089
   },
   {
     "id": "D02",
     "category": "D",
     "operation": "solve_system",
     "solver": "StepSolver",
-    "query": "2*x + y = 8; x - y = 1",
+    "query": "solve([2*x + y = 8, x - y = 1], [x,y])",
     "expected": "x = 3, y = 2",
-    "status": "error",
-    "actual": "ParseError: unexpected character ';' at position 11",
-    "steps_count": 0,
-    "runtime_s": 2.4e-05
+    "status": "completed",
+    "actual": "[{x: 3, y: 2}]",
+    "steps_count": 3,
+    "runtime_s": 0.012707
   },
   {
     "id": "D03",
     "category": "D",
     "operation": "solve_system",
     "solver": "StepSolver",
-    "query": "x + y = 2; x + y = 5",
+    "query": "solve([x + y = 2, x + y = 5], [x,y])",
     "expected": "no solution",
-    "status": "error",
-    "actual": "ParseError: unexpected character ';' at position 9",
-    "steps_count": 0,
-    "runtime_s": 3.1e-05
+    "status": "completed",
+    "actual": "No solution",
+    "steps_count": 2,
+    "runtime_s": 0.008604
   },
   {
     "id": "D04",
     "category": "D",
     "operation": "solve_inequality",
     "solver": "StepSolver",
-    "query": "2*x + 3 < 11",
+    "query": "solve_inequality(2*x + 3 < 11, x)",
     "expected": "x < 4",
-    "status": "error",
-    "actual": "AttributeError: 'StrictLessThan' object has no attribute 'is_rational_function'",
-    "steps_count": 0,
-    "runtime_s": 0.002885
+    "status": "completed",
+    "actual": "x < 4",
+    "steps_count": 3,
+    "runtime_s": 0.048707
   },
   {
     "id": "D05",
     "category": "D",
     "operation": "solve_inequality",
     "solver": "StepSolver",
-    "query": "-2*x > 6",
+    "query": "solve_inequality(-2*x > 6, x)",
     "expected": "x < -3",
-    "status": "error",
-    "actual": "AttributeError: 'StrictGreaterThan' object has no attribute 'is_rational_function'",
-    "steps_count": 0,
-    "runtime_s": 0.000703
+    "status": "completed",
+    "actual": "x < -3",
+    "steps_count": 3,
+    "runtime_s": 0.042337
   },
   {
     "id": "D06",
     "category": "D",
     "operation": "solve_inequality",
     "solver": "StepSolver",
-    "query": "x^2 - 4 > 0",
+    "query": "solve_inequality(x^2 - 4 > 0, x)",
     "expected": "x < -2 or x > 2",
-    "status": "error",
-    "actual": "AttributeError: 'StrictGreaterThan' object has no attribute 'is_rational_function'",
-    "steps_count": 0,
-    "runtime_s": 0.002479
+    "status": "completed",
+    "actual": "(2 < x) | (x < -2)",
+    "steps_count": 3,
+    "runtime_s": 0.097322
   },
   {
     "id": "E01",
@@ -393,7 +393,7 @@
     "status": "completed",
     "actual": "x ^ 7",
     "steps_count": 1,
-    "runtime_s": 0.003954
+    "runtime_s": 0.003963
   },
   {
     "id": "E02",
@@ -405,7 +405,7 @@
     "status": "completed",
     "actual": "x ^ 4",
     "steps_count": 1,
-    "runtime_s": 0.008167
+    "runtime_s": 0.008647
   },
   {
     "id": "E03",
@@ -417,19 +417,19 @@
     "status": "completed",
     "actual": "abs(x)",
     "steps_count": 1,
-    "runtime_s": 0.001043
+    "runtime_s": 0.001206
   },
   {
     "id": "E04",
     "category": "E",
     "operation": "evaluate",
     "solver": "StepSolver",
-    "query": "log(1000, 10)",
+    "query": "simplify(log(1000, 10))",
     "expected": "3",
     "status": "completed",
     "actual": "3",
     "steps_count": 1,
-    "runtime_s": 0.0014
+    "runtime_s": 0.001337
   },
   {
     "id": "E05",
@@ -441,115 +441,115 @@
     "status": "completed",
     "actual": "x",
     "steps_count": 1,
-    "runtime_s": 0.000588
+    "runtime_s": 0.000577
   },
   {
     "id": "E06",
     "category": "E",
     "operation": "evaluate",
     "solver": "StepSolver",
-    "query": "sin(pi/6)",
+    "query": "simplify(sin(pi/6))",
     "expected": "1/2",
     "status": "completed",
     "actual": "1/2",
     "steps_count": 1,
-    "runtime_s": 0.005984
+    "runtime_s": 0.004446
   },
   {
     "id": "E07",
     "category": "E",
     "operation": "evaluate",
     "solver": "StepSolver",
-    "query": "cos(pi/3)",
+    "query": "simplify(cos(pi/3))",
     "expected": "1/2",
     "status": "completed",
     "actual": "1/2",
     "steps_count": 1,
-    "runtime_s": 0.001394
+    "runtime_s": 0.001453
   },
   {
     "id": "E08",
     "category": "E",
     "operation": "evaluate",
     "solver": "StepSolver",
-    "query": "tan(pi/4)",
+    "query": "simplify(tan(pi/4))",
     "expected": "1",
     "status": "completed",
     "actual": "1",
     "steps_count": 1,
-    "runtime_s": 0.002651
+    "runtime_s": 0.002734
   },
   {
     "id": "F01",
     "category": "F",
     "operation": "differentiate",
     "solver": "StepSolver",
-    "query": "x^3",
+    "query": "diff(x^3, x)",
     "expected": "3*x^2",
     "status": "completed",
-    "actual": "x ^ 3",
+    "actual": "3 * x ^ 2",
     "steps_count": 1,
-    "runtime_s": 0.003507
+    "runtime_s": 0.003365
   },
   {
     "id": "F02",
     "category": "F",
     "operation": "differentiate",
     "solver": "StepSolver",
-    "query": "5*x^4 - 2*x + 7",
+    "query": "diff(5*x^4 - 2*x + 7, x)",
     "expected": "20*x^3 - 2",
     "status": "completed",
-    "actual": "5 * x ^ 4 - 2 * x + 7",
+    "actual": "20 * x ^ 3 - 2",
     "steps_count": 1,
-    "runtime_s": 0.017856
+    "runtime_s": 0.019336
   },
   {
     "id": "F03",
     "category": "F",
     "operation": "differentiate",
     "solver": "StepSolver",
-    "query": "x^2 * sin(x)",
+    "query": "diff(x^2 * sin(x), x)",
     "expected": "2*x*sin(x) + x^2*cos(x)",
     "status": "completed",
-    "actual": "x ^ 2 * sin(x)",
-    "steps_count": 1,
-    "runtime_s": 0.020451
+    "actual": "x ^ 2 * cos(x) + 2 * x * sin(x)",
+    "steps_count": 2,
+    "runtime_s": 0.014817
   },
   {
     "id": "F04",
     "category": "F",
     "operation": "differentiate",
     "solver": "StepSolver",
-    "query": "sin(x^2)",
+    "query": "diff(sin(x^2), x)",
     "expected": "2*x*cos(x^2)",
     "status": "completed",
-    "actual": "sin(x ^ 2)",
+    "actual": "2 * x * cos(x ^ 2)",
     "steps_count": 1,
-    "runtime_s": 0.003683
+    "runtime_s": 0.013069
   },
   {
     "id": "F05",
     "category": "F",
     "operation": "differentiate",
     "solver": "StepSolver",
-    "query": "ln(x)",
+    "query": "diff(ln(x), x)",
     "expected": "1/x",
     "status": "completed",
-    "actual": "log(x)",
+    "actual": "1 / x",
     "steps_count": 1,
-    "runtime_s": 0.00055
+    "runtime_s": 0.002133
   },
   {
     "id": "F06",
     "category": "F",
     "operation": "differentiate",
     "solver": "StepSolver",
-    "query": "x^x",
+    "query": "diff(x^x, x)",
     "expected": "x^x*(ln(x) + 1)",
     "status": "completed",
-    "actual": "x ^ x",
+    "actual": "x ^ x * (log(x) + 1)",
     "steps_count": 1,
-    "runtime_s": 0.003462
+    "runtime_s": 0.006542
   },
   {
     "id": "G01",
@@ -561,7 +561,7 @@
     "status": "completed",
     "actual": "x ^ 3 + C",
     "steps_count": 1,
-    "runtime_s": 0.003434
+    "runtime_s": 0.003346
   },
   {
     "id": "G02",
@@ -573,7 +573,7 @@
     "status": "completed",
     "actual": "x ^ 2 + 5 * x + C",
     "steps_count": 2,
-    "runtime_s": 0.005305
+    "runtime_s": 0.004285
   },
   {
     "id": "G03",
@@ -585,7 +585,7 @@
     "status": "completed",
     "actual": "sin(x) + C",
     "steps_count": 1,
-    "runtime_s": 0.002239
+    "runtime_s": 0.002002
   },
   {
     "id": "G04",
@@ -597,7 +597,7 @@
     "status": "completed",
     "actual": "log(abs(x)) + C",
     "steps_count": 3,
-    "runtime_s": 0.124157
+    "runtime_s": 0.12263
   },
   {
     "id": "G05",
@@ -609,235 +609,235 @@
     "status": "completed",
     "actual": "exp(x ^ 2) / 2 + C",
     "steps_count": 3,
-    "runtime_s": 0.084706
+    "runtime_s": 0.081767
   },
   {
     "id": "G06",
     "category": "G",
     "operation": "definite_integral",
     "solver": "StepSolver",
-    "query": "x^2; bounds: x=0..3",
+    "query": "integrate(x^2, x, 0, 3)",
     "expected": "9",
-    "status": "error",
-    "actual": "ParseError: unexpected character ';' at position 3",
-    "steps_count": 0,
-    "runtime_s": 2.7e-05
+    "status": "completed",
+    "actual": "9",
+    "steps_count": 3,
+    "runtime_s": 0.017535
   },
   {
     "id": "H01",
     "category": "H",
     "operation": "limit",
     "solver": "StepSolver",
-    "query": "limit(sin(x)/x; x->0, x, 0)",
+    "query": "limit(sin(x)/x, x, 0)",
     "expected": "1",
-    "status": "error",
-    "actual": "ParseError: unexpected character ';' at position 14",
-    "steps_count": 0,
-    "runtime_s": 2.7e-05
+    "status": "completed",
+    "actual": "1",
+    "steps_count": 3,
+    "runtime_s": 0.004652
   },
   {
     "id": "H02",
     "category": "H",
     "operation": "limit",
     "solver": "StepSolver",
-    "query": "limit((x^2 - 4)/(x - 2); x->2, x, 0)",
+    "query": "limit((x^2 - 4)/(x - 2), x, 2)",
     "expected": "4",
-    "status": "error",
-    "actual": "ParseError: unexpected character ';' at position 23",
-    "steps_count": 0,
-    "runtime_s": 4.1e-05
+    "status": "completed",
+    "actual": "4",
+    "steps_count": 2,
+    "runtime_s": 0.038509
   },
   {
     "id": "H03",
     "category": "H",
     "operation": "limit",
     "solver": "StepSolver",
-    "query": "limit((3*x^2 + 1)/(x^2 - 5); x->infinity, x, 0)",
+    "query": "limit((3*x^2 + 1)/(x^2 - 5), x, oo)",
     "expected": "3",
-    "status": "error",
-    "actual": "ParseError: unexpected character ';' at position 27",
-    "steps_count": 0,
-    "runtime_s": 4.8e-05
+    "status": "completed",
+    "actual": "3",
+    "steps_count": 1,
+    "runtime_s": 0.174445
   },
   {
     "id": "H04",
     "category": "H",
     "operation": "limit",
     "solver": "StepSolver",
-    "query": "limit((1 - cos(x))/x^2; x->0, x, 0)",
+    "query": "limit((1 - cos(x))/x^2, x, 0)",
     "expected": "1/2",
-    "status": "error",
-    "actual": "ParseError: unexpected character ';' at position 22",
-    "steps_count": 0,
-    "runtime_s": 3.6e-05
+    "status": "completed",
+    "actual": "1/2",
+    "steps_count": 4,
+    "runtime_s": 0.04636
   },
   {
     "id": "I01",
     "category": "I",
     "operation": "solve_system",
     "solver": "StepSolver",
-    "query": "x + y = 5; x - y = 1; method=elimination",
+    "query": "solve([x + y = 5, x - y = 1], [x,y])",
     "expected": "x = 3, y = 2",
-    "status": "error",
-    "actual": "ParseError: unexpected character ';' at position 9",
-    "steps_count": 0,
-    "runtime_s": 1.7e-05
+    "status": "completed",
+    "actual": "[{x: 3, y: 2}]",
+    "steps_count": 3,
+    "runtime_s": 0.012096
   },
   {
     "id": "I02",
     "category": "I",
     "operation": "determinant",
     "solver": "StepSolver",
-    "query": "[[1,2],[3,4]]",
+    "query": "det(matrix([[1,2],[3,4]]))",
     "expected": "-2",
-    "status": "unsolved",
-    "actual": "a sequence is only valid where an operation expects one",
-    "steps_count": 0,
-    "runtime_s": 0.000221
+    "status": "completed",
+    "actual": "-2",
+    "steps_count": 2,
+    "runtime_s": 0.001234
   },
   {
     "id": "I03",
     "category": "I",
     "operation": "inverse",
     "solver": "StepSolver",
-    "query": "[[1,2],[3,4]]",
+    "query": "inverse(matrix([[1,2],[3,4]]))",
     "expected": "[[-2,1],[3/2,-1/2]]",
-    "status": "unsolved",
-    "actual": "a sequence is only valid where an operation expects one",
-    "steps_count": 0,
-    "runtime_s": 0.000157
+    "status": "completed",
+    "actual": "matrix([[-2, 1], [3/2, -1/2]])",
+    "steps_count": 4,
+    "runtime_s": 0.003065
   },
   {
     "id": "I04",
     "category": "I",
     "operation": "rref",
     "solver": "StepSolver",
-    "query": "[[1,2,3],[2,4,6]]",
+    "query": "rref(matrix([[1,2,3],[2,4,6]]))",
     "expected": "[[1,2,3],[0,0,0]]",
-    "status": "unsolved",
-    "actual": "a sequence is only valid where an operation expects one",
-    "steps_count": 0,
-    "runtime_s": 0.000251
+    "status": "completed",
+    "actual": "[matrix([[1, 2, 3], [0, 0, 0]]), [0]]",
+    "steps_count": 2,
+    "runtime_s": 0.001999
   },
   {
     "id": "J01",
     "category": "J",
     "operation": "solve_ode",
     "solver": "StepSolver",
-    "query": "y' = 3*y",
+    "query": "dsolve(diff(y(x), x) = 3*y(x), y(x))",
     "expected": "y = C*exp(3*x)",
-    "status": "error",
-    "actual": "ParseError: unexpected character \"'\" at position 1",
-    "steps_count": 0,
-    "runtime_s": 1.4e-05
+    "status": "completed",
+    "actual": "Eq(y(x), C1 * exp(3 * x))",
+    "steps_count": 3,
+    "runtime_s": 0.289699
   },
   {
     "id": "J02",
     "category": "J",
     "operation": "solve_ode",
     "solver": "StepSolver",
-    "query": "y'' + y = 0",
+    "query": "dsolve(diff(y(x), x, 2) + y(x) = 0, y(x))",
     "expected": "y = C1*cos(x) + C2*sin(x)",
-    "status": "error",
-    "actual": "ParseError: unexpected character \"'\" at position 1",
-    "steps_count": 0,
-    "runtime_s": 9e-06
+    "status": "completed",
+    "actual": "Eq(y(x), C1 * sin(x) + C2 * cos(x))",
+    "steps_count": 3,
+    "runtime_s": 0.261237
   },
   {
     "id": "J03",
     "category": "J",
     "operation": "differentiate",
     "solver": "StepSolver",
-    "query": "exp(x*y); variable=x; y constant",
+    "query": "diff(exp(x*y), x)",
     "expected": "y*exp(x*y)",
-    "status": "error",
-    "actual": "ParseError: unexpected character ';' at position 8",
-    "steps_count": 0,
-    "runtime_s": 2e-05
+    "status": "completed",
+    "actual": "y * exp(x * y)",
+    "steps_count": 1,
+    "runtime_s": 0.013048
   },
   {
     "id": "J04",
     "category": "J",
     "operation": "gradient",
     "solver": "StepSolver",
-    "query": "f(x,y) = x^2 + x*y + y^2",
+    "query": "diff(x^2 + x*y + y^2, x) ; diff(x^2 + x*y + y^2, y)",
     "expected": "(2*x + y, x + 2*y)",
-    "status": "error",
-    "actual": "QueryError: Unsupported function: f. StepSolver only evaluates documented functions.",
-    "steps_count": 0,
-    "runtime_s": 0.000143
+    "status": "completed",
+    "actual": "(2 * x + y, x + 2 * y)",
+    "steps_count": 2,
+    "runtime_s": 0.035538
   },
   {
     "id": "K01",
     "category": "K",
     "operation": "apart",
     "solver": "StepSolver",
-    "query": "1/(x^2 - 1)",
+    "query": "apart(1/(x^2 - 1), x)",
     "expected": "1/(2*(x - 1)) - 1/(2*(x + 1))",
     "status": "completed",
-    "actual": "1 / (x ^ 2 - 1)",
+    "actual": "-1 / (2 * (x + 1)) + 1 / (2 * (x - 1))",
     "steps_count": 1,
-    "runtime_s": 0.00545
+    "runtime_s": 0.018357
   },
   {
     "id": "K02",
     "category": "K",
     "operation": "solve_equation",
     "solver": "StepSolver",
-    "query": "x^3 - 1 = 0; domain=complex",
+    "query": "solve(x^3 - 1 = 0, x)",
     "expected": "1, (-1 + i*sqrt(3))/2, (-1 - i*sqrt(3))/2",
-    "status": "error",
-    "actual": "ParseError: unexpected character ';' at position 11",
-    "steps_count": 0,
-    "runtime_s": 3.4e-05
+    "status": "completed",
+    "actual": "[{x: 1}, {x: -1 / 2 - sqrt(3) * i / 2}, {x: -1 / 2 + sqrt(3) * i / 2}]",
+    "steps_count": 3,
+    "runtime_s": 0.126732
   },
   {
     "id": "K03",
     "category": "K",
     "operation": "numeric_solve",
     "solver": "StepSolver",
-    "query": "cos(x) = x; initial=0.7",
+    "query": "nsolve(cos(x) = x, x, 0.7)",
     "expected": "x ~= 0.7390851332",
-    "status": "error",
-    "actual": "ParseError: unexpected character ';' at position 10",
-    "steps_count": 0,
-    "runtime_s": 2.1e-05
+    "status": "completed",
+    "actual": "0.739085133215161",
+    "steps_count": 3,
+    "runtime_s": 0.012792
   },
   {
     "id": "K04",
     "category": "K",
     "operation": "numeric_solve",
     "solver": "StepSolver",
-    "query": "x^5 - x - 1 = 0",
+    "query": "nsolve(x^5 - x - 1 = 0, x)",
     "expected": "real root ~= 1.167304015",
-    "status": "error",
-    "actual": "AttributeError: 'Equality' object has no attribute 'is_rational_function'",
-    "steps_count": 0,
-    "runtime_s": 0.000407
+    "status": "completed",
+    "actual": "1.16730397826144",
+    "steps_count": 3,
+    "runtime_s": 0.024116
   },
   {
     "id": "L01",
     "category": "L",
     "operation": "solve_equation",
     "solver": "StepSolver",
-    "query": "(x^2 - 1)/(x - 1) = 0",
+    "query": "solve((x^2 - 1)/(x - 1) = 0, x)",
     "expected": "x = -1; x=1 excluded",
-    "status": "error",
-    "actual": "AttributeError: 'Equality' object has no attribute 'is_rational_function'",
-    "steps_count": 0,
-    "runtime_s": 0.000272
+    "status": "completed",
+    "actual": "[{x: -1}]",
+    "steps_count": 6,
+    "runtime_s": 0.053396
   },
   {
     "id": "L02",
     "category": "L",
     "operation": "solve_equation",
     "solver": "StepSolver",
-    "query": "sqrt(x + 1) = x - 1; domain=real",
+    "query": "solve(sqrt(x + 1) = x - 1, x)",
     "expected": "x = 3",
-    "status": "error",
-    "actual": "ParseError: unexpected character ';' at position 19",
-    "steps_count": 0,
-    "runtime_s": 3.7e-05
+    "status": "completed",
+    "actual": "[{x: 3}]",
+    "steps_count": 6,
+    "runtime_s": 0.077938
   },
   {
     "id": "L03",
@@ -849,19 +849,19 @@
     "status": "completed",
     "actual": "abs(x)",
     "steps_count": 1,
-    "runtime_s": 0.000697
+    "runtime_s": 0.000737
   },
   {
     "id": "L04",
     "category": "L",
     "operation": "solve_equation",
     "solver": "StepSolver",
-    "query": "1/(x - x) = 2",
+    "query": "solve(1/(x - x) = 2, x)",
     "expected": "undefined/domain error; no solution",
-    "status": "unsolved",
-    "actual": "This expression is undefined because a denominator is zero.",
+    "status": "completed",
+    "actual": "UndefinedResult: This expression is undefined because a denominator is zero.",
     "steps_count": 2,
-    "runtime_s": 0.000196
+    "runtime_s": 0.000353
   },
   {
     "id": "A01",
@@ -873,7 +873,7 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.56748
+    "runtime_s": 0.526951
   },
   {
     "id": "A02",
@@ -885,7 +885,7 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.552448
+    "runtime_s": 0.542661
   },
   {
     "id": "A03",
@@ -897,7 +897,7 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.553962
+    "runtime_s": 0.545794
   },
   {
     "id": "A04",
@@ -909,7 +909,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.804161
+    "runtime_s": 0.787191
   },
   {
     "id": "A05",
@@ -921,7 +921,7 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.551086
+    "runtime_s": 0.537439
   },
   {
     "id": "A06",
@@ -933,7 +933,7 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.555039
+    "runtime_s": 0.541239
   },
   {
     "id": "A07",
@@ -945,7 +945,7 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.561449
+    "runtime_s": 0.548251
   },
   {
     "id": "A08",
@@ -957,7 +957,7 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.565716
+    "runtime_s": 0.542767
   },
   {
     "id": "B01",
@@ -969,7 +969,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.78407
+    "runtime_s": 0.81034
   },
   {
     "id": "B02",
@@ -981,7 +981,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.808201
+    "runtime_s": 0.813982
   },
   {
     "id": "B03",
@@ -993,7 +993,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.613473
+    "runtime_s": 0.612981
   },
   {
     "id": "B04",
@@ -1005,7 +1005,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.606875
+    "runtime_s": 0.601184
   },
   {
     "id": "B05",
@@ -1017,7 +1017,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.613029
+    "runtime_s": 0.609681
   },
   {
     "id": "B06",
@@ -1029,7 +1029,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.812058
+    "runtime_s": 0.8112
   },
   {
     "id": "B07",
@@ -1041,7 +1041,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.603112
+    "runtime_s": 0.597188
   },
   {
     "id": "B08",
@@ -1053,7 +1053,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.807413
+    "runtime_s": 0.791716
   },
   {
     "id": "C01",
@@ -1065,7 +1065,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.616092
+    "runtime_s": 0.638022
   },
   {
     "id": "C02",
@@ -1077,7 +1077,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.647338
+    "runtime_s": 0.604057
   },
   {
     "id": "C03",
@@ -1089,7 +1089,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.620585
+    "runtime_s": 0.604057
   },
   {
     "id": "C04",
@@ -1101,7 +1101,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.635396
+    "runtime_s": 0.620059
   },
   {
     "id": "C05",
@@ -1113,7 +1113,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.630663
+    "runtime_s": 0.620059
   },
   {
     "id": "C06",
@@ -1125,7 +1125,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.624333
+    "runtime_s": 0.620059
   },
   {
     "id": "C07",
@@ -1137,7 +1137,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.810212
+    "runtime_s": 0.785095
   },
   {
     "id": "C08",
@@ -1149,7 +1149,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.646362
+    "runtime_s": 0.610993
   },
   {
     "id": "C09",
@@ -1161,7 +1161,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.552999
+    "runtime_s": 0.533335
   },
   {
     "id": "C10",
@@ -1173,7 +1173,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.558392
+    "runtime_s": 0.535992
   },
   {
     "id": "D01",
@@ -1185,7 +1185,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.6086
+    "runtime_s": 0.664436
   },
   {
     "id": "D02",
@@ -1197,7 +1197,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.62174
+    "runtime_s": 0.619153
   },
   {
     "id": "D03",
@@ -1209,7 +1209,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.626488
+    "runtime_s": 0.604573
   },
   {
     "id": "D04",
@@ -1221,7 +1221,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.82356
+    "runtime_s": 0.812029
   },
   {
     "id": "D05",
@@ -1233,7 +1233,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.817185
+    "runtime_s": 0.803634
   },
   {
     "id": "D06",
@@ -1245,7 +1245,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.837954
+    "runtime_s": 0.832648
   },
   {
     "id": "E01",
@@ -1257,7 +1257,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.796089
+    "runtime_s": 0.86346
   },
   {
     "id": "E02",
@@ -1269,7 +1269,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.815047
+    "runtime_s": 0.814044
   },
   {
     "id": "E03",
@@ -1281,7 +1281,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.535582
+    "runtime_s": 0.554616
   },
   {
     "id": "E04",
@@ -1293,7 +1293,7 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.545614
+    "runtime_s": 0.540051
   },
   {
     "id": "E05",
@@ -1305,7 +1305,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.540511
+    "runtime_s": 0.536051
   },
   {
     "id": "E06",
@@ -1317,7 +1317,7 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.615964
+    "runtime_s": 0.613238
   },
   {
     "id": "E07",
@@ -1329,7 +1329,7 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.619791
+    "runtime_s": 0.610826
   },
   {
     "id": "E08",
@@ -1341,7 +1341,7 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.620364
+    "runtime_s": 0.608442
   },
   {
     "id": "F01",
@@ -1353,7 +1353,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.600287
+    "runtime_s": 0.604432
   },
   {
     "id": "F02",
@@ -1365,7 +1365,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.619578
+    "runtime_s": 0.615363
   },
   {
     "id": "F03",
@@ -1377,7 +1377,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.645988
+    "runtime_s": 0.615856
   },
   {
     "id": "F04",
@@ -1389,7 +1389,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.6144
+    "runtime_s": 0.60019
   },
   {
     "id": "F05",
@@ -1401,7 +1401,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.536206
+    "runtime_s": 0.527872
   },
   {
     "id": "F06",
@@ -1413,7 +1413,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.618687
+    "runtime_s": 0.592439
   },
   {
     "id": "G01",
@@ -1425,7 +1425,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.674034
+    "runtime_s": 0.635633
   },
   {
     "id": "G02",
@@ -1437,7 +1437,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.666711
+    "runtime_s": 0.63606
   },
   {
     "id": "G03",
@@ -1449,7 +1449,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.657497
+    "runtime_s": 0.644061
   },
   {
     "id": "G04",
@@ -1461,7 +1461,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.647213
+    "runtime_s": 0.636128
   },
   {
     "id": "G05",
@@ -1473,7 +1473,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.692287
+    "runtime_s": 0.683951
   },
   {
     "id": "G06",
@@ -1485,7 +1485,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.662015
+    "runtime_s": 0.66025
   },
   {
     "id": "H01",
@@ -1497,7 +1497,7 @@
     "status": "error",
     "actual": "ValueError: not enough values to unpack (expected 2, got 1)",
     "steps_count": 0,
-    "runtime_s": 0.542167
+    "runtime_s": 0.53982
   },
   {
     "id": "H02",
@@ -1509,7 +1509,7 @@
     "status": "error",
     "actual": "ValueError: not enough values to unpack (expected 2, got 1)",
     "steps_count": 0,
-    "runtime_s": 0.541037
+    "runtime_s": 0.544052
   },
   {
     "id": "H03",
@@ -1521,7 +1521,7 @@
     "status": "error",
     "actual": "ValueError: not enough values to unpack (expected 2, got 1)",
     "steps_count": 0,
-    "runtime_s": 0.542185
+    "runtime_s": 0.536051
   },
   {
     "id": "H04",
@@ -1533,7 +1533,7 @@
     "status": "error",
     "actual": "ValueError: not enough values to unpack (expected 2, got 1)",
     "steps_count": 0,
-    "runtime_s": 0.548931
+    "runtime_s": 0.53205
   },
   {
     "id": "I01",
@@ -1545,7 +1545,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.642624
+    "runtime_s": 0.608058
   },
   {
     "id": "I02",
@@ -1557,7 +1557,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.576603
+    "runtime_s": 0.53205
   },
   {
     "id": "I03",
@@ -1569,7 +1569,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.605132
+    "runtime_s": 0.53205
   },
   {
     "id": "I04",
@@ -1581,7 +1581,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.566246
+    "runtime_s": 0.52805
   },
   {
     "id": "J01",
@@ -1593,7 +1593,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.89129
+    "runtime_s": 0.84008
   },
   {
     "id": "J02",
@@ -1605,7 +1605,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.658306
+    "runtime_s": 0.664063
   },
   {
     "id": "J03",
@@ -1617,7 +1617,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.561409
+    "runtime_s": 0.552052
   },
   {
     "id": "J04",
@@ -1629,7 +1629,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.624911
+    "runtime_s": 0.608058
   },
   {
     "id": "K01",
@@ -1641,7 +1641,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.635363
+    "runtime_s": 0.624059
   },
   {
     "id": "K02",
@@ -1653,7 +1653,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.640041
+    "runtime_s": 0.640061
   },
   {
     "id": "K03",
@@ -1665,7 +1665,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.634379
+    "runtime_s": 0.620059
   },
   {
     "id": "K04",
@@ -1677,7 +1677,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.627102
+    "runtime_s": 0.616059
   },
   {
     "id": "L01",
@@ -1689,7 +1689,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.806351
+    "runtime_s": 0.812077
   },
   {
     "id": "L02",
@@ -1701,7 +1701,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.818671
+    "runtime_s": 0.832079
   },
   {
     "id": "L03",
@@ -1713,7 +1713,7 @@
     "status": "completed",
     "actual": "",
     "steps_count": 0,
-    "runtime_s": 0.553298
+    "runtime_s": 0.564054
   },
   {
     "id": "L04",
@@ -1725,6 +1725,6 @@
     "status": "error",
     "actual": "ValueError: Undefined expression: denominator is identically zero",
     "steps_count": 0,
-    "runtime_s": 0.550031
+    "runtime_s": 0.540051
   }
 ]

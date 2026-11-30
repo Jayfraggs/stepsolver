@@ -52,24 +52,24 @@ No strict-correctness misses in the V2 stress set.
 
 | Operation | V2 cases | First-call median (ms) | Max (ms) |
 |---|---:|---:|---:|
-| det | 1 | 2.15 | 2.15 |
-| diff | 4 | 23.01 | 62.50 |
-| dsolve | 2 | 364.31 | 458.45 |
-| evaluate | 7 | 0.78 | 6.18 |
-| expand | 1 | 4.82 | 4.82 |
-| factor | 2 | 6.43 | 7.23 |
-| gradient | 2 | 16.31 | 18.82 |
-| integrate | 7 | 24.59 | 98.79 |
-| inverse | 1 | 2.90 | 2.90 |
-| limit | 5 | 25.59 | 82.35 |
-| nsolve | 4 | 10.86 | 14.59 |
-| partial_derivative | 2 | 11.44 | 13.93 |
-| partial_fractions | 1 | 17.15 | 17.15 |
-| rref | 2 | 4.24 | 4.68 |
-| simplify | 7 | 10.55 | 96.21 |
-| solve | 15 | 50.45 | 150.98 |
-| solve_inequality | 3 | 132.28 | 134.75 |
-| solve_system | 3 | 14.71 | 20.87 |
+| det | 1 | 0.00 | 0.00 |
+| diff | 4 | 20.78 | 59.08 |
+| dsolve | 2 | 360.71 | 445.12 |
+| evaluate | 7 | 0.00 | 4.02 |
+| expand | 1 | 3.03 | 3.03 |
+| factor | 2 | 4.94 | 6.05 |
+| gradient | 2 | 15.09 | 19.89 |
+| integrate | 7 | 22.21 | 97.44 |
+| inverse | 1 | 0.00 | 0.00 |
+| limit | 5 | 28.00 | 86.21 |
+| nsolve | 4 | 7.34 | 11.07 |
+| partial_derivative | 2 | 10.86 | 16.00 |
+| partial_fractions | 1 | 14.45 | 14.45 |
+| rref | 2 | 1.65 | 3.29 |
+| simplify | 7 | 6.85 | 97.50 |
+| solve | 15 | 52.25 | 150.64 |
+| solve_inequality | 3 | 135.77 | 136.41 |
+| solve_system | 3 | 16.00 | 17.70 |
 
 Opaque placeholder-step cases: **0 / 69**.
 

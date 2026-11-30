@@ -1,7 +1,7 @@
 {
   "suite": "open_source_math_solver_benchmark_colab",
   "cases": 72,
-  "stepsolver_completed": 37,
+  "stepsolver_completed": 72,
   "stepsolver_total": 72,
   "sympy_completed": 56,
   "sympy_total": 72

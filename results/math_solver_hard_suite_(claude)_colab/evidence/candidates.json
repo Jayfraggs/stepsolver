@@ -28,10 +28,10 @@
   "stepsolver": {
     "installed": true,
     "install_seconds": 0.0,
-    "commit": "V2-implementation-local",
+    "commit": "907936f",
     "url": "/home/antigravity/Jayfraggs/stepsolver",
-    "ref": "V2-implementation",
-    "source": "local working tree (/home/antigravity/Jayfraggs/stepsolver)",
+    "ref": "main",
+    "source": "local main (/home/antigravity/Jayfraggs/stepsolver)",
     "licence": "MIT",
     "licence_class": "permissive",
     "runtime_deps": 1,
@@ -48,7 +48,7 @@
       "static_test_functions": 485,
       "own_suite": {
         "run": true,
-        "passed": 485,
+        "passed": 955,
         "failed": 0
       }
     }

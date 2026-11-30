@@ -39,6 +39,8 @@ def fast_equivalence(
     outside those classes falls back to the caller's stronger verifier so that
     branch cuts, assumptions, and non-algebraic identities are not guessed.
     """
+    if not isinstance(left, sp.Expr) or not isinstance(right, sp.Expr):
+        return None
     difference = left - right
     if difference == sp.Integer(0):
         return True
@@ -71,6 +73,8 @@ def expressions_equivalent(
     checks continue to SymPy's full simplifier rather than treating uncertainty
     as equality.
     """
+    if not isinstance(left, sp.Expr) or not isinstance(right, sp.Expr):
+        return bool(sp.simplify(left) == sp.simplify(right))
     fast = fast_equivalence(left, right, variable=variable)
     if fast is not None:
         return fast

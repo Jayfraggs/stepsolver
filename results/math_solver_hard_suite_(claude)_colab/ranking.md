@@ -22,8 +22,8 @@ Copeland order: StepSolver > SymPy (direct). Agrees with the primary ranking: **
 
 | Engine | Overall (mean) | 95% interval | P(rank 1) | P(rank 2) |
 |---|---|---|---|---|
-| StepSolver | 96.8 | 96.3 - 97.3 | 100% | 0% |
-| SymPy (direct) | 77.9 | 75.0 - 80.4 | 0% | 100% |
+| StepSolver | 96.8 | 96.3 - 97.2 | 100% | 0% |
+| SymPy (direct) | 77.8 | 74.9 - 80.3 | 0% | 100% |
 
 - StepSolver outranks SymPy (direct) in 100% of resamples -> statistically separable.
 
@@ -36,7 +36,7 @@ The bootstrap above is conditional on the declared weights. Re-drawing the compo
 | Weight scheme | StepSolver | SymPy (direct) |
 |---|---|---|
 | moderate reweighting (Dirichlet around the declared weights, concentration 20) | 100% | 0% |
-| arbitrary reweighting (uniform over all weight vectors) | 96% | 4% |
+| arbitrary reweighting (uniform over all weight vectors) | 97% | 3% |
 
 If the engine on top changes between schemes, the order is a statement about the weights as much as about the engines: compare the per-component table in section 8 and the Copeland cross-check.
 

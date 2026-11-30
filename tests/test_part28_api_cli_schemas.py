@@ -12,6 +12,7 @@ import sympy as sp
 import stepsolver
 from stepsolver import (
     SCHEMA_VERSION,
+    BooleanValue,
     ExactResult,
     SolutionDomain,
     SolveOptions,
@@ -294,3 +295,23 @@ def test_fuzz_parser_and_payload_encoder_safety() -> None:
     for val in fuzz_values:
         encoded = sanitize_json_value(val)
         _assert_strict_json_no_sympy(encoded)
+
+
+def test_simplify_relations_and_bare_relation_safety() -> None:
+    """Relation simplification and bare equations/inequalities evaluate without AttributeError."""
+    for expr_text, expected_bool in (
+        ("simplify(2 + 2 = 4)", True),
+        ("simplify(3*4 = 13)", False),
+        ("simplify(3/7 < 0.43)", True),
+        ("simplify(pi > 22/7)", False),
+        ("simplify(e^(i*pi) = -1)", True),
+    ):
+        res = solve(expr_text)
+        assert isinstance(res, ExactResult)
+        assert res.value == BooleanValue(value=expected_bool)
+        assert res.steps
+
+    for bare in ("2*x + 3 = 11", "2*x + 3 < 11"):
+        res = solve(bare)
+        assert isinstance(res, ExactResult)
+        assert res.steps

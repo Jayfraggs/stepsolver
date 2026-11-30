@@ -62,35 +62,35 @@
     }
    },
    "performance": {
-    "cold_start_ready_ms_median": 469.9141809978755,
-    "cold_first_solve_ms_median": 81.47328199993353,
-    "warm_median_common_ms": 24.447384999803035,
-    "warm_p95_common_ms": 150.4608372475559,
-    "warm_median_own_ms": 24.447384999803035,
-    "warm_p95_own_ms": 150.4608372475559,
+    "cold_start_ready_ms_median": 484.03776699706214,
+    "cold_first_solve_ms_median": 84.0065560041694,
+    "warm_median_common_ms": 26.002037000580458,
+    "warm_p95_common_ms": 169.4133019973378,
+    "warm_median_own_ms": 26.002037000580458,
+    "warm_p95_own_ms": 169.4133019973378,
     "common_cases": 87,
     "timeouts": 0,
     "crashes": 0,
-    "peak_rss_mb": 57.65234375,
+    "peak_rss_mb": 57.64453125,
     "per_operation_median_ms": {
-     "det": 0.6141620006019366,
-     "diff": 11.619244001849438,
-     "dsolve": 134.69781800085912,
-     "eigenvalues": 2.6965070010191994,
-     "evaluate": 14.861683250273927,
-     "expand": 3.24463799734076,
-     "factor": 4.078979000041727,
-     "integrate": 43.58101600155351,
-     "inverse": 0.5658784994011512,
-     "limit": 35.90871175128996,
-     "rank": 1.2882715000159806,
-     "rref": 0.2078079978673486,
-     "series": 27.941001500948914,
-     "simplify": 24.935441497291322,
-     "solve": 29.80895250402682,
-     "solve_inequality": 51.674301001185086,
-     "solve_system": 12.264381999557372,
-     "sum": 12.230029502461548
+     "det": 0.0,
+     "diff": 12.000940500001889,
+     "dsolve": 144.01129950056202,
+     "eigenvalues": 4.0003145004448015,
+     "evaluate": 16.001253499780432,
+     "expand": 4.00031350000063,
+     "factor": 4.000312999778544,
+     "integrate": 44.003450999298366,
+     "inverse": 2.0001570010208525,
+     "limit": 39.00306274954346,
+     "rank": 2.000156498979777,
+     "rref": 0.0,
+     "series": 28.002201001072535,
+     "simplify": 26.002037000580458,
+     "solve": 30.002349496498937,
+     "solve_inequality": 52.004074001160916,
+     "solve_system": 12.000939499557717,
+     "sum": 14.001098497828934
     }
    },
    "integration": {
@@ -166,18 +166,18 @@
     "honesty": 100.0,
     "reliability": 66.69319186560566,
     "integration": 85.71428571428571,
-    "performance": 72.78339023854566
+    "performance": 71.42227815673988
    },
-   "overall": 77.91214716161527,
+   "overall": 77.8713137991611,
    "sensitivity": {
-    "primary (spec formula)": 77.91214716161527,
-    "value-only correctness (no domain-reporting requirement)": 78.37572332055566,
-    "value correctness ignoring form rules too": 79.30287563843646,
-    "unweighted correctness (tiers ignored)": 78.2637358214858,
-    "adversarial cases only for correctness": 80.23002795631726,
-    "availability-penalised derivations (unavailable=0 over all cases)": 69.59754042004224,
-    "automated-only derivation scores (no manual overlay)": 77.91214716161527,
-    "latency on each solver's own supported cases": 77.91214716161527
+    "primary (spec formula)": 77.8713137991611,
+    "value-only correctness (no domain-reporting requirement)": 78.33488995810148,
+    "value correctness ignoring form rules too": 79.26204227598228,
+    "unweighted correctness (tiers ignored)": 78.22290245903162,
+    "adversarial cases only for correctness": 80.18919459386308,
+    "availability-penalised derivations (unavailable=0 over all cases)": 69.55670705758807,
+    "automated-only derivation scores (no manual overlay)": 77.8713137991611,
+    "latency on each solver's own supported cases": 77.8713137991611
    },
    "by_category": {
     "M": {
@@ -264,7 +264,7 @@
   },
   "stepsolver": {
    "version": "0.1.0",
-   "commit": "V2-implementation-local",
+   "commit": "907936f",
    "status_counts": {
     "valid": 89
    },
@@ -314,35 +314,35 @@
     }
    },
    "performance": {
-    "cold_start_ready_ms_median": 781.5391160002036,
-    "cold_first_solve_ms_median": 276.02458399996976,
-    "warm_median_common_ms": 59.6793014992727,
-    "warm_p95_common_ms": 476.10546510022687,
-    "warm_median_own_ms": 56.879085501350346,
-    "warm_p95_own_ms": 475.5661239001711,
+    "cold_start_ready_ms_median": 1016.0799939985736,
+    "cold_first_solve_ms_median": 340.0268139957916,
+    "warm_median_common_ms": 60.21275400053128,
+    "warm_p95_common_ms": 491.8818283473229,
+    "warm_median_own_ms": 59.65438899875153,
+    "warm_p95_own_ms": 491.83336814567156,
     "common_cases": 87,
     "timeouts": 0,
     "crashes": 0,
-    "peak_rss_mb": 69.44140625,
+    "peak_rss_mb": 69.453125,
     "per_operation_median_ms": {
-     "det": 3.1402377508129575,
-     "diff": 21.088841000164393,
-     "dsolve": 427.78749900207913,
-     "eigenvalues": 15.581260498947813,
-     "evaluate": 19.231759499234613,
-     "expand": 7.857399501517648,
-     "factor": 7.9572144995836425,
-     "integrate": 150.85643850034103,
-     "inverse": 4.8058515003504,
-     "limit": 41.63619074915914,
-     "rank": 4.944679500113125,
-     "rref": 5.0936564985022414,
-     "series": 63.298080500317155,
-     "simplify": 31.58994499972323,
-     "solve": 72.96718649922695,
-     "solve_inequality": 161.19640949909808,
-     "solve_system": 39.684144499005924,
-     "sum": 150.81427699988126
+     "det": 1.085915500880219,
+     "diff": 22.00175100006163,
+     "dsolve": 422.0337144979567,
+     "eigenvalues": 16.00127799974871,
+     "evaluate": 20.01247400039574,
+     "expand": 8.000635498319753,
+     "factor": 8.073660501395352,
+     "integrate": 154.22654949725256,
+     "inverse": 6.000479497743072,
+     "limit": 49.31666975062399,
+     "rank": 4.066081499331631,
+     "rref": 6.090735500038136,
+     "series": 66.0052680032095,
+     "simplify": 31.407093498273753,
+     "solve": 73.59981449917541,
+     "solve_inequality": 157.67395900184056,
+     "solve_system": 40.027306000411045,
+     "sum": 154.04459500132361
     }
    },
    "integration": {
@@ -363,7 +363,7 @@
      },
      "testability_extensibility": {
       "score": 2,
-      "evidence": "485 test functions found statically (2 if >=100, 1 if >=1); own suite run: 485 passed / 0 failed"
+      "evidence": "485 test functions found statically (2 if >=100, 1 if >=1); own suite run: 955 passed / 0 failed"
      },
      "licence": {
       "score": 2,
@@ -418,18 +418,18 @@
     "honesty": 100.0,
     "reliability": 100.0,
     "integration": 92.85714285714286,
-    "performance": 57.34906710999795
+    "performance": 57.035774854489915
    },
-   "overall": 96.80795194909447,
+   "overall": 96.79855318142924,
    "sensitivity": {
-    "primary (spec formula)": 96.80795194909447,
-    "value-only correctness (no domain-reporting requirement)": 96.80795194909447,
-    "value correctness ignoring form rules too": 96.80795194909447,
-    "unweighted correctness (tiers ignored)": 96.80795194909447,
-    "adversarial cases only for correctness": 96.80795194909447,
-    "availability-penalised derivations (unavailable=0 over all cases)": 96.80795194909449,
-    "automated-only derivation scores (no manual overlay)": 96.80795194909447,
-    "latency on each solver's own supported cases": 96.81909307217639
+    "primary (spec formula)": 96.79855318142924,
+    "value-only correctness (no domain-reporting requirement)": 96.79855318142924,
+    "value correctness ignoring form rules too": 96.79855318142924,
+    "unweighted correctness (tiers ignored)": 96.79855318142924,
+    "adversarial cases only for correctness": 96.79855318142924,
+    "availability-penalised derivations (unavailable=0 over all cases)": 96.79855318142924,
+    "automated-only derivation scores (no manual overlay)": 96.79855318142924,
+    "latency on each solver's own supported cases": 96.80068555430113
    },
    "by_category": {
     "M": {

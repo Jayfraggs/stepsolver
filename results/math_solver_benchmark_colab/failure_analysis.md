@@ -12,8 +12,7 @@ Reproduce any row after setup: `envs/judge/bin/python bench/runner.py --solver <
 | E02 | SymPy (direct) | `x^6 / x^2` | x^4, preserving x != 0 from the original | `x**4` | `sympy.simplify(parse(expr))` | valid |
 | G04 | SymPy (direct) | `Integrate 1/x` | ln(abs(x)) + C, on intervals excluding z | `log(x)` | `sympy.integrate(expr, x)` | domain_error |
 | L04 | SymPy (direct) | `Solve 1/(x - x) = 2` | Undefined expression or domain error; no | `no solution (empty set) - undefined not flagged` | `sympy.solveset(Eq(lhs, rhs), x, Reals)` | partial: empty solution set, expression not flagged undefined; no fabricated sol |
-| C10 | StepSolver | `2*x + 1 = 2*x + 1` | All admissible x | `{"kind": "unknown", "text": "UniversalSolutionValue(domain=<` | `Solver().solve('solve(2*x + 1 = 2*x + 1, x)')` | unexpected answer form 'unknown' |
-| G04 | StepSolver | `Integrate 1/x` | ln(abs(x)) + C, on intervals excluding z | `log(abs(x)) + C` | `Solver().solve('integrate(1/x, x)')` | wrong_value |
+| G04 | StepSolver | `Integrate 1/x` | ln(abs(x)) + C, on intervals excluding z | `log(abs(x)) + C` | `Solver().solve('integrate(1/x, x)', domain='real')` | wrong_value |
 
 Rows with status `valid` but not strictly correct have the right value and miss a declared domain-reporting or form requirement.
 
@@ -47,15 +46,13 @@ None detected.
 - **SymPy (direct)** no API: none
   - declared unsolved by the engine: none
 - **StepSolver** no API: none
-  - declared unsolved by the engine: K03 (UnsolvedResult: multiple generators [x, cos(x)] No algorithms are impl)
+  - declared unsolved by the engine: none
 
 ## 5. Parsing / input-format incompatibilities
 
 Input-incompatible results (engine rejected the adapted syntax): none.
 
-Cases that needed a documented adapter override/normalisation/composition: StepSolver E05, StepSolver F05, StepSolver J01, StepSolver J02.
-- StepSolver E05 as specified (`simplify(ln(e^x))`) -> ExactResult: Input: simplify(ln(e^x)) Step 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.   log(e ^ x)   -> x   Verifi
-- StepSolver F05 as specified (`diff(ln(x), x)`) -> ExactResult: Input: diff(ln(x), x) Step 1 (Differentiate the logarithm): Use the basic derivative pair.   diff(log(x), x)   -> 1 / x   Verified by differentiation: The displ
+Cases that needed a documented adapter override/normalisation/composition: none.
 
 
 ## 6. Runtime and dependency failures

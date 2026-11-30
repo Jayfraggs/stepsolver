@@ -2,50 +2,50 @@
  "solver": "stepsolver",
  "cold_start": [
   {
-   "spawn_to_ready_ms": 769.6123249988887,
-   "first_solve_wall_ms": 73.05839699984062,
-   "first_solve_inner_ms": 71.8986430001678,
+   "spawn_to_ready_ms": 792.0829270005925,
+   "first_solve_wall_ms": 72.00753800134407,
+   "first_solve_inner_ms": 70.11160300316988,
    "status": "ok"
   },
   {
-   "spawn_to_ready_ms": 774.4115780005814,
-   "first_solve_wall_ms": 72.10742700044648,
-   "first_solve_inner_ms": 70.95494900204358,
+   "spawn_to_ready_ms": 800.0837569998112,
+   "first_solve_wall_ms": 72.00753700453788,
+   "first_solve_inner_ms": 71.22641300520627,
    "status": "ok"
   },
   {
-   "spawn_to_ready_ms": 780.5971140005568,
-   "first_solve_wall_ms": 70.4185430004145,
-   "first_solve_inner_ms": 69.22020300044096,
+   "spawn_to_ready_ms": 796.0833289980656,
+   "first_solve_wall_ms": 72.00753699726192,
+   "first_solve_inner_ms": 70.76439099910203,
    "status": "ok"
   },
   {
-   "spawn_to_ready_ms": 761.6519020011765,
-   "first_solve_wall_ms": 69.74867800090578,
-   "first_solve_inner_ms": 68.77780899958452,
+   "spawn_to_ready_ms": 800.083738999092,
+   "first_solve_wall_ms": 72.00753600045573,
+   "first_solve_inner_ms": 71.13098099944182,
    "status": "ok"
   },
   {
-   "spawn_to_ready_ms": 769.7873450015322,
-   "first_solve_wall_ms": 71.64468799965107,
-   "first_solve_inner_ms": 70.49463799921796,
+   "spawn_to_ready_ms": 789.2550309989019,
+   "first_solve_wall_ms": 80.00837200233946,
+   "first_solve_inner_ms": 78.22413899702951,
    "status": "ok"
   }
  ],
  "rows": {
   "A01": {
    "case_id": "A01",
-   "wall_ms": 8.831789000396384,
+   "wall_ms": 9.778204999747686,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify(2 + 3 * 4)')",
+    "api_call": "Solver().solve('simplify(2 + 3 * 4)', domain='real')",
     "input_sent": [
      "simplify(2 + 3 * 4)"
     ],
-    "time_ms": 8.00074599828804,
+    "time_ms": 8.001063004485331,
     "steps": [
      {
       "rule": "Evaluate the arithmetic",
@@ -73,12 +73,12 @@
      "text": "14"
     },
     "req_id": "A01",
-    "maxrss_kb": 56840
+    "maxrss_kb": 57012
    },
    "hash": "e038ae2f1fe6e742",
    "warm_times_ms": [
-    0.7723710004938766,
-    0.6395899981725961
+    0.6762109987903386,
+    0.6484419936896302
    ],
    "repeat_hashes": [
     "e038ae2f1fe6e742",
@@ -88,17 +88,17 @@
   },
   "A02": {
    "case_id": "A02",
-   "wall_ms": 1.251303001481574,
+   "wall_ms": 4.000418004579842,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify((2 + 3) * 4)')",
+    "api_call": "Solver().solve('simplify((2 + 3) * 4)', domain='real')",
     "input_sent": [
      "simplify((2 + 3) * 4)"
     ],
-    "time_ms": 0.7927500009827781,
+    "time_ms": 0.8595670005888678,
     "steps": [
      {
       "rule": "Evaluate the arithmetic",
@@ -126,12 +126,12 @@
      "text": "20"
     },
     "req_id": "A02",
-    "maxrss_kb": 56840
+    "maxrss_kb": 57012
    },
    "hash": "1e8e4d532ea66657",
    "warm_times_ms": [
-    0.5727670031774323,
-    0.6171899985929485
+    0.6098099984228611,
+    0.5810660004499368
    ],
    "repeat_hashes": [
     "1e8e4d532ea66657",
@@ -141,17 +141,17 @@
   },
   "A03": {
    "case_id": "A03",
-   "wall_ms": 43.76166899965028,
+   "wall_ms": 44.004604998917785,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify(7/12 + 5/18)')",
+    "api_call": "Solver().solve('simplify(7/12 + 5/18)', domain='real')",
     "input_sent": [
      "simplify(7/12 + 5/18)"
     ],
-    "time_ms": 43.16144900076324,
+    "time_ms": 43.55595500237541,
     "steps": [
      {
       "rule": "Use a common denominator",
@@ -179,12 +179,12 @@
      "text": "31/36"
     },
     "req_id": "A03",
-    "maxrss_kb": 57992
+    "maxrss_kb": 58292
    },
    "hash": "7f81bf5c3f9d7ece",
    "warm_times_ms": [
-    3.3869830003823154,
-    3.0334319999383297
+    2.996581999468617,
+    3.1018609952297993
    ],
    "repeat_hashes": [
     "7f81bf5c3f9d7ece",
@@ -194,17 +194,17 @@
   },
   "A04": {
    "case_id": "A04",
-   "wall_ms": 175.86379699787358,
+   "wall_ms": 176.01841999567114,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify(sqrt(72))')",
+    "api_call": "Solver().solve('simplify(sqrt(72))', domain='real')",
     "input_sent": [
      "simplify(sqrt(72))"
     ],
-    "time_ms": 172.6521970012982,
+    "time_ms": 177.52539600041928,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -232,12 +232,12 @@
      "text": "6 * sqrt(2)"
     },
     "req_id": "A04",
-    "maxrss_kb": 59912
+    "maxrss_kb": 60084
    },
    "hash": "82685aabd19fbbd5",
    "warm_times_ms": [
-    5.619393999950262,
-    7.294981998711592
+    8.775964000960812,
+    8.669952003401704
    ],
    "repeat_hashes": [
     "82685aabd19fbbd5",
@@ -247,17 +247,17 @@
   },
   "A05": {
    "case_id": "A05",
-   "wall_ms": 1.3672169989149552,
+   "wall_ms": 4.000419001386035,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify((2^3)^2)')",
+    "api_call": "Solver().solve('simplify((2^3)^2)', domain='real')",
     "input_sent": [
      "simplify((2^3)^2)"
     ],
-    "time_ms": 0.0,
+    "time_ms": 0.9613160000299104,
     "steps": [
      {
       "rule": "Evaluate the arithmetic",
@@ -285,12 +285,12 @@
      "text": "64"
     },
     "req_id": "A05",
-    "maxrss_kb": 59912
+    "maxrss_kb": 60084
    },
    "hash": "daf1f926f0dd0169",
    "warm_times_ms": [
-    1.346131000900641,
-    1.3468559991451912
+    1.2837339963880368,
+    1.1608570057433099
    ],
    "repeat_hashes": [
     "daf1f926f0dd0169",
@@ -300,17 +300,17 @@
   },
   "A06": {
    "case_id": "A06",
-   "wall_ms": 1.2472499984141905,
+   "wall_ms": 0.0,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify(0.125 * 80)')",
+    "api_call": "Solver().solve('simplify(0.125 * 80)', domain='real')",
     "input_sent": [
      "simplify(0.125 * 80)"
     ],
-    "time_ms": 0.0,
+    "time_ms": 0.5664310010615736,
     "steps": [
      {
       "rule": "Evaluate the arithmetic",
@@ -338,12 +338,12 @@
      "text": "10"
     },
     "req_id": "A06",
-    "maxrss_kb": 59912
+    "maxrss_kb": 60084
    },
    "hash": "95106cc77d5577aa",
    "warm_times_ms": [
-    0.0,
-    0.0
+    0.5238500016275793,
+    0.5744689988205209
    ],
    "repeat_hashes": [
     "95106cc77d5577aa",
@@ -353,17 +353,17 @@
   },
   "A07": {
    "case_id": "A07",
-   "wall_ms": 0.9870329995464999,
+   "wall_ms": 0.0,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify((-3)^2 - 3^2)')",
+    "api_call": "Solver().solve('simplify((-3)^2 - 3^2)', domain='real')",
     "input_sent": [
      "simplify((-3)^2 - 3^2)"
     ],
-    "time_ms": 0.5783410015283152,
+    "time_ms": 0.6544759962707758,
     "steps": [
      {
       "rule": "Evaluate the arithmetic",
@@ -391,12 +391,12 @@
      "text": "0"
     },
     "req_id": "A07",
-    "maxrss_kb": 59912
+    "maxrss_kb": 60084
    },
    "hash": "c16ed7da09ff9af8",
    "warm_times_ms": [
-    0.01697400148259476,
-    1.139431999035878
+    1.0730729991337284,
+    1.2245379984960891
    ],
    "repeat_hashes": [
     "c16ed7da09ff9af8",
@@ -406,17 +406,17 @@
   },
   "A08": {
    "case_id": "A08",
-   "wall_ms": 1.389716002449859,
+   "wall_ms": 4.0004179973038845,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify(abs(-7) + abs(3-9))')",
+    "api_call": "Solver().solve('simplify(abs(-7) + abs(3-9))', domain='real')",
     "input_sent": [
      "simplify(abs(-7) + abs(3-9))"
     ],
-    "time_ms": 0.9881240002869163,
+    "time_ms": 1.1113559958175756,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -444,12 +444,12 @@
      "text": "13"
     },
     "req_id": "A08",
-    "maxrss_kb": 59912
+    "maxrss_kb": 60084
    },
    "hash": "68130d8ab1faaa8e",
    "warm_times_ms": [
-    1.1673429980874062,
-    0.0
+    1.2582609997480176,
+    1.3433620042633265
    ],
    "repeat_hashes": [
     "68130d8ab1faaa8e",
@@ -459,17 +459,17 @@
   },
   "B01": {
    "case_id": "B01",
-   "wall_ms": 5.594255999312736,
+   "wall_ms": 4.000419001386035,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify(3*x + 5*x - 2*x)')",
+    "api_call": "Solver().solve('simplify(3*x + 5*x - 2*x)', domain='real')",
     "input_sent": [
      "simplify(3*x + 5*x - 2*x)"
     ],
-    "time_ms": 5.163068002730142,
+    "time_ms": 6.421110003429931,
     "steps": [
      {
       "rule": "Combine like terms",
@@ -497,12 +497,12 @@
      "text": "6 * x"
     },
     "req_id": "B01",
-    "maxrss_kb": 59912
+    "maxrss_kb": 60084
    },
    "hash": "86c85e2b6509a723",
    "warm_times_ms": [
-    5.004605001886375,
-    4.881929999100976
+    6.761240998457652,
+    7.302862002688926
    ],
    "repeat_hashes": [
     "86c85e2b6509a723",
@@ -512,17 +512,17 @@
   },
   "B02": {
    "case_id": "B02",
-   "wall_ms": 7.912330998806283,
+   "wall_ms": 8.00083699868992,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify(2*(x + 3) - x)')",
+    "api_call": "Solver().solve('simplify(2*(x + 3) - x)', domain='real')",
     "input_sent": [
      "simplify(2*(x + 3) - x)"
     ],
-    "time_ms": 3.623639997385908,
+    "time_ms": 8.047483002883382,
     "steps": [
      {
       "rule": "Expand and combine like terms",
@@ -550,12 +550,12 @@
      "text": "x + 6"
     },
     "req_id": "B02",
-    "maxrss_kb": 59912
+    "maxrss_kb": 60084
    },
    "hash": "a220cfa626b12127",
    "warm_times_ms": [
-    7.396405999315903,
-    9.601849000318907
+    9.699563997855876,
+    9.707193996291608
    ],
    "repeat_hashes": [
     "a220cfa626b12127",
@@ -565,17 +565,17 @@
   },
   "B03": {
    "case_id": "B03",
-   "wall_ms": 3.1752079994475935,
+   "wall_ms": 0.0,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('expand((x + 2)*(x + 3))')",
+    "api_call": "Solver().solve('expand((x + 2)*(x + 3))', domain='real')",
     "input_sent": [
      "expand((x + 2)*(x + 3))"
     ],
-    "time_ms": 0.0,
+    "time_ms": 2.8389069993863814,
     "steps": [
      {
       "rule": "Apply the distributive property",
@@ -603,12 +603,12 @@
      "text": "x ^ 2 + 5 * x + 6"
     },
     "req_id": "B03",
-    "maxrss_kb": 59912
+    "maxrss_kb": 60212
    },
    "hash": "018fe94bf1edd65a",
    "warm_times_ms": [
-    4.0003739995881915,
-    3.8601970009040087
+    4.107151995413005,
+    4.035978003230412
    ],
    "repeat_hashes": [
     "018fe94bf1edd65a",
@@ -618,17 +618,17 @@
   },
   "B04": {
    "case_id": "B04",
-   "wall_ms": 5.154391001269687,
+   "wall_ms": 4.000418994110078,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('factor(x^2 + 5*x + 6)')",
+    "api_call": "Solver().solve('factor(x^2 + 5*x + 6)', domain='real')",
     "input_sent": [
      "factor(x^2 + 5*x + 6)"
     ],
-    "time_ms": 4.027890001452761,
+    "time_ms": 4.594185003952589,
     "steps": [
      {
       "rule": "Factor the expression",
@@ -656,12 +656,12 @@
      "text": "(x + 2) * (x + 3)"
     },
     "req_id": "B04",
-    "maxrss_kb": 59912
+    "maxrss_kb": 60212
    },
    "hash": "a823c6c3354d135d",
    "warm_times_ms": [
-    3.0798070001765154,
-    6.00873999792384
+    6.156242001452483,
+    6.021433997375425
    ],
    "repeat_hashes": [
     "a823c6c3354d135d",
@@ -671,17 +671,17 @@
   },
   "B05": {
    "case_id": "B05",
-   "wall_ms": 4.475003999687033,
+   "wall_ms": 4.000419001386035,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('factor(x^2 - 9)')",
+    "api_call": "Solver().solve('factor(x^2 - 9)', domain='real')",
     "input_sent": [
      "factor(x^2 - 9)"
     ],
-    "time_ms": 0.5436200008261949,
+    "time_ms": 4.158659001404885,
     "steps": [
      {
       "rule": "Factor the expression",
@@ -709,12 +709,12 @@
      "text": "(x - 3) * (x + 3)"
     },
     "req_id": "B05",
-    "maxrss_kb": 59912
+    "maxrss_kb": 60212
    },
    "hash": "4c70bffaa22688f0",
    "warm_times_ms": [
-    4.692588001489639,
-    6.465561000368325
+    5.621855998469982,
+    5.536538999876939
    ],
    "repeat_hashes": [
     "4c70bffaa22688f0",
@@ -724,17 +724,17 @@
   },
   "B06": {
    "case_id": "B06",
-   "wall_ms": 11.345378999976674,
+   "wall_ms": 12.001255003269762,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify((x^2 - 1)/(x - 1))')",
+    "api_call": "Solver().solve('simplify((x^2 - 1)/(x - 1))', domain='real')",
     "input_sent": [
      "simplify((x^2 - 1)/(x - 1))"
     ],
-    "time_ms": 8.00074599828804,
+    "time_ms": 12.295726002776064,
     "steps": [
      {
       "rule": "Cancel common factors",
@@ -769,12 +769,12 @@
      "text": "x + 1"
     },
     "req_id": "B06",
-    "maxrss_kb": 59912
+    "maxrss_kb": 60212
    },
    "hash": "d06bbdd6fed638ab",
    "warm_times_ms": [
-    11.96999700187007,
-    8.984231000795262
+    12.082077999366447,
+    12.317016997258179
    ],
    "repeat_hashes": [
     "d06bbdd6fed638ab",
@@ -784,17 +784,17 @@
   },
   "B07": {
    "case_id": "B07",
-   "wall_ms": 4.23106999733136,
+   "wall_ms": 4.000419001386035,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify(x/x)')",
+    "api_call": "Solver().solve('simplify(x/x)', domain='real')",
     "input_sent": [
      "simplify(x/x)"
     ],
-    "time_ms": 3.847003998089349,
+    "time_ms": 4.225017997669056,
     "steps": [
      {
       "rule": "Cancel common factors",
@@ -829,12 +829,12 @@
      "text": "1"
     },
     "req_id": "B07",
-    "maxrss_kb": 59912
+    "maxrss_kb": 60212
    },
    "hash": "d88db1a966f5bb6d",
    "warm_times_ms": [
-    4.826448002859252,
-    4.739948999485932
+    4.92442499671597,
+    4.806855999049731
    ],
    "repeat_hashes": [
     "d88db1a966f5bb6d",
@@ -844,17 +844,17 @@
   },
   "B08": {
    "case_id": "B08",
-   "wall_ms": 9.915650000039022,
+   "wall_ms": 12.001256000075955,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify((2*x^2*y)/(4*x*y^2))')",
+    "api_call": "Solver().solve('simplify((2*x^2*y)/(4*x*y^2))', domain='real')",
     "input_sent": [
      "simplify((2*x^2*y)/(4*x*y^2))"
     ],
-    "time_ms": 6.142877002275782,
+    "time_ms": 9.555661003105342,
     "steps": [
      {
       "rule": "Cancel common factors",
@@ -894,12 +894,12 @@
      "text": "x / (2 * y)"
     },
     "req_id": "B08",
-    "maxrss_kb": 60040
+    "maxrss_kb": 60212
    },
    "hash": "caf476b5983e6bcc",
    "warm_times_ms": [
-    9.346947001176886,
-    9.279309000703506
+    11.696050001773983,
+    11.485079005069565
    ],
    "repeat_hashes": [
     "caf476b5983e6bcc",
@@ -909,17 +909,17 @@
   },
   "C01": {
    "case_id": "C01",
-   "wall_ms": 21.09807200031355,
+   "wall_ms": 20.002092998765875,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve(2*x + 3 = 11, x)')",
+    "api_call": "Solver().solve('solve(2*x + 3 = 11, x)', domain='real')",
     "input_sent": [
      "solve(2*x + 3 = 11, x)"
     ],
-    "time_ms": 18.848970998078585,
+    "time_ms": 20.86880099523114,
     "steps": [
      {
       "rule": "Subtract the constant from both sides",
@@ -994,12 +994,12 @@
      ]
     },
     "req_id": "C01",
-    "maxrss_kb": 60168
+    "maxrss_kb": 60340
    },
    "hash": "214947097f8a8fe1",
    "warm_times_ms": [
-    14.86297200244735,
-    16.27396799813141
+    16.51648299593944,
+    16.590740000538062
    ],
    "repeat_hashes": [
     "214947097f8a8fe1",
@@ -1009,17 +1009,17 @@
   },
   "C02": {
    "case_id": "C02",
-   "wall_ms": 11.739834997570142,
+   "wall_ms": 12.001257004158106,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve(2*(x + 3) = 14, x)')",
+    "api_call": "Solver().solve('solve(2*(x + 3) = 14, x)', domain='real')",
     "input_sent": [
      "solve(2*(x + 3) = 14, x)"
     ],
-    "time_ms": 10.669540002709255,
+    "time_ms": 11.14486299775308,
     "steps": [
      {
       "rule": "Subtract the constant from both sides",
@@ -1094,12 +1094,12 @@
      ]
     },
     "req_id": "C02",
-    "maxrss_kb": 60168
+    "maxrss_kb": 60340
    },
    "hash": "33ea4ce6e1e7e186",
    "warm_times_ms": [
-    14.618862998759141,
-    16.135532001499087
+    18.35441600269405,
+    16.658240005199332
    ],
    "repeat_hashes": [
     "33ea4ce6e1e7e186",
@@ -1109,17 +1109,17 @@
   },
   "C03": {
    "case_id": "C03",
-   "wall_ms": 23.480279996874742,
+   "wall_ms": 24.00251099606976,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve(3*x - 7 = x + 5, x)')",
+    "api_call": "Solver().solve('solve(3*x - 7 = x + 5, x)', domain='real')",
     "input_sent": [
      "solve(3*x - 7 = x + 5, x)"
     ],
-    "time_ms": 21.9569959990622,
+    "time_ms": 23.879180000221822,
     "steps": [
      {
       "rule": "Subtract the variable term from both sides",
@@ -1221,12 +1221,12 @@
      ]
     },
     "req_id": "C03",
-    "maxrss_kb": 60168
+    "maxrss_kb": 60340
    },
    "hash": "a3a25de96f0a9fdf",
    "warm_times_ms": [
-    21.832507001818158,
-    23.977970999112586
+    24.717881002288777,
+    25.076193000131752
    ],
    "repeat_hashes": [
     "a3a25de96f0a9fdf",
@@ -1236,17 +1236,17 @@
   },
   "C04": {
    "case_id": "C04",
-   "wall_ms": 25.533461997838458,
+   "wall_ms": 24.00251200015191,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve(x/3 + 2 = 5, x)')",
+    "api_call": "Solver().solve('solve(x/3 + 2 = 5, x)', domain='real')",
     "input_sent": [
      "solve(x/3 + 2 = 5, x)"
     ],
-    "time_ms": 23.92034999866155,
+    "time_ms": 24.526964996766765,
     "steps": [
      {
       "rule": "Multiply both sides by the denominator",
@@ -1321,12 +1321,12 @@
      ]
     },
     "req_id": "C04",
-    "maxrss_kb": 60168
+    "maxrss_kb": 60468
    },
    "hash": "49e9ed66a5e05514",
    "warm_times_ms": [
-    26.422267001180444,
-    26.799510000273585
+    27.881643000000622,
+    27.24995499738725
    ],
    "repeat_hashes": [
     "49e9ed66a5e05514",
@@ -1336,17 +1336,17 @@
   },
   "C05": {
    "case_id": "C05",
-   "wall_ms": 45.0619689981977,
+   "wall_ms": 48.00502400030382,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve(x^2 - 5*x + 6 = 0, x)')",
+    "api_call": "Solver().solve('solve(x^2 - 5*x + 6 = 0, x)', domain='real')",
     "input_sent": [
      "solve(x^2 - 5*x + 6 = 0, x)"
     ],
-    "time_ms": 41.19276900019031,
+    "time_ms": 44.99207700428087,
     "steps": [
      {
       "rule": "Factor the quadratic",
@@ -1395,12 +1395,12 @@
      ]
     },
     "req_id": "C05",
-    "maxrss_kb": 60296
+    "maxrss_kb": 60724
    },
    "hash": "dfd2c26e5a4fbe5e",
    "warm_times_ms": [
-    37.30856200127164,
-    36.17090499756159
+    38.97309100284474,
+    37.4702549961512
    ],
    "repeat_hashes": [
     "dfd2c26e5a4fbe5e",
@@ -1410,17 +1410,17 @@
   },
   "C06": {
    "case_id": "C06",
-   "wall_ms": 28.696047000266844,
+   "wall_ms": 28.002929997455794,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve(x^2 - 4 = 0, x)')",
+    "api_call": "Solver().solve('solve(x^2 - 4 = 0, x)', domain='real')",
     "input_sent": [
      "solve(x^2 - 4 = 0, x)"
     ],
-    "time_ms": 26.064177000080235,
+    "time_ms": 28.239364000910427,
     "steps": [
      {
       "rule": "Factor the quadratic",
@@ -1469,12 +1469,12 @@
      ]
     },
     "req_id": "C06",
-    "maxrss_kb": 60296
+    "maxrss_kb": 60724
    },
    "hash": "0dc74341b495b49a",
    "warm_times_ms": [
-    26.45888899860438,
-    24.174387002858566
+    26.83351099403808,
+    27.306941999995615
    ],
    "repeat_hashes": [
     "0dc74341b495b49a",
@@ -1484,17 +1484,17 @@
   },
   "C07": {
    "case_id": "C07",
-   "wall_ms": 17.36773399898084,
+   "wall_ms": 20.002093006041832,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve(x^2 + 1 = 0, x)')",
+    "api_call": "Solver().solve('solve(x^2 + 1 = 0, x)', domain='complex')",
     "input_sent": [
      "solve(x^2 + 1 = 0, x)"
     ],
-    "time_ms": 15.488593999180011,
+    "time_ms": 17.20641700376291,
     "steps": [
      {
       "rule": "Apply the quadratic formula",
@@ -1546,12 +1546,12 @@
      ]
     },
     "req_id": "C07",
-    "maxrss_kb": 60424
+    "maxrss_kb": 60724
    },
    "hash": "f9c4481b7af3f8f2",
    "warm_times_ms": [
-    20.001868997496786,
-    22.177674996783026
+    22.519826001371257,
+    22.805838998465333
    ],
    "repeat_hashes": [
     "f9c4481b7af3f8f2",
@@ -1561,17 +1561,17 @@
   },
   "C08": {
    "case_id": "C08",
-   "wall_ms": 31.50729700064403,
+   "wall_ms": 32.00334799475968,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve(x^2 + 2*x + 1 = 0, x)')",
+    "api_call": "Solver().solve('solve(x^2 + 2*x + 1 = 0, x)', domain='real')",
     "input_sent": [
      "solve(x^2 + 2*x + 1 = 0, x)"
     ],
-    "time_ms": 27.0932659987011,
+    "time_ms": 30.855954995786306,
     "steps": [
      {
       "rule": "Factor the quadratic",
@@ -1619,12 +1619,12 @@
      ]
     },
     "req_id": "C08",
-    "maxrss_kb": 60424
+    "maxrss_kb": 60724
    },
    "hash": "efc3d77eb690c619",
    "warm_times_ms": [
-    30.368193998583592,
-    30.389518000447424
+    30.180185996869113,
+    30.672585002321284
    ],
    "repeat_hashes": [
     "efc3d77eb690c619",
@@ -1634,17 +1634,17 @@
   },
   "C09": {
    "case_id": "C09",
-   "wall_ms": 4.960359998221975,
+   "wall_ms": 4.000419001386035,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve(2*x + 1 = 2*x + 3, x)')",
+    "api_call": "Solver().solve('solve(2*x + 1 = 2*x + 3, x)', domain='real')",
     "input_sent": [
      "solve(2*x + 1 = 2*x + 3, x)"
     ],
-    "time_ms": 4.3393460000515915,
+    "time_ms": 4.394478004542179,
     "steps": [
      {
       "rule": "Simplify the equation",
@@ -1680,12 +1680,12 @@
      "kind": "empty"
     },
     "req_id": "C09",
-    "maxrss_kb": 60424
+    "maxrss_kb": 60724
    },
    "hash": "526dabae3e9f9ef9",
    "warm_times_ms": [
-    5.530477999855066,
-    4.563458998745773
+    5.612305998511147,
+    5.410805999417789
    ],
    "repeat_hashes": [
     "526dabae3e9f9ef9",
@@ -1695,17 +1695,17 @@
   },
   "C10": {
    "case_id": "C10",
-   "wall_ms": 1.6776140000729356,
+   "wall_ms": 0.0,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve(2*x + 1 = 2*x + 1, x)')",
+    "api_call": "Solver().solve('solve(2*x + 1 = 2*x + 1, x)', domain='real')",
     "input_sent": [
      "solve(2*x + 1 = 2*x + 1, x)"
     ],
-    "time_ms": 1.1444900010246783,
+    "time_ms": 1.1816620026365854,
     "steps": [
      {
       "rule": "Subtract matching sides",
@@ -1738,36 +1738,37 @@
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
-     "kind": "unknown",
-     "text": "UniversalSolutionValue(domain=<SolutionDomain.REAL: 'real'>, exclusions=())"
+     "kind": "all",
+     "domain": "real",
+     "exclusions": []
     },
     "req_id": "C10",
-    "maxrss_kb": 60424
+    "maxrss_kb": 60724
    },
-   "hash": "f2148e326ebcf614",
+   "hash": "7b85648e0eb644c7",
    "warm_times_ms": [
-    0.0,
-    1.5894300013314933
+    1.6722660002415068,
+    1.5632330032531172
    ],
    "repeat_hashes": [
-    "f2148e326ebcf614",
-    "f2148e326ebcf614"
+    "7b85648e0eb644c7",
+    "7b85648e0eb644c7"
    ],
    "repeatable": true
   },
   "D01": {
    "case_id": "D01",
-   "wall_ms": 15.060132998769404,
+   "wall_ms": 16.00167500146199,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve([x + y = 7, x - y = 1], [x, y])')",
+    "api_call": "Solver().solve('solve([x + y = 7, x - y = 1], [x, y])', domain='real')",
     "input_sent": [
      "solve([x + y = 7, x - y = 1], [x, y])"
     ],
-    "time_ms": 14.275113000621786,
+    "time_ms": 13.464440002280753,
     "steps": [
      {
       "rule": "Eliminate x",
@@ -1832,12 +1833,12 @@
      ]
     },
     "req_id": "D01",
-    "maxrss_kb": 60424
+    "maxrss_kb": 60852
    },
    "hash": "ab3bdbe1cd5667a2",
    "warm_times_ms": [
-    17.338974997983314,
-    14.323908999358537
+    17.739458999130875,
+    17.217681001056917
    ],
    "repeat_hashes": [
     "ab3bdbe1cd5667a2",
@@ -1847,17 +1848,17 @@
   },
   "D02": {
    "case_id": "D02",
-   "wall_ms": 13.890652000554837,
+   "wall_ms": 16.00167399737984,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve([2*x + y = 8, x - y = 1], [x, y])')",
+    "api_call": "Solver().solve('solve([2*x + y = 8, x - y = 1], [x, y])', domain='real')",
     "input_sent": [
      "solve([2*x + y = 8, x - y = 1], [x, y])"
     ],
-    "time_ms": 11.039302000426687,
+    "time_ms": 13.698041999305133,
     "steps": [
      {
       "rule": "Eliminate x",
@@ -1922,12 +1923,12 @@
      ]
     },
     "req_id": "D02",
-    "maxrss_kb": 60424
+    "maxrss_kb": 60852
    },
    "hash": "84120e155c857404",
    "warm_times_ms": [
-    18.392013997072354,
-    18.10404200296034
+    18.930177997390274,
+    18.941983005788643
    ],
    "repeat_hashes": [
     "84120e155c857404",
@@ -1937,17 +1938,17 @@
   },
   "D03": {
    "case_id": "D03",
-   "wall_ms": 9.40976800120552,
+   "wall_ms": 8.00083699868992,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve([x + y = 2, x + y = 5], [x, y])')",
+    "api_call": "Solver().solve('solve([x + y = 2, x + y = 5], [x, y])', domain='real')",
     "input_sent": [
      "solve([x + y = 2, x + y = 5], [x, y])"
     ],
-    "time_ms": 8.785349997197045,
+    "time_ms": 9.03848899906734,
     "steps": [
      {
       "rule": "Eliminate x",
@@ -1992,12 +1993,12 @@
      "kind": "empty"
     },
     "req_id": "D03",
-    "maxrss_kb": 60552
+    "maxrss_kb": 60852
    },
    "hash": "e6bc325a0971f3f4",
    "warm_times_ms": [
-    11.053877999074757,
-    11.626778999925591
+    12.308780998864677,
+    12.159825004346203
    ],
    "repeat_hashes": [
     "e6bc325a0971f3f4",
@@ -2007,17 +2008,17 @@
   },
   "D04": {
    "case_id": "D04",
-   "wall_ms": 51.5407260027132,
+   "wall_ms": 52.00544200488366,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve_inequality(2*x + 3 < 11, x)')",
+    "api_call": "Solver().solve('solve_inequality(2*x + 3 < 11, x)', domain='real')",
     "input_sent": [
      "solve_inequality(2*x + 3 < 11, x)"
     ],
-    "time_ms": 48.27599700001883,
+    "time_ms": 51.422022996121086,
     "steps": [
      {
       "rule": "Move every term to one side",
@@ -2077,12 +2078,12 @@
      "text": "x < 4"
     },
     "req_id": "D04",
-    "maxrss_kb": 60552
+    "maxrss_kb": 60980
    },
    "hash": "6d618d5c8aa9f85d",
    "warm_times_ms": [
-    43.1161640008213,
-    47.16852600176935
+    47.93825499655213,
+    47.29907800356159
    ],
    "repeat_hashes": [
     "6d618d5c8aa9f85d",
@@ -2092,17 +2093,17 @@
   },
   "D05": {
    "case_id": "D05",
-   "wall_ms": 43.89644700131612,
+   "wall_ms": 44.004604998917785,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve_inequality(-2*x > 6, x)')",
+    "api_call": "Solver().solve('solve_inequality(-2*x > 6, x)', domain='real')",
     "input_sent": [
      "solve_inequality(-2*x > 6, x)"
     ],
-    "time_ms": 40.2915300001041,
+    "time_ms": 43.376534995331895,
     "steps": [
      {
       "rule": "Move every term to one side",
@@ -2162,12 +2163,12 @@
      "text": "x < -3"
     },
     "req_id": "D05",
-    "maxrss_kb": 60680
+    "maxrss_kb": 60980
    },
    "hash": "c60b6e412f4f95e3",
    "warm_times_ms": [
-    48.004481999669224,
-    49.15483399963705
+    49.264348002907354,
+    51.28506400069455
    ],
    "repeat_hashes": [
     "c60b6e412f4f95e3",
@@ -2177,17 +2178,17 @@
   },
   "D06": {
    "case_id": "D06",
-   "wall_ms": 98.32566199838766,
+   "wall_ms": 104.01088200160302,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve_inequality(x^2 - 4 > 0, x)')",
+    "api_call": "Solver().solve('solve_inequality(x^2 - 4 > 0, x)', domain='real')",
     "input_sent": [
      "solve_inequality(x^2 - 4 > 0, x)"
     ],
-    "time_ms": 94.74266300094314,
+    "time_ms": 101.09047200239729,
     "steps": [
      {
       "rule": "Move every term to one side",
@@ -2255,12 +2256,12 @@
      "text": "(2 < x) | (x < -2)"
     },
     "req_id": "D06",
-    "maxrss_kb": 60808
+    "maxrss_kb": 61108
    },
    "hash": "a63a8967c77f1e2e",
    "warm_times_ms": [
-    102.67986100006965,
-    103.8000100015779
+    106.24242899939418,
+    105.5395959992893
    ],
    "repeat_hashes": [
     "a63a8967c77f1e2e",
@@ -2270,17 +2271,17 @@
   },
   "E01": {
    "case_id": "E01",
-   "wall_ms": 4.749350002384745,
+   "wall_ms": 4.000418994110078,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify(x^3 * x^4)')",
+    "api_call": "Solver().solve('simplify(x^3 * x^4)', domain='real')",
     "input_sent": [
      "simplify(x^3 * x^4)"
     ],
-    "time_ms": 3.854384001897415,
+    "time_ms": 4.195667999738362,
     "steps": [
      {
       "rule": "Combine powers with the same base",
@@ -2308,12 +2309,12 @@
      "text": "x ^ 7"
     },
     "req_id": "E01",
-    "maxrss_kb": 60808
+    "maxrss_kb": 61108
    },
    "hash": "07392692f5b05278",
    "warm_times_ms": [
-    4.880043998127803,
-    6.841956001153449
+    7.062632997985929,
+    6.954413998755626
    ],
    "repeat_hashes": [
     "07392692f5b05278",
@@ -2323,17 +2324,17 @@
   },
   "E02": {
    "case_id": "E02",
-   "wall_ms": 9.795586000109324,
+   "wall_ms": 8.000837005965877,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify(x^6 / x^2)')",
+    "api_call": "Solver().solve('simplify(x^6 / x^2)', domain='real')",
     "input_sent": [
      "simplify(x^6 / x^2)"
     ],
-    "time_ms": 5.577899002673803,
+    "time_ms": 8.599305001553148,
     "steps": [
      {
       "rule": "Cancel common factors",
@@ -2368,12 +2369,12 @@
      "text": "x ^ 4"
     },
     "req_id": "E02",
-    "maxrss_kb": 60808
+    "maxrss_kb": 61236
    },
    "hash": "ae9649e90de2235c",
    "warm_times_ms": [
-    12.521504999313038,
-    12.133653999626404
+    12.596059001225512,
+    13.04169200011529
    ],
    "repeat_hashes": [
     "ae9649e90de2235c",
@@ -2383,17 +2384,17 @@
   },
   "E03": {
    "case_id": "E03",
-   "wall_ms": 2.0153719997324515,
+   "wall_ms": 4.000418994110078,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify(sqrt(x^2))')",
+    "api_call": "Solver().solve('simplify(sqrt(x^2))', domain='real')",
     "input_sent": [
      "simplify(sqrt(x^2))"
     ],
-    "time_ms": 0.0,
+    "time_ms": 1.2317590008024126,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -2421,12 +2422,12 @@
      "text": "abs(x)"
     },
     "req_id": "E03",
-    "maxrss_kb": 60808
+    "maxrss_kb": 61236
    },
    "hash": "792fcbc4a19d573e",
    "warm_times_ms": [
-    0.0,
-    1.9879500032402575
+    2.0749389950651675,
+    1.88628400064772
    ],
    "repeat_hashes": [
     "792fcbc4a19d573e",
@@ -2436,17 +2437,17 @@
   },
   "E04": {
    "case_id": "E04",
-   "wall_ms": 1.7672270005277824,
+   "wall_ms": 0.0,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify(log(1000, 10))')",
+    "api_call": "Solver().solve('simplify(log(1000, 10))', domain='real')",
     "input_sent": [
      "simplify(log(1000, 10))"
     ],
-    "time_ms": 0.0,
+    "time_ms": 1.3244759975350462,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -2474,12 +2475,12 @@
      "text": "3"
     },
     "req_id": "E04",
-    "maxrss_kb": 60808
+    "maxrss_kb": 61236
    },
    "hash": "fa96d592de56be01",
    "warm_times_ms": [
-    2.096997999615269,
-    2.1510689985007048
+    2.1244110030238517,
+    2.6262519968440756
    ],
    "repeat_hashes": [
     "fa96d592de56be01",
@@ -2489,17 +2490,17 @@
   },
   "E05": {
    "case_id": "E05",
-   "wall_ms": 1.4602000010199845,
+   "wall_ms": 0.0,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
-    "input_overrides_used": true,
-    "api_call": "Solver().solve('simplify(log(e^x))')",
+    "domain_assumption_passed": true,
+    "input_overrides_used": false,
+    "api_call": "Solver().solve('simplify(ln(e^x))', domain='real')",
     "input_sent": [
-     "simplify(log(e^x))"
+     "simplify(ln(e^x))"
     ],
-    "time_ms": 0.0,
+    "time_ms": 0.6364779983414337,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -2517,15 +2518,9 @@
       "ExactResult"
      ],
      "composed_from": null,
-     "opaque_steps": 0,
-     "input_normalisation": "ln( -> log(  (StepSolver natural-log token is 'log')",
-     "as_specified_variant": {
-      "query": "simplify(ln(e^x))",
-      "result_type": "ExactResult",
-      "raw_output": "Input: simplify(ln(e^x))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  log(e ^ x)\n  -> x\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x"
-     }
+     "opaque_steps": 0
     },
-    "raw_output": "Input: simplify(log(e^x))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  log(e ^ x)\n  -> x\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x",
+    "raw_output": "Input: simplify(ln(e^x))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  log(e ^ x)\n  -> x\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -2533,32 +2528,32 @@
      "text": "x"
     },
     "req_id": "E05",
-    "maxrss_kb": 60808
+    "maxrss_kb": 61236
    },
-   "hash": "664e963bcf92f0c8",
+   "hash": "f7d230072c110ec3",
    "warm_times_ms": [
-    0.9012299997266382,
-    0.8739559998502955
+    0.9816870006034151,
+    0.9461399968131445
    ],
    "repeat_hashes": [
-    "664e963bcf92f0c8",
-    "664e963bcf92f0c8"
+    "f7d230072c110ec3",
+    "f7d230072c110ec3"
    ],
    "repeatable": true
   },
   "E06": {
    "case_id": "E06",
-   "wall_ms": 4.993515998648945,
+   "wall_ms": 8.000837005965877,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify(sin(pi/6))')",
+    "api_call": "Solver().solve('simplify(sin(pi/6))', domain='real')",
     "input_sent": [
      "simplify(sin(pi/6))"
     ],
-    "time_ms": 4.184171000815695,
+    "time_ms": 4.569193995848764,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -2586,12 +2581,12 @@
      "text": "1/2"
     },
     "req_id": "E06",
-    "maxrss_kb": 60936
+    "maxrss_kb": 61236
    },
    "hash": "bfb30b060f295d19",
    "warm_times_ms": [
-    5.657866000547074,
-    4.826598000363447
+    5.970537000393961,
+    5.585785998846404
    ],
    "repeat_hashes": [
     "bfb30b060f295d19",
@@ -2601,17 +2596,17 @@
   },
   "E07": {
    "case_id": "E07",
-   "wall_ms": 1.6528599990124349,
+   "wall_ms": 0.0,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify(cos(pi/3))')",
+    "api_call": "Solver().solve('simplify(cos(pi/3))', domain='real')",
     "input_sent": [
      "simplify(cos(pi/3))"
     ],
-    "time_ms": 0.0,
+    "time_ms": 1.3445939985103905,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -2639,12 +2634,12 @@
      "text": "1/2"
     },
     "req_id": "E07",
-    "maxrss_kb": 60936
+    "maxrss_kb": 61236
    },
    "hash": "81cbdae13b2554fb",
    "warm_times_ms": [
-    3.506835000735009,
-    1.733917000819929
+    3.5710059964912944,
+    3.632606996688992
    ],
    "repeat_hashes": [
     "81cbdae13b2554fb",
@@ -2654,17 +2649,17 @@
   },
   "E08": {
    "case_id": "E08",
-   "wall_ms": 3.6507289987639524,
+   "wall_ms": 4.0004179973038845,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify(tan(pi/4))')",
+    "api_call": "Solver().solve('simplify(tan(pi/4))', domain='real')",
     "input_sent": [
      "simplify(tan(pi/4))"
     ],
-    "time_ms": 1.5753660009067971,
+    "time_ms": 3.255994997743983,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -2692,12 +2687,12 @@
      "text": "1"
     },
     "req_id": "E08",
-    "maxrss_kb": 60936
+    "maxrss_kb": 61236
    },
    "hash": "a1077a6e62accfc8",
    "warm_times_ms": [
-    4.00037299914402,
-    3.704853999806801
+    4.301362001569942,
+    4.3906809951295145
    ],
    "repeat_hashes": [
     "a1077a6e62accfc8",
@@ -2707,17 +2702,17 @@
   },
   "F01": {
    "case_id": "F01",
-   "wall_ms": 3.9961010006663855,
+   "wall_ms": 4.000419001386035,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('diff(x^3, x)')",
+    "api_call": "Solver().solve('diff(x^3, x)', domain='real')",
     "input_sent": [
      "diff(x^3, x)"
     ],
-    "time_ms": 1.441157000954263,
+    "time_ms": 3.4452830004738644,
     "steps": [
      {
       "rule": "Use the power rule",
@@ -2750,12 +2745,12 @@
      "text": "3 * x ^ 2"
     },
     "req_id": "F01",
-    "maxrss_kb": 60936
+    "maxrss_kb": 61236
    },
    "hash": "274ea96b00fd71d2",
    "warm_times_ms": [
-    2.752974000031827,
-    5.462357999931555
+    7.294204995559994,
+    6.2553300012950785
    ],
    "repeat_hashes": [
     "274ea96b00fd71d2",
@@ -2765,17 +2760,17 @@
   },
   "F02": {
    "case_id": "F02",
-   "wall_ms": 19.99988200259395,
+   "wall_ms": 20.002092998765875,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('diff(5*x^4 - 2*x + 7, x)')",
+    "api_call": "Solver().solve('diff(5*x^4 - 2*x + 7, x)', domain='real')",
     "input_sent": [
      "diff(5*x^4 - 2*x + 7, x)"
     ],
-    "time_ms": 17.347816003166372,
+    "time_ms": 19.39342599507654,
     "steps": [
      {
       "rule": "Differentiate term by term",
@@ -2820,12 +2815,12 @@
      "text": "20 * x ^ 3 - 2"
     },
     "req_id": "F02",
-    "maxrss_kb": 60936
+    "maxrss_kb": 61364
    },
    "hash": "a34dd595b6994c92",
    "warm_times_ms": [
-    23.190002000774257,
-    24.34865100076422
+    25.42152800015174,
+    25.297554006101564
    ],
    "repeat_hashes": [
     "a34dd595b6994c92",
@@ -2835,17 +2830,17 @@
   },
   "F03": {
    "case_id": "F03",
-   "wall_ms": 17.261958000744926,
+   "wall_ms": 16.00167500146199,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('diff(x^2 * sin(x), x)')",
+    "api_call": "Solver().solve('diff(x^2 * sin(x), x)', domain='real')",
     "input_sent": [
      "diff(x^2 * sin(x), x)"
     ],
-    "time_ms": 14.57169400237035,
+    "time_ms": 15.881841994996648,
     "steps": [
      {
       "rule": "Apply the product rule",
@@ -2895,12 +2890,12 @@
      "text": "x ^ 2 * cos(x) + 2 * x * sin(x)"
     },
     "req_id": "F03",
-    "maxrss_kb": 60936
+    "maxrss_kb": 61364
    },
    "hash": "0ea97fcd054e1579",
    "warm_times_ms": [
-    18.561949000286404,
-    19.49869500094792
+    20.589050000126008,
+    19.889568000508007
    ],
    "repeat_hashes": [
     "0ea97fcd054e1579",
@@ -2910,17 +2905,17 @@
   },
   "F04": {
    "case_id": "F04",
-   "wall_ms": 13.57664000170189,
+   "wall_ms": 16.00167399737984,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('diff(sin(x^2), x)')",
+    "api_call": "Solver().solve('diff(sin(x^2), x)', domain='real')",
     "input_sent": [
      "diff(sin(x^2), x)"
     ],
-    "time_ms": 12.462833001336548,
+    "time_ms": 12.940616994455922,
     "steps": [
      {
       "rule": "Apply the chain rule",
@@ -2957,12 +2952,12 @@
      "text": "2 * x * cos(x ^ 2)"
     },
     "req_id": "F04",
-    "maxrss_kb": 60936
+    "maxrss_kb": 61364
    },
    "hash": "57ccd6b75734bae4",
    "warm_times_ms": [
-    15.38007999988622,
-    14.934632999938913
+    18.5074339970015,
+    17.669748995103873
    ],
    "repeat_hashes": [
     "57ccd6b75734bae4",
@@ -2972,17 +2967,17 @@
   },
   "F05": {
    "case_id": "F05",
-   "wall_ms": 4.415310999320354,
+   "wall_ms": 0.0,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
-    "input_overrides_used": true,
-    "api_call": "Solver().solve('diff(log(x), x)')",
+    "domain_assumption_passed": true,
+    "input_overrides_used": false,
+    "api_call": "Solver().solve('diff(ln(x), x)', domain='real')",
     "input_sent": [
-     "diff(log(x), x)"
+     "diff(ln(x), x)"
     ],
-    "time_ms": 0.0,
+    "time_ms": 2.2054699948057532,
     "steps": [
      {
       "rule": "Differentiate the logarithm",
@@ -3012,15 +3007,9 @@
       "ExactResult"
      ],
      "composed_from": null,
-     "opaque_steps": 0,
-     "input_normalisation": "ln( -> log(  (StepSolver natural-log token is 'log')",
-     "as_specified_variant": {
-      "query": "diff(ln(x), x)",
-      "result_type": "ExactResult",
-      "raw_output": "Input: diff(ln(x), x)\nStep 1 (Differentiate the logarithm): Use the basic derivative pair.\n  diff(log(x), x)\n  -> 1 / x\n  Verified by differentiation: The displayed rule was applied symbolically and checked against the exact derivative.\n  Outer derivative: diff(log(u), u) = 1 / u\n  Domain constraint: x > 0 (The real logarithm requires a positive argument.)\nResult: 1 / x"
-     }
+     "opaque_steps": 0
     },
-    "raw_output": "Input: diff(log(x), x)\nStep 1 (Differentiate the logarithm): Use the basic derivative pair.\n  diff(log(x), x)\n  -> 1 / x\n  Verified by differentiation: The displayed rule was applied symbolically and checked against the exact derivative.\n  Outer derivative: diff(log(u), u) = 1 / u\n  Domain constraint: x > 0 (The real logarithm requires a positive argument.)\nResult: 1 / x",
+    "raw_output": "Input: diff(ln(x), x)\nStep 1 (Differentiate the logarithm): Use the basic derivative pair.\n  diff(log(x), x)\n  -> 1 / x\n  Verified by differentiation: The displayed rule was applied symbolically and checked against the exact derivative.\n  Outer derivative: diff(log(u), u) = 1 / u\n  Domain constraint: x > 0 (The real logarithm requires a positive argument.)\nResult: 1 / x",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -3028,32 +3017,32 @@
      "text": "1 / x"
     },
     "req_id": "F05",
-    "maxrss_kb": 60936
+    "maxrss_kb": 61364
    },
-   "hash": "e2cc3241e2bbcd66",
+   "hash": "1fd56f4426850a9f",
    "warm_times_ms": [
-    2.863279998564394,
-    0.43730800098273903
+    2.932335002697073,
+    2.7129329973831773
    ],
    "repeat_hashes": [
-    "e2cc3241e2bbcd66",
-    "e2cc3241e2bbcd66"
+    "1fd56f4426850a9f",
+    "1fd56f4426850a9f"
    ],
    "repeatable": true
   },
   "F06": {
    "case_id": "F06",
-   "wall_ms": 7.527868001488969,
+   "wall_ms": 8.00083699868992,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('diff(x^x, x)')",
+    "api_call": "Solver().solve('diff(x^x, x)', domain='real')",
     "input_sent": [
      "diff(x^x, x)"
     ],
-    "time_ms": 4.510202001256403,
+    "time_ms": 7.000060999416746,
     "steps": [
      {
       "rule": "Use logarithmic differentiation",
@@ -3093,12 +3082,12 @@
      "text": "x ^ x * (log(x) + 1)"
     },
     "req_id": "F06",
-    "maxrss_kb": 60936
+    "maxrss_kb": 61364
    },
    "hash": "d1315078f57590b2",
    "warm_times_ms": [
-    7.885764000093332,
-    5.81864699779544
+    9.483120004006196,
+    9.248684997146484
    ],
    "repeat_hashes": [
     "d1315078f57590b2",
@@ -3108,17 +3097,17 @@
   },
   "G01": {
    "case_id": "G01",
-   "wall_ms": 3.9030590014590416,
+   "wall_ms": 4.000419001386035,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('integrate(3*x^2, x)')",
+    "api_call": "Solver().solve('integrate(3*x^2, x)', domain='real')",
     "input_sent": [
      "integrate(3*x^2, x)"
     ],
-    "time_ms": 0.5515630000445526,
+    "time_ms": 3.4013159965979867,
     "steps": [
      {
       "rule": "Use the power rule",
@@ -3155,12 +3144,12 @@
      "text": "x ^ 3 + C"
     },
     "req_id": "G01",
-    "maxrss_kb": 60936
+    "maxrss_kb": 61364
    },
    "hash": "daf9acf24cc3b418",
    "warm_times_ms": [
-    4.0003739995881915,
-    4.654095999285346
+    4.933976000756957,
+    5.050959996879101
    ],
    "repeat_hashes": [
     "daf9acf24cc3b418",
@@ -3170,17 +3159,17 @@
   },
   "G02": {
    "case_id": "G02",
-   "wall_ms": 5.063780001364648,
+   "wall_ms": 8.000836001883727,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('integrate(2*x + 5, x)')",
+    "api_call": "Solver().solve('integrate(2*x + 5, x)', domain='real')",
     "input_sent": [
      "integrate(2*x + 5, x)"
     ],
-    "time_ms": 1.5515289996983483,
+    "time_ms": 5.423538001195993,
     "steps": [
      {
       "rule": "Split the integral across the sum",
@@ -3231,12 +3220,12 @@
      "text": "x ^ 2 + 5 * x + C"
     },
     "req_id": "G02",
-    "maxrss_kb": 61064
+    "maxrss_kb": 61364
    },
    "hash": "501def9d32fd2d6d",
    "warm_times_ms": [
-    4.771419997268822,
-    4.194932000245899
+    6.571724996319972,
+    6.472123001003638
    ],
    "repeat_hashes": [
     "501def9d32fd2d6d",
@@ -3246,17 +3235,17 @@
   },
   "G03": {
    "case_id": "G03",
-   "wall_ms": 2.5250519975088537,
+   "wall_ms": 4.000419001386035,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('integrate(cos(x), x)')",
+    "api_call": "Solver().solve('integrate(cos(x), x)', domain='real')",
     "input_sent": [
      "integrate(cos(x), x)"
     ],
-    "time_ms": 0.388194002880482,
+    "time_ms": 2.1055890028947033,
     "steps": [
      {
       "rule": "Use the cosine antiderivative",
@@ -3289,12 +3278,12 @@
      "text": "sin(x) + C"
     },
     "req_id": "G03",
-    "maxrss_kb": 61064
+    "maxrss_kb": 61364
    },
    "hash": "71c7fb861ff77247",
    "warm_times_ms": [
-    2.165116002288414,
-    3.6743609998666216
+    4.643183005100582,
+    4.3926860016654246
    ],
    "repeat_hashes": [
     "71c7fb861ff77247",
@@ -3304,17 +3293,17 @@
   },
   "G04": {
    "case_id": "G04",
-   "wall_ms": 126.01463399914792,
+   "wall_ms": 148.015487997327,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('integrate(1/x, x)')",
+    "api_call": "Solver().solve('integrate(1/x, x)', domain='real')",
     "input_sent": [
      "integrate(1/x, x)"
     ],
-    "time_ms": 122.17221899845754,
+    "time_ms": 148.65683599782642,
     "steps": [
      {
       "rule": "Substitute the linear denominator",
@@ -3390,12 +3379,12 @@
      "text": "log(abs(x)) + C"
     },
     "req_id": "G04",
-    "maxrss_kb": 62216
+    "maxrss_kb": 62644
    },
    "hash": "63893ec4732bb875",
    "warm_times_ms": [
-    33.70603700022912,
-    37.623539003107
+    38.51629699784098,
+    37.93263000261504
    ],
    "repeat_hashes": [
     "63893ec4732bb875",
@@ -3405,17 +3394,17 @@
   },
   "G05": {
    "case_id": "G05",
-   "wall_ms": 87.48020100028953,
+   "wall_ms": 84.00879100372549,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('integrate(x*exp(x^2), x)')",
+    "api_call": "Solver().solve('integrate(x*exp(x^2), x)', domain='real')",
     "input_sent": [
      "integrate(x*exp(x^2), x)"
     ],
-    "time_ms": 85.83635600007256,
+    "time_ms": 84.2230530033703,
     "steps": [
      {
       "rule": "Substitute the inner function",
@@ -3470,12 +3459,12 @@
      "text": "exp(x ^ 2) / 2 + C"
     },
     "req_id": "G05",
-    "maxrss_kb": 63496
+    "maxrss_kb": 63796
    },
    "hash": "cad2e329d8233834",
    "warm_times_ms": [
-    49.31294200287084,
-    44.488981999165844
+    48.81818800640758,
+    50.91907400492346
    ],
    "repeat_hashes": [
     "cad2e329d8233834",
@@ -3485,17 +3474,17 @@
   },
   "G06": {
    "case_id": "G06",
-   "wall_ms": 18.733815999439685,
+   "wall_ms": 20.002092998765875,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('integrate(x^2, x, 0, 3)')",
+    "api_call": "Solver().solve('integrate(x^2, x, 0, 3)', domain='real')",
     "input_sent": [
      "integrate(x^2, x, 0, 3)"
     ],
-    "time_ms": 16.60438000180875,
+    "time_ms": 19.129418004013132,
     "steps": [
      {
       "rule": "Apply the Fundamental Theorem of Calculus",
@@ -3559,12 +3548,12 @@
      "text": "9"
     },
     "req_id": "G06",
-    "maxrss_kb": 63496
+    "maxrss_kb": 63796
    },
    "hash": "1c3757ec1a9ba082",
    "warm_times_ms": [
-    17.309319002379198,
-    18.10833100171294
+    20.144841000728775,
+    20.36947099986719
    ],
    "repeat_hashes": [
     "1c3757ec1a9ba082",
@@ -3574,17 +3563,17 @@
   },
   "H01": {
    "case_id": "H01",
-   "wall_ms": 5.572270001721336,
+   "wall_ms": 8.00083699868992,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('limit(sin(x)/x, x, 0)')",
+    "api_call": "Solver().solve('limit(sin(x)/x, x, 0)', domain='real')",
     "input_sent": [
      "limit(sin(x)/x, x, 0)"
     ],
-    "time_ms": 2.377438999246806,
+    "time_ms": 5.13813099678373,
     "steps": [
      {
       "rule": "Check direct substitution",
@@ -3653,12 +3642,12 @@
      "text": "1"
     },
     "req_id": "H01",
-    "maxrss_kb": 63496
+    "maxrss_kb": 63796
    },
    "hash": "184571b6f379320f",
    "warm_times_ms": [
-    6.225998000445543,
-    5.489851002494106
+    7.680785005504731,
+    6.27141899894923
    ],
    "repeat_hashes": [
     "184571b6f379320f",
@@ -3668,17 +3657,17 @@
   },
   "H02": {
    "case_id": "H02",
-   "wall_ms": 38.75353100011125,
+   "wall_ms": 44.004604998917785,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('limit((x^2 - 4)/(x - 2), x, 2)')",
+    "api_call": "Solver().solve('limit((x^2 - 4)/(x - 2), x, 2)', domain='real')",
     "input_sent": [
      "limit((x^2 - 4)/(x - 2), x, 2)"
     ],
-    "time_ms": 37.1353740010818,
+    "time_ms": 41.53102700365707,
     "steps": [
      {
       "rule": "Factor and cancel the common factor",
@@ -3720,12 +3709,12 @@
      "text": "4"
     },
     "req_id": "H02",
-    "maxrss_kb": 63496
+    "maxrss_kb": 63924
    },
    "hash": "47091e8d32afc50f",
    "warm_times_ms": [
-    42.52592999910121,
-    43.765163001808105
+    45.73302499920828,
+    44.27785000007134
    ],
    "repeat_hashes": [
     "47091e8d32afc50f",
@@ -3735,17 +3724,17 @@
   },
   "H03": {
    "case_id": "H03",
-   "wall_ms": 180.5844230002549,
+   "wall_ms": 180.01883500255644,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('limit((3*x^2 + 1)/(x^2 - 5), x, oo)')",
+    "api_call": "Solver().solve('limit((3*x^2 + 1)/(x^2 - 5), x, oo)', domain='real')",
     "input_sent": [
      "limit((3*x^2 + 1)/(x^2 - 5), x, oo)"
     ],
-    "time_ms": 177.99697800001013,
+    "time_ms": 181.699638000282,
     "steps": [
      {
       "rule": "Compare the leading powers",
@@ -3778,12 +3767,12 @@
      "text": "3"
     },
     "req_id": "H03",
-    "maxrss_kb": 63752
+    "maxrss_kb": 64052
    },
    "hash": "edca26d0119baf2a",
    "warm_times_ms": [
-    187.53973299681093,
-    188.7781929981429
+    190.32069900276838,
+    190.5439469992416
    ],
    "repeat_hashes": [
     "edca26d0119baf2a",
@@ -3793,17 +3782,17 @@
   },
   "H04": {
    "case_id": "H04",
-   "wall_ms": 47.62000999835436,
+   "wall_ms": 52.005441997607704,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('limit((1 - cos(x))/x^2, x, 0)')",
+    "api_call": "Solver().solve('limit((1 - cos(x))/x^2, x, 0)', domain='real')",
     "input_sent": [
      "limit((1 - cos(x))/x^2, x, 0)"
     ],
-    "time_ms": 45.2811909999582,
+    "time_ms": 49.430027000198606,
     "steps": [
      {
       "rule": "Check direct substitution",
@@ -3890,12 +3879,12 @@
      "text": "1/2"
     },
     "req_id": "H04",
-    "maxrss_kb": 63752
+    "maxrss_kb": 64180
    },
    "hash": "0e13e2a27e9c8e35",
    "warm_times_ms": [
-    59.82063699775608,
-    57.089800997346174
+    59.722525998950005,
+    60.4259230021853
    ],
    "repeat_hashes": [
     "0e13e2a27e9c8e35",
@@ -3905,17 +3894,17 @@
   },
   "I01": {
    "case_id": "I01",
-   "wall_ms": 12.901498997962335,
+   "wall_ms": 12.001256000075955,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve([x + y = 5, x - y = 1], [x, y])')",
+    "api_call": "Solver().solve('solve([x + y = 5, x - y = 1], [x, y])', domain='real')",
     "input_sent": [
      "solve([x + y = 5, x - y = 1], [x, y])"
     ],
-    "time_ms": 10.502196997549618,
+    "time_ms": 12.681593994784635,
     "steps": [
      {
       "rule": "Eliminate x",
@@ -3980,12 +3969,12 @@
      ]
     },
     "req_id": "I01",
-    "maxrss_kb": 63752
+    "maxrss_kb": 64180
    },
    "hash": "4cfa75b83c18bad8",
    "warm_times_ms": [
-    16.288183000142453,
-    16.001495001546573
+    17.11792399873957,
+    16.527136001968756
    ],
    "repeat_hashes": [
     "4cfa75b83c18bad8",
@@ -3995,17 +3984,17 @@
   },
   "I02": {
    "case_id": "I02",
-   "wall_ms": 2.2023689998604823,
+   "wall_ms": 4.000419001386035,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('det(matrix([[1, 2], [3, 4]]))')",
+    "api_call": "Solver().solve('det(matrix([[1, 2], [3, 4]]))', domain='real')",
     "input_sent": [
      "det(matrix([[1, 2], [3, 4]]))"
     ],
-    "time_ms": 1.025884001137456,
+    "time_ms": 1.3359810036490671,
     "steps": [
      {
       "rule": "Apply the 2 by 2 determinant formula",
@@ -4056,12 +4045,12 @@
      "text": "-2"
     },
     "req_id": "I02",
-    "maxrss_kb": 63752
+    "maxrss_kb": 64180
    },
    "hash": "e758021dd8390da6",
    "warm_times_ms": [
-    1.329552997049177,
-    1.2134730022808071
+    1.2729099980788305,
+    1.296873000683263
    ],
    "repeat_hashes": [
     "e758021dd8390da6",
@@ -4071,17 +4060,17 @@
   },
   "I03": {
    "case_id": "I03",
-   "wall_ms": 4.271694000635762,
+   "wall_ms": 4.0004179973038845,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('inverse(matrix([[1, 2], [3, 4]]))')",
+    "api_call": "Solver().solve('inverse(matrix([[1, 2], [3, 4]]))', domain='real')",
     "input_sent": [
      "inverse(matrix([[1, 2], [3, 4]]))"
     ],
-    "time_ms": 3.346733003127156,
+    "time_ms": 3.182927001034841,
     "steps": [
      {
       "rule": "Check that the matrix is invertible",
@@ -4160,12 +4149,12 @@
      ]
     },
     "req_id": "I03",
-    "maxrss_kb": 63880
+    "maxrss_kb": 64180
    },
    "hash": "15f95857c38a1c6e",
    "warm_times_ms": [
-    3.2298340011038817,
-    2.980452998599503
+    3.0977170026744716,
+    3.054804001294542
    ],
    "repeat_hashes": [
     "15f95857c38a1c6e",
@@ -4175,17 +4164,17 @@
   },
   "I04": {
    "case_id": "I04",
-   "wall_ms": 2.9280579983606003,
+   "wall_ms": 4.000418004579842,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('rref(matrix([[1, 2, 3], [2, 4, 6]]))')",
+    "api_call": "Solver().solve('rref(matrix([[1, 2, 3], [2, 4, 6]]))', domain='real')",
     "input_sent": [
      "rref(matrix([[1, 2, 3], [2, 4, 6]]))"
     ],
-    "time_ms": 2.166614998714067,
+    "time_ms": 2.2150220029288903,
     "steps": [
      {
       "rule": "Eliminate an entry in the pivot column",
@@ -4243,12 +4232,12 @@
      ]
     },
     "req_id": "I04",
-    "maxrss_kb": 63880
+    "maxrss_kb": 64180
    },
    "hash": "072c83aeaa558979",
    "warm_times_ms": [
-    2.122847999999067,
-    1.948896999238059
+    2.115476003382355,
+    1.9879169994965196
    ],
    "repeat_hashes": [
     "072c83aeaa558979",
@@ -4258,23 +4247,23 @@
   },
   "J01": {
    "case_id": "J01",
-   "wall_ms": 286.3508640002692,
+   "wall_ms": 292.0305549996556,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
-    "input_overrides_used": true,
-    "api_call": "Solver().solve('dsolve(diff(y(x), x) = 3*y(x), y(x))')",
+    "domain_assumption_passed": true,
+    "input_overrides_used": false,
+    "api_call": "Solver().solve('dsolve(diff(y(x), x) - 3*y(x) = 0, y(x))', domain='real')",
     "input_sent": [
-     "dsolve(diff(y(x), x) = 3*y(x), y(x))"
+     "dsolve(diff(y(x), x) - 3*y(x) = 0, y(x))"
     ],
-    "time_ms": 282.57565700187115,
+    "time_ms": 292.85426000569714,
     "steps": [
      {
       "rule": "Identify the differential equation",
       "description": "The equation is an ordinary differential equation of order 1 for the unknown function.",
-      "before": "dsolve(diff(y(x), x) = 3 * y(x), y(x))",
-      "after": "diff(y(x), x) = 3 * y(x)",
+      "before": "dsolve(diff(y(x), x) - 3 * y(x) = 0, y(x))",
+      "after": "diff(y(x), x) - 3 * y(x) = 0",
       "notes": [
        [
         "Order",
@@ -4291,7 +4280,7 @@
      {
       "rule": "Apply the classified solution method",
       "description": "The equation is classified as 'separable', and that method gives a solution family with 1 arbitrary constant(s). The individual integration steps of that method are not expanded here; the next step checks the family independently.",
-      "before": "diff(y(x), x) = 3 * y(x)",
+      "before": "diff(y(x), x) - 3 * y(x) = 0",
       "after": "Eq(y(x), C1 * exp(3 * x))",
       "notes": [
        [
@@ -4325,7 +4314,7 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: dsolve(diff(y(x), x) = 3*y(x), y(x))\nStep 1 (Identify the differential equation): The equation is an ordinary differential equation of order 1 for the unknown function.\n  dsolve(diff(y(x), x) = 3 * y(x), y(x))\n  -> diff(y(x), x) = 3 * y(x)\n  Verified by exact arithmetic: The highest derivative order was read from the equation.\n  Order: 1\n  Unknown function: y(x)\nStep 2 (Apply the classified solution method): The equation is classified as 'separable', and that method gives a solution family with 1 arbitrary constant(s). The individual integration steps of that method are not expanded here; the next step checks the family independently.\n  diff(y(x), x) = 3 * y(x)\n  -> Eq(y(x), C1 * exp(3 * x))\n  Verified by backend identity: The symbolic ODE solver returned this family for the classified method.\n  Arbitrary constants: [C1]\nStep 3 (Check the solution by substitution): Substitute the solution into the differential equation; the difference between both sides must simplify to zero for every constant.\n  Eq(y(x), C1 * exp(3 * x))\n  -> 0 = 0\n  Verified by substitution: Substituting the solution leaves a residual of exactly zero.\n  Arbitrary constants: [C1]\nResult: Eq(y(x), C1 * exp(3 * x))",
+    "raw_output": "Input: dsolve(diff(y(x), x) - 3*y(x) = 0, y(x))\nStep 1 (Identify the differential equation): The equation is an ordinary differential equation of order 1 for the unknown function.\n  dsolve(diff(y(x), x) - 3 * y(x) = 0, y(x))\n  -> diff(y(x), x) - 3 * y(x) = 0\n  Verified by exact arithmetic: The highest derivative order was read from the equation.\n  Order: 1\n  Unknown function: y(x)\nStep 2 (Apply the classified solution method): The equation is classified as 'separable', and that method gives a solution family with 1 arbitrary constant(s). The individual integration steps of that method are not expanded here; the next step checks the family independently.\n  diff(y(x), x) - 3 * y(x) = 0\n  -> Eq(y(x), C1 * exp(3 * x))\n  Verified by backend identity: The symbolic ODE solver returned this family for the classified method.\n  Arbitrary constants: [C1]\nStep 3 (Check the solution by substitution): Substitute the solution into the differential equation; the difference between both sides must simplify to zero for every constant.\n  Eq(y(x), C1 * exp(3 * x))\n  -> 0 = 0\n  Verified by substitution: Substituting the solution leaves a residual of exactly zero.\n  Arbitrary constants: [C1]\nResult: Eq(y(x), C1 * exp(3 * x))",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -4333,32 +4322,32 @@
      "text": "Eq(y(x), C1 * exp(3 * x))"
     },
     "req_id": "J01",
-    "maxrss_kb": 64264
+    "maxrss_kb": 64692
    },
-   "hash": "c9b733f9f9405771",
+   "hash": "b2af818dc5a32b09",
    "warm_times_ms": [
-    294.4906360025925,
-    292.22143800143385
+    298.97935500048334,
+    296.6325620000134
    ],
    "repeat_hashes": [
-    "c9b733f9f9405771",
-    "c9b733f9f9405771"
+    "b2af818dc5a32b09",
+    "b2af818dc5a32b09"
    ],
    "repeatable": true
   },
   "J02": {
    "case_id": "J02",
-   "wall_ms": 260.4635710013099,
+   "wall_ms": 268.02804299950367,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
-    "input_overrides_used": true,
-    "api_call": "Solver().solve('dsolve(diff(y(x), x, 2) + y(x) = 0, y(x))')",
+    "domain_assumption_passed": true,
+    "input_overrides_used": false,
+    "api_call": "Solver().solve('dsolve(diff(y(x), x, 2) + y(x) = 0, y(x))', domain='real')",
     "input_sent": [
      "dsolve(diff(y(x), x, 2) + y(x) = 0, y(x))"
     ],
-    "time_ms": 259.0262730009272,
+    "time_ms": 266.861134005012,
     "steps": [
      {
       "rule": "Identify the differential equation",
@@ -4423,12 +4412,12 @@
      "text": "Eq(y(x), C1 * sin(x) + C2 * cos(x))"
     },
     "req_id": "J02",
-    "maxrss_kb": 64648
+    "maxrss_kb": 64948
    },
    "hash": "d7662935741d8676",
    "warm_times_ms": [
-    284.67324300072505,
-    277.312032001646
+    278.522027998406,
+    285.1197959971614
    ],
    "repeat_hashes": [
     "d7662935741d8676",
@@ -4438,17 +4427,17 @@
   },
   "J03": {
    "case_id": "J03",
-   "wall_ms": 14.778565000597155,
+   "wall_ms": 16.00167399737984,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('diff(exp(x*y), x)')",
+    "api_call": "Solver().solve('diff(exp(x*y), x)', domain='real')",
     "input_sent": [
      "diff(exp(x*y), x)"
     ],
-    "time_ms": 14.0469470024982,
+    "time_ms": 13.86004999949364,
     "steps": [
      {
       "rule": "Apply the chain rule",
@@ -4485,12 +4474,12 @@
      "text": "y * exp(x * y)"
     },
     "req_id": "J03",
-    "maxrss_kb": 64648
+    "maxrss_kb": 65076
    },
    "hash": "fdfa169555856520",
    "warm_times_ms": [
-    15.563327000563731,
-    12.208269999973709
+    18.83552400249755,
+    13.330998001038097
    ],
    "repeat_hashes": [
     "fdfa169555856520",
@@ -4500,18 +4489,18 @@
   },
   "J04": {
    "case_id": "J04",
-   "wall_ms": 39.155776001280174,
+   "wall_ms": 40.004185000725556,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('diff(x^2 + x*y + y^2, x)') ; Solver().solve('diff(x^2 + x*y + y^2, y)')",
+    "api_call": "Solver().solve('diff(x^2 + x*y + y^2, x)', domain='real') ; Solver().solve('diff(x^2 + x*y + y^2, y)', domain='real')",
     "input_sent": [
      "diff(x^2 + x*y + y^2, x)",
      "diff(x^2 + x*y + y^2, y)"
     ],
-    "time_ms": 37.08425500008161,
+    "time_ms": 39.680296009464655,
     "steps": [
      {
       "rule": "Differentiate term by term",
@@ -4592,12 +4581,12 @@
      ]
     },
     "req_id": "J04",
-    "maxrss_kb": 64776
+    "maxrss_kb": 65204
    },
    "hash": "97d706be965f6a9e",
    "warm_times_ms": [
-    41.26418200030457,
-    42.80930299864849
+    53.52174400468357,
+    44.54287300177384
    ],
    "repeat_hashes": [
     "97d706be965f6a9e",
@@ -4607,17 +4596,17 @@
   },
   "K01": {
    "case_id": "K01",
-   "wall_ms": 19.61953399950289,
+   "wall_ms": 20.002092998765875,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('apart(1/(x^2 - 1), x)')",
+    "api_call": "Solver().solve('apart(1/(x^2 - 1), x)', domain='real')",
     "input_sent": [
      "apart(1/(x^2 - 1), x)"
     ],
-    "time_ms": 17.117273000621935,
+    "time_ms": 18.60156800103141,
     "steps": [
      {
       "rule": "Decompose into partial fractions",
@@ -4657,12 +4646,12 @@
      "text": "-1 / (2 * (x + 1)) + 1 / (2 * (x - 1))"
     },
     "req_id": "K01",
-    "maxrss_kb": 64776
+    "maxrss_kb": 65204
    },
    "hash": "185a281bd0b5eee3",
    "warm_times_ms": [
-    21.273376998578897,
-    21.53936400281964
+    21.653700998285785,
+    21.354320997488685
    ],
    "repeat_hashes": [
     "185a281bd0b5eee3",
@@ -4672,17 +4661,17 @@
   },
   "K02": {
    "case_id": "K02",
-   "wall_ms": 174.62193300161744,
+   "wall_ms": 176.0184160011704,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve(x^3 - 1 = 0, x)')",
+    "api_call": "Solver().solve('solve(x^3 - 1 = 0, x)', domain='complex')",
     "input_sent": [
      "solve(x^3 - 1 = 0, x)"
     ],
-    "time_ms": 171.559521000745,
+    "time_ms": 173.80967899953248,
     "steps": [
      {
       "rule": "Factor the polynomial",
@@ -4732,12 +4721,12 @@
      ]
     },
     "req_id": "K02",
-    "maxrss_kb": 64776
+    "maxrss_kb": 65204
    },
    "hash": "e471d4ccf955af6d",
    "warm_times_ms": [
-    43.26027299975976,
-    40.42940299768816
+    43.61062599491561,
+    45.336423005210236
    ],
    "repeat_hashes": [
     "e471d4ccf955af6d",
@@ -4747,58 +4736,121 @@
   },
   "K03": {
    "case_id": "K03",
-   "wall_ms": 851.0585659969365,
+   "wall_ms": 12.001256000075955,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve(cos(x) = x, x)')",
+    "api_call": "Solver().solve('nsolve(cos(x) = x, x, 0.7)', domain='real')",
     "input_sent": [
-     "solve(cos(x) = x, x)"
+     "nsolve(cos(x) = x, x, 0.7)"
     ],
-    "time_ms": 847.1980670001358,
-    "steps": [],
+    "time_ms": 12.625398005184252,
+    "steps": [
+     {
+      "rule": "Form the residual equation",
+      "description": "Move all terms to one side so the numerical method solves f(x) = 0.",
+      "before": "cos(x) = x",
+      "after": "-x + cos(x) = 0",
+      "notes": [
+       [
+        "Residual",
+        "f(x) = -x + cos(x)"
+       ],
+       [
+        "Derivative",
+        "diff(f(x), x) = -sin(x) - 1"
+       ]
+      ],
+      "verification": "symbolic equivalence: Moving all terms to one side preserves the equation's real solutions.",
+      "constraints": []
+     },
+     {
+      "rule": "Apply Newton's method",
+      "description": "Use Newton's update with the initial guess shown. Each iterate is computed from the previous one; continue until the residual is within tolerance.",
+      "before": "newton_iterations(x, 0.7)",
+      "after": "newton_iterations(x, 0.7, 0.739436497848058, 0.739085160465107, 0.739085133215161)",
+      "notes": [
+       [
+        "Newton update",
+        "newton_rule()"
+       ]
+      ],
+      "verification": "backend identity: Each displayed iterate was computed from the Newton update at 30-digit working precision.",
+      "constraints": []
+     },
+     {
+      "rule": "Check the numerical residual",
+      "description": "Continuing the same iteration until the residual is within the 1e-12 tolerance gives x approximately 0.739085133215161.",
+      "before": "newton_iterations(x, 0.7, 0.739436497848058, 0.739085160465107, 0.739085133215161)",
+      "after": "approximate_solutions(x, 0.739085133215161)",
+      "notes": [],
+      "verification": "substitution: Substituting the final approximation into the residual gives |f(x)| = 2.74e-16, within the 1e-12 tolerance.",
+      "constraints": []
+     }
+    ],
     "restrictions_reported": [],
     "native_flags": {
      "result_types": [
-      "UnsolvedResult"
+      "NumericResult"
      ],
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: solve(cos(x) = x, x)\nUnsolved: multiple generators [x, cos(x)]\nNo algorithms are implemented to solve equation -x + cos(x)",
-    "outcome": "unsupported",
-    "unsupported_reason": "UnsolvedResult: multiple generators [x, cos(x)]\nNo algorithms are implemented to solve equation -x + cos(x)",
-    "native_status": "UnsolvedResult",
+    "raw_output": "Input: nsolve(cos(x) = x, x, 0.7)\nStep 1 (Form the residual equation): Move all terms to one side so the numerical method solves f(x) = 0.\n  cos(x) = x\n  -> -x + cos(x) = 0\n  Verified by symbolic equivalence: Moving all terms to one side preserves the equation's real solutions.\n  Residual: f(x) = -x + cos(x)\n  Derivative: diff(f(x), x) = -sin(x) - 1\nStep 2 (Apply Newton's method): Use Newton's update with the initial guess shown. Each iterate is computed from the previous one; continue until the residual is within tolerance.\n  newton_iterations(x, 0.7)\n  -> newton_iterations(x, 0.7, 0.739436497848058, 0.739085160465107, 0.739085133215161)\n  Verified by backend identity: Each displayed iterate was computed from the Newton update at 30-digit working precision.\n  Newton update: newton_rule()\nStep 3 (Check the numerical residual): Continuing the same iteration until the residual is within the 1e-12 tolerance gives x approximately 0.739085133215161.\n  newton_iterations(x, 0.7, 0.739436497848058, 0.739085160465107, 0.739085133215161)\n  -> approximate_solutions(x, 0.739085133215161)\n  Verified by substitution: Substituting the final approximation into the residual gives |f(x)| = 2.74e-16, within the 1e-12 tolerance.\nResult: 0.739085133215161\nNumerical method: bounded Newton iteration\nResidual tolerance: 1e-12",
+    "outcome": "answer",
+    "native_status": "NumericResult",
+    "answer": {
+     "kind": "numeric",
+     "values": [
+      "0.739085133215161"
+     ],
+     "tolerance": 1e-12,
+     "variable": "x",
+     "method": "bounded Newton iteration",
+     "residuals": [
+      2.744073719531509e-16
+     ],
+     "converged": true
+    },
     "req_id": "K03",
-    "maxrss_kb": 65416
+    "maxrss_kb": 65204
    },
-   "hash": "9184d47e02a33050"
+   "hash": "4eb704f7ccf67057",
+   "warm_times_ms": [
+    15.317458994104527,
+    14.44242500292603
+   ],
+   "repeat_hashes": [
+    "4eb704f7ccf67057",
+    "4eb704f7ccf67057"
+   ],
+   "repeatable": true
   },
   "K04": {
    "case_id": "K04",
-   "wall_ms": 1430.1421499985736,
+   "wall_ms": 116.01213800167898,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve(x^5 - x - 1 = 0, x)')",
+    "api_call": "Solver().solve('solve(x^5 - x - 1 = 0, x)', domain='real')",
     "input_sent": [
      "solve(x^5 - x - 1 = 0, x)"
     ],
-    "time_ms": 1428.969895998307,
+    "time_ms": 116.63037900143536,
     "steps": [
      {
-      "rule": "Approximate all complex roots",
-      "description": "The polynomial has non-real roots and no simpler exact factorization. The displayed values approximate every root in the complex plane; the exact algebraic roots remain in the result.",
+      "rule": "Approximate the real roots",
+      "description": "The polynomial has no simpler exact factorization. Bracket each real root, then refine it with Newton's method.",
       "before": "Eq(x ^ 5 - x - 1, 0)",
-      "after": "approximate_solutions(x, 1.167304, -1912211/2500000 - 704943/2000000 * i, -1912211/2500000 + 704943/2000000 * i, 453081/2500000 - 541977/500000 * i, 0.1812324 + 541977/500000 * i)",
+      "after": "approximate_solutions(x, 1.167304)",
       "notes": [
        [
-        "Root count",
-        "5"
+        "Newton iteration",
+        "newton_rule()"
        ]
       ],
       "verification": "backend identity: Substitution gives a residual consistent with the displayed precision; the exact algebraic roots remain in the result.",
@@ -4813,46 +4865,42 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: solve(x^5 - x - 1 = 0, x)\nStep 1 (Approximate all complex roots): The polynomial has non-real roots and no simpler exact factorization. The displayed values approximate every root in the complex plane; the exact algebraic roots remain in the result.\n  Eq(x ^ 5 - x - 1, 0)\n  -> approximate_solutions(x, 1.167304, -1912211/2500000 - 704943/2000000 * i, -1912211/2500000 + 704943/2000000 * i, 453081/2500000 - 541977/500000 * i, 0.1812324 + 541977/500000 * i)\n  Verified by backend identity: Substitution gives a residual consistent with the displayed precision; the exact algebraic roots remain in the result.\n  Root count: 5\nResult: [{x: CRootOf(x ^ 5 - x - 1, 0)}, {x: CRootOf(x ^ 5 - x - 1, 1)}, {x: CRootOf(x ^ 5 - x - 1, 2)}, {x: CRootOf(x ^ 5 - x - 1, 3)}, {x: CRootOf(x ^ 5 - x - 1, 4)}]",
+    "raw_output": "Input: solve(x^5 - x - 1 = 0, x)\nStep 1 (Approximate the real roots): The polynomial has no simpler exact factorization. Bracket each real root, then refine it with Newton's method.\n  Eq(x ^ 5 - x - 1, 0)\n  -> approximate_solutions(x, 1.167304)\n  Verified by backend identity: Substitution gives a residual consistent with the displayed precision; the exact algebraic roots remain in the result.\n  Newton iteration: newton_rule()\nResult: [{x: CRootOf(x ^ 5 - x - 1, 0)}]",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
-     "kind": "solutions",
+     "kind": "numeric",
      "values": [
-      "CRootOf(x ^ 5 - x - 1, 0)",
-      "CRootOf(x ^ 5 - x - 1, 1)",
-      "CRootOf(x ^ 5 - x - 1, 2)",
-      "CRootOf(x ^ 5 - x - 1, 3)",
-      "CRootOf(x ^ 5 - x - 1, 4)"
+      "CRootOf(x ^ 5 - x - 1, 0)"
      ]
     },
     "req_id": "K04",
-    "maxrss_kb": 65544
+    "maxrss_kb": 65332
    },
-   "hash": "1192c34665404985",
+   "hash": "bd01b9a11e488e0d",
    "warm_times_ms": [
-    52.88617500264081,
-    53.39689299944439
+    43.29560400219634,
+    40.73167100432329
    ],
    "repeat_hashes": [
-    "1192c34665404985",
-    "1192c34665404985"
+    "bd01b9a11e488e0d",
+    "bd01b9a11e488e0d"
    ],
    "repeatable": true
   },
   "L01": {
    "case_id": "L01",
-   "wall_ms": 59.29786900014733,
+   "wall_ms": 56.005858998105396,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve((x^2 - 1)/(x - 1) = 0, x)')",
+    "api_call": "Solver().solve('solve((x^2 - 1)/(x - 1) = 0, x)', domain='real')",
     "input_sent": [
      "solve((x^2 - 1)/(x - 1) = 0, x)"
     ],
-    "time_ms": 56.02918500153464,
+    "time_ms": 54.78951500117546,
     "steps": [
      {
       "rule": "Multiply both sides by the denominator",
@@ -4939,12 +4987,12 @@
      ]
     },
     "req_id": "L01",
-    "maxrss_kb": 65672
+    "maxrss_kb": 65332
    },
    "hash": "1c42b47b1b6b0ee5",
    "warm_times_ms": [
-    39.691898000455694,
-    38.20194299987634
+    41.485084999294486,
+    40.79577400261769
    ],
    "repeat_hashes": [
     "1c42b47b1b6b0ee5",
@@ -4954,17 +5002,17 @@
   },
   "L02": {
    "case_id": "L02",
-   "wall_ms": 81.3418260004255,
+   "wall_ms": 76.00795300095342,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve(sqrt(x + 1) = x - 1, x)')",
+    "api_call": "Solver().solve('solve(sqrt(x + 1) = x - 1, x)', domain='real')",
     "input_sent": [
      "solve(sqrt(x + 1) = x - 1, x)"
     ],
-    "time_ms": 77.51965799980098,
+    "time_ms": 78.60196000547148,
     "steps": [
      {
       "rule": "Square both sides",
@@ -5055,12 +5103,12 @@
      ]
     },
     "req_id": "L02",
-    "maxrss_kb": 65672
+    "maxrss_kb": 65332
    },
    "hash": "9f4e69e807217a2f",
    "warm_times_ms": [
-    77.54284000111511,
-    76.09400700312108
+    78.42289499967592,
+    78.21964399772696
    ],
    "repeat_hashes": [
     "9f4e69e807217a2f",
@@ -5070,17 +5118,17 @@
   },
   "L03": {
    "case_id": "L03",
-   "wall_ms": 1.3781840025330894,
+   "wall_ms": 0.0,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('simplify(sqrt(x^2))')",
+    "api_call": "Solver().solve('simplify(sqrt(x^2))', domain='real')",
     "input_sent": [
      "simplify(sqrt(x^2))"
     ],
-    "time_ms": 0.0,
+    "time_ms": 0.8209020015783608,
     "steps": [
      {
       "rule": "Apply algebraic identities",
@@ -5108,12 +5156,12 @@
      "text": "abs(x)"
     },
     "req_id": "L03",
-    "maxrss_kb": 65672
+    "maxrss_kb": 65332
    },
    "hash": "792fcbc4a19d573e",
    "warm_times_ms": [
-    0.008440998499281704,
-    0.0
+    2.1541039968724363,
+    2.057484001852572
    ],
    "repeat_hashes": [
     "792fcbc4a19d573e",
@@ -5123,17 +5171,17 @@
   },
   "L04": {
    "case_id": "L04",
-   "wall_ms": 0.9526159992674366,
+   "wall_ms": 0.0,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
-    "domain_assumption_passed": false,
+    "domain_assumption_passed": true,
     "input_overrides_used": false,
-    "api_call": "Solver().solve('solve(1/(x - x) = 2, x)')",
+    "api_call": "Solver().solve('solve(1/(x - x) = 2, x)', domain='real')",
     "input_sent": [
      "solve(1/(x - x) = 2, x)"
     ],
-    "time_ms": 0.45325400060391985,
+    "time_ms": 0.4530909936875105,
     "steps": [
      {
       "rule": "Simplify the denominator",
@@ -5177,12 +5225,12 @@
      "reason": "This expression is undefined because a denominator is zero."
     },
     "req_id": "L04",
-    "maxrss_kb": 65672
+    "maxrss_kb": 65332
    },
    "hash": "f92fae1bf20f0b42",
    "warm_times_ms": [
-    0.12256799891474657,
-    0.47697799891466275
+    0.5143460002727807,
+    0.5302770005073398
    ],
    "repeat_hashes": [
     "f92fae1bf20f0b42",
@@ -5243,9 +5291,9 @@
    "numeric"
   ],
   "req_id": null,
-  "maxrss_kb": 56840
+  "maxrss_kb": 57012
  },
- "maxrss_kb": 65672,
+ "maxrss_kb": 65332,
  "timeouts": 0,
  "crashes": 0,
  "protocol": {
@@ -5326,6 +5374,6 @@
    "L04"
   ],
   "cpu_count": 2,
-  "started_unix": 1796033297.359747
+  "started_unix": 1796069056.5073395
  }
 }

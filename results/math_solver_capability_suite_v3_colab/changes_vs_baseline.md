@@ -5,23 +5,23 @@ Baseline: **V3 capability-suite baseline: StepSolver 0.1.0 (Jayfraggs/stepsolver
 | Engine | Baseline version | This run | Baseline overall | This overall | Delta |
 |---|---|---|---|---|---|
 | SymPy (direct) | 1.14.0  | 1.14.0  | n/a | 73.2 | n/a |
-| StepSolver | 0.1.0 890302b6 | 0.1.0 V2-imple | n/a | 77.8 | n/a |
+| StepSolver | 0.1.0 890302b6 | 0.1.0 907936f | n/a | 87.8 | n/a |
 
 | Component | SymPy (direct) (base -> now) | StepSolver (base -> now) |
 |---|---|---|
-| correctness | n/a -> 89.1 | n/a -> 67.6 |
-| derivations | n/a -> 44.8 | n/a -> 87.5 |
-| coverage | n/a -> 92.7 | n/a -> 68.9 |
+| correctness | n/a -> 89.1 | n/a -> 86.8 |
+| derivations | n/a -> 44.8 | n/a -> 87.3 |
+| coverage | n/a -> 92.7 | n/a -> 89.0 |
 | honesty | n/a -> 60.5 | n/a -> 86.0 |
-| reliability | n/a -> 69.3 | n/a -> 97.4 |
-| integration | n/a -> 78.6 | n/a -> 85.7 |
-| performance | n/a -> 79.0 | n/a -> 61.2 |
+| reliability | n/a -> 69.2 | n/a -> 99.3 |
+| integration | n/a -> 78.6 | n/a -> 92.9 |
+| performance | n/a -> 79.8 | n/a -> 61.7 |
 
 ## Regressions (strictly correct before, not now): 0
 
 None.
 
-## Improvements (not strictly correct before, correct now): 51
+## Improvements (not strictly correct before, correct now): 137
 
 | Engine | Case | Before | Now |
 |---|---|---|---|
@@ -39,6 +39,19 @@ None.
 | StepSolver | TR33 | runtime_error | valid |
 | StepSolver | TR34 | runtime_error | valid |
 | StepSolver | TR35 | runtime_error | valid |
+| StepSolver | AN01 | runtime_error | valid |
+| StepSolver | AN02 | runtime_error | valid |
+| StepSolver | AN03 | runtime_error | valid |
+| StepSolver | AN04 | runtime_error | valid |
+| StepSolver | AN05 | runtime_error | valid |
+| StepSolver | AN06 | runtime_error | valid |
+| StepSolver | AN07 | runtime_error | valid |
+| StepSolver | AN08 | runtime_error | valid |
+| StepSolver | AN09 | runtime_error | valid |
+| StepSolver | AN10 | runtime_error | valid |
+| StepSolver | AN11 | runtime_error | valid |
+| StepSolver | AN12 | runtime_error | valid |
+| StepSolver | AN13 | runtime_error | valid |
 | StepSolver | MX01 | unsupported | valid |
 | StepSolver | MX02 | unsupported | valid |
 | StepSolver | MX03 | unsupported | valid |
@@ -60,6 +73,65 @@ None.
 | StepSolver | MX19 | runtime_error | valid |
 | StepSolver | MX20 | runtime_error | valid |
 | StepSolver | MX21 | runtime_error | valid |
+| StepSolver | CB01 | runtime_error | valid |
+| StepSolver | CB02 | runtime_error | valid |
+| StepSolver | CB03 | runtime_error | valid |
+| StepSolver | CB06 | runtime_error | valid |
+| StepSolver | CB07 | runtime_error | valid |
+| StepSolver | CB08 | runtime_error | valid |
+| StepSolver | CB09 | runtime_error | valid |
+| StepSolver | CB11 | runtime_error | valid |
+| StepSolver | CB12 | runtime_error | valid |
+| StepSolver | CB14 | runtime_error | valid |
+| StepSolver | CB15 | runtime_error | valid |
+| StepSolver | CB18 | runtime_error | valid |
+| StepSolver | CB19 | runtime_error | valid |
+| StepSolver | FN01 | input_incompatible | valid |
+| StepSolver | FN02 | input_incompatible | valid |
+| StepSolver | FN03 | input_incompatible | valid |
+| StepSolver | FN04 | input_incompatible | valid |
+| StepSolver | FN05 | input_incompatible | valid |
+| StepSolver | FN06 | input_incompatible | valid |
+| StepSolver | FN07 | input_incompatible | valid |
+| StepSolver | FN08 | input_incompatible | valid |
+| StepSolver | FN09 | input_incompatible | valid |
+| StepSolver | FN10 | input_incompatible | valid |
+| StepSolver | FN11 | input_incompatible | valid |
+| StepSolver | FN12 | input_incompatible | valid |
+| StepSolver | FN13 | input_incompatible | valid |
+| StepSolver | FN14 | input_incompatible | valid |
+| StepSolver | FN15 | input_incompatible | valid |
+| StepSolver | FN16 | input_incompatible | valid |
+| StepSolver | PC01 | input_incompatible | valid |
+| StepSolver | PC02 | input_incompatible | valid |
+| StepSolver | PC03 | input_incompatible | valid |
+| StepSolver | PC04 | input_incompatible | valid |
+| StepSolver | PC05 | input_incompatible | valid |
+| StepSolver | PC06 | input_incompatible | valid |
+| StepSolver | PC07 | input_incompatible | valid |
+| StepSolver | PC08 | input_incompatible | valid |
+| StepSolver | PC09 | input_incompatible | valid |
+| StepSolver | PC10 | input_incompatible | valid |
+| StepSolver | PC11 | input_incompatible | valid |
+| StepSolver | PC12 | input_incompatible | valid |
+| StepSolver | PC13 | input_incompatible | valid |
+| StepSolver | PC14 | input_incompatible | valid |
+| StepSolver | PC15 | input_incompatible | valid |
+| StepSolver | PC16 | input_incompatible | valid |
+| StepSolver | OD01 | input_incompatible | valid |
+| StepSolver | OD02 | input_incompatible | valid |
+| StepSolver | OD03 | input_incompatible | valid |
+| StepSolver | OD04 | input_incompatible | valid |
+| StepSolver | OD05 | input_incompatible | valid |
+| StepSolver | OD06 | input_incompatible | valid |
+| StepSolver | OD08 | input_incompatible | valid |
+| StepSolver | OD09 | input_incompatible | valid |
+| StepSolver | OD10 | input_incompatible | valid |
+| StepSolver | OD11 | input_incompatible | valid |
+| StepSolver | OD12 | input_incompatible | valid |
+| StepSolver | OD14 | input_incompatible | valid |
+| StepSolver | OD15 | input_incompatible | valid |
+| StepSolver | OD16 | input_incompatible | valid |
 | StepSolver | SQ32 | runtime_error | valid |
 | StepSolver | DV01 | runtime_error | valid |
 | StepSolver | DV02 | runtime_error | valid |
@@ -76,6 +148,20 @@ None.
 | StepSolver | IN14 | runtime_error | valid |
 | StepSolver | IN15 | runtime_error | valid |
 | StepSolver | IN27 | runtime_error | valid |
+| StepSolver | DM15 | runtime_error | valid |
+| StepSolver | DM16 | runtime_error | valid |
+| StepSolver | DM17 | runtime_error | valid |
+| StepSolver | DM18 | runtime_error | valid |
+| StepSolver | DM19 | runtime_error | valid |
+| StepSolver | DM20 | runtime_error | valid |
+| StepSolver | DM21 | runtime_error | valid |
+| StepSolver | DM22 | runtime_error | valid |
+| StepSolver | DM23 | runtime_error | valid |
+| StepSolver | DM24 | runtime_error | valid |
+| StepSolver | DM25 | runtime_error | valid |
+| StepSolver | DM26 | runtime_error | valid |
+| StepSolver | DM27 | runtime_error | valid |
+| StepSolver | DM28 | runtime_error | valid |
 
 ## Other status changes: 16
 

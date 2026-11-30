@@ -8,37 +8,37 @@
    "sympy_version": "1.14.0",
    "cold_start": [
     {
-     "spawn_to_ready_ms": 468.04371799953515,
-     "first_solve_wall_ms": 76.00710000042454,
-     "first_solve_inner_ms": 73.45515100314515,
+     "spawn_to_ready_ms": 495.15827899449505,
+     "first_solve_wall_ms": 76.38220800436102,
+     "first_solve_inner_ms": 77.40700599970296,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 473.4754429991881,
-     "first_solve_wall_ms": 72.00672500039218,
-     "first_solve_inner_ms": 72.2946200039587,
+     "spawn_to_ready_ms": 485.3791259956779,
+     "first_solve_wall_ms": 72.00754299992695,
+     "first_solve_inner_ms": 72.74306299950695,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 465.4914339989773,
-     "first_solve_wall_ms": 72.00672500039218,
-     "first_solve_inner_ms": 70.85197800188325,
+     "spawn_to_ready_ms": 489.9511200055713,
+     "first_solve_wall_ms": 83.46774800156709,
+     "first_solve_inner_ms": 80.15116000024136,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 469.56829199916683,
-     "first_solve_wall_ms": 76.00710000042454,
-     "first_solve_inner_ms": 73.99163499576389,
+     "spawn_to_ready_ms": 484.3603159970371,
+     "first_solve_wall_ms": 75.60527700115927,
+     "first_solve_inner_ms": 73.44252800976392,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 465.5694870016305,
-     "first_solve_wall_ms": 76.00709899998037,
-     "first_solve_inner_ms": 72.82442599898786,
+     "spawn_to_ready_ms": 472.04944899567636,
+     "first_solve_wall_ms": 72.00754200312076,
+     "first_solve_inner_ms": 72.81043499096995,
      "status": "ok"
     }
    ],
-   "maxrss_kb": 56024,
+   "maxrss_kb": 53868,
    "timeouts": 0,
    "crashes": 0,
    "protocol": {
@@ -119,50 +119,50 @@
      "L04"
     ],
     "cpu_count": 2,
-    "started_unix": 1796033290.3866715
+    "started_unix": 1796069049.2705815
    },
    "public_methods": null,
    "operations": null
   },
   "stepsolver": {
    "version": "0.1.0",
-   "commit": "V2-implementation-local",
+   "commit": "907936f",
    "package": "stepsolver",
    "python": "3.12.16",
    "sympy_version": "1.14.0",
    "cold_start": [
     {
-     "spawn_to_ready_ms": 769.6123249988887,
-     "first_solve_wall_ms": 73.05839699984062,
-     "first_solve_inner_ms": 71.8986430001678,
+     "spawn_to_ready_ms": 792.0829270005925,
+     "first_solve_wall_ms": 72.00753800134407,
+     "first_solve_inner_ms": 70.11160300316988,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 774.4115780005814,
-     "first_solve_wall_ms": 72.10742700044648,
-     "first_solve_inner_ms": 70.95494900204358,
+     "spawn_to_ready_ms": 800.0837569998112,
+     "first_solve_wall_ms": 72.00753700453788,
+     "first_solve_inner_ms": 71.22641300520627,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 780.5971140005568,
-     "first_solve_wall_ms": 70.4185430004145,
-     "first_solve_inner_ms": 69.22020300044096,
+     "spawn_to_ready_ms": 796.0833289980656,
+     "first_solve_wall_ms": 72.00753699726192,
+     "first_solve_inner_ms": 70.76439099910203,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 761.6519020011765,
-     "first_solve_wall_ms": 69.74867800090578,
-     "first_solve_inner_ms": 68.77780899958452,
+     "spawn_to_ready_ms": 800.083738999092,
+     "first_solve_wall_ms": 72.00753600045573,
+     "first_solve_inner_ms": 71.13098099944182,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 769.7873450015322,
-     "first_solve_wall_ms": 71.64468799965107,
-     "first_solve_inner_ms": 70.49463799921796,
+     "spawn_to_ready_ms": 789.2550309989019,
+     "first_solve_wall_ms": 80.00837200233946,
+     "first_solve_inner_ms": 78.22413899702951,
      "status": "ok"
     }
    ],
-   "maxrss_kb": 65672,
+   "maxrss_kb": 65332,
    "timeouts": 0,
    "crashes": 0,
    "protocol": {
@@ -243,7 +243,7 @@
      "L04"
     ],
     "cpu_count": 2,
-    "started_unix": 1796033297.359747
+    "started_unix": 1796069056.5073395
    },
    "public_methods": null,
    "operations": [
@@ -350,13 +350,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.5704510003852192,
-   "wall_ms": 1.7947950000234414,
+   "time_first_call_ms": 0.5632510001305491,
+   "wall_ms": 5.752627999754623,
    "warm_times_ms": [
-    0.2902900014305487,
-    0.30854600117891096
+    0.3288609950686805,
+    0.4060179999214597
    ],
-   "warm_median_ms": 0.29941800130472984,
+   "warm_median_ms": 0.3674394974950701,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -419,13 +419,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.43756599916378036,
-   "wall_ms": 4.00037299914402,
+   "time_first_call_ms": 0.3974490027758293,
+   "wall_ms": 0.0,
    "warm_times_ms": [
-    0.2948380024463404,
-    0.29908199940109625
+    0.3275960043538362,
+    0.3489059963612817
    ],
-   "warm_median_ms": 0.2969600009237183,
+   "warm_median_ms": 0.33825100035755895,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -488,13 +488,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.2526280004531145,
+   "time_first_call_ms": 0.28855999698862433,
    "wall_ms": 0.0,
    "warm_times_ms": [
-    0.19576200065785088,
-    0.2061360028164927
+    0.20542199490591884,
+    0.2257149972137995
    ],
-   "warm_median_ms": 0.20094900173717178,
+   "warm_median_ms": 0.21556849605985917,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -557,13 +557,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 229.19427700253436,
-   "wall_ms": 232.0216709995293,
+   "time_first_call_ms": 242.19958300091093,
+   "wall_ms": 244.0255600013188,
    "warm_times_ms": [
-    7.343905999732669,
-    8.022666999750072
+    7.798383005138021,
+    8.991490001790226
    ],
-   "warm_median_ms": 7.683286499741371,
+   "warm_median_ms": 8.394936503464123,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -626,13 +626,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.6671000010101125,
+   "time_first_call_ms": 0.6375380035024136,
    "wall_ms": 0.0,
    "warm_times_ms": [
-    0.7335579975915607,
-    0.8982940016721841
+    0.8360639985767193,
+    0.9557199955452234
    ],
-   "warm_median_ms": 0.8159259996318724,
+   "warm_median_ms": 0.8958919970609713,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -695,13 +695,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.4625849978765473,
-   "wall_ms": 4.0003739995881915,
+   "time_first_call_ms": 0.46205999387893826,
+   "wall_ms": 0.0,
    "warm_times_ms": [
-    0.3845490027742926,
-    0.39889499748824164
+    0.3916670029866509,
+    0.40889199590310454
    ],
-   "warm_median_ms": 0.3917220001312671,
+   "warm_median_ms": 0.40027949944487773,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -764,13 +764,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.3404849994694814,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.34240200329804793,
+   "wall_ms": 0.4659929982153699,
    "warm_times_ms": [
-    0.7866439991630614,
-    0.8623310022812802
+    0.693426001816988,
+    0.7628519961144775
    ],
-   "warm_median_ms": 0.8244875007221708,
+   "warm_median_ms": 0.7281389989657328,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -833,13 +833,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.7324590005737264,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.677452000672929,
+   "wall_ms": 3.4974400041392073,
    "warm_times_ms": [
-    0.8926910013542511,
-    0.9938009970937856
+    0.8831859959173016,
+    0.9353799978271127
    ],
-   "warm_median_ms": 0.9432459992240183,
+   "warm_median_ms": 0.9092829968722071,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -902,13 +902,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.686283999035368,
-   "wall_ms": 4.00037299914402,
+   "time_first_call_ms": 4.5050940025248565,
+   "wall_ms": 4.000419998192228,
    "warm_times_ms": [
-    5.940285998804029,
-    6.09794000047259
+    6.163759004266467,
+    6.369568007357884
    ],
-   "warm_median_ms": 6.01911299963831,
+   "warm_median_ms": 6.266663505812176,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -971,13 +971,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 6.310315999144223,
-   "wall_ms": 6.986486001551384,
+   "time_first_call_ms": 6.274311999732163,
+   "wall_ms": 8.000837995496113,
    "warm_times_ms": [
-    8.10579099561437,
-    8.490836997225415
+    8.428404995356686,
+    8.797756003332324
    ],
-   "warm_median_ms": 8.298313996419893,
+   "warm_median_ms": 8.613080499344505,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1040,13 +1040,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.1805620015366003,
-   "wall_ms": 4.962842998793349,
+   "time_first_call_ms": 1.0906759998761117,
+   "wall_ms": 0.18764100241241977,
    "warm_times_ms": [
-    1.660859001276549,
-    1.7509219978819601
+    1.7094189970521256,
+    1.8618450048961677
    ],
-   "warm_median_ms": 1.7058904995792545,
+   "warm_median_ms": 1.7856320009741466,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1109,13 +1109,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.8750390012864955,
-   "wall_ms": 8.000746998732211,
+   "time_first_call_ms": 3.904023003997281,
+   "wall_ms": 7.771757998852991,
    "warm_times_ms": [
-    2.7690360002452508,
-    2.785840999422362
+    2.925232009147294,
+    2.9807400060235523
    ],
-   "warm_median_ms": 2.7774384998338064,
+   "warm_median_ms": 2.952986007585423,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1178,13 +1178,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.096791999065317,
-   "wall_ms": 8.00074700237019,
+   "time_first_call_ms": 1.9934609881602228,
+   "wall_ms": 4.000419998192228,
    "warm_times_ms": [
-    2.028548002272146,
-    2.06568500288995
+    2.1420830016722903,
+    2.169934996345546
    ],
-   "warm_median_ms": 2.047116502581048,
+   "warm_median_ms": 2.156008999008918,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1249,13 +1249,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 16.3047580026614,
-   "wall_ms": 24.002242000278784,
+   "time_first_call_ms": 16.376687002775725,
+   "wall_ms": 16.001675998268183,
    "warm_times_ms": [
-    18.12577400050941,
-    18.73934899776941
+    18.273142995894887,
+    18.497897995985113
    ],
-   "warm_median_ms": 18.43256149913941,
+   "warm_median_ms": 18.38552049594,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -1322,13 +1322,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.37719499960076064,
-   "wall_ms": 3.880475000187289,
+   "time_first_call_ms": 0.33074400562327355,
+   "wall_ms": 0.0,
    "warm_times_ms": [
-    0.2647460023581516,
-    0.35032700179726817
+    0.2620680024847388,
+    0.3070209932047874
    ],
-   "warm_median_ms": 0.3075365020777099,
+   "warm_median_ms": 0.2845444978447631,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -1396,13 +1396,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.933781999076018,
-   "wall_ms": 16.001493997464422,
+   "time_first_call_ms": 8.859265995852184,
+   "wall_ms": 8.31684500008123,
    "warm_times_ms": [
-    10.531289004575228,
-    10.974697001074674
+    10.523786993871909,
+    11.21288400463527
    ],
-   "warm_median_ms": 10.752993002824951,
+   "warm_median_ms": 10.86833549925359,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -1473,13 +1473,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 13.7047009957314,
-   "wall_ms": 20.001868000690592,
+   "time_first_call_ms": 13.468159995682072,
+   "wall_ms": 15.640691002772655,
    "warm_times_ms": [
-    6.886093997309217,
-    7.233374002680648
+    6.800262999604456,
+    6.927998001629021
    ],
-   "warm_median_ms": 7.059733999994933,
+   "warm_median_ms": 6.864130500616739,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1548,13 +1548,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.2290039998770226,
-   "wall_ms": 0.22901099873706698,
+   "time_first_call_ms": 3.095310996286571,
+   "wall_ms": 4.000419998192228,
    "warm_times_ms": [
-    6.614187004743144,
-    6.867633001093054
+    6.698874996800441,
+    6.824315998528618
    ],
-   "warm_median_ms": 6.740910002918099,
+   "warm_median_ms": 6.76159549766453,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1623,13 +1623,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 7.7516389937954955,
-   "wall_ms": 19.70349000112037,
+   "time_first_call_ms": 7.752069002890494,
+   "wall_ms": 8.000837995496113,
    "warm_times_ms": [
-    10.944977999315597,
-    12.628188997041434
+    13.397615002759267,
+    15.459649002877995
    ],
-   "warm_median_ms": 11.786583498178516,
+   "warm_median_ms": 14.428632002818631,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1698,13 +1698,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 6.032113000401296,
-   "wall_ms": 2.891187999921385,
+   "time_first_call_ms": 5.954242995358072,
+   "wall_ms": 8.000837005965877,
    "warm_times_ms": [
-    7.653936998394784,
-    7.848143002775032
+    8.512587992299814,
+    8.845032003591768
    ],
-   "warm_median_ms": 7.751040000584908,
+   "warm_median_ms": 8.678809997945791,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1775,13 +1775,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 14.34659299775376,
-   "wall_ms": 25.055270998564083,
+   "time_first_call_ms": 14.216023999324534,
+   "wall_ms": 12.001257993688341,
    "warm_times_ms": [
-    18.151614000089467,
-    18.9023509992694
+    20.77365900913719,
+    20.805226995435078
    ],
-   "warm_median_ms": 18.526982499679434,
+   "warm_median_ms": 20.789443002286134,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1852,13 +1852,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 5.150926997885108,
-   "wall_ms": 1.981301000341773,
+   "time_first_call_ms": 5.210397001064848,
+   "wall_ms": 8.00083800277207,
    "warm_times_ms": [
-    7.899873002315871,
-    7.972051997057861
+    7.9474209996988066,
+    8.388552996621002
    ],
-   "warm_median_ms": 7.935962499686866,
+   "warm_median_ms": 8.167986998159904,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1929,13 +1929,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 16.982989000098314,
-   "wall_ms": 17.967604002478765,
+   "time_first_call_ms": 17.410919994290452,
+   "wall_ms": 16.001675998268183,
    "warm_times_ms": [
-    14.1213360002439,
-    14.127883998298785
+    13.927390995377209,
+    14.195344992913306
    ],
-   "warm_median_ms": 14.124609999271343,
+   "warm_median_ms": 14.061367994145257,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2007,13 +2007,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 10.260887996992096,
-   "wall_ms": 8.000746998732211,
+   "time_first_call_ms": 10.948627001198474,
+   "wall_ms": 12.001257004158106,
    "warm_times_ms": [
-    16.730218998418422,
-    17.207960001542233
+    15.521475004788954,
+    15.77822100080084
    ],
-   "warm_median_ms": 16.969089499980328,
+   "warm_median_ms": 15.649848002794897,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2076,13 +2076,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.525081002706429,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.6370080009219237,
+   "wall_ms": 4.000419001386035,
    "warm_times_ms": [
-    1.024023997160839,
-    1.1623380014498252
+    1.0567380013526417,
+    1.1099159964942373
    ],
-   "warm_median_ms": 1.093180999305332,
+   "warm_median_ms": 1.0833269989234395,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2146,13 +2146,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.3044680015591439,
+   "time_first_call_ms": 0.35810100234812126,
    "wall_ms": 0.0,
    "warm_times_ms": [
-    0.6033170029695611,
-    0.6257249951886479
+    0.5815820113639347,
+    0.6367179958033375
    ],
-   "warm_median_ms": 0.6145209990791045,
+   "warm_median_ms": 0.6091500035836361,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2235,13 +2235,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.928032998577692,
-   "wall_ms": 8.00074700237019,
+   "time_first_call_ms": 5.384018004406244,
+   "wall_ms": 12.001256996882148,
    "warm_times_ms": [
-    5.668920995958615,
-    5.790386003354797
+    5.5963959894143045,
+    5.741736007621512
    ],
-   "warm_median_ms": 5.729653499656706,
+   "warm_median_ms": 5.669065998517908,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2324,13 +2324,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.311883003538242,
-   "wall_ms": 8.000746998732211,
+   "time_first_call_ms": 4.408415006764699,
+   "wall_ms": 8.00083800277207,
    "warm_times_ms": [
-    6.305197999608936,
-    6.5241529991908465
+    6.502634008938912,
+    6.582965012057684
    ],
-   "warm_median_ms": 6.414675499399891,
+   "warm_median_ms": 6.542799510498298,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2403,13 +2403,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.4167220037488732,
-   "wall_ms": 8.000746998732211,
+   "time_first_call_ms": 3.7844010003027506,
+   "wall_ms": 8.000837995496113,
    "warm_times_ms": [
-    5.462391000037314,
-    5.6482759973732755
+    5.11048599582864,
+    5.571635985688772
    ],
-   "warm_median_ms": 5.555333498705295,
+   "warm_median_ms": 5.341060990758706,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2488,13 +2488,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 18.605516001116484,
-   "wall_ms": 20.001868000690592,
+   "time_first_call_ms": 18.585983001685236,
+   "wall_ms": 20.00209499965422,
    "warm_times_ms": [
-    20.878210994851543,
-    21.122614001797047
+    21.305912006937433,
+    21.377688994107302
    ],
-   "warm_median_ms": 21.000412498324295,
+   "warm_median_ms": 21.341800500522368,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2573,13 +2573,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 19.63012099804473,
-   "wall_ms": 20.001869001134764,
+   "time_first_call_ms": 19.650830996397417,
+   "wall_ms": 20.00209499965422,
    "warm_times_ms": [
-    21.71468099913909,
-    21.844681999937166
+    22.680375004711095,
+    22.681822010781616
    ],
-   "warm_median_ms": 21.77968149953813,
+   "warm_median_ms": 22.681098507746356,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2670,13 +2670,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 22.04094200351392,
-   "wall_ms": 24.002240999834612,
+   "time_first_call_ms": 21.312078002665658,
+   "wall_ms": 24.002515005122405,
    "warm_times_ms": [
-    23.785530000168364,
-    24.235935998149216
+    24.842899998475332,
+    25.047416995221283
    ],
-   "warm_median_ms": 24.01073299915879,
+   "warm_median_ms": 24.945158496848308,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2739,13 +2739,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.838914999505505,
-   "wall_ms": 4.0003739995881915,
+   "time_first_call_ms": 3.9450989934266545,
+   "wall_ms": 4.000418994110078,
    "warm_times_ms": [
-    5.635683999571484,
-    5.840741996507859
+    5.947454999841284,
+    5.989820005197544
    ],
-   "warm_median_ms": 5.738212998039671,
+   "warm_median_ms": 5.968637502519414,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2810,13 +2810,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.3282970034633763,
-   "wall_ms": 4.0003739995881915,
+   "time_first_call_ms": 3.596442998968996,
+   "wall_ms": 4.000419001386035,
    "warm_times_ms": [
-    6.156324998300988,
-    6.196777998411562
+    6.101662002038211,
+    6.32318299904
    ],
-   "warm_median_ms": 6.176551498356275,
+   "warm_median_ms": 6.212422500539105,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -2881,13 +2881,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.8988170047814492,
-   "wall_ms": 4.0003739995881915,
+   "time_first_call_ms": 0.8465159990009852,
+   "wall_ms": 0.0,
    "warm_times_ms": [
-    1.408823998644948,
-    1.4815599970461335
+    1.3693779983441345,
+    2.1956880009383895
    ],
-   "warm_median_ms": 1.4451919978455408,
+   "warm_median_ms": 1.782532999641262,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2950,13 +2950,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.094555998861324,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 1.2277250061742961,
+   "wall_ms": 3.9785040062270127,
    "warm_times_ms": [
-    1.7057870027201716,
-    1.8448289993102662
+    1.9708010004251264,
+    2.062291001493577
    ],
-   "warm_median_ms": 1.775308001015219,
+   "warm_median_ms": 2.0165460009593517,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3019,13 +3019,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.38749200393795036,
+   "time_first_call_ms": 0.3033259999938309,
    "wall_ms": 0.0,
    "warm_times_ms": [
-    0.39586200364283286,
-    0.42876599763985723
+    0.407864004955627,
+    0.46073600242380053
    ],
-   "warm_median_ms": 0.41231400064134505,
+   "warm_median_ms": 0.4343000036897138,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3088,13 +3088,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.430415003298549,
-   "wall_ms": 8.00074700237019,
+   "time_first_call_ms": 4.052622993185651,
+   "wall_ms": 4.000418994110078,
    "warm_times_ms": [
-    4.5469249998859596,
-    4.59056799809332
+    4.462885997781996,
+    4.699460994743276
    ],
-   "warm_median_ms": 4.56874649898964,
+   "warm_median_ms": 4.581173496262636,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3157,13 +3157,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.2731909989961423,
+   "time_first_call_ms": 0.33629200333962217,
    "wall_ms": 0.0,
    "warm_times_ms": [
-    2.233041999716079,
-    2.3291790021175984
+    2.1078089994261973,
+    2.41716700111283
    ],
-   "warm_median_ms": 2.2811105009168386,
+   "warm_median_ms": 2.2624880002695136,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3226,13 +3226,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.1267110023472924,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 2.396534997387789,
+   "wall_ms": 4.000420005468186,
    "warm_times_ms": [
-    3.258355998696061,
-    3.4143240009143483
+    3.276878996985033,
+    3.605165002227295
    ],
-   "warm_median_ms": 3.3363399998052046,
+   "warm_median_ms": 3.441021999606164,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3296,13 +3296,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.929946996824583,
-   "wall_ms": 4.00037299914402,
+   "time_first_call_ms": 1.9805480042123236,
+   "wall_ms": 4.000419001386035,
    "warm_times_ms": [
-    3.3938819979084656,
-    3.734175999852596
+    4.175844005658291,
+    4.680222999013495
    ],
-   "warm_median_ms": 3.5640289988805307,
+   "warm_median_ms": 4.428033502335893,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3366,13 +3366,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.362861000117846,
-   "wall_ms": 4.0003739995881915,
+   "time_first_call_ms": 4.56168400705792,
+   "wall_ms": 4.000418994110078,
    "warm_times_ms": [
-    7.300646997464355,
-    7.733921996987192
+    7.4150159998680465,
+    9.899659002257977
    ],
-   "warm_median_ms": 7.5172844972257735,
+   "warm_median_ms": 8.657337501063012,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3436,13 +3436,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.588081003021216,
-   "wall_ms": 8.000746998732211,
+   "time_first_call_ms": 4.693855997174978,
+   "wall_ms": 8.00083699868992,
    "warm_times_ms": [
-    6.89598200187902,
-    7.014413000433706
+    7.190021002315916,
+    7.348085004196037
    ],
-   "warm_median_ms": 6.955197501156363,
+   "warm_median_ms": 7.269053003255976,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3506,13 +3506,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.4906129945302382,
+   "time_first_call_ms": 1.5196700041997246,
    "wall_ms": 0.0,
    "warm_times_ms": [
-    3.908888000296429,
-    3.944639000110328
+    4.231842001900077,
+    4.26482599141309
    ],
-   "warm_median_ms": 3.9267635002033785,
+   "warm_median_ms": 4.248333996656584,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3576,13 +3576,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.46275899876491167,
-   "wall_ms": 4.0003739995881915,
+   "time_first_call_ms": 0.4453840010683052,
+   "wall_ms": 0.485077005578205,
    "warm_times_ms": [
-    0.8559159978176467,
-    0.9236660007445607
+    0.8774359957897104,
+    0.9637109978939407
    ],
-   "warm_median_ms": 0.8897909992811037,
+   "warm_median_ms": 0.9205734968418255,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3646,13 +3646,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.288125000632135,
-   "wall_ms": 4.00037400322617,
+   "time_first_call_ms": 2.2493500073323958,
+   "wall_ms": 3.4780260029947385,
    "warm_times_ms": [
-    3.578949999791803,
-    3.65754099766491
+    3.63317399751395,
+    5.030471002100967
    ],
-   "warm_median_ms": 3.6182454987283563,
+   "warm_median_ms": 4.331822499807458,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3767,13 +3767,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 46.8194390014105,
-   "wall_ms": 56.00522999884561,
+   "time_first_call_ms": 47.01635799574433,
+   "wall_ms": 60.006284998962656,
    "warm_times_ms": [
-    3.5676739971677307,
-    3.8334069977281615
+    3.756123005587142,
+    3.985711999121122
    ],
-   "warm_median_ms": 3.700540497447946,
+   "warm_median_ms": 3.870917502354132,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3882,13 +3882,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.602748001459986,
-   "wall_ms": 8.000747999176383,
+   "time_first_call_ms": 1.6551299922866747,
+   "wall_ms": 8.000837995496113,
    "warm_times_ms": [
-    3.8783620002504904,
-    4.446982999070315
+    3.7627069978043437,
+    3.8296759958029725
    ],
-   "warm_median_ms": 4.1626724996604025,
+   "warm_median_ms": 3.796191496803658,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3997,13 +3997,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.2614129995636176,
-   "wall_ms": 8.000746998732211,
+   "time_first_call_ms": 3.345792996697128,
+   "wall_ms": 8.000837005965877,
    "warm_times_ms": [
-    4.834251001739176,
-    4.86089100013487
+    4.947593006363604,
+    5.009485008486081
    ],
-   "warm_median_ms": 4.847571000937023,
+   "warm_median_ms": 4.978539007424843,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4112,13 +4112,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.0168090013612527,
-   "wall_ms": 4.000373002781998,
+   "time_first_call_ms": 2.0205570035614073,
+   "wall_ms": 4.000419998192228,
    "warm_times_ms": [
-    2.518979999877047,
-    2.5973979973059613
+    2.6710969978012145,
+    2.8358529962133616
    ],
-   "warm_median_ms": 2.558188998591504,
+   "warm_median_ms": 2.753474997007288,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4233,13 +4233,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 33.75960099947406,
-   "wall_ms": 127.6692789979279,
+   "time_first_call_ms": 32.11669700249331,
+   "wall_ms": 132.01382700208342,
    "warm_times_ms": [
-    34.01350900094258,
-    34.46576199712581
+    34.11622599378461,
+    34.60684499441413
    ],
-   "warm_median_ms": 34.23963549903419,
+   "warm_median_ms": 34.36153549409937,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4350,13 +4350,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 6.05390999771771,
-   "wall_ms": 7.879775999754202,
+   "time_first_call_ms": 6.104683990997728,
+   "wall_ms": 8.000838999578264,
    "warm_times_ms": [
-    8.994462001282955,
-    9.008503002405632
+    9.111974002735224,
+    11.976209003478289
    ],
-   "warm_median_ms": 9.001482501844293,
+   "warm_median_ms": 10.544091503106756,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4422,13 +4422,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.317798000149196,
-   "wall_ms": 2.7899430024262983,
+   "time_first_call_ms": 2.6997200038749725,
+   "wall_ms": 4.0004179973038845,
    "warm_times_ms": [
-    3.105679999862332,
-    3.3043669973267242
+    3.1415690027642995,
+    3.29515099292621
    ],
-   "warm_median_ms": 3.205023498594528,
+   "warm_median_ms": 3.218359997845255,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4494,13 +4494,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 30.514654001308372,
-   "wall_ms": 31.161261998931877,
+   "time_first_call_ms": 31.047919008415192,
+   "wall_ms": 32.003352003812324,
    "warm_times_ms": [
-    35.534087997803,
-    36.02777600099216
+    36.90507599822013,
+    38.198557995201554
    ],
-   "warm_median_ms": 35.78093199939758,
+   "warm_median_ms": 37.55181699671084,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4566,13 +4566,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.529662001819815,
-   "wall_ms": 9.130818998528412,
+   "time_first_call_ms": 8.341335000295658,
+   "wall_ms": 8.000838999578264,
    "warm_times_ms": [
-    11.87796900558169,
-    11.890576999576297
+    11.907476997293998,
+    13.063651997072157
    ],
-   "warm_median_ms": 11.884273002578993,
+   "warm_median_ms": 12.485564497183077,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4638,13 +4638,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 40.76817199893412,
-   "wall_ms": 41.33900600209017,
+   "time_first_call_ms": 47.30781800026307,
+   "wall_ms": 48.00502699799836,
    "warm_times_ms": [
-    50.83607199776452,
-    51.38188400451327
+    52.43278000125429,
+    53.27904799923999
    ],
-   "warm_median_ms": 51.108978001138894,
+   "warm_median_ms": 52.85591400024714,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4727,13 +4727,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.536729000188643,
-   "wall_ms": 4.3325659971742425,
+   "time_first_call_ms": 4.42100999498507,
+   "wall_ms": 4.000419001386035,
    "warm_times_ms": [
-    5.796682999061886,
-    6.0368949962139595
+    5.713992999517359,
+    5.757955994340591
    ],
-   "warm_median_ms": 5.916788997637923,
+   "warm_median_ms": 5.735974496928975,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4814,13 +4814,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.03960600224672817,
-   "wall_ms": 0.5229550006333739,
+   "time_first_call_ms": 0.04370099486550316,
+   "wall_ms": 0.5699379980796948,
    "warm_times_ms": [
-    0.03162299981340766,
-    0.04113999966648407
+    0.03192500298609957,
+    0.04264399467501789
    ],
-   "warm_median_ms": 0.036381499739945866,
+   "warm_median_ms": 0.03728449883055873,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4919,13 +4919,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.37468899972736835,
-   "wall_ms": 1.2061380002705846,
+   "time_first_call_ms": 0.41819000034593046,
+   "wall_ms": 0.0,
    "warm_times_ms": [
-    0.3275969975220505,
-    0.44441800127970055
+    0.3858820055029355,
+    0.8942370041040704
    ],
-   "warm_median_ms": 0.38600749940087553,
+   "warm_median_ms": 0.6400595048035029,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5032,13 +5032,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.1284019999729935,
-   "wall_ms": 0.8455419992969837,
+   "time_first_call_ms": 0.13956699694972485,
+   "wall_ms": 0.0,
    "warm_times_ms": [
-    0.12690500079770572,
-    0.16993200188153423
+    0.13094700261717662,
+    0.14285300130723044
    ],
-   "warm_median_ms": 0.14841850133961998,
+   "warm_median_ms": 0.13690000196220353,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5105,13 +5105,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 52.76203800167423,
-   "wall_ms": 53.9400330017088,
+   "time_first_call_ms": 60.542664003151,
+   "wall_ms": 64.00670400034869,
    "warm_times_ms": [
-    54.18477100101882,
-    55.643346000579186
+    55.931637005414814,
+    58.17064100119751
    ],
-   "warm_median_ms": 54.914058500799,
+   "warm_median_ms": 57.05113900330616,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5178,13 +5178,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 44.52237399891601,
-   "wall_ms": 45.94636199908564,
+   "time_first_call_ms": 48.69995299668517,
+   "wall_ms": 48.20087700500153,
    "warm_times_ms": [
-    51.444959000946255,
-    51.764720996288816
+    52.0555930052069,
+    52.68613200314576
    ],
-   "warm_median_ms": 51.604839998617535,
+   "warm_median_ms": 52.37086250417633,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5252,13 +5252,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.535410996642895,
-   "wall_ms": 3.4944740000355523,
+   "time_first_call_ms": 2.6140989939449355,
+   "wall_ms": 3.7375929969130084,
    "warm_times_ms": [
-    3.388132001418853,
-    3.4184469986939803
+    3.2782160051283427,
+    3.6336909979581833
    ],
-   "warm_median_ms": 3.4032895000564167,
+   "warm_median_ms": 3.455953501543263,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5331,13 +5331,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.578830997867044,
-   "wall_ms": 4.99075100015034,
+   "time_first_call_ms": 3.733801997441333,
+   "wall_ms": 8.00083699868992,
    "warm_times_ms": [
-    6.441951001761481,
-    6.620337997446768
+    6.60966700525023,
+    6.635403005930129
    ],
-   "warm_median_ms": 6.531144499604125,
+   "warm_median_ms": 6.62253500559018,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5401,13 +5401,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.096880999801215,
-   "wall_ms": 10.387227997853188,
+   "time_first_call_ms": 8.502429009240586,
+   "wall_ms": 8.104838998406194,
    "warm_times_ms": [
-    9.979744998418028,
-    11.026823001884622
+    10.694047996366862,
+    11.022926999430638
    ],
-   "warm_median_ms": 10.503284000151325,
+   "warm_median_ms": 10.85848749789875,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5480,13 +5480,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 56.476429002941586,
-   "wall_ms": 59.057341000880115,
+   "time_first_call_ms": 57.6581939967582,
+   "wall_ms": 60.1397009959328,
    "warm_times_ms": [
-    63.01110800268361,
-    63.70462399718235
+    65.37470900366316,
+    65.51966299593914
    ],
-   "warm_median_ms": 63.35786599993298,
+   "warm_median_ms": 65.44718599980115,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5557,13 +5557,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 23.207915997772943,
-   "wall_ms": 23.98914800141938,
+   "time_first_call_ms": 12.65976299328031,
+   "wall_ms": 15.59076600096887,
    "warm_times_ms": [
-    2.1646060013154056,
-    2.6048890031233896
+    2.3945889915921725,
+    2.6171010031248443
    ],
-   "warm_median_ms": 2.3847475022193976,
+   "warm_median_ms": 2.5058449973585084,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5639,13 +5639,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 10.559592999925371,
-   "wall_ms": 14.94546300091315,
+   "time_first_call_ms": 10.60215199686354,
+   "wall_ms": 16.001676995074376,
    "warm_times_ms": [
-    10.579637997579994,
-    10.661247000825824
+    10.674978002498392,
+    11.05351800651988
    ],
-   "warm_median_ms": 10.620442499202909,
+   "warm_median_ms": 10.864248004509136,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5717,13 +5717,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 21.01964499524911,
-   "wall_ms": 21.773133001261158,
+   "time_first_call_ms": 20.85832299781032,
+   "wall_ms": 20.002094002848025,
    "warm_times_ms": [
-    26.99447199847782,
-    30.796860002737958
+    26.866836997214705,
+    27.40698500565486
    ],
-   "warm_median_ms": 28.89566600060789,
+   "warm_median_ms": 27.136911001434783,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5795,13 +5795,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 25.71217699733097,
-   "wall_ms": 26.389975999336457,
+   "time_first_call_ms": 26.73212299851002,
+   "wall_ms": 28.00293300242629,
    "warm_times_ms": [
-    32.52739100207691,
-    37.266415001795394
+    32.410349005658645,
+    33.65923101227963
    ],
-   "warm_median_ms": 34.89690300193615,
+   "warm_median_ms": 33.03479000896914,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5864,13 +5864,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.44521800009533763,
-   "wall_ms": 0.887624999450054,
+   "time_first_call_ms": 0.44229099876247346,
+   "wall_ms": 0.0,
    "warm_times_ms": [
-    1.3382070028455928,
-    1.5262529996107332
+    1.4189239955157973,
+    1.516657997854054
    ],
-   "warm_median_ms": 1.432230001228163,
+   "warm_median_ms": 1.4677909966849256,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5933,13 +5933,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.38189399856491946,
-   "wall_ms": 0.7285230021807365,
+   "time_first_call_ms": 0.39609099621884525,
+   "wall_ms": 0.0,
    "warm_times_ms": [
-    0.31976699756341986,
-    0.4708049964392558
+    0.32570099574513733,
+    0.3569960026652552
    ],
-   "warm_median_ms": 0.3952859970013378,
+   "warm_median_ms": 0.3413484992051963,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -5950,7 +5950,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A01",
    "category": "A",
    "operation": "evaluate",
@@ -5961,12 +5961,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('simplify(2 + 3 * 4)')",
+   "adapter_api_call": "Solver().solve('simplify(2 + 3 * 4)', domain='real')",
    "adapter_input": [
     "simplify(2 + 3 * 4)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify(2 + 3 * 4)\nStep 1 (Evaluate the arithmetic): Follow the order of operations and reduce the exact numerical result.\n  2 + 3 * 4\n  -> 14\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 14",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -6054,13 +6054,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.00074599828804,
-   "wall_ms": 8.831789000396384,
+   "time_first_call_ms": 8.001063004485331,
+   "wall_ms": 9.778204999747686,
    "warm_times_ms": [
-    0.6395899981725961,
-    0.7723710004938766
+    0.6484419936896302,
+    0.6762109987903386
    ],
-   "warm_median_ms": 0.7059804993332364,
+   "warm_median_ms": 0.6623264962399844,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6069,7 +6069,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A02",
    "category": "A",
    "operation": "evaluate",
@@ -6080,12 +6080,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('simplify((2 + 3) * 4)')",
+   "adapter_api_call": "Solver().solve('simplify((2 + 3) * 4)', domain='real')",
    "adapter_input": [
     "simplify((2 + 3) * 4)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify((2 + 3) * 4)\nStep 1 (Evaluate the arithmetic): Follow the order of operations and reduce the exact numerical result.\n  (2 + 3) * 4\n  -> 20\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 20",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -6173,13 +6173,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.7927500009827781,
-   "wall_ms": 1.251303001481574,
+   "time_first_call_ms": 0.8595670005888678,
+   "wall_ms": 4.000418004579842,
    "warm_times_ms": [
-    0.5727670031774323,
-    0.6171899985929485
+    0.5810660004499368,
+    0.6098099984228611
    ],
-   "warm_median_ms": 0.5949785008851904,
+   "warm_median_ms": 0.595437999436399,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6188,7 +6188,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A03",
    "category": "A",
    "operation": "evaluate",
@@ -6199,12 +6199,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('simplify(7/12 + 5/18)')",
+   "adapter_api_call": "Solver().solve('simplify(7/12 + 5/18)', domain='real')",
    "adapter_input": [
     "simplify(7/12 + 5/18)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify(7/12 + 5/18)\nStep 1 (Use a common denominator): Rewrite the fractions over a common denominator, combine, and reduce.\n  7 / 12 + 5 / 18\n  -> 31/36\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 31/36",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -6300,13 +6300,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 43.16144900076324,
-   "wall_ms": 43.76166899965028,
+   "time_first_call_ms": 43.55595500237541,
+   "wall_ms": 44.004604998917785,
    "warm_times_ms": [
-    3.0334319999383297,
-    3.3869830003823154
+    2.996581999468617,
+    3.1018609952297993
    ],
-   "warm_median_ms": 3.2102075001603225,
+   "warm_median_ms": 3.049221497349208,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6315,7 +6315,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A04",
    "category": "A",
    "operation": "evaluate",
@@ -6326,12 +6326,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('simplify(sqrt(72))')",
+   "adapter_api_call": "Solver().solve('simplify(sqrt(72))', domain='real')",
    "adapter_input": [
     "simplify(sqrt(72))"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify(sqrt(72))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  sqrt(72)\n  -> 6 * sqrt(2)\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 6 * sqrt(2)",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -6427,13 +6427,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 172.6521970012982,
-   "wall_ms": 175.86379699787358,
+   "time_first_call_ms": 177.52539600041928,
+   "wall_ms": 176.01841999567114,
    "warm_times_ms": [
-    5.619393999950262,
-    7.294981998711592
+    8.669952003401704,
+    8.775964000960812
    ],
-   "warm_median_ms": 6.457187999330927,
+   "warm_median_ms": 8.722958002181258,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6442,7 +6442,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A05",
    "category": "A",
    "operation": "evaluate",
@@ -6453,12 +6453,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('simplify((2^3)^2)')",
+   "adapter_api_call": "Solver().solve('simplify((2^3)^2)', domain='real')",
    "adapter_input": [
     "simplify((2^3)^2)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify((2^3)^2)\nStep 1 (Evaluate the arithmetic): Follow the order of operations and reduce the exact numerical result.\n  (2 ^ 3) ^ 2\n  -> 64\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 64",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -6546,13 +6546,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.0,
-   "wall_ms": 1.3672169989149552,
+   "time_first_call_ms": 0.9613160000299104,
+   "wall_ms": 4.000419001386035,
    "warm_times_ms": [
-    1.346131000900641,
-    1.3468559991451912
+    1.1608570057433099,
+    1.2837339963880368
    ],
-   "warm_median_ms": 1.3464935000229161,
+   "warm_median_ms": 1.2222955010656733,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6561,7 +6561,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A06",
    "category": "A",
    "operation": "evaluate",
@@ -6572,12 +6572,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('simplify(0.125 * 80)')",
+   "adapter_api_call": "Solver().solve('simplify(0.125 * 80)', domain='real')",
    "adapter_input": [
     "simplify(0.125 * 80)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify(0.125 * 80)\nStep 1 (Evaluate the arithmetic): Follow the order of operations and reduce the exact numerical result.\n  1/8 * 80\n  -> 10\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 10",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -6665,13 +6665,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.0,
-   "wall_ms": 1.2472499984141905,
+   "time_first_call_ms": 0.5664310010615736,
+   "wall_ms": 0.0,
    "warm_times_ms": [
-    0.0,
-    0.0
+    0.5238500016275793,
+    0.5744689988205209
    ],
-   "warm_median_ms": 0.0,
+   "warm_median_ms": 0.5491595002240501,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6680,7 +6680,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A07",
    "category": "A",
    "operation": "evaluate",
@@ -6691,12 +6691,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('simplify((-3)^2 - 3^2)')",
+   "adapter_api_call": "Solver().solve('simplify((-3)^2 - 3^2)', domain='real')",
    "adapter_input": [
     "simplify((-3)^2 - 3^2)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify((-3)^2 - 3^2)\nStep 1 (Evaluate the arithmetic): Follow the order of operations and reduce the exact numerical result.\n  (-3) ^ 2 - 3 ^ 2\n  -> 0\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 0",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -6784,13 +6784,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.5783410015283152,
-   "wall_ms": 0.9870329995464999,
+   "time_first_call_ms": 0.6544759962707758,
+   "wall_ms": 0.0,
    "warm_times_ms": [
-    0.01697400148259476,
-    1.139431999035878
+    1.0730729991337284,
+    1.2245379984960891
    ],
-   "warm_median_ms": 0.5782030002592364,
+   "warm_median_ms": 1.1488054988149088,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6799,7 +6799,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A08",
    "category": "A",
    "operation": "evaluate",
@@ -6810,12 +6810,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('simplify(abs(-7) + abs(3-9))')",
+   "adapter_api_call": "Solver().solve('simplify(abs(-7) + abs(3-9))', domain='real')",
    "adapter_input": [
     "simplify(abs(-7) + abs(3-9))"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify(abs(-7) + abs(3-9))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  abs(-7) + abs(3 - 9)\n  -> 13\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 13",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -6911,13 +6911,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.9881240002869163,
-   "wall_ms": 1.389716002449859,
+   "time_first_call_ms": 1.1113559958175756,
+   "wall_ms": 4.0004179973038845,
    "warm_times_ms": [
-    0.0,
-    1.1673429980874062
+    1.2582609997480176,
+    1.3433620042633265
    ],
-   "warm_median_ms": 0.5836714990437031,
+   "warm_median_ms": 1.300811502005672,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6926,7 +6926,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B01",
    "category": "B",
    "operation": "simplify",
@@ -6937,12 +6937,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('simplify(3*x + 5*x - 2*x)')",
+   "adapter_api_call": "Solver().solve('simplify(3*x + 5*x - 2*x)', domain='real')",
    "adapter_input": [
     "simplify(3*x + 5*x - 2*x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify(3*x + 5*x - 2*x)\nStep 1 (Combine like terms): Simplify each product, group terms with the same variable part, and add their coefficients.\n  3 * x + 5 * x - 2 * x\n  -> 6 * x\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 6 * x",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -7030,13 +7030,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 5.163068002730142,
-   "wall_ms": 5.594255999312736,
+   "time_first_call_ms": 6.421110003429931,
+   "wall_ms": 4.000419001386035,
    "warm_times_ms": [
-    4.881929999100976,
-    5.004605001886375
+    6.761240998457652,
+    7.302862002688926
    ],
-   "warm_median_ms": 4.9432675004936755,
+   "warm_median_ms": 7.032051500573289,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7045,7 +7045,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B02",
    "category": "B",
    "operation": "simplify",
@@ -7056,12 +7056,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('simplify(2*(x + 3) - x)')",
+   "adapter_api_call": "Solver().solve('simplify(2*(x + 3) - x)', domain='real')",
    "adapter_input": [
     "simplify(2*(x + 3) - x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify(2*(x + 3) - x)\nStep 1 (Expand and combine like terms): Use the distributive property, multiply the coefficients, and collect like terms.\n  2 * (x + 3) - x\n  -> x + 6\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x + 6",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -7149,13 +7149,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.623639997385908,
-   "wall_ms": 7.912330998806283,
+   "time_first_call_ms": 8.047483002883382,
+   "wall_ms": 8.00083699868992,
    "warm_times_ms": [
-    7.396405999315903,
-    9.601849000318907
+    9.699563997855876,
+    9.707193996291608
    ],
-   "warm_median_ms": 8.499127499817405,
+   "warm_median_ms": 9.703378997073742,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7164,7 +7164,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B03",
    "category": "B",
    "operation": "expand",
@@ -7175,12 +7175,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('expand((x + 2)*(x + 3))')",
+   "adapter_api_call": "Solver().solve('expand((x + 2)*(x + 3))', domain='real')",
    "adapter_input": [
     "expand((x + 2)*(x + 3))"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: expand((x + 2)*(x + 3))\nStep 1 (Apply the distributive property): Multiply each term across the parentheses, then combine any like terms.\n  (x + 2) * (x + 3)\n  -> x ^ 2 + 5 * x + 6\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x ^ 2 + 5 * x + 6",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -7268,13 +7268,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.0,
-   "wall_ms": 3.1752079994475935,
+   "time_first_call_ms": 2.8389069993863814,
+   "wall_ms": 0.0,
    "warm_times_ms": [
-    3.8601970009040087,
-    4.0003739995881915
+    4.035978003230412,
+    4.107151995413005
    ],
-   "warm_median_ms": 3.9302855002461,
+   "warm_median_ms": 4.0715649993217085,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7283,7 +7283,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B04",
    "category": "B",
    "operation": "factor",
@@ -7294,12 +7294,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('factor(x^2 + 5*x + 6)')",
+   "adapter_api_call": "Solver().solve('factor(x^2 + 5*x + 6)', domain='real')",
    "adapter_input": [
     "factor(x^2 + 5*x + 6)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: factor(x^2 + 5*x + 6)\nStep 1 (Factor the expression): Rewrite the expression as a product of simpler factors.\n  x ^ 2 + 5 * x + 6\n  -> (x + 2) * (x + 3)\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: (x + 2) * (x + 3)",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -7387,13 +7387,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.027890001452761,
-   "wall_ms": 5.154391001269687,
+   "time_first_call_ms": 4.594185003952589,
+   "wall_ms": 4.000418994110078,
    "warm_times_ms": [
-    3.0798070001765154,
-    6.00873999792384
+    6.021433997375425,
+    6.156242001452483
    ],
-   "warm_median_ms": 4.544273499050178,
+   "warm_median_ms": 6.088837999413954,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7402,7 +7402,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B05",
    "category": "B",
    "operation": "factor",
@@ -7413,12 +7413,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('factor(x^2 - 9)')",
+   "adapter_api_call": "Solver().solve('factor(x^2 - 9)', domain='real')",
    "adapter_input": [
     "factor(x^2 - 9)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: factor(x^2 - 9)\nStep 1 (Factor the expression): Rewrite the expression as a product of simpler factors.\n  x ^ 2 - 9\n  -> (x - 3) * (x + 3)\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: (x - 3) * (x + 3)",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -7506,13 +7506,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.5436200008261949,
-   "wall_ms": 4.475003999687033,
+   "time_first_call_ms": 4.158659001404885,
+   "wall_ms": 4.000419001386035,
    "warm_times_ms": [
-    4.692588001489639,
-    6.465561000368325
+    5.536538999876939,
+    5.621855998469982
    ],
-   "warm_median_ms": 5.579074500928982,
+   "warm_median_ms": 5.5791974991734605,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7521,7 +7521,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B06",
    "category": "B",
    "operation": "simplify",
@@ -7532,12 +7532,12 @@
    },
    "domain": "real",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('simplify((x^2 - 1)/(x - 1))')",
+   "adapter_api_call": "Solver().solve('simplify((x^2 - 1)/(x - 1))', domain='real')",
    "adapter_input": [
     "simplify((x^2 - 1)/(x - 1))"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify((x^2 - 1)/(x - 1))\nStep 1 (Cancel common factors): Factor the numerator and denominator, then cancel matching factors while retaining the original denominator restrictions.\n  (x ^ 2 - 1) / (x - 1)\n  -> x + 1\n  Verified by symbolic equivalence: The expressions agree wherever the original denominators are nonzero.\n  Domain constraint: x != 1 (An original denominator cannot equal zero.)\nResult: x + 1",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -7636,13 +7636,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.00074599828804,
-   "wall_ms": 11.345378999976674,
+   "time_first_call_ms": 12.295726002776064,
+   "wall_ms": 12.001255003269762,
    "warm_times_ms": [
-    8.984231000795262,
-    11.96999700187007
+    12.082077999366447,
+    12.317016997258179
    ],
-   "warm_median_ms": 10.477114001332666,
+   "warm_median_ms": 12.199547498312313,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -7653,7 +7653,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B07",
    "category": "B",
    "operation": "simplify",
@@ -7664,12 +7664,12 @@
    },
    "domain": "real",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('simplify(x/x)')",
+   "adapter_api_call": "Solver().solve('simplify(x/x)', domain='real')",
    "adapter_input": [
     "simplify(x/x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify(x/x)\nStep 1 (Cancel common factors): Factor the numerator and denominator, then cancel matching factors while retaining the original denominator restrictions.\n  x / x\n  -> 1\n  Verified by symbolic equivalence: The expressions agree wherever the original denominators are nonzero.\n  Domain constraint: x != 0 (An original denominator cannot equal zero.)\nResult: 1",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -7768,13 +7768,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.847003998089349,
-   "wall_ms": 4.23106999733136,
+   "time_first_call_ms": 4.225017997669056,
+   "wall_ms": 4.000419001386035,
    "warm_times_ms": [
-    4.739948999485932,
-    4.826448002859252
+    4.806855999049731,
+    4.92442499671597
    ],
-   "warm_median_ms": 4.783198501172592,
+   "warm_median_ms": 4.8656404978828505,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -7785,7 +7785,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B08",
    "category": "B",
    "operation": "simplify",
@@ -7796,12 +7796,12 @@
    },
    "domain": "real",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('simplify((2*x^2*y)/(4*x*y^2))')",
+   "adapter_api_call": "Solver().solve('simplify((2*x^2*y)/(4*x*y^2))', domain='real')",
    "adapter_input": [
     "simplify((2*x^2*y)/(4*x*y^2))"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify((2*x^2*y)/(4*x*y^2))\nStep 1 (Cancel common factors): Factor the numerator and denominator, then cancel matching factors while retaining the original denominator restrictions.\n  2 * x ^ 2 * y / (4 * x * y ^ 2)\n  -> x / (2 * y)\n  Verified by symbolic equivalence: The expressions agree wherever the original denominators are nonzero.\n  Domain constraint: x != 0 (An original denominator cannot equal zero.)\n  Domain constraint: y != 0 (An original denominator cannot equal zero.)\nResult: x / (2 * y)",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -7907,13 +7907,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 6.142877002275782,
-   "wall_ms": 9.915650000039022,
+   "time_first_call_ms": 9.555661003105342,
+   "wall_ms": 12.001256000075955,
    "warm_times_ms": [
-    9.279309000703506,
-    9.346947001176886
+    11.485079005069565,
+    11.696050001773983
    ],
-   "warm_median_ms": 9.313128000940196,
+   "warm_median_ms": 11.590564503421774,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -7924,7 +7924,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C01",
    "category": "C",
    "operation": "solve",
@@ -7936,12 +7936,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('solve(2*x + 3 = 11, x)')",
+   "adapter_api_call": "Solver().solve('solve(2*x + 3 = 11, x)', domain='real')",
    "adapter_input": [
     "solve(2*x + 3 = 11, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve(2*x + 3 = 11, x)\nStep 1 (Subtract the constant from both sides): Subtract 3 on each side to preserve equality.\n  Eq(2 * x + 3, 11)\n  -> 2 * x + 3 - 3 = 11 - 3\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 2 (Cancel the opposite constants): The opposite constants on the variable side add to zero.\n  2 * x + 3 - 3 = 11 - 3\n  -> 2 * x + 3 - 3 = 11 - 3\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 3 (Simplify both sides): Remove the canceled constants and finish the arithmetic.\n  2 * x + 3 - 3 = 11 - 3\n  -> Eq(2 * x, 8)\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 4 (Divide both sides by the coefficient): Divide each side by the coefficient attached to the variable.\n  Eq(2 * x, 8)\n  -> 2 * x / 2 = 8 / 2\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 5 (Cancel the common coefficient): Cancel the matching nonzero coefficient in the variable quotient.\n  2 * x / 2 = 8 / 2\n  -> 2 * x / 2 = 8 / 2\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 6 (Simplify the quotients): Remove the canceled factor and simplify the numerical quotient.\n  2 * x / 2 = 8 / 2\n  -> Eq(x, 4)\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nResult: [{x: 4}]",
    "raw_answer_canonical": {
     "kind": "solutions",
@@ -8085,13 +8085,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 18.848970998078585,
-   "wall_ms": 21.09807200031355,
+   "time_first_call_ms": 20.86880099523114,
+   "wall_ms": 20.002092998765875,
    "warm_times_ms": [
-    14.86297200244735,
-    16.27396799813141
+    16.51648299593944,
+    16.590740000538062
    ],
-   "warm_median_ms": 15.56847000028938,
+   "warm_median_ms": 16.55361149823875,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8100,7 +8100,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C02",
    "category": "C",
    "operation": "solve",
@@ -8112,12 +8112,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('solve(2*(x + 3) = 14, x)')",
+   "adapter_api_call": "Solver().solve('solve(2*(x + 3) = 14, x)', domain='real')",
    "adapter_input": [
     "solve(2*(x + 3) = 14, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve(2*(x + 3) = 14, x)\nStep 1 (Subtract the constant from both sides): Subtract 6 on each side to preserve equality.\n  Eq(2 * x + 6, 14)\n  -> 2 * x + 6 - 6 = 14 - 6\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 2 (Cancel the opposite constants): The opposite constants on the variable side add to zero.\n  2 * x + 6 - 6 = 14 - 6\n  -> 2 * x + 6 - 6 = 14 - 6\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 3 (Simplify both sides): Remove the canceled constants and finish the arithmetic.\n  2 * x + 6 - 6 = 14 - 6\n  -> Eq(2 * x, 8)\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 4 (Divide both sides by the coefficient): Divide each side by the coefficient attached to the variable.\n  Eq(2 * x, 8)\n  -> 2 * x / 2 = 8 / 2\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 5 (Cancel the common coefficient): Cancel the matching nonzero coefficient in the variable quotient.\n  2 * x / 2 = 8 / 2\n  -> 2 * x / 2 = 8 / 2\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 6 (Simplify the quotients): Remove the canceled factor and simplify the numerical quotient.\n  2 * x / 2 = 8 / 2\n  -> Eq(x, 4)\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nResult: [{x: 4}]",
    "raw_answer_canonical": {
     "kind": "solutions",
@@ -8255,13 +8255,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 10.669540002709255,
-   "wall_ms": 11.739834997570142,
+   "time_first_call_ms": 11.14486299775308,
+   "wall_ms": 12.001257004158106,
    "warm_times_ms": [
-    14.618862998759141,
-    16.135532001499087
+    16.658240005199332,
+    18.35441600269405
    ],
-   "warm_median_ms": 15.377197500129114,
+   "warm_median_ms": 17.50632800394669,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8270,7 +8270,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C03",
    "category": "C",
    "operation": "solve",
@@ -8282,12 +8282,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('solve(3*x - 7 = x + 5, x)')",
+   "adapter_api_call": "Solver().solve('solve(3*x - 7 = x + 5, x)', domain='real')",
    "adapter_input": [
     "solve(3*x - 7 = x + 5, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve(3*x - 7 = x + 5, x)\nStep 1 (Subtract the variable term from both sides): Subtract x on each side to preserve equality.\n  Eq(3 * x - 7, x + 5)\n  -> 3 * x - 7 - x = x + 5 - x\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 2 (Group like terms): Place the variable terms together and mark the opposite pair that cancels.\n  3 * x - 7 - x = x + 5 - x\n  -> (3 * x - x) - 7 = (x - x) + 5\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 3 (Combine the variable terms): Combine the grouped coefficients and remove the canceled pair.\n  (3 * x - x) - 7 = (x - x) + 5\n  -> Eq(2 * x - 7, 5)\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 4 (Add the constant to both sides): Add 7 on each side to preserve equality.\n  Eq(2 * x - 7, 5)\n  -> 2 * x - 7 + 7 = 5 + 7\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 5 (Cancel the opposite constants): The opposite constants on the variable side add to zero.\n  2 * x - 7 + 7 = 5 + 7\n  -> 2 * x - 7 + 7 = 5 + 7\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 6 (Simplify both sides): Remove the canceled constants and finish the arithmetic.\n  2 * x - 7 + 7 = 5 + 7\n  -> Eq(2 * x, 12)\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 7 (Divide both sides by the coefficient): Divide each side by the coefficient attached to the variable.\n  Eq(2 * x, 12)\n  -> 2 * x / 2 = 12 / 2\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 8 (Cancel the common coefficient): Cancel the matching nonzero coefficient in the variable quotient.\n  2 * x / 2 = 12 / 2\n  -> 2 * x / 2 = 12 / 2\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 9 (Simplify the quotients): Remove the canceled factor and simplify the numerical quotient.\n  2 * x / 2 = 12 / 2\n  -> Eq(x, 6)\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nResult: [{x: 6}]",
    "raw_answer_canonical": {
     "kind": "solutions",
@@ -8452,13 +8452,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 21.9569959990622,
-   "wall_ms": 23.480279996874742,
+   "time_first_call_ms": 23.879180000221822,
+   "wall_ms": 24.00251099606976,
    "warm_times_ms": [
-    21.832507001818158,
-    23.977970999112586
+    24.717881002288777,
+    25.076193000131752
    ],
-   "warm_median_ms": 22.90523900046537,
+   "warm_median_ms": 24.897037001210265,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8467,7 +8467,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C04",
    "category": "C",
    "operation": "solve",
@@ -8479,12 +8479,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('solve(x/3 + 2 = 5, x)')",
+   "adapter_api_call": "Solver().solve('solve(x/3 + 2 = 5, x)', domain='real')",
    "adapter_input": [
     "solve(x/3 + 2 = 5, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve(x/3 + 2 = 5, x)\nStep 1 (Multiply both sides by the denominator): Multiply each side by the least common denominator so every fraction can be cleared.\n  Eq(x / 3 + 2, 5)\n  -> 3 * (x / 3 + 2) = 3 * 5\n  Verified by solution-set equivalence: Multiplying both sides by the same nonzero expression preserves the solution set.\nStep 2 (Cancel the common factors): Cancel each denominator with the matching nonzero factor introduced on the same side.\n  3 * (x + 6) / 3 = 3 * 5\n  -> Eq(x + 6, 5 * 3)\n  Verified by solution-set equivalence: Canceling equal nonzero factors preserves the solution set.\nStep 3 (Expand both sides): Expand every remaining product before collecting terms.\n  Eq(x + 6, 5 * 3)\n  -> Eq(x + 6, 15)\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nStep 4 (Subtract the constant from both sides): Subtract 6 on each side to preserve equality.\n  Eq(x + 6, 15)\n  -> x + 6 - 6 = 15 - 6\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 5 (Cancel the opposite constants): The opposite constants on the variable side add to zero.\n  x + 6 - 6 = 15 - 6\n  -> x + 6 - 6 = 15 - 6\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 6 (Simplify both sides): Remove the canceled constants and finish the arithmetic.\n  x + 6 - 6 = 15 - 6\n  -> Eq(x, 9)\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nResult: [{x: 9}]",
    "raw_answer_canonical": {
     "kind": "solutions",
@@ -8622,13 +8622,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 23.92034999866155,
-   "wall_ms": 25.533461997838458,
+   "time_first_call_ms": 24.526964996766765,
+   "wall_ms": 24.00251200015191,
    "warm_times_ms": [
-    26.422267001180444,
-    26.799510000273585
+    27.24995499738725,
+    27.881643000000622
    ],
-   "warm_median_ms": 26.610888500727015,
+   "warm_median_ms": 27.565798998693936,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8637,7 +8637,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C05",
    "category": "C",
    "operation": "solve",
@@ -8649,12 +8649,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('solve(x^2 - 5*x + 6 = 0, x)')",
+   "adapter_api_call": "Solver().solve('solve(x^2 - 5*x + 6 = 0, x)', domain='real')",
    "adapter_input": [
     "solve(x^2 - 5*x + 6 = 0, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve(x^2 - 5*x + 6 = 0, x)\nStep 1 (Factor the quadratic): Rewrite the quadratic as a product of linear factors.\n  Eq(x ^ 2 - 5 * x + 6, 0)\n  -> Eq((x - 3) * (x - 2), 0)\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nStep 2 (Apply the zero-product property): A product is zero only when at least one of its factors is zero.\n  Eq((x - 3) * (x - 2), 0)\n  -> [Eq(x - 3, 0), Eq(x - 2, 0)]\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nStep 3 (Solve each factor): Solve each resulting linear equation and combine the solutions.\n  [Eq(x - 3, 0), Eq(x - 2, 0)]\n  -> [Eq(x, 3), Eq(x, 2)]\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nResult: [{x: 2}, {x: 3}]",
    "raw_answer_canonical": {
     "kind": "solutions",
@@ -8767,13 +8767,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 41.19276900019031,
-   "wall_ms": 45.0619689981977,
+   "time_first_call_ms": 44.99207700428087,
+   "wall_ms": 48.00502400030382,
    "warm_times_ms": [
-    36.17090499756159,
-    37.30856200127164
+    37.4702549961512,
+    38.97309100284474
    ],
-   "warm_median_ms": 36.739733499416616,
+   "warm_median_ms": 38.22167299949797,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8782,7 +8782,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C06",
    "category": "C",
    "operation": "solve",
@@ -8794,12 +8794,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('solve(x^2 - 4 = 0, x)')",
+   "adapter_api_call": "Solver().solve('solve(x^2 - 4 = 0, x)', domain='real')",
    "adapter_input": [
     "solve(x^2 - 4 = 0, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve(x^2 - 4 = 0, x)\nStep 1 (Factor the quadratic): Rewrite the quadratic as a product of linear factors.\n  Eq(x ^ 2 - 4, 0)\n  -> Eq((x - 2) * (x + 2), 0)\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nStep 2 (Apply the zero-product property): A product is zero only when at least one of its factors is zero.\n  Eq((x - 2) * (x + 2), 0)\n  -> [Eq(x - 2, 0), Eq(x + 2, 0)]\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nStep 3 (Solve each factor): Solve each resulting linear equation and combine the solutions.\n  [Eq(x - 2, 0), Eq(x + 2, 0)]\n  -> [Eq(x, 2), Eq(x, -2)]\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nResult: [{x: -2}, {x: 2}]",
    "raw_answer_canonical": {
     "kind": "solutions",
@@ -8912,13 +8912,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 26.064177000080235,
-   "wall_ms": 28.696047000266844,
+   "time_first_call_ms": 28.239364000910427,
+   "wall_ms": 28.002929997455794,
    "warm_times_ms": [
-    24.174387002858566,
-    26.45888899860438
+    26.83351099403808,
+    27.306941999995615
    ],
-   "warm_median_ms": 25.316638000731473,
+   "warm_median_ms": 27.070226497016847,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8927,7 +8927,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C07",
    "category": "C",
    "operation": "solve",
@@ -8939,12 +8939,12 @@
    },
    "domain": "complex",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('solve(x^2 + 1 = 0, x)')",
+   "adapter_api_call": "Solver().solve('solve(x^2 + 1 = 0, x)', domain='complex')",
    "adapter_input": [
     "solve(x^2 + 1 = 0, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve(x^2 + 1 = 0, x)\nStep 1 (Apply the quadratic formula): Identify a, b, and c, calculate the discriminant, then substitute into the quadratic formula.\n  Eq(x ^ 2 + 1, 0)\n  -> quadratic_solutions(x, -2 * i, 2 * i, 2)\n  Verified by solution-set equivalence: The displayed quadratic-formula roots were substituted into the equation and each gave zero.\n  Quadratic formula: quadratic_solutions(x, -b - sqrt(-4 * a * c + b ^ 2), -b + sqrt(-4 * a * c + b ^ 2), 2 * a)\n  Coefficient a: a = 1\n  Coefficient b: b = 0\n  Coefficient c: c = 1\n  Discriminant: delta = -4\nResult: [{x: -i}, {x: i}]",
    "raw_answer_canonical": {
     "kind": "solutions",
@@ -9060,13 +9060,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 15.488593999180011,
-   "wall_ms": 17.36773399898084,
+   "time_first_call_ms": 17.20641700376291,
+   "wall_ms": 20.002093006041832,
    "warm_times_ms": [
-    20.001868997496786,
-    22.177674996783026
+    22.519826001371257,
+    22.805838998465333
    ],
-   "warm_median_ms": 21.089771997139906,
+   "warm_median_ms": 22.662832499918295,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9075,7 +9075,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C08",
    "category": "C",
    "operation": "solve",
@@ -9087,12 +9087,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('solve(x^2 + 2*x + 1 = 0, x)')",
+   "adapter_api_call": "Solver().solve('solve(x^2 + 2*x + 1 = 0, x)', domain='real')",
    "adapter_input": [
     "solve(x^2 + 2*x + 1 = 0, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve(x^2 + 2*x + 1 = 0, x)\nStep 1 (Factor the quadratic): Rewrite the quadratic as a product of linear factors.\n  Eq(x ^ 2 + 2 * x + 1, 0)\n  -> Eq((x + 1) ^ 2, 0)\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nStep 2 (Set the repeated factor equal to zero): A power is zero only when its base is zero.\n  Eq((x + 1) ^ 2, 0)\n  -> Eq(x + 1, 0)\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nStep 3 (Solve each factor): Solve each resulting linear equation and combine the solutions.\n  Eq(x + 1, 0)\n  -> [Eq(x, -1)]\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nResult: [{x: -1}]",
    "raw_answer_canonical": {
     "kind": "solutions",
@@ -9206,13 +9206,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 27.0932659987011,
-   "wall_ms": 31.50729700064403,
+   "time_first_call_ms": 30.855954995786306,
+   "wall_ms": 32.00334799475968,
    "warm_times_ms": [
-    30.368193998583592,
-    30.389518000447424
+    30.180185996869113,
+    30.672585002321284
    ],
-   "warm_median_ms": 30.37885599951551,
+   "warm_median_ms": 30.4263854995952,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9221,7 +9221,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C09",
    "category": "C",
    "operation": "solve",
@@ -9233,12 +9233,12 @@
    },
    "domain": "real",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('solve(2*x + 1 = 2*x + 3, x)')",
+   "adapter_api_call": "Solver().solve('solve(2*x + 1 = 2*x + 3, x)', domain='real')",
    "adapter_input": [
     "solve(2*x + 1 = 2*x + 3, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve(2*x + 1 = 2*x + 3, x)\nStep 1 (Simplify the equation): Combine like terms on both sides.\n  Eq(2 * x + 1, 2 * x + 3)\n  -> Eq(-2, 0)\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nStep 2 (Conclude there are no solutions): A nonzero constant cannot equal zero.\n  Eq(-2, 0)\n  -> []\n  Verified by solution-set equivalence: The simplified contradiction has an empty solution set.\nResult: No solution",
    "raw_answer_canonical": {
     "kind": "empty"
@@ -9334,13 +9334,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.3393460000515915,
-   "wall_ms": 4.960359998221975,
+   "time_first_call_ms": 4.394478004542179,
+   "wall_ms": 4.000419001386035,
    "warm_times_ms": [
-    4.563458998745773,
-    5.530477999855066
+    5.410805999417789,
+    5.612305998511147
    ],
-   "warm_median_ms": 5.046968499300419,
+   "warm_median_ms": 5.511555998964468,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9349,7 +9349,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C10",
    "category": "C",
    "operation": "solve",
@@ -9361,16 +9361,17 @@
    },
    "domain": "real",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('solve(2*x + 1 = 2*x + 1, x)')",
+   "adapter_api_call": "Solver().solve('solve(2*x + 1 = 2*x + 1, x)', domain='real')",
    "adapter_input": [
     "solve(2*x + 1 = 2*x + 1, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve(2*x + 1 = 2*x + 1, x)\nStep 1 (Subtract matching sides): Subtract the right side from both sides. The two sides are identical wherever the equation is defined, leaving 0 = 0.\n  2 * x + 1 = 2 * x + 1\n  -> 0 = 0\n  Verified by backend identity: Exact symbolic simplification of the difference between both sides gives zero.\nStep 2 (Conclude every admissible real value is a solution): The identity 0 = 0 holds for every admissible real value, so every admissible real value is a solution.\n  0 = 0\n  -> all real x\n  Verified by solution-set equivalence: The reduced identity holds for every value allowed by the domain restrictions.\nResult: all real numbers",
    "raw_answer_canonical": {
-    "kind": "unknown",
-    "text": "UniversalSolutionValue(domain=<SolutionDomain.REAL: 'real'>, exclusions=())"
+    "kind": "all",
+    "domain": "real",
+    "exclusions": []
    },
    "raw_steps": [
     {
@@ -9405,11 +9406,11 @@
    "expected_reference": {
     "kind": "all"
    },
-   "actual": "{\"kind\": \"unknown\", \"text\": \"UniversalSolutionValue(domain=<SolutionDomain.REAL: 'real'>, exclusions=())\"}",
-   "status": "invalid_answer",
-   "status_detail": "unexpected answer form 'unknown'",
-   "value_correct": null,
-   "form_ok": null,
+   "actual": "all real",
+   "status": "valid",
+   "status_detail": "",
+   "value_correct": true,
+   "form_ok": true,
    "form_note": "",
    "domain_ok": null,
    "domain_check": {
@@ -9418,9 +9419,9 @@
     "satisfied": null
    },
    "answer_produced": true,
-   "covered": false,
-   "strict_correct": false,
-   "value_only_correct": false,
+   "covered": true,
+   "strict_correct": true,
+   "value_only_correct": true,
    "equivalence_proof": null,
    "judge_detail": "",
    "constant_shown": null,
@@ -9429,16 +9430,16 @@
     "n_steps": 2,
     "scored": true,
     "automated": {
-     "correctness": 0,
+     "correctness": 3,
      "completeness": 2,
      "explanation": 2,
-     "consistency": 0,
-     "domain": 0,
+     "consistency": 1,
+     "domain": 1,
      "presentation": 1
     },
-    "automated_total": 5,
+    "automated_total": 10,
     "evidence": {
-     "correctness": "final answer not correct",
+     "correctness": "no invalid step found (0 transitions auto-checked)",
      "milestones_hit": "1/1",
      "mean_explanation_per_step": 2.0,
      "substantive_steps": 2,
@@ -9452,24 +9453,24 @@
      }
     },
     "final": {
-     "correctness": 0,
+     "correctness": 3,
      "completeness": 2,
      "explanation": 2,
-     "consistency": 0,
-     "domain": 0,
+     "consistency": 1,
+     "domain": 1,
      "presentation": 1
     },
-    "final_total": 5
+    "final_total": 10
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.1444900010246783,
-   "wall_ms": 1.6776140000729356,
+   "time_first_call_ms": 1.1816620026365854,
+   "wall_ms": 0.0,
    "warm_times_ms": [
-    0.0,
-    1.5894300013314933
+    1.5632330032531172,
+    1.6722660002415068
    ],
-   "warm_median_ms": 0.7947150006657466,
+   "warm_median_ms": 1.617749501747312,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9478,7 +9479,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "D01",
    "category": "D",
    "operation": "solve_system",
@@ -9497,12 +9498,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('solve([x + y = 7, x - y = 1], [x, y])')",
+   "adapter_api_call": "Solver().solve('solve([x + y = 7, x - y = 1], [x, y])', domain='real')",
    "adapter_input": [
     "solve([x + y = 7, x - y = 1], [x, y])"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve([x + y = 7, x - y = 1], [x, y])\nStep 1 (Eliminate x): Scale the equations so the x-coefficients are opposites, then add the equations.\n  system(Eq(x + y, 7), Eq(x - y, 1))\n  -> Eq(2 * y, 6)\n  Verified by solution-set equivalence: The displayed linear combination removes one variable without changing the system's solutions.\n  Scaled first equation: Eq(x + y, 7)\n  Scaled second equation: Eq(-x + y, -1)\nStep 2 (Solve for y): Divide by the coefficient of y.\n  Eq(2 * y, 6)\n  -> Eq(y, 3)\n  Verified by solution-set equivalence: The one-variable equation has the displayed exact solution.\nStep 3 (Substitute back to find x): Insert y = 3 into equation 1 and solve for x.\n  system(Eq(x + y, 7), Eq(y, 3))\n  -> system(Eq(x, 4), Eq(y, 3))\n  Verified by substitution: Both values satisfy both original equations.\n  Substituted equation: Eq(x + 3, 7)\nResult: [{x: 4, y: 3}]",
    "raw_answer_canonical": {
     "kind": "system",
@@ -9631,13 +9632,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 14.275113000621786,
-   "wall_ms": 15.060132998769404,
+   "time_first_call_ms": 13.464440002280753,
+   "wall_ms": 16.00167500146199,
    "warm_times_ms": [
-    14.323908999358537,
-    17.338974997983314
+    17.217681001056917,
+    17.739458999130875
    ],
-   "warm_median_ms": 15.831441998670925,
+   "warm_median_ms": 17.478570000093896,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9646,7 +9647,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "D02",
    "category": "D",
    "operation": "solve_system",
@@ -9665,12 +9666,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('solve([2*x + y = 8, x - y = 1], [x, y])')",
+   "adapter_api_call": "Solver().solve('solve([2*x + y = 8, x - y = 1], [x, y])', domain='real')",
    "adapter_input": [
     "solve([2*x + y = 8, x - y = 1], [x, y])"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve([2*x + y = 8, x - y = 1], [x, y])\nStep 1 (Eliminate x): Scale the equations so the x-coefficients are opposites, then add the equations.\n  system(Eq(2 * x + y, 8), Eq(x - y, 1))\n  -> Eq(3 * y, 6)\n  Verified by solution-set equivalence: The displayed linear combination removes one variable without changing the system's solutions.\n  Scaled first equation: Eq(2 * x + y, 8)\n  Scaled second equation: Eq(-2 * x + 2 * y, -2)\nStep 2 (Solve for y): Divide by the coefficient of y.\n  Eq(3 * y, 6)\n  -> Eq(y, 2)\n  Verified by solution-set equivalence: The one-variable equation has the displayed exact solution.\nStep 3 (Substitute back to find x): Insert y = 2 into equation 1 and solve for x.\n  system(Eq(2 * x + y, 8), Eq(y, 2))\n  -> system(Eq(x, 3), Eq(y, 2))\n  Verified by substitution: Both values satisfy both original equations.\n  Substituted equation: Eq(2 * x + 2, 8)\nResult: [{x: 3, y: 2}]",
    "raw_answer_canonical": {
     "kind": "system",
@@ -9799,13 +9800,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 11.039302000426687,
-   "wall_ms": 13.890652000554837,
+   "time_first_call_ms": 13.698041999305133,
+   "wall_ms": 16.00167399737984,
    "warm_times_ms": [
-    18.10404200296034,
-    18.392013997072354
+    18.930177997390274,
+    18.941983005788643
    ],
-   "warm_median_ms": 18.248028000016348,
+   "warm_median_ms": 18.93608050158946,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9814,7 +9815,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "D03",
    "category": "D",
    "operation": "solve_system",
@@ -9833,12 +9834,12 @@
    },
    "domain": "real",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('solve([x + y = 2, x + y = 5], [x, y])')",
+   "adapter_api_call": "Solver().solve('solve([x + y = 2, x + y = 5], [x, y])', domain='real')",
    "adapter_input": [
     "solve([x + y = 2, x + y = 5], [x, y])"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve([x + y = 2, x + y = 5], [x, y])\nStep 1 (Eliminate x): Scale the equations so the x-coefficients are opposites, then add the equations.\n  system(Eq(x + y, 2), Eq(x + y, 5))\n  -> Eq(0, -3)\n  Verified by solution-set equivalence: The displayed linear combination removes one variable without changing the system's solutions.\n  Scaled first equation: Eq(x + y, 2)\n  Scaled second equation: Eq(-x - y, -5)\nStep 2 (Conclude the system is inconsistent): The elimination produced a false statement, so no pair can work.\n  Eq(0, -3)\n  -> []\n  Verified by solution-set equivalence: The original system has an empty solution set.\nResult: No solution",
    "raw_answer_canonical": {
     "kind": "empty"
@@ -9943,13 +9944,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.785349997197045,
-   "wall_ms": 9.40976800120552,
+   "time_first_call_ms": 9.03848899906734,
+   "wall_ms": 8.00083699868992,
    "warm_times_ms": [
-    11.053877999074757,
-    11.626778999925591
+    12.159825004346203,
+    12.308780998864677
    ],
-   "warm_median_ms": 11.340328499500174,
+   "warm_median_ms": 12.23430300160544,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9958,7 +9959,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "D04",
    "category": "D",
    "operation": "solve_inequality",
@@ -9970,12 +9971,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('solve_inequality(2*x + 3 < 11, x)')",
+   "adapter_api_call": "Solver().solve('solve_inequality(2*x + 3 < 11, x)', domain='real')",
    "adapter_input": [
     "solve_inequality(2*x + 3 < 11, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve_inequality(2*x + 3 < 11, x)\nStep 1 (Move every term to one side): Subtract the right side from both sides so the sign is compared with zero.\n  solve_inequality(2 * x + 3 < 11, x)\n  -> 2 * (x - 4) < 0\n  Verified by solution-set equivalence: Subtracting the same quantity from both sides keeps the solution set.\nStep 2 (Find the boundary points): A polynomial can change sign only where it equals zero, so solve the polynomial equal to zero.\n  2 * (x - 4) < 0\n  -> [4]\n  Verified by substitution: Substituting each boundary point makes the expression exactly zero.\n  Zero at 4: 0\nStep 3 (Test one point in each interval): Pick a point inside every interval between boundary points and keep the intervals where the inequality is true.\n  [4]\n  -> x < 4\n  Verified by solution-set equivalence: The kept intervals form the same set as the backend solution.\n  Holds on Interval.open(-oo, 4) (test x = 3): -2\n  Fails on Interval.open(4, oo) (test x = 5): 2\nResult: x < 4",
    "raw_answer_canonical": {
     "kind": "relation",
@@ -10103,13 +10104,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 48.27599700001883,
-   "wall_ms": 51.5407260027132,
+   "time_first_call_ms": 51.422022996121086,
+   "wall_ms": 52.00544200488366,
    "warm_times_ms": [
-    43.1161640008213,
-    47.16852600176935
+    47.29907800356159,
+    47.93825499655213
    ],
-   "warm_median_ms": 45.142345001295325,
+   "warm_median_ms": 47.61866650005686,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10118,7 +10119,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "D05",
    "category": "D",
    "operation": "solve_inequality",
@@ -10130,12 +10131,12 @@
    },
    "domain": "real",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('solve_inequality(-2*x > 6, x)')",
+   "adapter_api_call": "Solver().solve('solve_inequality(-2*x > 6, x)', domain='real')",
    "adapter_input": [
     "solve_inequality(-2*x > 6, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve_inequality(-2*x > 6, x)\nStep 1 (Move every term to one side): Subtract the right side from both sides so the sign is compared with zero.\n  solve_inequality(-2 * x > 6, x)\n  -> 2 * (-x - 3) > 0\n  Verified by solution-set equivalence: Subtracting the same quantity from both sides keeps the solution set.\nStep 2 (Find the boundary points): A polynomial can change sign only where it equals zero, so solve the polynomial equal to zero.\n  2 * (-x - 3) > 0\n  -> [-3]\n  Verified by substitution: Substituting each boundary point makes the expression exactly zero.\n  Zero at -3: 0\nStep 3 (Test one point in each interval): Pick a point inside every interval between boundary points and keep the intervals where the inequality is true.\n  [-3]\n  -> x < -3\n  Verified by solution-set equivalence: The kept intervals form the same set as the backend solution.\n  Holds on Interval.open(-oo, -3) (test x = -4): 2\n  Fails on Interval.open(-3, oo) (test x = -2): -2\nResult: x < -3",
    "raw_answer_canonical": {
     "kind": "relation",
@@ -10263,13 +10264,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 40.2915300001041,
-   "wall_ms": 43.89644700131612,
+   "time_first_call_ms": 43.376534995331895,
+   "wall_ms": 44.004604998917785,
    "warm_times_ms": [
-    48.004481999669224,
-    49.15483399963705
+    49.264348002907354,
+    51.28506400069455
    ],
-   "warm_median_ms": 48.579657999653136,
+   "warm_median_ms": 50.27470600180095,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10278,7 +10279,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "D06",
    "category": "D",
    "operation": "solve_inequality",
@@ -10290,12 +10291,12 @@
    },
    "domain": "real",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('solve_inequality(x^2 - 4 > 0, x)')",
+   "adapter_api_call": "Solver().solve('solve_inequality(x^2 - 4 > 0, x)', domain='real')",
    "adapter_input": [
     "solve_inequality(x^2 - 4 > 0, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve_inequality(x^2 - 4 > 0, x)\nStep 1 (Move every term to one side): Subtract the right side from both sides so the sign is compared with zero.\n  solve_inequality(x ^ 2 - 4 > 0, x)\n  -> x ^ 2 - 4 > 0\n  Verified by solution-set equivalence: Subtracting the same quantity from both sides keeps the solution set.\nStep 2 (Find the boundary points): A polynomial can change sign only where it equals zero, so solve the polynomial equal to zero.\n  x ^ 2 - 4 > 0\n  -> [-2, 2]\n  Verified by substitution: Substituting each boundary point makes the expression exactly zero.\n  Zero at -2: 0\n  Zero at 2: 0\nStep 3 (Test one point in each interval): Pick a point inside every interval between boundary points and keep the intervals where the inequality is true.\n  [-2, 2]\n  -> (2 < x) | (x < -2)\n  Verified by solution-set equivalence: The kept intervals form the same set as the backend solution.\n  Holds on Interval.open(-oo, -2) (test x = -3): 5\n  Fails on Interval.open(-2, 2) (test x = 0): -4\n  Holds on Interval.open(2, oo) (test x = 3): 5\nResult: (2 < x) | (x < -2)",
    "raw_answer_canonical": {
     "kind": "relation",
@@ -10437,13 +10438,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 94.74266300094314,
-   "wall_ms": 98.32566199838766,
+   "time_first_call_ms": 101.09047200239729,
+   "wall_ms": 104.01088200160302,
    "warm_times_ms": [
-    102.67986100006965,
-    103.8000100015779
+    105.5395959992893,
+    106.24242899939418
    ],
-   "warm_median_ms": 103.23993550082378,
+   "warm_median_ms": 105.89101249934174,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10452,7 +10453,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E01",
    "category": "E",
    "operation": "simplify",
@@ -10463,12 +10464,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('simplify(x^3 * x^4)')",
+   "adapter_api_call": "Solver().solve('simplify(x^3 * x^4)', domain='real')",
    "adapter_input": [
     "simplify(x^3 * x^4)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify(x^3 * x^4)\nStep 1 (Combine powers with the same base): When multiplying powers with the same base, add their exponents and multiply the numerical coefficients.\n  x ^ 3 * x ^ 4\n  -> x ^ 7\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x ^ 7",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -10556,13 +10557,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.854384001897415,
-   "wall_ms": 4.749350002384745,
+   "time_first_call_ms": 4.195667999738362,
+   "wall_ms": 4.000418994110078,
    "warm_times_ms": [
-    4.880043998127803,
-    6.841956001153449
+    6.954413998755626,
+    7.062632997985929
    ],
-   "warm_median_ms": 5.860999999640626,
+   "warm_median_ms": 7.008523498370778,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10571,7 +10572,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E02",
    "category": "E",
    "operation": "simplify",
@@ -10582,12 +10583,12 @@
    },
    "domain": "real",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('simplify(x^6 / x^2)')",
+   "adapter_api_call": "Solver().solve('simplify(x^6 / x^2)', domain='real')",
    "adapter_input": [
     "simplify(x^6 / x^2)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify(x^6 / x^2)\nStep 1 (Cancel common factors): Factor the numerator and denominator, then cancel matching factors while retaining the original denominator restrictions.\n  x ^ 6 / x ^ 2\n  -> x ^ 4\n  Verified by symbolic equivalence: The expressions agree wherever the original denominators are nonzero.\n  Domain constraint: x != 0 (An original denominator cannot equal zero.)\nResult: x ^ 4",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -10686,13 +10687,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 5.577899002673803,
-   "wall_ms": 9.795586000109324,
+   "time_first_call_ms": 8.599305001553148,
+   "wall_ms": 8.000837005965877,
    "warm_times_ms": [
-    12.133653999626404,
-    12.521504999313038
+    12.596059001225512,
+    13.04169200011529
    ],
-   "warm_median_ms": 12.32757949946972,
+   "warm_median_ms": 12.818875500670401,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -10703,7 +10704,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E03",
    "category": "E",
    "operation": "simplify",
@@ -10714,12 +10715,12 @@
    },
    "domain": "real",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('simplify(sqrt(x^2))')",
+   "adapter_api_call": "Solver().solve('simplify(sqrt(x^2))', domain='real')",
    "adapter_input": [
     "simplify(sqrt(x^2))"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify(sqrt(x^2))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  sqrt(x ^ 2)\n  -> abs(x)\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: abs(x)",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -10807,13 +10808,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.0,
-   "wall_ms": 2.0153719997324515,
+   "time_first_call_ms": 1.2317590008024126,
+   "wall_ms": 4.000418994110078,
    "warm_times_ms": [
-    0.0,
-    1.9879500032402575
+    1.88628400064772,
+    2.0749389950651675
    ],
-   "warm_median_ms": 0.9939750016201288,
+   "warm_median_ms": 1.9806114978564437,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10822,7 +10823,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E04",
    "category": "E",
    "operation": "evaluate",
@@ -10833,12 +10834,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('simplify(log(1000, 10))')",
+   "adapter_api_call": "Solver().solve('simplify(log(1000, 10))', domain='real')",
    "adapter_input": [
     "simplify(log(1000, 10))"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify(log(1000, 10))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  log(1000, 10)\n  -> 3\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 3",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -10934,13 +10935,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.0,
-   "wall_ms": 1.7672270005277824,
+   "time_first_call_ms": 1.3244759975350462,
+   "wall_ms": 0.0,
    "warm_times_ms": [
-    2.096997999615269,
-    2.1510689985007048
+    2.1244110030238517,
+    2.6262519968440756
    ],
-   "warm_median_ms": 2.1240334990579868,
+   "warm_median_ms": 2.3753314999339636,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10949,7 +10950,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E05",
    "category": "E",
    "operation": "simplify",
@@ -10960,13 +10961,13 @@
    },
    "domain": "real",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('simplify(log(e^x))')",
+   "adapter_api_call": "Solver().solve('simplify(ln(e^x))', domain='real')",
    "adapter_input": [
-    "simplify(log(e^x))"
+    "simplify(ln(e^x))"
    ],
-   "adapter_overrides": true,
-   "domain_assumption_passed": false,
-   "raw_output": "Input: simplify(log(e^x))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  log(e ^ x)\n  -> x\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x",
+   "adapter_overrides": false,
+   "domain_assumption_passed": true,
+   "raw_output": "Input: simplify(ln(e^x))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  log(e ^ x)\n  -> x\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x",
    "raw_answer_canonical": {
     "kind": "expr",
     "text": "x"
@@ -10988,13 +10989,7 @@
      "ExactResult"
     ],
     "composed_from": null,
-    "opaque_steps": 0,
-    "input_normalisation": "ln( -> log(  (StepSolver natural-log token is 'log')",
-    "as_specified_variant": {
-     "query": "simplify(ln(e^x))",
-     "result_type": "ExactResult",
-     "raw_output": "Input: simplify(ln(e^x))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  log(e ^ x)\n  -> x\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x"
-    }
+    "opaque_steps": 0
    },
    "restrictions_reported": [],
    "expected_spec": "x over the real domain",
@@ -11059,13 +11054,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.0,
-   "wall_ms": 1.4602000010199845,
+   "time_first_call_ms": 0.6364779983414337,
+   "wall_ms": 0.0,
    "warm_times_ms": [
-    0.8739559998502955,
-    0.9012299997266382
+    0.9461399968131445,
+    0.9816870006034151
    ],
-   "warm_median_ms": 0.8875929997884668,
+   "warm_median_ms": 0.9639134987082798,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11074,7 +11069,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E06",
    "category": "E",
    "operation": "evaluate",
@@ -11085,12 +11080,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('simplify(sin(pi/6))')",
+   "adapter_api_call": "Solver().solve('simplify(sin(pi/6))', domain='real')",
    "adapter_input": [
     "simplify(sin(pi/6))"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify(sin(pi/6))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  sin(pi / 6)\n  -> 1/2\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 1/2",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -11186,13 +11181,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.184171000815695,
-   "wall_ms": 4.993515998648945,
+   "time_first_call_ms": 4.569193995848764,
+   "wall_ms": 8.000837005965877,
    "warm_times_ms": [
-    4.826598000363447,
-    5.657866000547074
+    5.585785998846404,
+    5.970537000393961
    ],
-   "warm_median_ms": 5.24223200045526,
+   "warm_median_ms": 5.778161499620182,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11201,7 +11196,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E07",
    "category": "E",
    "operation": "evaluate",
@@ -11212,12 +11207,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('simplify(cos(pi/3))')",
+   "adapter_api_call": "Solver().solve('simplify(cos(pi/3))', domain='real')",
    "adapter_input": [
     "simplify(cos(pi/3))"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify(cos(pi/3))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  cos(pi / 3)\n  -> 1/2\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 1/2",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -11313,13 +11308,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.0,
-   "wall_ms": 1.6528599990124349,
+   "time_first_call_ms": 1.3445939985103905,
+   "wall_ms": 0.0,
    "warm_times_ms": [
-    1.733917000819929,
-    3.506835000735009
+    3.5710059964912944,
+    3.632606996688992
    ],
-   "warm_median_ms": 2.620376000777469,
+   "warm_median_ms": 3.601806496590143,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11328,7 +11323,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E08",
    "category": "E",
    "operation": "evaluate",
@@ -11339,12 +11334,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('simplify(tan(pi/4))')",
+   "adapter_api_call": "Solver().solve('simplify(tan(pi/4))', domain='real')",
    "adapter_input": [
     "simplify(tan(pi/4))"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify(tan(pi/4))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  tan(pi / 4)\n  -> 1\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 1",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -11440,13 +11435,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.5753660009067971,
-   "wall_ms": 3.6507289987639524,
+   "time_first_call_ms": 3.255994997743983,
+   "wall_ms": 4.0004179973038845,
    "warm_times_ms": [
-    3.704853999806801,
-    4.00037299914402
+    4.301362001569942,
+    4.3906809951295145
    ],
-   "warm_median_ms": 3.85261349947541,
+   "warm_median_ms": 4.346021498349728,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11455,7 +11450,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "F01",
    "category": "F",
    "operation": "diff",
@@ -11467,12 +11462,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('diff(x^3, x)')",
+   "adapter_api_call": "Solver().solve('diff(x^3, x)', domain='real')",
    "adapter_input": [
     "diff(x^3, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: diff(x^3, x)\nStep 1 (Use the power rule): Multiply by the exponent, then decrease the exponent by one; preserve the constant coefficient.\n  diff(x ^ 3, x)\n  -> 3 * x ^ 2\n  Verified by differentiation: The displayed rule was applied symbolically and checked against the exact derivative.\n  General power rule: diff(t ^ n, t) = n * t ^ (n - 1)\nResult: 3 * x ^ 2",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -11565,13 +11560,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.441157000954263,
-   "wall_ms": 3.9961010006663855,
+   "time_first_call_ms": 3.4452830004738644,
+   "wall_ms": 4.000419001386035,
    "warm_times_ms": [
-    2.752974000031827,
-    5.462357999931555
+    6.2553300012950785,
+    7.294204995559994
    ],
-   "warm_median_ms": 4.107665999981691,
+   "warm_median_ms": 6.774767498427536,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11580,7 +11575,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "F02",
    "category": "F",
    "operation": "diff",
@@ -11592,12 +11587,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('diff(5*x^4 - 2*x + 7, x)')",
+   "adapter_api_call": "Solver().solve('diff(5*x^4 - 2*x + 7, x)', domain='real')",
    "adapter_input": [
     "diff(5*x^4 - 2*x + 7, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: diff(5*x^4 - 2*x + 7, x)\nStep 1 (Differentiate term by term): Use linearity, then differentiate each term with its matching rule.\n  diff(5 * x ^ 4 - 2 * x + 7, x)\n  -> 20 * x ^ 3 - 2 + 0\n  Verified by differentiation: The displayed rule was applied symbolically and checked against the exact derivative.\n  Sum rule: diff(f(x) + g(x), x) = diff(f(x), x) + diff(g(x), x)\n  Term 1: diff(5 * x ^ 4, x) = 20 * x ^ 3\n  Term 2: diff(-2 * x, x) = -2\n  Term 3: diff(7, x) = 0\nResult: 20 * x ^ 3 - 2",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -11702,13 +11697,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 17.347816003166372,
-   "wall_ms": 19.99988200259395,
+   "time_first_call_ms": 19.39342599507654,
+   "wall_ms": 20.002092998765875,
    "warm_times_ms": [
-    23.190002000774257,
-    24.34865100076422
+    25.297554006101564,
+    25.42152800015174
    ],
-   "warm_median_ms": 23.76932650076924,
+   "warm_median_ms": 25.35954100312665,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11717,7 +11712,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "F03",
    "category": "F",
    "operation": "diff",
@@ -11729,12 +11724,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('diff(x^2 * sin(x), x)')",
+   "adapter_api_call": "Solver().solve('diff(x^2 * sin(x), x)', domain='real')",
    "adapter_input": [
     "diff(x^2 * sin(x), x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: diff(x^2 * sin(x), x)\nStep 1 (Apply the product rule): Differentiate one factor at a time while leaving the other unchanged.\n  diff(x ^ 2 * sin(x), x)\n  -> x ^ 2 * cos(x) + 2 * x * sin(x)\n  Verified by differentiation: The displayed rule was applied symbolically and checked against the exact derivative.\n  Product rule: diff(f(x) * g(x), x) = diff(f(x), x) * g(x) + f(x) * diff(g(x), x)\n  First factor derivative: diff(x ^ 2, x) = 2 * x\n  Second factor derivative: diff(sin(x), x) = cos(x)\nStep 2 (Simplify the derivative): Combine factors and like terms into a cleaner final form.\n  x ^ 2 * cos(x) + 2 * x * sin(x)\n  -> x ^ 2 * cos(x) + 2 * x * sin(x)\n  Verified by symbolic equivalence: Simplifying the difference between both derivative forms gives zero.\nResult: x ^ 2 * cos(x) + 2 * x * sin(x)",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -11852,13 +11847,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 14.57169400237035,
-   "wall_ms": 17.261958000744926,
+   "time_first_call_ms": 15.881841994996648,
+   "wall_ms": 16.00167500146199,
    "warm_times_ms": [
-    18.561949000286404,
-    19.49869500094792
+    19.889568000508007,
+    20.589050000126008
    ],
-   "warm_median_ms": 19.03032200061716,
+   "warm_median_ms": 20.239309000317007,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11867,7 +11862,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "F04",
    "category": "F",
    "operation": "diff",
@@ -11879,12 +11874,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('diff(sin(x^2), x)')",
+   "adapter_api_call": "Solver().solve('diff(sin(x^2), x)', domain='real')",
    "adapter_input": [
     "diff(sin(x^2), x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: diff(sin(x^2), x)\nStep 1 (Apply the chain rule): Differentiate the outer function, then multiply by the inner derivative.\n  diff(sin(x ^ 2), x)\n  -> 2 * x * cos(x ^ 2)\n  Verified by differentiation: The displayed rule was applied symbolically and checked against the exact derivative.\n  Outer derivative: diff(sin(u), u) = cos(u)\n  Inner derivative: diff(x ^ 2, x) = 2 * x\nResult: 2 * x * cos(x ^ 2)",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -11981,13 +11976,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 12.462833001336548,
-   "wall_ms": 13.57664000170189,
+   "time_first_call_ms": 12.940616994455922,
+   "wall_ms": 16.00167399737984,
    "warm_times_ms": [
-    14.934632999938913,
-    15.38007999988622
+    17.669748995103873,
+    18.5074339970015
    ],
-   "warm_median_ms": 15.157356499912567,
+   "warm_median_ms": 18.088591496052686,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11996,7 +11991,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "F05",
    "category": "F",
    "operation": "diff",
@@ -12008,13 +12003,13 @@
    },
    "domain": "real",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('diff(log(x), x)')",
+   "adapter_api_call": "Solver().solve('diff(ln(x), x)', domain='real')",
    "adapter_input": [
-    "diff(log(x), x)"
+    "diff(ln(x), x)"
    ],
-   "adapter_overrides": true,
-   "domain_assumption_passed": false,
-   "raw_output": "Input: diff(log(x), x)\nStep 1 (Differentiate the logarithm): Use the basic derivative pair.\n  diff(log(x), x)\n  -> 1 / x\n  Verified by differentiation: The displayed rule was applied symbolically and checked against the exact derivative.\n  Outer derivative: diff(log(u), u) = 1 / u\n  Domain constraint: x > 0 (The real logarithm requires a positive argument.)\nResult: 1 / x",
+   "adapter_overrides": false,
+   "domain_assumption_passed": true,
+   "raw_output": "Input: diff(ln(x), x)\nStep 1 (Differentiate the logarithm): Use the basic derivative pair.\n  diff(log(x), x)\n  -> 1 / x\n  Verified by differentiation: The displayed rule was applied symbolically and checked against the exact derivative.\n  Outer derivative: diff(log(u), u) = 1 / u\n  Domain constraint: x > 0 (The real logarithm requires a positive argument.)\nResult: 1 / x",
    "raw_answer_canonical": {
     "kind": "expr",
     "text": "1 / x"
@@ -12046,13 +12041,7 @@
      "ExactResult"
     ],
     "composed_from": null,
-    "opaque_steps": 0,
-    "input_normalisation": "ln( -> log(  (StepSolver natural-log token is 'log')",
-    "as_specified_variant": {
-     "query": "diff(ln(x), x)",
-     "result_type": "ExactResult",
-     "raw_output": "Input: diff(ln(x), x)\nStep 1 (Differentiate the logarithm): Use the basic derivative pair.\n  diff(log(x), x)\n  -> 1 / x\n  Verified by differentiation: The displayed rule was applied symbolically and checked against the exact derivative.\n  Outer derivative: diff(log(u), u) = 1 / u\n  Domain constraint: x > 0 (The real logarithm requires a positive argument.)\nResult: 1 / x"
-    }
+    "opaque_steps": 0
    },
    "restrictions_reported": [
     "The real logarithm requires a positive argument. | x > 0"
@@ -12121,13 +12110,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.0,
-   "wall_ms": 4.415310999320354,
+   "time_first_call_ms": 2.2054699948057532,
+   "wall_ms": 0.0,
    "warm_times_ms": [
-    0.43730800098273903,
-    2.863279998564394
+    2.7129329973831773,
+    2.932335002697073
    ],
-   "warm_median_ms": 1.6502939997735666,
+   "warm_median_ms": 2.822634000040125,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12136,7 +12125,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "F06",
    "category": "F",
    "operation": "diff",
@@ -12148,12 +12137,12 @@
    },
    "domain": "real",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('diff(x^x, x)')",
+   "adapter_api_call": "Solver().solve('diff(x^x, x)', domain='real')",
    "adapter_input": [
     "diff(x^x, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: diff(x^x, x)\nStep 1 (Use logarithmic differentiation): Take logarithms so the variable exponent becomes a product, differentiate, then multiply by the original power.\n  diff(x ^ x, x)\n  -> x ^ x * (log(x) + 1)\n  Verified by differentiation: The displayed rule was applied symbolically and checked against the exact derivative.\n  General power rule: diff(f(x) ^ g(x), x) = f(x) ^ g(x) * (diff(g(x), x) * log(f(x)) + g(x) * diff(f(x), x) / f(x))\n  Domain constraint: x > 0 (Logarithmic differentiation uses the real logarithm of the base.)\nResult: x ^ x * (log(x) + 1)",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -12255,13 +12244,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.510202001256403,
-   "wall_ms": 7.527868001488969,
+   "time_first_call_ms": 7.000060999416746,
+   "wall_ms": 8.00083699868992,
    "warm_times_ms": [
-    5.81864699779544,
-    7.885764000093332
+    9.248684997146484,
+    9.483120004006196
    ],
-   "warm_median_ms": 6.852205498944386,
+   "warm_median_ms": 9.36590250057634,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12270,7 +12259,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "G01",
    "category": "G",
    "operation": "integrate",
@@ -12282,12 +12271,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('integrate(3*x^2, x)')",
+   "adapter_api_call": "Solver().solve('integrate(3*x^2, x)', domain='real')",
    "adapter_input": [
     "integrate(3*x^2, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: integrate(3*x^2, x)\nStep 1 (Use the power rule): Increase the exponent by one, divide by the new exponent, and keep any constant coefficient.\n  integrate(3 * x ^ 2, x)\n  -> x ^ 3 + C\n  Verified by differentiation: Differentiating the power-rule result recovers the original monomial.\n  General power rule: integrate(t ^ n, t) = t ^ (n + 1) / (n + 1) + C\n  Restriction: n != -1\nResult: x ^ 3 + C",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -12384,13 +12373,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.5515630000445526,
-   "wall_ms": 3.9030590014590416,
+   "time_first_call_ms": 3.4013159965979867,
+   "wall_ms": 4.000419001386035,
    "warm_times_ms": [
-    4.0003739995881915,
-    4.654095999285346
+    4.933976000756957,
+    5.050959996879101
    ],
-   "warm_median_ms": 4.327234999436769,
+   "warm_median_ms": 4.992467998818029,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12399,7 +12388,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "G02",
    "category": "G",
    "operation": "integrate",
@@ -12411,12 +12400,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('integrate(2*x + 5, x)')",
+   "adapter_api_call": "Solver().solve('integrate(2*x + 5, x)', domain='real')",
    "adapter_input": [
     "integrate(2*x + 5, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: integrate(2*x + 5, x)\nStep 1 (Split the integral across the sum): Use linearity to integrate each polynomial term separately.\n  integrate(2 * x + 5, x)\n  -> integrate(2 * x, x) + integrate(5, x)\n  Verified by symbolic equivalence: Adding the separated integrands recovers the original polynomial.\n  Linearity rule: integrate(f(x) + g(x), x) = integrate(f(x), x) + integrate(g(x), x)\nStep 2 (Integrate each term): Apply the power rule to each term and add one integration constant.\n  integrate(2 * x, x) + integrate(5, x)\n  -> x ^ 2 + 5 * x + C\n  Verified by differentiation: Differentiating the combined result recovers the polynomial.\n  Integrate term 1: integrate(2 * x, x) = x ^ 2\n  Integrate term 2: integrate(5, x) = 5 * x\nResult: x ^ 2 + 5 * x + C",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -12527,13 +12516,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.5515289996983483,
-   "wall_ms": 5.063780001364648,
+   "time_first_call_ms": 5.423538001195993,
+   "wall_ms": 8.000836001883727,
    "warm_times_ms": [
-    4.194932000245899,
-    4.771419997268822
+    6.472123001003638,
+    6.571724996319972
    ],
-   "warm_median_ms": 4.4831759987573605,
+   "warm_median_ms": 6.521923998661805,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12542,7 +12531,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "G03",
    "category": "G",
    "operation": "integrate",
@@ -12554,12 +12543,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('integrate(cos(x), x)')",
+   "adapter_api_call": "Solver().solve('integrate(cos(x), x)', domain='real')",
    "adapter_input": [
     "integrate(cos(x), x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: integrate(cos(x), x)\nStep 1 (Use the cosine antiderivative): Use the matching derivative pair and include the integration constant.\n  integrate(cos(x), x)\n  -> sin(x) + C\n  Verified by differentiation: Differentiating the displayed antiderivative recovers the integrand.\n  Derivative pair: diff(sin(x), x) = cos(x)\nResult: sin(x) + C",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -12652,13 +12641,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.388194002880482,
-   "wall_ms": 2.5250519975088537,
+   "time_first_call_ms": 2.1055890028947033,
+   "wall_ms": 4.000419001386035,
    "warm_times_ms": [
-    2.165116002288414,
-    3.6743609998666216
+    4.3926860016654246,
+    4.643183005100582
    ],
-   "warm_median_ms": 2.919738501077518,
+   "warm_median_ms": 4.517934503383003,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12667,7 +12656,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "G04",
    "category": "G",
    "operation": "integrate",
@@ -12679,12 +12668,12 @@
    },
    "domain": "real",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('integrate(1/x, x)')",
+   "adapter_api_call": "Solver().solve('integrate(1/x, x)', domain='real')",
    "adapter_input": [
     "integrate(1/x, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: integrate(1/x, x)\nStep 1 (Substitute the linear denominator): The denominator is linear, so its derivative is a constant. Use the denominator as the new variable.\n  integrate(1 / x, x)\n  -> integrate(1 / u, u)\n  Verified by substitution: Replacing the denominator and its differential recovers the original integrand.\n  Choose the substitution: Eq(u, x)\n  Differentiate the substitution: differential(u) = 1 * differential(x)\n  Domain constraint: x != 0 (The denominator cannot equal zero.)\nStep 2 (Use the logarithmic rule for nonzero inputs): The reciprocal integrates to the natural logarithm of the absolute value. The absolute value keeps the antiderivative real on both sides of the excluded value.\n  integrate(1 / u, u)\n  -> log(abs(u)) + C\n  Verified by differentiation: Differentiating log(abs(u)) gives 1/u wherever u is nonzero.\n  Rule for nonzero inputs: integrate(1 / u, u) = log(abs(u)) + C\n  The logarithm is defined away from zero: u != 0\nStep 3 (Substitute back): Replace the temporary variable with the original linear denominator. The result is valid on each interval where that denominator is nonzero.\n  log(abs(u)) + C\n  -> log(abs(x)) + C\n  Verified by substitution: Direct substitution gives an antiderivative equivalent to the exact result.\n  Replace the temporary variable: Eq(u, x)\nResult: log(abs(x)) + C",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -12822,13 +12811,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 122.17221899845754,
-   "wall_ms": 126.01463399914792,
+   "time_first_call_ms": 148.65683599782642,
+   "wall_ms": 148.015487997327,
    "warm_times_ms": [
-    33.70603700022912,
-    37.623539003107
+    37.93263000261504,
+    38.51629699784098
    ],
-   "warm_median_ms": 35.66478800166806,
+   "warm_median_ms": 38.22446350022801,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12837,7 +12826,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "G05",
    "category": "G",
    "operation": "integrate",
@@ -12849,12 +12838,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('integrate(x*exp(x^2), x)')",
+   "adapter_api_call": "Solver().solve('integrate(x*exp(x^2), x)', domain='real')",
    "adapter_input": [
     "integrate(x*exp(x^2), x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: integrate(x*exp(x^2), x)\nStep 1 (Substitute the inner function): The derivative of the inner function appears as a factor, so use the inner function as the new variable.\n  integrate(x * exp(x ^ 2), x)\n  -> 1/2 * integrate(exp(u), u)\n  Verified by substitution: Replacing the inner function and differential recovers the original integrand.\n  Choose the substitution: Eq(u, x ^ 2)\n  Differentiate the substitution: differential(u) = 2 * x * differential(x)\nStep 2 (Integrate in the new variable): Apply the basic antiderivative in the substitution variable.\n  1/2 * integrate(exp(u), u)\n  -> exp(u) / 2 + C\n  Verified by differentiation: Differentiating with respect to the new variable recovers the transformed integrand.\nStep 3 (Substitute back): Replace the temporary variable with the original inner function.\n  exp(u) / 2 + C\n  -> exp(x ^ 2) / 2 + C\n  Verified by substitution: Direct substitution gives the exact antiderivative.\nResult: exp(x ^ 2) / 2 + C",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -12975,13 +12964,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 85.83635600007256,
-   "wall_ms": 87.48020100028953,
+   "time_first_call_ms": 84.2230530033703,
+   "wall_ms": 84.00879100372549,
    "warm_times_ms": [
-    44.488981999165844,
-    49.31294200287084
+    48.81818800640758,
+    50.91907400492346
    ],
-   "warm_median_ms": 46.90096200101834,
+   "warm_median_ms": 49.86863100566552,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12990,7 +12979,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "G06",
    "category": "G",
    "operation": "integrate",
@@ -13004,12 +12993,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('integrate(x^2, x, 0, 3)')",
+   "adapter_api_call": "Solver().solve('integrate(x^2, x, 0, 3)', domain='real')",
    "adapter_input": [
     "integrate(x^2, x, 0, 3)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: integrate(x^2, x, 0, 3)\nStep 1 (Apply the Fundamental Theorem of Calculus): Find an antiderivative, then evaluate it at the upper bound minus the lower bound.\n  integrate(x ^ 2, x, 0, 3)\n  -> evaluate_at_bounds(x ^ 3 / 3, x, 0, 3)\n  Verified by differentiation: Differentiating the chosen antiderivative recovers the integrand.\n  Fundamental Theorem: integrate(f(x), x, a, b) = F(b) - F(a)\n  Chosen antiderivative: diff(x ^ 3 / 3, x) = x ^ 2\nStep 2 (Evaluate the bounds): Substitute the upper and lower bounds into the antiderivative, keeping upper minus lower.\n  evaluate_at_bounds(x ^ 3 / 3, x, 0, 3)\n  -> 9 - 0\n  Verified by exact arithmetic: Both endpoint values were evaluated exactly.\n  Upper bound: evaluate_at_bounds(x ^ 3 / 3, x, 3, 3) = 9\n  Lower bound: evaluate_at_bounds(x ^ 3 / 3, x, 0, 0) = 0\nStep 3 (Finish the arithmetic): Subtract the lower-bound value from the upper-bound value.\n  9 - 0\n  -> 9\n  Verified by exact arithmetic: The final subtraction was evaluated exactly.\nResult: 9",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -13139,13 +13128,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 16.60438000180875,
-   "wall_ms": 18.733815999439685,
+   "time_first_call_ms": 19.129418004013132,
+   "wall_ms": 20.002092998765875,
    "warm_times_ms": [
-    17.309319002379198,
-    18.10833100171294
+    20.144841000728775,
+    20.36947099986719
    ],
-   "warm_median_ms": 17.70882500204607,
+   "warm_median_ms": 20.257156000297982,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -13154,7 +13143,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "H01",
    "category": "H",
    "operation": "limit",
@@ -13168,12 +13157,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('limit(sin(x)/x, x, 0)')",
+   "adapter_api_call": "Solver().solve('limit(sin(x)/x, x, 0)', domain='real')",
    "adapter_input": [
     "limit(sin(x)/x, x, 0)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: limit(sin(x)/x, x, 0)\nStep 1 (Check direct substitution): Substitute x = 0. Both the numerator and denominator become zero, so the limit has the indeterminate form 0/0.\n  limit(sin(x) / x, x, 0)\n  -> 0 / 0\n  Verified by exact arithmetic: Direct substitution gives zero in both parts of the quotient.\n  Numerator: evaluate_at_index(sin(x), x, 0) = 0\n  Denominator: evaluate_at_index(x, x, 0) = 0\nStep 2 (Apply L'H\u00f4pital's rule): Differentiate the numerator and denominator separately, then form their new quotient inside the limit.\n  limit(sin(x) / x, x, 0)\n  -> limit(cos(x) / 1, x, 0)\n  Verified by differentiation: L'H\u00f4pital's rule preserves the limit because the quotient has the indeterminate form 0/0.\n  Differentiate the numerator: diff(sin(x), x) = cos(x)\n  Differentiate the denominator: diff(x, x) = 1\nStep 3 (Substitute into the transformed limit): The transformed quotient is now defined at x = 0, so substitute the approach value and simplify.\n  limit(cos(x) / 1, x, 0)\n  -> 1\n  Verified by exact arithmetic: Direct substitution in the differentiated quotient is defined.\n  Standard identity check: limit(sin(x) / x, x, 0) = 1\nResult: 1",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -13308,13 +13297,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.377438999246806,
-   "wall_ms": 5.572270001721336,
+   "time_first_call_ms": 5.13813099678373,
+   "wall_ms": 8.00083699868992,
    "warm_times_ms": [
-    5.489851002494106,
-    6.225998000445543
+    6.27141899894923,
+    7.680785005504731
    ],
-   "warm_median_ms": 5.8579245014698245,
+   "warm_median_ms": 6.97610200222698,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -13323,7 +13312,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "H02",
    "category": "H",
    "operation": "limit",
@@ -13337,12 +13326,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('limit((x^2 - 4)/(x - 2), x, 2)')",
+   "adapter_api_call": "Solver().solve('limit((x^2 - 4)/(x - 2), x, 2)', domain='real')",
    "adapter_input": [
     "limit((x^2 - 4)/(x - 2), x, 2)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: limit((x^2 - 4)/(x - 2), x, 2)\nStep 1 (Factor and cancel the common factor): Factor the numerator and denominator, then cancel the common factor for nearby values.\n  limit((x ^ 2 - 4) / (x - 2), x, 2)\n  -> limit(x + 2, x, 2)\n  Verified by symbolic equivalence: The original and canceled expressions agree away from the hole.\n  The limit ignores the value at the hole: x != 2\nStep 2 (Substitute into the simplified expression): The simplified expression is continuous at the approach point, so substitute directly.\n  limit(x + 2, x, 2)\n  -> 4\n  Verified by exact arithmetic: Direct substitution gives the exact limit.\nResult: 4",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -13444,13 +13433,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 37.1353740010818,
-   "wall_ms": 38.75353100011125,
+   "time_first_call_ms": 41.53102700365707,
+   "wall_ms": 44.004604998917785,
    "warm_times_ms": [
-    42.52592999910121,
-    43.765163001808105
+    44.27785000007134,
+    45.73302499920828
    ],
-   "warm_median_ms": 43.14554650045466,
+   "warm_median_ms": 45.00543749963981,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -13459,7 +13448,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "H03",
    "category": "H",
    "operation": "limit",
@@ -13473,12 +13462,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('limit((3*x^2 + 1)/(x^2 - 5), x, oo)')",
+   "adapter_api_call": "Solver().solve('limit((3*x^2 + 1)/(x^2 - 5), x, oo)', domain='real')",
    "adapter_input": [
     "limit((3*x^2 + 1)/(x^2 - 5), x, oo)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: limit((3*x^2 + 1)/(x^2 - 5), x, oo)\nStep 1 (Compare the leading powers): At infinity, the highest-degree terms determine the ratio's limiting behavior.\n  limit((3 * x ^ 2 + 1) / (x ^ 2 - 5), x, oo)\n  -> 3\n  Verified by symbolic equivalence: Lower-degree terms vanish relative to the leading powers.\n  Leading-term ratio: limit(3, x, oo)\nResult: 3",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -13579,13 +13568,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 177.99697800001013,
-   "wall_ms": 180.5844230002549,
+   "time_first_call_ms": 181.699638000282,
+   "wall_ms": 180.01883500255644,
    "warm_times_ms": [
-    187.53973299681093,
-    188.7781929981429
+    190.32069900276838,
+    190.5439469992416
    ],
-   "warm_median_ms": 188.15896299747692,
+   "warm_median_ms": 190.432323001005,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -13594,7 +13583,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "H04",
    "category": "H",
    "operation": "limit",
@@ -13608,12 +13597,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('limit((1 - cos(x))/x^2, x, 0)')",
+   "adapter_api_call": "Solver().solve('limit((1 - cos(x))/x^2, x, 0)', domain='real')",
    "adapter_input": [
     "limit((1 - cos(x))/x^2, x, 0)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: limit((1 - cos(x))/x^2, x, 0)\nStep 1 (Check direct substitution): Substitute x = 0. Both the numerator and denominator become zero, so the limit has the indeterminate form 0/0.\n  limit((1 - cos(x)) / x ^ 2, x, 0)\n  -> 0 / 0\n  Verified by exact arithmetic: Direct substitution gives zero in both parts of the quotient.\n  Numerator: evaluate_at_index(1 - cos(x), x, 0) = 0\n  Denominator: evaluate_at_index(x ^ 2, x, 0) = 0\nStep 2 (Apply L'H\u00f4pital's rule): Differentiate the numerator and denominator separately, then form their new quotient inside the limit.\n  limit((1 - cos(x)) / x ^ 2, x, 0)\n  -> limit(sin(x) / (2 * x), x, 0)\n  Verified by differentiation: L'H\u00f4pital's rule preserves the limit because the quotient has the indeterminate form 0/0.\n  Differentiate the numerator: diff(1 - cos(x), x) = sin(x)\n  Differentiate the denominator: diff(x ^ 2, x) = 2 * x\nStep 3 (Apply L'H\u00f4pital's rule again): Direct substitution is still 0/0, so differentiate the new numerator and denominator once more.\n  limit(sin(x) / (2 * x), x, 0)\n  -> limit(cos(x) / 2, x, 0)\n  Verified by differentiation: L'H\u00f4pital's rule preserves the limit because the quotient has the indeterminate form 0/0.\n  Differentiate the numerator: diff(sin(x), x) = cos(x)\n  Differentiate the denominator: diff(2 * x, x) = 2\nStep 4 (Substitute into the transformed limit): The transformed quotient is now defined at x = 0, so substitute the approach value and simplify.\n  limit(cos(x) / 2, x, 0)\n  -> 1/2\n  Verified by exact arithmetic: Direct substitution in the differentiated quotient is defined.\n  Standard identity check: limit((1 - cos(x)) / x ^ 2, x, 0) = 1/2\nResult: 1/2",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -13760,13 +13749,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 45.2811909999582,
-   "wall_ms": 47.62000999835436,
+   "time_first_call_ms": 49.430027000198606,
+   "wall_ms": 52.005441997607704,
    "warm_times_ms": [
-    57.089800997346174,
-    59.82063699775608
+    59.722525998950005,
+    60.4259230021853
    ],
-   "warm_median_ms": 58.45521899755113,
+   "warm_median_ms": 60.07422450056765,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -13775,7 +13764,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "I01",
    "category": "I",
    "operation": "solve_system",
@@ -13794,12 +13783,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('solve([x + y = 5, x - y = 1], [x, y])')",
+   "adapter_api_call": "Solver().solve('solve([x + y = 5, x - y = 1], [x, y])', domain='real')",
    "adapter_input": [
     "solve([x + y = 5, x - y = 1], [x, y])"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve([x + y = 5, x - y = 1], [x, y])\nStep 1 (Eliminate x): Scale the equations so the x-coefficients are opposites, then add the equations.\n  system(Eq(x + y, 5), Eq(x - y, 1))\n  -> Eq(2 * y, 4)\n  Verified by solution-set equivalence: The displayed linear combination removes one variable without changing the system's solutions.\n  Scaled first equation: Eq(x + y, 5)\n  Scaled second equation: Eq(-x + y, -1)\nStep 2 (Solve for y): Divide by the coefficient of y.\n  Eq(2 * y, 4)\n  -> Eq(y, 2)\n  Verified by solution-set equivalence: The one-variable equation has the displayed exact solution.\nStep 3 (Substitute back to find x): Insert y = 2 into equation 1 and solve for x.\n  system(Eq(x + y, 5), Eq(y, 2))\n  -> system(Eq(x, 3), Eq(y, 2))\n  Verified by substitution: Both values satisfy both original equations.\n  Substituted equation: Eq(x + 2, 5)\nResult: [{x: 3, y: 2}]",
    "raw_answer_canonical": {
     "kind": "system",
@@ -13928,13 +13917,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 10.502196997549618,
-   "wall_ms": 12.901498997962335,
+   "time_first_call_ms": 12.681593994784635,
+   "wall_ms": 12.001256000075955,
    "warm_times_ms": [
-    16.001495001546573,
-    16.288183000142453
+    16.527136001968756,
+    17.11792399873957
    ],
-   "warm_median_ms": 16.144839000844513,
+   "warm_median_ms": 16.822530000354163,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -13943,7 +13932,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "I02",
    "category": "I",
    "operation": "det",
@@ -13963,12 +13952,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('det(matrix([[1, 2], [3, 4]]))')",
+   "adapter_api_call": "Solver().solve('det(matrix([[1, 2], [3, 4]]))', domain='real')",
    "adapter_input": [
     "det(matrix([[1, 2], [3, 4]]))"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: det(matrix([[1, 2], [3, 4]]))\nStep 1 (Apply the 2 by 2 determinant formula): For a 2 by 2 matrix, multiply the main diagonal and subtract the product of the other diagonal.\n  det(matrix([[1, 2], [3, 4]]))\n  -> 1 * 4 - 2 * 3\n  Verified by symbolic equivalence: The formula a*d - b*c is the determinant of a 2 by 2 matrix.\n  Matrix: matrix([[1, 2], [3, 4]])\nStep 2 (Evaluate the products and subtract): Multiply each diagonal pair and subtract the results exactly.\n  1 * 4 - 2 * 3\n  -> -2\n  Verified by exact arithmetic: The evaluated formula equals the backend determinant.\n  Main diagonal product: 4\n  Other diagonal product: 6\nResult: -2",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -14079,13 +14068,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.025884001137456,
-   "wall_ms": 2.2023689998604823,
+   "time_first_call_ms": 1.3359810036490671,
+   "wall_ms": 4.000419001386035,
    "warm_times_ms": [
-    1.2134730022808071,
-    1.329552997049177
+    1.2729099980788305,
+    1.296873000683263
    ],
-   "warm_median_ms": 1.271512999664992,
+   "warm_median_ms": 1.2848914993810467,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -14094,7 +14083,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "I03",
    "category": "I",
    "operation": "inverse",
@@ -14114,12 +14103,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('inverse(matrix([[1, 2], [3, 4]]))')",
+   "adapter_api_call": "Solver().solve('inverse(matrix([[1, 2], [3, 4]]))', domain='real')",
    "adapter_input": [
     "inverse(matrix([[1, 2], [3, 4]]))"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: inverse(matrix([[1, 2], [3, 4]]))\nStep 1 (Check that the matrix is invertible): A square matrix has an inverse exactly when its determinant is not zero.\n  inverse(matrix([[1, 2], [3, 4]]))\n  -> -2 != 0\n  Verified by exact arithmetic: The determinant was computed exactly and is nonzero.\n  Determinant: -2\nStep 2 (Form the adjugate over the determinant): The inverse equals the adjugate (transposed cofactor matrix) divided by the determinant.\n  inverse(matrix([[1, 2], [3, 4]]))\n  -> matrix([[4, -2], [-3, 1]]) / -2\n  Verified by symbolic equivalence: The adjugate formula for the inverse was applied.\n  Adjugate: matrix([[4, -2], [-3, 1]])\nStep 3 (Divide every entry by the determinant): Divide each adjugate entry by the determinant and simplify.\n  matrix([[4, -2], [-3, 1]]) / -2\n  -> matrix([[-2, 1], [3/2, -1/2]])\n  Verified by exact arithmetic: The quotient matrix equals the backend inverse entry by entry.\nStep 4 (Check the inverse by multiplication): Multiplying the matrix by its inverse must give the identity matrix.\n  matrix([[1, 2], [3, 4]]) * matrix([[-2, 1], [3/2, -1/2]])\n  -> matrix([[1, 0], [0, 1]])\n  Verified by substitution: The exact product was computed and equals the identity matrix.\n  Identity matrix: matrix([[1, 0], [0, 1]])\nResult: matrix([[-2, 1], [3/2, -1/2]])",
    "raw_answer_canonical": {
     "kind": "matrix",
@@ -14267,13 +14256,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.346733003127156,
-   "wall_ms": 4.271694000635762,
+   "time_first_call_ms": 3.182927001034841,
+   "wall_ms": 4.0004179973038845,
    "warm_times_ms": [
-    2.980452998599503,
-    3.2298340011038817
+    3.054804001294542,
+    3.0977170026744716
    ],
-   "warm_median_ms": 3.1051434998516925,
+   "warm_median_ms": 3.076260501984507,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -14282,7 +14271,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "I04",
    "category": "I",
    "operation": "rref",
@@ -14304,12 +14293,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('rref(matrix([[1, 2, 3], [2, 4, 6]]))')",
+   "adapter_api_call": "Solver().solve('rref(matrix([[1, 2, 3], [2, 4, 6]]))', domain='real')",
    "adapter_input": [
     "rref(matrix([[1, 2, 3], [2, 4, 6]]))"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: rref(matrix([[1, 2, 3], [2, 4, 6]]))\nStep 1 (Eliminate an entry in the pivot column): Subtract 2 times row 1 from row 2 to make the entry in the pivot column zero.\n  matrix([[1, 2, 3], [2, 4, 6]])\n  -> matrix([[1, 2, 3], [0, 0, 0]])\n  Verified by exact arithmetic: Adding a multiple of one row to another is an invertible row operation.\n  Multiple subtracted: 2\nStep 2 (Read the reduced row echelon form): Every pivot is 1 and is the only nonzero entry in its column, so the matrix is in reduced row echelon form.\n  matrix([[1, 2, 3], [0, 0, 0]])\n  -> matrix([[1, 2, 3], [0, 0, 0]])\n  Verified by exact arithmetic: The elimination result equals the backend reduced row echelon form.\n  Pivot columns: [1]\nResult: [matrix([[1, 2, 3], [0, 0, 0]]), [0]]",
    "raw_answer_canonical": {
     "kind": "matrix",
@@ -14438,13 +14427,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.166614998714067,
-   "wall_ms": 2.9280579983606003,
+   "time_first_call_ms": 2.2150220029288903,
+   "wall_ms": 4.000418004579842,
    "warm_times_ms": [
-    1.948896999238059,
-    2.122847999999067
+    1.9879169994965196,
+    2.115476003382355
    ],
-   "warm_median_ms": 2.035872499618563,
+   "warm_median_ms": 2.0516965014394373,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -14453,7 +14442,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "J01",
    "category": "J",
    "operation": "dsolve",
@@ -14467,13 +14456,13 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('dsolve(diff(y(x), x) = 3*y(x), y(x))')",
+   "adapter_api_call": "Solver().solve('dsolve(diff(y(x), x) - 3*y(x) = 0, y(x))', domain='real')",
    "adapter_input": [
-    "dsolve(diff(y(x), x) = 3*y(x), y(x))"
+    "dsolve(diff(y(x), x) - 3*y(x) = 0, y(x))"
    ],
-   "adapter_overrides": true,
-   "domain_assumption_passed": false,
-   "raw_output": "Input: dsolve(diff(y(x), x) = 3*y(x), y(x))\nStep 1 (Identify the differential equation): The equation is an ordinary differential equation of order 1 for the unknown function.\n  dsolve(diff(y(x), x) = 3 * y(x), y(x))\n  -> diff(y(x), x) = 3 * y(x)\n  Verified by exact arithmetic: The highest derivative order was read from the equation.\n  Order: 1\n  Unknown function: y(x)\nStep 2 (Apply the classified solution method): The equation is classified as 'separable', and that method gives a solution family with 1 arbitrary constant(s). The individual integration steps of that method are not expanded here; the next step checks the family independently.\n  diff(y(x), x) = 3 * y(x)\n  -> Eq(y(x), C1 * exp(3 * x))\n  Verified by backend identity: The symbolic ODE solver returned this family for the classified method.\n  Arbitrary constants: [C1]\nStep 3 (Check the solution by substitution): Substitute the solution into the differential equation; the difference between both sides must simplify to zero for every constant.\n  Eq(y(x), C1 * exp(3 * x))\n  -> 0 = 0\n  Verified by substitution: Substituting the solution leaves a residual of exactly zero.\n  Arbitrary constants: [C1]\nResult: Eq(y(x), C1 * exp(3 * x))",
+   "adapter_overrides": false,
+   "domain_assumption_passed": true,
+   "raw_output": "Input: dsolve(diff(y(x), x) - 3*y(x) = 0, y(x))\nStep 1 (Identify the differential equation): The equation is an ordinary differential equation of order 1 for the unknown function.\n  dsolve(diff(y(x), x) - 3 * y(x) = 0, y(x))\n  -> diff(y(x), x) - 3 * y(x) = 0\n  Verified by exact arithmetic: The highest derivative order was read from the equation.\n  Order: 1\n  Unknown function: y(x)\nStep 2 (Apply the classified solution method): The equation is classified as 'separable', and that method gives a solution family with 1 arbitrary constant(s). The individual integration steps of that method are not expanded here; the next step checks the family independently.\n  diff(y(x), x) - 3 * y(x) = 0\n  -> Eq(y(x), C1 * exp(3 * x))\n  Verified by backend identity: The symbolic ODE solver returned this family for the classified method.\n  Arbitrary constants: [C1]\nStep 3 (Check the solution by substitution): Substitute the solution into the differential equation; the difference between both sides must simplify to zero for every constant.\n  Eq(y(x), C1 * exp(3 * x))\n  -> 0 = 0\n  Verified by substitution: Substituting the solution leaves a residual of exactly zero.\n  Arbitrary constants: [C1]\nResult: Eq(y(x), C1 * exp(3 * x))",
    "raw_answer_canonical": {
     "kind": "equation",
     "text": "Eq(y(x), C1 * exp(3 * x))"
@@ -14482,8 +14471,8 @@
     {
      "rule": "Identify the differential equation",
      "description": "The equation is an ordinary differential equation of order 1 for the unknown function.",
-     "before": "dsolve(diff(y(x), x) = 3 * y(x), y(x))",
-     "after": "diff(y(x), x) = 3 * y(x)",
+     "before": "dsolve(diff(y(x), x) - 3 * y(x) = 0, y(x))",
+     "after": "diff(y(x), x) - 3 * y(x) = 0",
      "notes": [
       [
        "Order",
@@ -14500,7 +14489,7 @@
     {
      "rule": "Apply the classified solution method",
      "description": "The equation is classified as 'separable', and that method gives a solution family with 1 arbitrary constant(s). The individual integration steps of that method are not expanded here; the next step checks the family independently.",
-     "before": "diff(y(x), x) = 3 * y(x)",
+     "before": "diff(y(x), x) - 3 * y(x) = 0",
      "after": "Eq(y(x), C1 * exp(3 * x))",
      "notes": [
       [
@@ -14598,13 +14587,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 282.57565700187115,
-   "wall_ms": 286.3508640002692,
+   "time_first_call_ms": 292.85426000569714,
+   "wall_ms": 292.0305549996556,
    "warm_times_ms": [
-    292.22143800143385,
-    294.4906360025925
+    296.6325620000134,
+    298.97935500048334
    ],
-   "warm_median_ms": 293.3560370020132,
+   "warm_median_ms": 297.8059585002484,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -14613,7 +14602,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "J02",
    "category": "J",
    "operation": "dsolve",
@@ -14627,12 +14616,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('dsolve(diff(y(x), x, 2) + y(x) = 0, y(x))')",
+   "adapter_api_call": "Solver().solve('dsolve(diff(y(x), x, 2) + y(x) = 0, y(x))', domain='real')",
    "adapter_input": [
     "dsolve(diff(y(x), x, 2) + y(x) = 0, y(x))"
    ],
-   "adapter_overrides": true,
-   "domain_assumption_passed": false,
+   "adapter_overrides": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: dsolve(diff(y(x), x, 2) + y(x) = 0, y(x))\nStep 1 (Identify the differential equation): The equation is an ordinary differential equation of order 2 for the unknown function.\n  dsolve(diff(y(x), x, 2) + y(x) = 0, y(x))\n  -> diff(y(x), x, 2) + y(x) = 0\n  Verified by exact arithmetic: The highest derivative order was read from the equation.\n  Order: 2\n  Unknown function: y(x)\nStep 2 (Apply the classified solution method): The equation is classified as 'nth_linear_constant_coeff_homogeneous', and that method gives a solution family with 2 arbitrary constant(s). The individual integration steps of that method are not expanded here; the next step checks the family independently.\n  diff(y(x), x, 2) + y(x) = 0\n  -> Eq(y(x), C1 * sin(x) + C2 * cos(x))\n  Verified by backend identity: The symbolic ODE solver returned this family for the classified method.\n  Arbitrary constants: [C1, C2]\nStep 3 (Check the solution by substitution): Substitute the solution into the differential equation; the difference between both sides must simplify to zero for every constant.\n  Eq(y(x), C1 * sin(x) + C2 * cos(x))\n  -> 0 = 0\n  Verified by substitution: Substituting the solution leaves a residual of exactly zero.\n  Arbitrary constants: [C1, C2]\nResult: Eq(y(x), C1 * sin(x) + C2 * cos(x))",
    "raw_answer_canonical": {
     "kind": "equation",
@@ -14758,13 +14747,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 259.0262730009272,
-   "wall_ms": 260.4635710013099,
+   "time_first_call_ms": 266.861134005012,
+   "wall_ms": 268.02804299950367,
    "warm_times_ms": [
-    277.312032001646,
-    284.67324300072505
+    278.522027998406,
+    285.1197959971614
    ],
-   "warm_median_ms": 280.9926375011855,
+   "warm_median_ms": 281.8209119977837,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -14773,7 +14762,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "J03",
    "category": "J",
    "operation": "partial_derivative",
@@ -14789,12 +14778,12 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('diff(exp(x*y), x)')",
+   "adapter_api_call": "Solver().solve('diff(exp(x*y), x)', domain='real')",
    "adapter_input": [
     "diff(exp(x*y), x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: diff(exp(x*y), x)\nStep 1 (Apply the chain rule): Differentiate the outer function, then multiply by the inner derivative.\n  diff(exp(x * y), x)\n  -> y * exp(x * y)\n  Verified by differentiation: The displayed rule was applied symbolically and checked against the exact derivative.\n  Outer derivative: diff(exp(u), u) = exp(u)\n  Inner derivative: diff(x * y, x) = y\nResult: y * exp(x * y)",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -14891,13 +14880,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 14.0469470024982,
-   "wall_ms": 14.778565000597155,
+   "time_first_call_ms": 13.86004999949364,
+   "wall_ms": 16.00167399737984,
    "warm_times_ms": [
-    12.208269999973709,
-    15.563327000563731
+    13.330998001038097,
+    18.83552400249755
    ],
-   "warm_median_ms": 13.88579850026872,
+   "warm_median_ms": 16.083261001767823,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -14906,7 +14895,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "J04",
    "category": "J",
    "operation": "gradient",
@@ -14921,13 +14910,13 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('diff(x^2 + x*y + y^2, x)') ; Solver().solve('diff(x^2 + x*y + y^2, y)')",
+   "adapter_api_call": "Solver().solve('diff(x^2 + x*y + y^2, x)', domain='real') ; Solver().solve('diff(x^2 + x*y + y^2, y)', domain='real')",
    "adapter_input": [
     "diff(x^2 + x*y + y^2, x)",
     "diff(x^2 + x*y + y^2, y)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": [
     "Input: diff(x^2 + x*y + y^2, x)\nStep 1 (Differentiate term by term): Use linearity, then differentiate each term with its matching rule.\n  diff(x ^ 2 + x * y + y ^ 2, x)\n  -> 2 * x + y + 0\n  Verified by differentiation: The displayed rule was applied symbolically and checked against the exact derivative.\n  Sum rule: diff(f(x) + g(x), x) = diff(f(x), x) + diff(g(x), x)\n  Term 1: diff(x ^ 2, x) = 2 * x\n  Term 2: diff(x * y, x) = y\n  Term 3: diff(y ^ 2, x) = 0\nResult: 2 * x + y",
     "Input: diff(x^2 + x*y + y^2, y)\nStep 1 (Differentiate term by term): Use linearity, then differentiate each term with its matching rule.\n  diff(x ^ 2 + x * y + y ^ 2, y)\n  -> x + 2 * y + 0\n  Verified by differentiation: The displayed rule was applied symbolically and checked against the exact derivative.\n  Sum rule: diff(f(y) + g(y), y) = diff(f(y), y) + diff(g(y), y)\n  Term 1: diff(x ^ 2, y) = 0\n  Term 2: diff(x * y, y) = x\n  Term 3: diff(y ^ 2, y) = 2 * y\nResult: x + 2 * y"
@@ -15071,13 +15060,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 37.08425500008161,
-   "wall_ms": 39.155776001280174,
+   "time_first_call_ms": 39.680296009464655,
+   "wall_ms": 40.004185000725556,
    "warm_times_ms": [
-    41.26418200030457,
-    42.80930299864849
+    44.54287300177384,
+    53.52174400468357
    ],
-   "warm_median_ms": 42.03674249947653,
+   "warm_median_ms": 49.032308503228705,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -15086,7 +15075,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "K01",
    "category": "K",
    "operation": "partial_fractions",
@@ -15098,12 +15087,12 @@
    },
    "domain": "real",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('apart(1/(x^2 - 1), x)')",
+   "adapter_api_call": "Solver().solve('apart(1/(x^2 - 1), x)', domain='real')",
    "adapter_input": [
     "apart(1/(x^2 - 1), x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: apart(1/(x^2 - 1), x)\nStep 1 (Decompose into partial fractions): Rewrite the rational expression as a sum of simpler fractions.\n  1 / (x ^ 2 - 1)\n  -> -1 / (2 * (x + 1)) + 1 / (2 * (x - 1))\n  Verified by symbolic equivalence: The expressions agree wherever the original denominators are nonzero.\n  Domain constraint: x != -1 (An original denominator cannot equal zero.)\n  Domain constraint: x != 1 (An original denominator cannot equal zero.)\nResult: -1 / (2 * (x + 1)) + 1 / (2 * (x - 1))",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -15206,13 +15195,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 17.117273000621935,
-   "wall_ms": 19.61953399950289,
+   "time_first_call_ms": 18.60156800103141,
+   "wall_ms": 20.002092998765875,
    "warm_times_ms": [
-    21.273376998578897,
-    21.53936400281964
+    21.354320997488685,
+    21.653700998285785
    ],
-   "warm_median_ms": 21.406370500699268,
+   "warm_median_ms": 21.504010997887235,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -15221,7 +15210,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "K02",
    "category": "K",
    "operation": "solve",
@@ -15233,12 +15222,12 @@
    },
    "domain": "complex",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('solve(x^3 - 1 = 0, x)')",
+   "adapter_api_call": "Solver().solve('solve(x^3 - 1 = 0, x)', domain='complex')",
    "adapter_input": [
     "solve(x^3 - 1 = 0, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve(x^3 - 1 = 0, x)\nStep 1 (Factor the polynomial): Rewrite the polynomial as a product of lower-degree factors.\n  Eq(x ^ 3 - 1, 0)\n  -> Eq((x - 1) * (x ^ 2 + x + 1), 0)\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nStep 2 (Apply the zero-product property): At least one factor must equal zero, so solve each factor separately.\n  Eq((x - 1) * (x ^ 2 + x + 1), 0)\n  -> [Eq(x - 1, 0), Eq(x ^ 2 + x + 1, 0)]\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nStep 3 (List all solutions): Solve the lower-degree equations and keep the values allowed by the original domain, including non-real roots when they arise.\n  [Eq(x - 1, 0), Eq(x ^ 2 + x + 1, 0)]\n  -> [Eq(x, 1), Eq(x, -1 / 2 - sqrt(3) * i / 2), Eq(x, -1 / 2 + sqrt(3) * i / 2)]\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nResult: [{x: 1}, {x: -1 / 2 - sqrt(3) * i / 2}, {x: -1 / 2 + sqrt(3) * i / 2}]",
    "raw_answer_canonical": {
     "kind": "solutions",
@@ -15353,13 +15342,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 171.559521000745,
-   "wall_ms": 174.62193300161744,
+   "time_first_call_ms": 173.80967899953248,
+   "wall_ms": 176.0184160011704,
    "warm_times_ms": [
-    40.42940299768816,
-    43.26027299975976
+    43.61062599491561,
+    45.336423005210236
    ],
-   "warm_median_ms": 41.84483799872396,
+   "warm_median_ms": 44.47352450006292,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -15368,7 +15357,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "K03",
    "category": "K",
    "operation": "nsolve",
@@ -15381,19 +15370,73 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('solve(cos(x) = x, x)')",
+   "adapter_api_call": "Solver().solve('nsolve(cos(x) = x, x, 0.7)', domain='real')",
    "adapter_input": [
-    "solve(cos(x) = x, x)"
+    "nsolve(cos(x) = x, x, 0.7)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
-   "raw_output": "Input: solve(cos(x) = x, x)\nUnsolved: multiple generators [x, cos(x)]\nNo algorithms are implemented to solve equation -x + cos(x)",
-   "raw_answer_canonical": null,
-   "raw_steps": [],
-   "native_status": "UnsolvedResult",
+   "domain_assumption_passed": true,
+   "raw_output": "Input: nsolve(cos(x) = x, x, 0.7)\nStep 1 (Form the residual equation): Move all terms to one side so the numerical method solves f(x) = 0.\n  cos(x) = x\n  -> -x + cos(x) = 0\n  Verified by symbolic equivalence: Moving all terms to one side preserves the equation's real solutions.\n  Residual: f(x) = -x + cos(x)\n  Derivative: diff(f(x), x) = -sin(x) - 1\nStep 2 (Apply Newton's method): Use Newton's update with the initial guess shown. Each iterate is computed from the previous one; continue until the residual is within tolerance.\n  newton_iterations(x, 0.7)\n  -> newton_iterations(x, 0.7, 0.739436497848058, 0.739085160465107, 0.739085133215161)\n  Verified by backend identity: Each displayed iterate was computed from the Newton update at 30-digit working precision.\n  Newton update: newton_rule()\nStep 3 (Check the numerical residual): Continuing the same iteration until the residual is within the 1e-12 tolerance gives x approximately 0.739085133215161.\n  newton_iterations(x, 0.7, 0.739436497848058, 0.739085160465107, 0.739085133215161)\n  -> approximate_solutions(x, 0.739085133215161)\n  Verified by substitution: Substituting the final approximation into the residual gives |f(x)| = 2.74e-16, within the 1e-12 tolerance.\nResult: 0.739085133215161\nNumerical method: bounded Newton iteration\nResidual tolerance: 1e-12",
+   "raw_answer_canonical": {
+    "kind": "numeric",
+    "values": [
+     "0.739085133215161"
+    ],
+    "tolerance": 1e-12,
+    "variable": "x",
+    "method": "bounded Newton iteration",
+    "residuals": [
+     2.744073719531509e-16
+    ],
+    "converged": true
+   },
+   "raw_steps": [
+    {
+     "rule": "Form the residual equation",
+     "description": "Move all terms to one side so the numerical method solves f(x) = 0.",
+     "before": "cos(x) = x",
+     "after": "-x + cos(x) = 0",
+     "notes": [
+      [
+       "Residual",
+       "f(x) = -x + cos(x)"
+      ],
+      [
+       "Derivative",
+       "diff(f(x), x) = -sin(x) - 1"
+      ]
+     ],
+     "verification": "symbolic equivalence: Moving all terms to one side preserves the equation's real solutions.",
+     "constraints": []
+    },
+    {
+     "rule": "Apply Newton's method",
+     "description": "Use Newton's update with the initial guess shown. Each iterate is computed from the previous one; continue until the residual is within tolerance.",
+     "before": "newton_iterations(x, 0.7)",
+     "after": "newton_iterations(x, 0.7, 0.739436497848058, 0.739085160465107, 0.739085133215161)",
+     "notes": [
+      [
+       "Newton update",
+       "newton_rule()"
+      ]
+     ],
+     "verification": "backend identity: Each displayed iterate was computed from the Newton update at 30-digit working precision.",
+     "constraints": []
+    },
+    {
+     "rule": "Check the numerical residual",
+     "description": "Continuing the same iteration until the residual is within the 1e-12 tolerance gives x approximately 0.739085133215161.",
+     "before": "newton_iterations(x, 0.7, 0.739436497848058, 0.739085160465107, 0.739085133215161)",
+     "after": "approximate_solutions(x, 0.739085133215161)",
+     "notes": [],
+     "verification": "substitution: Substituting the final approximation into the residual gives |f(x)| = 2.74e-16, within the 1e-12 tolerance.",
+     "constraints": []
+    }
+   ],
+   "native_status": "NumericResult",
    "native_flags": {
     "result_types": [
-     "UnsolvedResult"
+     "NumericResult"
     ],
     "composed_from": null,
     "opaque_steps": 0
@@ -15407,11 +15450,11 @@
     ],
     "require": "all_expected"
    },
-   "actual": "UnsolvedResult: multiple generators [x, cos(x)]\nNo algorithms are implemented to solve equation -x + cos(x)",
-   "status": "unsupported",
-   "status_detail": "unsolved_by_solver",
-   "value_correct": null,
-   "form_ok": null,
+   "actual": "[0.739085133215161]",
+   "status": "valid",
+   "status_detail": "",
+   "value_correct": true,
+   "form_ok": true,
    "form_note": "",
    "domain_ok": null,
    "domain_check": {
@@ -15419,25 +15462,60 @@
     "reported": [],
     "satisfied": null
    },
-   "answer_produced": false,
-   "covered": false,
-   "strict_correct": false,
-   "value_only_correct": false,
+   "answer_produced": true,
+   "covered": true,
+   "strict_correct": true,
+   "value_only_correct": true,
    "equivalence_proof": null,
    "judge_detail": "",
    "constant_shown": null,
    "derivation": {
-    "available": false,
-    "n_steps": 0,
-    "scored": false
+    "available": true,
+    "n_steps": 3,
+    "scored": true,
+    "automated": {
+     "correctness": 3,
+     "completeness": 2,
+     "explanation": 2,
+     "consistency": 1,
+     "domain": 1,
+     "presentation": 1
+    },
+    "automated_total": 10,
+    "evidence": {
+     "correctness": "no invalid step found (0 transitions auto-checked)",
+     "milestones_hit": "1/1",
+     "mean_explanation_per_step": 2.0,
+     "substantive_steps": 3,
+     "steps_auto_checked": 0,
+     "invalid_steps": 0,
+     "opaque_steps": 0,
+     "native_flags": {
+      "steps_mode": null,
+      "steps_verified": null,
+      "workings_tied_to_answer": null
+     }
+    },
+    "final": {
+     "correctness": 3,
+     "completeness": 2,
+     "explanation": 2,
+     "consistency": 1,
+     "domain": 1,
+     "presentation": 1
+    },
+    "final_total": 10
    },
-   "unsupported_reason": "UnsolvedResult: multiple generators [x, cos(x)]\nNo algorithms are implemented to solve equation -x + cos(x)",
+   "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 847.1980670001358,
-   "wall_ms": 851.0585659969365,
-   "warm_times_ms": [],
-   "warm_median_ms": null,
-   "repeatable": null,
+   "time_first_call_ms": 12.625398005184252,
+   "wall_ms": 12.001256000075955,
+   "warm_times_ms": [
+    14.44242500292603,
+    15.317458994104527
+   ],
+   "warm_median_ms": 14.879941998515278,
+   "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
    "manual_review_reasons": []
@@ -15445,7 +15523,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "K04",
    "category": "K",
    "operation": "nsolve",
@@ -15458,33 +15536,29 @@
    },
    "domain": "real",
    "domain_sensitive": false,
-   "adapter_api_call": "Solver().solve('solve(x^5 - x - 1 = 0, x)')",
+   "adapter_api_call": "Solver().solve('solve(x^5 - x - 1 = 0, x)', domain='real')",
    "adapter_input": [
     "solve(x^5 - x - 1 = 0, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
-   "raw_output": "Input: solve(x^5 - x - 1 = 0, x)\nStep 1 (Approximate all complex roots): The polynomial has non-real roots and no simpler exact factorization. The displayed values approximate every root in the complex plane; the exact algebraic roots remain in the result.\n  Eq(x ^ 5 - x - 1, 0)\n  -> approximate_solutions(x, 1.167304, -1912211/2500000 - 704943/2000000 * i, -1912211/2500000 + 704943/2000000 * i, 453081/2500000 - 541977/500000 * i, 0.1812324 + 541977/500000 * i)\n  Verified by backend identity: Substitution gives a residual consistent with the displayed precision; the exact algebraic roots remain in the result.\n  Root count: 5\nResult: [{x: CRootOf(x ^ 5 - x - 1, 0)}, {x: CRootOf(x ^ 5 - x - 1, 1)}, {x: CRootOf(x ^ 5 - x - 1, 2)}, {x: CRootOf(x ^ 5 - x - 1, 3)}, {x: CRootOf(x ^ 5 - x - 1, 4)}]",
+   "domain_assumption_passed": true,
+   "raw_output": "Input: solve(x^5 - x - 1 = 0, x)\nStep 1 (Approximate the real roots): The polynomial has no simpler exact factorization. Bracket each real root, then refine it with Newton's method.\n  Eq(x ^ 5 - x - 1, 0)\n  -> approximate_solutions(x, 1.167304)\n  Verified by backend identity: Substitution gives a residual consistent with the displayed precision; the exact algebraic roots remain in the result.\n  Newton iteration: newton_rule()\nResult: [{x: CRootOf(x ^ 5 - x - 1, 0)}]",
    "raw_answer_canonical": {
-    "kind": "solutions",
+    "kind": "numeric",
     "values": [
-     "CRootOf(x ^ 5 - x - 1, 0)",
-     "CRootOf(x ^ 5 - x - 1, 1)",
-     "CRootOf(x ^ 5 - x - 1, 2)",
-     "CRootOf(x ^ 5 - x - 1, 3)",
-     "CRootOf(x ^ 5 - x - 1, 4)"
+     "CRootOf(x ^ 5 - x - 1, 0)"
     ]
    },
    "raw_steps": [
     {
-     "rule": "Approximate all complex roots",
-     "description": "The polynomial has non-real roots and no simpler exact factorization. The displayed values approximate every root in the complex plane; the exact algebraic roots remain in the result.",
+     "rule": "Approximate the real roots",
+     "description": "The polynomial has no simpler exact factorization. Bracket each real root, then refine it with Newton's method.",
      "before": "Eq(x ^ 5 - x - 1, 0)",
-     "after": "approximate_solutions(x, 1.167304, -1912211/2500000 - 704943/2000000 * i, -1912211/2500000 + 704943/2000000 * i, 453081/2500000 - 541977/500000 * i, 0.1812324 + 541977/500000 * i)",
+     "after": "approximate_solutions(x, 1.167304)",
      "notes": [
       [
-       "Root count",
-       "5"
+       "Newton iteration",
+       "newton_rule()"
       ]
      ],
      "verification": "backend identity: Substitution gives a residual consistent with the displayed precision; the exact algebraic roots remain in the result.",
@@ -15509,7 +15583,7 @@
     "require": "all_expected",
     "spec_printed_value": "1.167304015"
    },
-   "actual": "[CRootOf(x ^ 5 - x - 1, 0), CRootOf(x ^ 5 - x - 1, 1), CRootOf(x ^ 5 - x - 1, 2), CRootOf(x ^ 5 - x - 1, 3), CRootOf(x ^ 5 - x - 1, 4)]",
+   "actual": "[CRootOf(x ^ 5 - x - 1, 0)]",
    "status": "valid",
    "status_detail": "",
    "value_correct": true,
@@ -15567,13 +15641,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1428.969895998307,
-   "wall_ms": 1430.1421499985736,
+   "time_first_call_ms": 116.63037900143536,
+   "wall_ms": 116.01213800167898,
    "warm_times_ms": [
-    52.88617500264081,
-    53.39689299944439
+    40.73167100432329,
+    43.29560400219634
    ],
-   "warm_median_ms": 53.1415340010426,
+   "warm_median_ms": 42.013637503259815,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -15584,7 +15658,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "L01",
    "category": "L",
    "operation": "solve",
@@ -15596,12 +15670,12 @@
    },
    "domain": "real",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('solve((x^2 - 1)/(x - 1) = 0, x)')",
+   "adapter_api_call": "Solver().solve('solve((x^2 - 1)/(x - 1) = 0, x)', domain='real')",
    "adapter_input": [
     "solve((x^2 - 1)/(x - 1) = 0, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve((x^2 - 1)/(x - 1) = 0, x)\nStep 1 (Multiply both sides by the denominator): Multiply each side by the least common denominator so every fraction can be cleared.\n  Eq((x ^ 2 - 1) / (x - 1), 0)\n  -> (x - 1) * ((x ^ 2 - 1) / (x - 1)) = (x - 1) * 0\n  Verified by solution-set equivalence: Multiplying both sides by the same nonzero expression preserves the solution set.\n  Domain constraint: x - 1 != 0 (An original denominator cannot equal zero.)\n  Domain constraint: x != 1 (This value is outside the domain of the original equation.)\nStep 2 (Cancel the common factors): Cancel each denominator with the matching nonzero factor introduced on the same side.\n  (x - 1) * (x ^ 2 - 1) / (x - 1) = 0\n  -> Eq(x ^ 2 - 1, 0)\n  Verified by solution-set equivalence: Canceling equal nonzero factors preserves the solution set.\nStep 3 (Factor the quadratic): Rewrite the quadratic as a product of linear factors.\n  Eq(x ^ 2 - 1, 0)\n  -> Eq((x - 1) * (x + 1), 0)\n  Verified by solution-set equivalence: Both forms have the same solution set under the stated domain restrictions.\nStep 4 (Apply the zero-product property): A product is zero only when at least one of its factors is zero.\n  Eq((x - 1) * (x + 1), 0)\n  -> [Eq(x - 1, 0), Eq(x + 1, 0)]\n  Verified by solution-set equivalence: Both forms have the same solution set under the stated domain restrictions.\nStep 5 (Solve each factor): Solve each resulting linear equation and combine the solutions.\n  [Eq(x - 1, 0), Eq(x + 1, 0)]\n  -> [Eq(x, 1), Eq(x, -1)]\n  Verified by solution-set equivalence: Both forms have the same solution set under the stated domain restrictions.\nStep 6 (Apply the domain restrictions): Discard every candidate that makes an original denominator equal to zero.\n  [Eq(x, 1), Eq(x, -1)]\n  -> [Eq(x, -1)]\n  Verified by solution-set equivalence: Both forms have the same solution set under the stated domain restrictions.\nResult: [{x: -1}]",
    "raw_answer_canonical": {
     "kind": "solutions",
@@ -15763,13 +15837,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 56.02918500153464,
-   "wall_ms": 59.29786900014733,
+   "time_first_call_ms": 54.78951500117546,
+   "wall_ms": 56.005858998105396,
    "warm_times_ms": [
-    38.20194299987634,
-    39.691898000455694
+    40.79577400261769,
+    41.485084999294486
    ],
-   "warm_median_ms": 38.946920500166016,
+   "warm_median_ms": 41.14042950095609,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -15778,7 +15852,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "L02",
    "category": "L",
    "operation": "solve",
@@ -15790,12 +15864,12 @@
    },
    "domain": "real",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('solve(sqrt(x + 1) = x - 1, x)')",
+   "adapter_api_call": "Solver().solve('solve(sqrt(x + 1) = x - 1, x)', domain='real')",
    "adapter_input": [
     "solve(sqrt(x + 1) = x - 1, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve(sqrt(x + 1) = x - 1, x)\nStep 1 (Square both sides): Square both sides to remove the radical. Squaring can introduce candidates that do not satisfy the original equation, so every candidate will be checked.\n  Eq(sqrt(x + 1), x - 1)\n  -> Eq(x + 1, x ^ 2 - 2 * x + 1)\n  Verified by exact arithmetic: Both sides were squared exactly; this is a candidate-generating operation, not a solution-set equivalence.\n  Domain constraint: x + 1 >= 0 (The square root requires a nonnegative radicand.)\nStep 2 (Expand and collect like terms): Expand both sides and move every term to one side.\n  Eq(x + 1, x ^ 2 - 2 * x + 1)\n  -> Eq(-(x ^ 2) + 3 * x, 0)\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nStep 3 (Factor the quadratic): Rewrite the quadratic as a product of linear factors.\n  Eq(-(x ^ 2) + 3 * x, 0)\n  -> Eq(-x * (x - 3), 0)\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nStep 4 (Apply the zero-product property): A product is zero only when at least one of its factors is zero.\n  Eq(-x * (x - 3), 0)\n  -> [Eq(x - 3, 0), Eq(x, 0)]\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nStep 5 (Solve each factor): Solve each resulting linear equation and combine the solutions.\n  [Eq(x - 3, 0), Eq(x, 0)]\n  -> [Eq(x, 3), Eq(x, 0)]\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nStep 6 (Check candidates in the original equation): Substitute each squared-equation candidate into the original equation. Keep only the candidates that make both sides equal.\n  [Eq(x, 3), Eq(x, 0)]\n  -> [Eq(x, 3)]\n  Verified by substitution: Every candidate was substituted into the original equation; extraneous candidates were discarded.\n  Test x = 0 (extraneous): 1 = -1\n  Test x = 3 (satisfies): 2 = 2\nResult: [{x: 3}]",
    "raw_answer_canonical": {
     "kind": "solutions",
@@ -15954,13 +16028,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 77.51965799980098,
-   "wall_ms": 81.3418260004255,
+   "time_first_call_ms": 78.60196000547148,
+   "wall_ms": 76.00795300095342,
    "warm_times_ms": [
-    76.09400700312108,
-    77.54284000111511
+    78.21964399772696,
+    78.42289499967592
    ],
-   "warm_median_ms": 76.8184235021181,
+   "warm_median_ms": 78.32126949870144,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -15969,7 +16043,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "L03",
    "category": "L",
    "operation": "simplify",
@@ -15980,12 +16054,12 @@
    },
    "domain": "real",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('simplify(sqrt(x^2))')",
+   "adapter_api_call": "Solver().solve('simplify(sqrt(x^2))', domain='real')",
    "adapter_input": [
     "simplify(sqrt(x^2))"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: simplify(sqrt(x^2))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  sqrt(x ^ 2)\n  -> abs(x)\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: abs(x)",
    "raw_answer_canonical": {
     "kind": "expr",
@@ -16073,13 +16147,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.0,
-   "wall_ms": 1.3781840025330894,
+   "time_first_call_ms": 0.8209020015783608,
+   "wall_ms": 0.0,
    "warm_times_ms": [
-    0.0,
-    0.008440998499281704
+    2.057484001852572,
+    2.1541039968724363
    ],
-   "warm_median_ms": 0.004220499249640852,
+   "warm_median_ms": 2.105793999362504,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -16088,7 +16162,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "L04",
    "category": "L",
    "operation": "solve",
@@ -16100,12 +16174,12 @@
    },
    "domain": "real",
    "domain_sensitive": true,
-   "adapter_api_call": "Solver().solve('solve(1/(x - x) = 2, x)')",
+   "adapter_api_call": "Solver().solve('solve(1/(x - x) = 2, x)', domain='real')",
    "adapter_input": [
     "solve(1/(x - x) = 2, x)"
    ],
    "adapter_overrides": false,
-   "domain_assumption_passed": false,
+   "domain_assumption_passed": true,
    "raw_output": "Input: solve(1/(x - x) = 2, x)\nStep 1 (Simplify the denominator): Collect and cancel terms inside the denominator. Every remaining term cancels, so the denominator reduces to exactly zero.\n  x - x\n  -> 0\n  Verified by exact arithmetic: The denominator simplifies to exactly zero.\n  Zero denominator: x - x = 0\nStep 2 (Conclude the expression is undefined): Division by zero has no value, so the whole expression is undefined. Without a defined expression there is no solution set to report.\n  solve(1 / (x - x) = 2, x)\n  -> undefined\n  Verified by backend identity: No value can be assigned to an expression with a zero denominator.\nUndefined: This expression is undefined because a denominator is zero.",
    "raw_answer_canonical": {
     "kind": "undefined",
@@ -16211,13 +16285,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.45325400060391985,
-   "wall_ms": 0.9526159992674366,
+   "time_first_call_ms": 0.4530909936875105,
+   "wall_ms": 0.0,
    "warm_times_ms": [
-    0.12256799891474657,
-    0.47697799891466275
+    0.5143460002727807,
+    0.5302770005073398
    ],
-   "warm_median_ms": 0.29977299891470466,
+   "warm_median_ms": 0.5223115003900602,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,

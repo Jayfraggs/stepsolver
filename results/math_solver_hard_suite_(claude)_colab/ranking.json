@@ -49,10 +49,10 @@
     1.0
    ],
    "overall_ci95": [
-    74.96672272084086,
-    80.38113646324283
+    74.9258893583867,
+    80.34030310078866
    ],
-   "overall_mean": 77.87736079543767
+   "overall_mean": 77.8365274329835
   },
   "stepsolver": {
    "rank_probability": [
@@ -60,10 +60,10 @@
     0.0
    ],
    "overall_ci95": [
-    96.33042385920685,
-    97.25739015134168
+    96.3210250915416,
+    97.24799138367644
    ],
-   "overall_mean": 96.8063648704428
+   "overall_mean": 96.79696610277756
   }
  },
  "pairwise_prob_outranks": {
@@ -76,8 +76,8 @@
    "stepsolver": 1.0
   },
   "arbitrary reweighting (uniform over all weight vectors)": {
-   "sympy-direct": 0.0365,
-   "stepsolver": 0.9635
+   "sympy-direct": 0.0305,
+   "stepsolver": 0.9695
   }
  },
  "primary_vs_copeland_agree": true

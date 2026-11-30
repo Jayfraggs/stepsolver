@@ -1,145 +1,145 @@
 actual,category,expected,id,operation,query,runtime_s,solver,status,steps_count
-14,A,14,A01,evaluate,2 + 3 * 4,0.007445,StepSolver,completed,1
-20,A,20,A02,evaluate,(2 + 3) * 4,0.000664,StepSolver,completed,1
-31/36,A,31/36,A03,evaluate,7/12 + 5/18,0.042833,StepSolver,completed,1
-6 * sqrt(2),A,6*sqrt(2),A04,simplify,simplify(sqrt(72)),0.176557,StepSolver,completed,1
-64,A,64,A05,evaluate,(2^3)^2,0.000839,StepSolver,completed,1
-10,A,10,A06,evaluate,0.125 * 80,0.000409,StepSolver,completed,1
-0,A,0,A07,evaluate,(-3)^2 - 3^2,0.000645,StepSolver,completed,1
-13,A,13,A08,evaluate,abs(-7) + abs(3-9),0.000895,StepSolver,completed,1
-6 * x,B,6*x,B01,simplify,simplify(3*x + 5*x - 2*x),0.004952,StepSolver,completed,1
-x + 6,B,x + 6,B02,simplify,simplify(2*(x + 3) - x),0.007518,StepSolver,completed,1
-x ^ 2 + 5 * x + 6,B,x^2 + 5*x + 6,B03,expand,expand((x + 2)*(x + 3)),0.002785,StepSolver,completed,1
-(x + 2) * (x + 3),B,(x + 2)*(x + 3),B04,factor,factor(x^2 + 5*x + 6),0.004202,StepSolver,completed,1
-(x - 3) * (x + 3),B,(x - 3)*(x + 3),B05,factor,factor(x^2 - 9),0.004002,StepSolver,completed,1
-x + 1,B,x + 1,B06,simplify,simplify((x^2 - 1)/(x - 1)),0.01085,StepSolver,completed,1
-1,B,1,B07,simplify,simplify(x/x),0.00398,StepSolver,completed,1
-x / (2 * y),B,x/(2*y),B08,simplify,simplify((2*x^2*y)/(4*x*y^2)),0.0091,StepSolver,completed,1
-AttributeError: 'Equality' object has no attribute 'is_rational_function',C,x = 4,C01,solve_equation,2*x + 3 = 11,0.000233,StepSolver,error,0
-AttributeError: 'Equality' object has no attribute 'is_rational_function',C,x = 4,C02,solve_equation,2*(x + 3) = 14,0.000246,StepSolver,error,0
-AttributeError: 'Equality' object has no attribute 'is_rational_function',C,x = 6,C03,solve_equation,3*x - 7 = x + 5,0.00022,StepSolver,error,0
-AttributeError: 'Equality' object has no attribute 'is_rational_function',C,x = 9,C04,solve_equation,x/3 + 2 = 5,0.000238,StepSolver,error,0
-AttributeError: 'Equality' object has no attribute 'is_rational_function',C,"x = 2, 3",C05,solve_equation,x^2 - 5*x + 6 = 0,0.000282,StepSolver,error,0
-AttributeError: 'Equality' object has no attribute 'is_rational_function',C,"x = -2, 2",C06,solve_equation,x^2 - 4 = 0,0.000245,StepSolver,error,0
-AttributeError: 'Equality' object has no attribute 'is_rational_function',C,"complex: x = i, -i; no real solutions",C07,solve_equation,x^2 + 1 = 0,0.000167,StepSolver,error,0
-AttributeError: 'Equality' object has no attribute 'is_rational_function',C,x = -1 (repeated root),C08,solve_equation,x^2 + 2*x + 1 = 0,0.00026,StepSolver,error,0
-AttributeError: 'Equality' object has no attribute 'is_rational_function',C,no solution,C09,solve_equation,2*x + 1 = 2*x + 3,0.000192,StepSolver,error,0
-AttributeError: 'Equality' object has no attribute 'is_rational_function',C,all admissible x,C10,solve_equation,2*x + 1 = 2*x + 1,0.000233,StepSolver,error,0
-ParseError: unexpected character ';' at position 9,D,"x = 4, y = 3",D01,solve_system,x + y = 7; x - y = 1,3.1e-05,StepSolver,error,0
-ParseError: unexpected character ';' at position 11,D,"x = 3, y = 2",D02,solve_system,2*x + y = 8; x - y = 1,2.4e-05,StepSolver,error,0
-ParseError: unexpected character ';' at position 9,D,no solution,D03,solve_system,x + y = 2; x + y = 5,3.1e-05,StepSolver,error,0
-AttributeError: 'StrictLessThan' object has no attribute 'is_rational_function',D,x < 4,D04,solve_inequality,2*x + 3 < 11,0.002885,StepSolver,error,0
-AttributeError: 'StrictGreaterThan' object has no attribute 'is_rational_function',D,x < -3,D05,solve_inequality,-2*x > 6,0.000703,StepSolver,error,0
-AttributeError: 'StrictGreaterThan' object has no attribute 'is_rational_function',D,x < -2 or x > 2,D06,solve_inequality,x^2 - 4 > 0,0.002479,StepSolver,error,0
-x ^ 7,E,x^7,E01,simplify,simplify(x^3 * x^4),0.003954,StepSolver,completed,1
-x ^ 4,E,x^4,E02,simplify,simplify(x^6 / x^2),0.008167,StepSolver,completed,1
-abs(x),E,abs(x),E03,simplify,simplify(sqrt(x^2)),0.001043,StepSolver,completed,1
-3,E,3,E04,evaluate,"log(1000, 10)",0.0014,StepSolver,completed,1
-x,E,x,E05,simplify,simplify(ln(e^x)),0.000588,StepSolver,completed,1
-1/2,E,1/2,E06,evaluate,sin(pi/6),0.005984,StepSolver,completed,1
-1/2,E,1/2,E07,evaluate,cos(pi/3),0.001394,StepSolver,completed,1
-1,E,1,E08,evaluate,tan(pi/4),0.002651,StepSolver,completed,1
-x ^ 3,F,3*x^2,F01,differentiate,x^3,0.003507,StepSolver,completed,1
-5 * x ^ 4 - 2 * x + 7,F,20*x^3 - 2,F02,differentiate,5*x^4 - 2*x + 7,0.017856,StepSolver,completed,1
-x ^ 2 * sin(x),F,2*x*sin(x) + x^2*cos(x),F03,differentiate,x^2 * sin(x),0.020451,StepSolver,completed,1
-sin(x ^ 2),F,2*x*cos(x^2),F04,differentiate,sin(x^2),0.003683,StepSolver,completed,1
-log(x),F,1/x,F05,differentiate,ln(x),0.00055,StepSolver,completed,1
-x ^ x,F,x^x*(ln(x) + 1),F06,differentiate,x^x,0.003462,StepSolver,completed,1
-x ^ 3 + C,G,x^3 + C,G01,integrate,"integrate(3*x^2, x)",0.003434,StepSolver,completed,1
-x ^ 2 + 5 * x + C,G,x^2 + 5*x + C,G02,integrate,"integrate(2*x + 5, x)",0.005305,StepSolver,completed,2
-sin(x) + C,G,sin(x) + C,G03,integrate,"integrate(cos(x), x)",0.002239,StepSolver,completed,1
-log(abs(x)) + C,G,ln(abs(x)) + C,G04,integrate,"integrate(1/x, x)",0.124157,StepSolver,completed,3
-exp(x ^ 2) / 2 + C,G,exp(x^2)/2 + C,G05,integrate,"integrate(x*exp(x^2), x)",0.084706,StepSolver,completed,3
-ParseError: unexpected character ';' at position 3,G,9,G06,definite_integral,x^2; bounds: x=0..3,2.7e-05,StepSolver,error,0
-ParseError: unexpected character ';' at position 14,H,1,H01,limit,"limit(sin(x)/x; x->0, x, 0)",2.7e-05,StepSolver,error,0
-ParseError: unexpected character ';' at position 23,H,4,H02,limit,"limit((x^2 - 4)/(x - 2); x->2, x, 0)",4.1e-05,StepSolver,error,0
-ParseError: unexpected character ';' at position 27,H,3,H03,limit,"limit((3*x^2 + 1)/(x^2 - 5); x->infinity, x, 0)",4.8e-05,StepSolver,error,0
-ParseError: unexpected character ';' at position 22,H,1/2,H04,limit,"limit((1 - cos(x))/x^2; x->0, x, 0)",3.6e-05,StepSolver,error,0
-ParseError: unexpected character ';' at position 9,I,"x = 3, y = 2",I01,solve_system,x + y = 5; x - y = 1; method=elimination,1.7e-05,StepSolver,error,0
-a sequence is only valid where an operation expects one,I,-2,I02,determinant,"[[1,2],[3,4]]",0.000221,StepSolver,unsolved,0
-a sequence is only valid where an operation expects one,I,"[[-2,1],[3/2,-1/2]]",I03,inverse,"[[1,2],[3,4]]",0.000157,StepSolver,unsolved,0
-a sequence is only valid where an operation expects one,I,"[[1,2,3],[0,0,0]]",I04,rref,"[[1,2,3],[2,4,6]]",0.000251,StepSolver,unsolved,0
-"ParseError: unexpected character ""'"" at position 1",J,y = C*exp(3*x),J01,solve_ode,y' = 3*y,1.4e-05,StepSolver,error,0
-"ParseError: unexpected character ""'"" at position 1",J,y = C1*cos(x) + C2*sin(x),J02,solve_ode,y'' + y = 0,9e-06,StepSolver,error,0
-ParseError: unexpected character ';' at position 8,J,y*exp(x*y),J03,differentiate,exp(x*y); variable=x; y constant,2e-05,StepSolver,error,0
-QueryError: Unsupported function: f. StepSolver only evaluates documented functions.,J,"(2*x + y, x + 2*y)",J04,gradient,"f(x,y) = x^2 + x*y + y^2",0.000143,StepSolver,error,0
-1 / (x ^ 2 - 1),K,1/(2*(x - 1)) - 1/(2*(x + 1)),K01,apart,1/(x^2 - 1),0.00545,StepSolver,completed,1
-ParseError: unexpected character ';' at position 11,K,"1, (-1 + i*sqrt(3))/2, (-1 - i*sqrt(3))/2",K02,solve_equation,x^3 - 1 = 0; domain=complex,3.4e-05,StepSolver,error,0
-ParseError: unexpected character ';' at position 10,K,x ~= 0.7390851332,K03,numeric_solve,cos(x) = x; initial=0.7,2.1e-05,StepSolver,error,0
-AttributeError: 'Equality' object has no attribute 'is_rational_function',K,real root ~= 1.167304015,K04,numeric_solve,x^5 - x - 1 = 0,0.000407,StepSolver,error,0
-AttributeError: 'Equality' object has no attribute 'is_rational_function',L,x = -1; x=1 excluded,L01,solve_equation,(x^2 - 1)/(x - 1) = 0,0.000272,StepSolver,error,0
-ParseError: unexpected character ';' at position 19,L,x = 3,L02,solve_equation,sqrt(x + 1) = x - 1; domain=real,3.7e-05,StepSolver,error,0
-abs(x),L,abs(x),L03,simplify,simplify(sqrt(x^2)),0.000697,StepSolver,completed,1
-This expression is undefined because a denominator is zero.,L,undefined/domain error; no solution,L04,solve_equation,1/(x - x) = 2,0.000196,StepSolver,unsolved,2
-TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,A,14,A01,evaluate,2 + 3 * 4,0.56748,SymPy,error,0
-TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,A,20,A02,evaluate,(2 + 3) * 4,0.552448,SymPy,error,0
-TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,A,31/36,A03,evaluate,7/12 + 5/18,0.553962,SymPy,error,0
-,A,6*sqrt(2),A04,simplify,sqrt(72),0.804161,SymPy,completed,0
-TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,A,64,A05,evaluate,(2^3)^2,0.551086,SymPy,error,0
-TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,A,10,A06,evaluate,0.125 * 80,0.555039,SymPy,error,0
-TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,A,0,A07,evaluate,(-3)^2 - 3^2,0.561449,SymPy,error,0
-TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,A,13,A08,evaluate,abs(-7) + abs(3-9),0.565716,SymPy,error,0
-,B,6*x,B01,simplify,3*x + 5*x - 2*x,0.78407,SymPy,completed,0
-,B,x + 6,B02,simplify,2*(x + 3) - x,0.808201,SymPy,completed,0
-,B,x^2 + 5*x + 6,B03,expand,(x + 2)*(x + 3),0.613473,SymPy,completed,0
-,B,(x + 2)*(x + 3),B04,factor,x^2 + 5*x + 6,0.606875,SymPy,completed,0
-,B,(x - 3)*(x + 3),B05,factor,x^2 - 9,0.613029,SymPy,completed,0
-,B,x + 1,B06,simplify,(x^2 - 1)/(x - 1),0.812058,SymPy,completed,0
-,B,1,B07,simplify,x/x,0.603112,SymPy,completed,0
-,B,x/(2*y),B08,simplify,(2*x^2*y)/(4*x*y^2),0.807413,SymPy,completed,0
-,C,x = 4,C01,solve_equation,2*x + 3 = 11,0.616092,SymPy,completed,0
-,C,x = 4,C02,solve_equation,2*(x + 3) = 14,0.647338,SymPy,completed,0
-,C,x = 6,C03,solve_equation,3*x - 7 = x + 5,0.620585,SymPy,completed,0
-,C,x = 9,C04,solve_equation,x/3 + 2 = 5,0.635396,SymPy,completed,0
-,C,"x = 2, 3",C05,solve_equation,x^2 - 5*x + 6 = 0,0.630663,SymPy,completed,0
-,C,"x = -2, 2",C06,solve_equation,x^2 - 4 = 0,0.624333,SymPy,completed,0
-,C,"complex: x = i, -i; no real solutions",C07,solve_equation,x^2 + 1 = 0,0.810212,SymPy,completed,0
-,C,x = -1 (repeated root),C08,solve_equation,x^2 + 2*x + 1 = 0,0.646362,SymPy,completed,0
-,C,no solution,C09,solve_equation,2*x + 1 = 2*x + 3,0.552999,SymPy,completed,0
-,C,all admissible x,C10,solve_equation,2*x + 1 = 2*x + 1,0.558392,SymPy,completed,0
-,D,"x = 4, y = 3",D01,solve_system,x + y = 7; x - y = 1,0.6086,SymPy,completed,0
-,D,"x = 3, y = 2",D02,solve_system,2*x + y = 8; x - y = 1,0.62174,SymPy,completed,0
-,D,no solution,D03,solve_system,x + y = 2; x + y = 5,0.626488,SymPy,completed,0
-,D,x < 4,D04,solve_inequality,2*x + 3 < 11,0.82356,SymPy,completed,0
-,D,x < -3,D05,solve_inequality,-2*x > 6,0.817185,SymPy,completed,0
-,D,x < -2 or x > 2,D06,solve_inequality,x^2 - 4 > 0,0.837954,SymPy,completed,0
-,E,x^7,E01,simplify,x^3 * x^4,0.796089,SymPy,completed,0
-,E,x^4,E02,simplify,x^6 / x^2,0.815047,SymPy,completed,0
-,E,abs(x),E03,simplify,sqrt(x^2),0.535582,SymPy,completed,0
-TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,E,3,E04,evaluate,"log(1000, 10)",0.545614,SymPy,error,0
-,E,x,E05,simplify,ln(e^x),0.540511,SymPy,completed,0
-TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,E,1/2,E06,evaluate,sin(pi/6),0.615964,SymPy,error,0
-TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,E,1/2,E07,evaluate,cos(pi/3),0.619791,SymPy,error,0
-TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,E,1,E08,evaluate,tan(pi/4),0.620364,SymPy,error,0
-,F,3*x^2,F01,differentiate,x^3,0.600287,SymPy,completed,0
-,F,20*x^3 - 2,F02,differentiate,5*x^4 - 2*x + 7,0.619578,SymPy,completed,0
-,F,2*x*sin(x) + x^2*cos(x),F03,differentiate,x^2 * sin(x),0.645988,SymPy,completed,0
-,F,2*x*cos(x^2),F04,differentiate,sin(x^2),0.6144,SymPy,completed,0
-,F,1/x,F05,differentiate,ln(x),0.536206,SymPy,completed,0
-,F,x^x*(ln(x) + 1),F06,differentiate,x^x,0.618687,SymPy,completed,0
-,G,x^3 + C,G01,integrate,3*x^2,0.674034,SymPy,completed,0
-,G,x^2 + 5*x + C,G02,integrate,2*x + 5,0.666711,SymPy,completed,0
-,G,sin(x) + C,G03,integrate,cos(x),0.657497,SymPy,completed,0
-,G,ln(abs(x)) + C,G04,integrate,1/x,0.647213,SymPy,completed,0
-,G,exp(x^2)/2 + C,G05,integrate,x*exp(x^2),0.692287,SymPy,completed,0
-,G,9,G06,definite_integral,x^2; bounds: x=0..3,0.662015,SymPy,completed,0
-"ValueError: not enough values to unpack (expected 2, got 1)",H,1,H01,limit,sin(x)/x; x->0,0.542167,SymPy,error,0
-"ValueError: not enough values to unpack (expected 2, got 1)",H,4,H02,limit,(x^2 - 4)/(x - 2); x->2,0.541037,SymPy,error,0
-"ValueError: not enough values to unpack (expected 2, got 1)",H,3,H03,limit,(3*x^2 + 1)/(x^2 - 5); x->infinity,0.542185,SymPy,error,0
-"ValueError: not enough values to unpack (expected 2, got 1)",H,1/2,H04,limit,(1 - cos(x))/x^2; x->0,0.548931,SymPy,error,0
-,I,"x = 3, y = 2",I01,solve_system,x + y = 5; x - y = 1; method=elimination,0.642624,SymPy,completed,0
-,I,-2,I02,determinant,"[[1,2],[3,4]]",0.576603,SymPy,completed,0
-,I,"[[-2,1],[3/2,-1/2]]",I03,inverse,"[[1,2],[3,4]]",0.605132,SymPy,completed,0
-,I,"[[1,2,3],[0,0,0]]",I04,rref,"[[1,2,3],[2,4,6]]",0.566246,SymPy,completed,0
-,J,y = C*exp(3*x),J01,solve_ode,y' = 3*y,0.89129,SymPy,completed,0
-,J,y = C1*cos(x) + C2*sin(x),J02,solve_ode,y'' + y = 0,0.658306,SymPy,completed,0
-,J,y*exp(x*y),J03,differentiate,exp(x*y); variable=x; y constant,0.561409,SymPy,completed,0
-,J,"(2*x + y, x + 2*y)",J04,gradient,"f(x,y) = x^2 + x*y + y^2",0.624911,SymPy,completed,0
-,K,1/(2*(x - 1)) - 1/(2*(x + 1)),K01,apart,1/(x^2 - 1),0.635363,SymPy,completed,0
-,K,"1, (-1 + i*sqrt(3))/2, (-1 - i*sqrt(3))/2",K02,solve_equation,x^3 - 1 = 0; domain=complex,0.640041,SymPy,completed,0
-,K,x ~= 0.7390851332,K03,numeric_solve,cos(x) = x; initial=0.7,0.634379,SymPy,completed,0
-,K,real root ~= 1.167304015,K04,numeric_solve,x^5 - x - 1 = 0,0.627102,SymPy,completed,0
-,L,x = -1; x=1 excluded,L01,solve_equation,(x^2 - 1)/(x - 1) = 0,0.806351,SymPy,completed,0
-,L,x = 3,L02,solve_equation,sqrt(x + 1) = x - 1; domain=real,0.818671,SymPy,completed,0
-,L,abs(x),L03,simplify,sqrt(x^2),0.553298,SymPy,completed,0
-ValueError: Undefined expression: denominator is identically zero,L,undefined/domain error; no solution,L04,solve_equation,1/(x - x) = 2,0.550031,SymPy,error,0
+14,A,14,A01,evaluate,simplify(2 + 3 * 4),0.007249,StepSolver,completed,1
+20,A,20,A02,evaluate,simplify((2 + 3) * 4),0.000748,StepSolver,completed,1
+31/36,A,31/36,A03,evaluate,simplify(7/12 + 5/18),0.043906,StepSolver,completed,1
+6 * sqrt(2),A,6*sqrt(2),A04,simplify,simplify(sqrt(72)),0.176918,StepSolver,completed,1
+64,A,64,A05,evaluate,simplify((2^3)^2),0.000865,StepSolver,completed,1
+10,A,10,A06,evaluate,simplify(0.125 * 80),0.000511,StepSolver,completed,1
+0,A,0,A07,evaluate,simplify((-3)^2 - 3^2),0.000604,StepSolver,completed,1
+13,A,13,A08,evaluate,simplify(abs(-7) + abs(3-9)),0.000896,StepSolver,completed,1
+6 * x,B,6*x,B01,simplify,simplify(3*x + 5*x - 2*x),0.004941,StepSolver,completed,1
+x + 6,B,x + 6,B02,simplify,simplify(2*(x + 3) - x),0.007414,StepSolver,completed,1
+x ^ 2 + 5 * x + 6,B,x^2 + 5*x + 6,B03,expand,expand((x + 2)*(x + 3)),0.002773,StepSolver,completed,1
+(x + 2) * (x + 3),B,(x + 2)*(x + 3),B04,factor,factor(x^2 + 5*x + 6),0.004277,StepSolver,completed,1
+(x - 3) * (x + 3),B,(x - 3)*(x + 3),B05,factor,factor(x^2 - 9),0.004009,StepSolver,completed,1
+x + 1,B,x + 1,B06,simplify,simplify((x^2 - 1)/(x - 1)),0.010875,StepSolver,completed,1
+1,B,1,B07,simplify,simplify(x/x),0.00389,StepSolver,completed,1
+x / (2 * y),B,x/(2*y),B08,simplify,simplify((2*x^2*y)/(4*x*y^2)),0.009018,StepSolver,completed,1
+[{x: 4}],C,x = 4,C01,solve_equation,"solve(2*x + 3 = 11, x)",0.020156,StepSolver,completed,6
+[{x: 4}],C,x = 4,C02,solve_equation,"solve(2*(x + 3) = 14, x)",0.011486,StepSolver,completed,6
+[{x: 6}],C,x = 6,C03,solve_equation,"solve(3*x - 7 = x + 5, x)",0.021409,StepSolver,completed,9
+[{x: 9}],C,x = 9,C04,solve_equation,"solve(x/3 + 2 = 5, x)",0.023845,StepSolver,completed,6
+"[{x: 2}, {x: 3}]",C,"x = 2, 3",C05,solve_equation,"solve(x^2 - 5*x + 6 = 0, x)",0.0448,StepSolver,completed,3
+"[{x: -2}, {x: 2}]",C,"x = -2, 2",C06,solve_equation,"solve(x^2 - 4 = 0, x)",0.027814,StepSolver,completed,3
+"[{x: -i}, {x: i}]",C,"complex: x = i, -i; no real solutions",C07,solve_equation,"solve(x^2 + 1 = 0, x)",0.01627,StepSolver,completed,1
+[{x: -1}],C,x = -1 (repeated root),C08,solve_equation,"solve(x^2 + 2*x + 1 = 0, x)",0.030808,StepSolver,completed,3
+No solution,C,no solution,C09,solve_equation,"solve(2*x + 1 = 2*x + 3, x)",0.004277,StepSolver,completed,2
+all real numbers,C,all admissible x,C10,solve_equation,"solve(2*x + 1 = 2*x + 1, x)",0.001076,StepSolver,completed,2
+"[{x: 4, y: 3}]",D,"x = 4, y = 3",D01,solve_system,"solve([x + y = 7, x - y = 1], [x,y])",0.013089,StepSolver,completed,3
+"[{x: 3, y: 2}]",D,"x = 3, y = 2",D02,solve_system,"solve([2*x + y = 8, x - y = 1], [x,y])",0.012707,StepSolver,completed,3
+No solution,D,no solution,D03,solve_system,"solve([x + y = 2, x + y = 5], [x,y])",0.008604,StepSolver,completed,2
+x < 4,D,x < 4,D04,solve_inequality,"solve_inequality(2*x + 3 < 11, x)",0.048707,StepSolver,completed,3
+x < -3,D,x < -3,D05,solve_inequality,"solve_inequality(-2*x > 6, x)",0.042337,StepSolver,completed,3
+(2 < x) | (x < -2),D,x < -2 or x > 2,D06,solve_inequality,"solve_inequality(x^2 - 4 > 0, x)",0.097322,StepSolver,completed,3
+x ^ 7,E,x^7,E01,simplify,simplify(x^3 * x^4),0.003963,StepSolver,completed,1
+x ^ 4,E,x^4,E02,simplify,simplify(x^6 / x^2),0.008647,StepSolver,completed,1
+abs(x),E,abs(x),E03,simplify,simplify(sqrt(x^2)),0.001206,StepSolver,completed,1
+3,E,3,E04,evaluate,"simplify(log(1000, 10))",0.001337,StepSolver,completed,1
+x,E,x,E05,simplify,simplify(ln(e^x)),0.000577,StepSolver,completed,1
+1/2,E,1/2,E06,evaluate,simplify(sin(pi/6)),0.004446,StepSolver,completed,1
+1/2,E,1/2,E07,evaluate,simplify(cos(pi/3)),0.001453,StepSolver,completed,1
+1,E,1,E08,evaluate,simplify(tan(pi/4)),0.002734,StepSolver,completed,1
+3 * x ^ 2,F,3*x^2,F01,differentiate,"diff(x^3, x)",0.003365,StepSolver,completed,1
+20 * x ^ 3 - 2,F,20*x^3 - 2,F02,differentiate,"diff(5*x^4 - 2*x + 7, x)",0.019336,StepSolver,completed,1
+x ^ 2 * cos(x) + 2 * x * sin(x),F,2*x*sin(x) + x^2*cos(x),F03,differentiate,"diff(x^2 * sin(x), x)",0.014817,StepSolver,completed,2
+2 * x * cos(x ^ 2),F,2*x*cos(x^2),F04,differentiate,"diff(sin(x^2), x)",0.013069,StepSolver,completed,1
+1 / x,F,1/x,F05,differentiate,"diff(ln(x), x)",0.002133,StepSolver,completed,1
+x ^ x * (log(x) + 1),F,x^x*(ln(x) + 1),F06,differentiate,"diff(x^x, x)",0.006542,StepSolver,completed,1
+x ^ 3 + C,G,x^3 + C,G01,integrate,"integrate(3*x^2, x)",0.003346,StepSolver,completed,1
+x ^ 2 + 5 * x + C,G,x^2 + 5*x + C,G02,integrate,"integrate(2*x + 5, x)",0.004285,StepSolver,completed,2
+sin(x) + C,G,sin(x) + C,G03,integrate,"integrate(cos(x), x)",0.002002,StepSolver,completed,1
+log(abs(x)) + C,G,ln(abs(x)) + C,G04,integrate,"integrate(1/x, x)",0.12263,StepSolver,completed,3
+exp(x ^ 2) / 2 + C,G,exp(x^2)/2 + C,G05,integrate,"integrate(x*exp(x^2), x)",0.081767,StepSolver,completed,3
+9,G,9,G06,definite_integral,"integrate(x^2, x, 0, 3)",0.017535,StepSolver,completed,3
+1,H,1,H01,limit,"limit(sin(x)/x, x, 0)",0.004652,StepSolver,completed,3
+4,H,4,H02,limit,"limit((x^2 - 4)/(x - 2), x, 2)",0.038509,StepSolver,completed,2
+3,H,3,H03,limit,"limit((3*x^2 + 1)/(x^2 - 5), x, oo)",0.174445,StepSolver,completed,1
+1/2,H,1/2,H04,limit,"limit((1 - cos(x))/x^2, x, 0)",0.04636,StepSolver,completed,4
+"[{x: 3, y: 2}]",I,"x = 3, y = 2",I01,solve_system,"solve([x + y = 5, x - y = 1], [x,y])",0.012096,StepSolver,completed,3
+-2,I,-2,I02,determinant,"det(matrix([[1,2],[3,4]]))",0.001234,StepSolver,completed,2
+"matrix([[-2, 1], [3/2, -1/2]])",I,"[[-2,1],[3/2,-1/2]]",I03,inverse,"inverse(matrix([[1,2],[3,4]]))",0.003065,StepSolver,completed,4
+"[matrix([[1, 2, 3], [0, 0, 0]]), [0]]",I,"[[1,2,3],[0,0,0]]",I04,rref,"rref(matrix([[1,2,3],[2,4,6]]))",0.001999,StepSolver,completed,2
+"Eq(y(x), C1 * exp(3 * x))",J,y = C*exp(3*x),J01,solve_ode,"dsolve(diff(y(x), x) = 3*y(x), y(x))",0.289699,StepSolver,completed,3
+"Eq(y(x), C1 * sin(x) + C2 * cos(x))",J,y = C1*cos(x) + C2*sin(x),J02,solve_ode,"dsolve(diff(y(x), x, 2) + y(x) = 0, y(x))",0.261237,StepSolver,completed,3
+y * exp(x * y),J,y*exp(x*y),J03,differentiate,"diff(exp(x*y), x)",0.013048,StepSolver,completed,1
+"(2 * x + y, x + 2 * y)",J,"(2*x + y, x + 2*y)",J04,gradient,"diff(x^2 + x*y + y^2, x) ; diff(x^2 + x*y + y^2, y)",0.035538,StepSolver,completed,2
+-1 / (2 * (x + 1)) + 1 / (2 * (x - 1)),K,1/(2*(x - 1)) - 1/(2*(x + 1)),K01,apart,"apart(1/(x^2 - 1), x)",0.018357,StepSolver,completed,1
+"[{x: 1}, {x: -1 / 2 - sqrt(3) * i / 2}, {x: -1 / 2 + sqrt(3) * i / 2}]",K,"1, (-1 + i*sqrt(3))/2, (-1 - i*sqrt(3))/2",K02,solve_equation,"solve(x^3 - 1 = 0, x)",0.126732,StepSolver,completed,3
+0.739085133215161,K,x ~= 0.7390851332,K03,numeric_solve,"nsolve(cos(x) = x, x, 0.7)",0.012792,StepSolver,completed,3
+1.16730397826144,K,real root ~= 1.167304015,K04,numeric_solve,"nsolve(x^5 - x - 1 = 0, x)",0.024116,StepSolver,completed,3
+[{x: -1}],L,x = -1; x=1 excluded,L01,solve_equation,"solve((x^2 - 1)/(x - 1) = 0, x)",0.053396,StepSolver,completed,6
+[{x: 3}],L,x = 3,L02,solve_equation,"solve(sqrt(x + 1) = x - 1, x)",0.077938,StepSolver,completed,6
+abs(x),L,abs(x),L03,simplify,simplify(sqrt(x^2)),0.000737,StepSolver,completed,1
+UndefinedResult: This expression is undefined because a denominator is zero.,L,undefined/domain error; no solution,L04,solve_equation,"solve(1/(x - x) = 2, x)",0.000353,StepSolver,completed,2
+TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,A,14,A01,evaluate,2 + 3 * 4,0.526951,SymPy,error,0
+TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,A,20,A02,evaluate,(2 + 3) * 4,0.542661,SymPy,error,0
+TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,A,31/36,A03,evaluate,7/12 + 5/18,0.545794,SymPy,error,0
+,A,6*sqrt(2),A04,simplify,sqrt(72),0.787191,SymPy,completed,0
+TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,A,64,A05,evaluate,(2^3)^2,0.537439,SymPy,error,0
+TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,A,10,A06,evaluate,0.125 * 80,0.541239,SymPy,error,0
+TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,A,0,A07,evaluate,(-3)^2 - 3^2,0.548251,SymPy,error,0
+TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,A,13,A08,evaluate,abs(-7) + abs(3-9),0.542767,SymPy,error,0
+,B,6*x,B01,simplify,3*x + 5*x - 2*x,0.81034,SymPy,completed,0
+,B,x + 6,B02,simplify,2*(x + 3) - x,0.813982,SymPy,completed,0
+,B,x^2 + 5*x + 6,B03,expand,(x + 2)*(x + 3),0.612981,SymPy,completed,0
+,B,(x + 2)*(x + 3),B04,factor,x^2 + 5*x + 6,0.601184,SymPy,completed,0
+,B,(x - 3)*(x + 3),B05,factor,x^2 - 9,0.609681,SymPy,completed,0
+,B,x + 1,B06,simplify,(x^2 - 1)/(x - 1),0.8112,SymPy,completed,0
+,B,1,B07,simplify,x/x,0.597188,SymPy,completed,0
+,B,x/(2*y),B08,simplify,(2*x^2*y)/(4*x*y^2),0.791716,SymPy,completed,0
+,C,x = 4,C01,solve_equation,2*x + 3 = 11,0.638022,SymPy,completed,0
+,C,x = 4,C02,solve_equation,2*(x + 3) = 14,0.604057,SymPy,completed,0
+,C,x = 6,C03,solve_equation,3*x - 7 = x + 5,0.604057,SymPy,completed,0
+,C,x = 9,C04,solve_equation,x/3 + 2 = 5,0.620059,SymPy,completed,0
+,C,"x = 2, 3",C05,solve_equation,x^2 - 5*x + 6 = 0,0.620059,SymPy,completed,0
+,C,"x = -2, 2",C06,solve_equation,x^2 - 4 = 0,0.620059,SymPy,completed,0
+,C,"complex: x = i, -i; no real solutions",C07,solve_equation,x^2 + 1 = 0,0.785095,SymPy,completed,0
+,C,x = -1 (repeated root),C08,solve_equation,x^2 + 2*x + 1 = 0,0.610993,SymPy,completed,0
+,C,no solution,C09,solve_equation,2*x + 1 = 2*x + 3,0.533335,SymPy,completed,0
+,C,all admissible x,C10,solve_equation,2*x + 1 = 2*x + 1,0.535992,SymPy,completed,0
+,D,"x = 4, y = 3",D01,solve_system,x + y = 7; x - y = 1,0.664436,SymPy,completed,0
+,D,"x = 3, y = 2",D02,solve_system,2*x + y = 8; x - y = 1,0.619153,SymPy,completed,0
+,D,no solution,D03,solve_system,x + y = 2; x + y = 5,0.604573,SymPy,completed,0
+,D,x < 4,D04,solve_inequality,2*x + 3 < 11,0.812029,SymPy,completed,0
+,D,x < -3,D05,solve_inequality,-2*x > 6,0.803634,SymPy,completed,0
+,D,x < -2 or x > 2,D06,solve_inequality,x^2 - 4 > 0,0.832648,SymPy,completed,0
+,E,x^7,E01,simplify,x^3 * x^4,0.86346,SymPy,completed,0
+,E,x^4,E02,simplify,x^6 / x^2,0.814044,SymPy,completed,0
+,E,abs(x),E03,simplify,sqrt(x^2),0.554616,SymPy,completed,0
+TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,E,3,E04,evaluate,"log(1000, 10)",0.540051,SymPy,error,0
+,E,x,E05,simplify,ln(e^x),0.536051,SymPy,completed,0
+TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,E,1/2,E06,evaluate,sin(pi/6),0.613238,SymPy,error,0
+TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,E,1/2,E07,evaluate,cos(pi/3),0.610826,SymPy,error,0
+TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given,E,1,E08,evaluate,tan(pi/4),0.608442,SymPy,error,0
+,F,3*x^2,F01,differentiate,x^3,0.604432,SymPy,completed,0
+,F,20*x^3 - 2,F02,differentiate,5*x^4 - 2*x + 7,0.615363,SymPy,completed,0
+,F,2*x*sin(x) + x^2*cos(x),F03,differentiate,x^2 * sin(x),0.615856,SymPy,completed,0
+,F,2*x*cos(x^2),F04,differentiate,sin(x^2),0.60019,SymPy,completed,0
+,F,1/x,F05,differentiate,ln(x),0.527872,SymPy,completed,0
+,F,x^x*(ln(x) + 1),F06,differentiate,x^x,0.592439,SymPy,completed,0
+,G,x^3 + C,G01,integrate,3*x^2,0.635633,SymPy,completed,0
+,G,x^2 + 5*x + C,G02,integrate,2*x + 5,0.63606,SymPy,completed,0
+,G,sin(x) + C,G03,integrate,cos(x),0.644061,SymPy,completed,0
+,G,ln(abs(x)) + C,G04,integrate,1/x,0.636128,SymPy,completed,0
+,G,exp(x^2)/2 + C,G05,integrate,x*exp(x^2),0.683951,SymPy,completed,0
+,G,9,G06,definite_integral,x^2; bounds: x=0..3,0.66025,SymPy,completed,0
+"ValueError: not enough values to unpack (expected 2, got 1)",H,1,H01,limit,sin(x)/x; x->0,0.53982,SymPy,error,0
+"ValueError: not enough values to unpack (expected 2, got 1)",H,4,H02,limit,(x^2 - 4)/(x - 2); x->2,0.544052,SymPy,error,0
+"ValueError: not enough values to unpack (expected 2, got 1)",H,3,H03,limit,(3*x^2 + 1)/(x^2 - 5); x->infinity,0.536051,SymPy,error,0
+"ValueError: not enough values to unpack (expected 2, got 1)",H,1/2,H04,limit,(1 - cos(x))/x^2; x->0,0.53205,SymPy,error,0
+,I,"x = 3, y = 2",I01,solve_system,x + y = 5; x - y = 1; method=elimination,0.608058,SymPy,completed,0
+,I,-2,I02,determinant,"[[1,2],[3,4]]",0.53205,SymPy,completed,0
+,I,"[[-2,1],[3/2,-1/2]]",I03,inverse,"[[1,2],[3,4]]",0.53205,SymPy,completed,0
+,I,"[[1,2,3],[0,0,0]]",I04,rref,"[[1,2,3],[2,4,6]]",0.52805,SymPy,completed,0
+,J,y = C*exp(3*x),J01,solve_ode,y' = 3*y,0.84008,SymPy,completed,0
+,J,y = C1*cos(x) + C2*sin(x),J02,solve_ode,y'' + y = 0,0.664063,SymPy,completed,0
+,J,y*exp(x*y),J03,differentiate,exp(x*y); variable=x; y constant,0.552052,SymPy,completed,0
+,J,"(2*x + y, x + 2*y)",J04,gradient,"f(x,y) = x^2 + x*y + y^2",0.608058,SymPy,completed,0
+,K,1/(2*(x - 1)) - 1/(2*(x + 1)),K01,apart,1/(x^2 - 1),0.624059,SymPy,completed,0
+,K,"1, (-1 + i*sqrt(3))/2, (-1 - i*sqrt(3))/2",K02,solve_equation,x^3 - 1 = 0; domain=complex,0.640061,SymPy,completed,0
+,K,x ~= 0.7390851332,K03,numeric_solve,cos(x) = x; initial=0.7,0.620059,SymPy,completed,0
+,K,real root ~= 1.167304015,K04,numeric_solve,x^5 - x - 1 = 0,0.616059,SymPy,completed,0
+,L,x = -1; x=1 excluded,L01,solve_equation,(x^2 - 1)/(x - 1) = 0,0.812077,SymPy,completed,0
+,L,x = 3,L02,solve_equation,sqrt(x + 1) = x - 1; domain=real,0.832079,SymPy,completed,0
+,L,abs(x),L03,simplify,sqrt(x^2),0.564054,SymPy,completed,0
+ValueError: Undefined expression: denominator is identically zero,L,undefined/domain error; no solution,L04,solve_equation,1/(x - x) = 2,0.540051,SymPy,error,0

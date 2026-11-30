@@ -5,33 +5,34 @@ Baseline: **original benchmark run: SymPy 1.14.0, SmartSolver 0.4.1 @ f0d46a1, S
 | Engine | Baseline version | This run | Baseline overall | This overall | Delta |
 |---|---|---|---|---|---|
 | SymPy (direct) | 1.14.0  | 1.14.0  | 75.5 | 75.3 | -0.2 |
-| StepSolver | 0.1.0 bd8ea4ff | 0.1.0 V2-imple | 87.4 | 93.8 | 6.4 |
+| StepSolver | 0.1.0 bd8ea4ff | 0.1.0 907936f | 87.4 | 95.8 | 8.4 |
 
 | Component | SymPy (direct) (base -> now) | StepSolver (base -> now) |
 |---|---|---|
-| correctness | 91.7 -> 91.7 | 93.1 -> 95.8 |
-| derivations | 43.3 -> 43.3 | 80.3 -> 91.1 |
-| coverage | 98.6 -> 98.6 | 95.8 -> 97.2 |
-| reliability | 64.3 -> 64.3 | 90.2 -> 98.1 |
-| integration | 85.7 -> 85.7 | 78.6 -> 85.7 |
-| performance | 92.3 -> 87.8 | 64.8 -> 82.5 |
+| correctness | 91.7 -> 91.7 | 93.1 -> 98.6 |
+| derivations | 43.3 -> 43.3 | 80.3 -> 91.9 |
+| coverage | 98.6 -> 98.6 | 95.8 -> 100.0 |
+| reliability | 64.3 -> 64.3 | 90.2 -> 99.0 |
+| integration | 85.7 -> 85.7 | 78.6 -> 92.9 |
+| performance | 92.3 -> 87.9 | 64.8 -> 81.2 |
 
 ## Regressions (strictly correct before, not now): 0
 
 None.
 
-## Improvements (not strictly correct before, correct now): 2
+## Improvements (not strictly correct before, correct now): 4
 
 | Engine | Case | Before | Now |
 |---|---|---|---|
 | StepSolver | C07 | invalid_answer | valid |
+| StepSolver | C10 | unsupported | valid |
 | StepSolver | K02 | invalid_answer | valid |
+| StepSolver | K03 | unsupported | valid |
 
-## Other status changes: 2
+## Other status changes: 1
 
 | Engine | Case | Before | Now |
 |---|---|---|---|
-| StepSolver | C10 | unsupported | invalid_answer |
 | StepSolver | G04 | unsupported | invalid_answer |
 
 *Derivation scores that relied on the earlier manual overlay fall back to automated scores when output changed; compare derivation means with that in mind.*

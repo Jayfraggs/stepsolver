@@ -8,37 +8,37 @@
    "sympy_version": "1.14.0",
    "cold_start": [
     {
-     "spawn_to_ready_ms": 464.7260410019953,
-     "first_solve_wall_ms": 72.81948200034094,
-     "first_solve_inner_ms": 72.01887000337592,
+     "spawn_to_ready_ms": 475.6636790043558,
+     "first_solve_wall_ms": 74.40527700236998,
+     "first_solve_inner_ms": 68.75788300385466,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 458.7020159997337,
-     "first_solve_wall_ms": 71.82458600073005,
-     "first_solve_inner_ms": 70.23405300424201,
+     "spawn_to_ready_ms": 483.7762759998441,
+     "first_solve_wall_ms": 76.41751500341343,
+     "first_solve_inner_ms": 72.00961100170389,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 467.305148999003,
-     "first_solve_wall_ms": 74.16818600177066,
-     "first_solve_inner_ms": 72.49476500146557,
+     "spawn_to_ready_ms": 483.90199999994365,
+     "first_solve_wall_ms": 77.20694100135006,
+     "first_solve_inner_ms": 72.13693900121143,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 468.1196169985924,
-     "first_solve_wall_ms": 73.38755399905494,
-     "first_solve_inner_ms": 71.71396699777688,
+     "spawn_to_ready_ms": 479.12970399920596,
+     "first_solve_wall_ms": 75.6528259953484,
+     "first_solve_inner_ms": 70.07748400064884,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 464.34442100144224,
-     "first_solve_wall_ms": 73.15513000139617,
-     "first_solve_inner_ms": 72.24004499948933,
+     "spawn_to_ready_ms": 481.998889001261,
+     "first_solve_wall_ms": 75.46170800196705,
+     "first_solve_inner_ms": 74.3695469936938,
      "status": "ok"
     }
    ],
-   "maxrss_kb": 57224,
+   "maxrss_kb": 55940,
    "timeouts": 0,
    "crashes": 0,
    "protocol": {
@@ -188,50 +188,50 @@
      "L12"
     ],
     "cpu_count": 2,
-    "started_unix": 1796033342.3986142
+    "started_unix": 1796069092.282124
    },
    "public_methods": null,
    "operations": null
   },
   "stepsolver": {
    "version": "0.1.0",
-   "commit": "V2-implementation-local",
+   "commit": "907936f",
    "package": "stepsolver",
    "python": "3.12.16",
    "sympy_version": "1.14.0",
    "cold_start": [
     {
-     "spawn_to_ready_ms": 768.9711929997429,
-     "first_solve_wall_ms": 71.10193699918455,
-     "first_solve_inner_ms": 68.19441400148207,
+     "spawn_to_ready_ms": 788.4766499992111,
+     "first_solve_wall_ms": 72.66020799579564,
+     "first_solve_inner_ms": 68.71986400074093,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 764.0712930005975,
-     "first_solve_wall_ms": 68.33896899843239,
-     "first_solve_inner_ms": 69.06408500071848,
+     "spawn_to_ready_ms": 783.4101269982057,
+     "first_solve_wall_ms": 72.29470599850174,
+     "first_solve_inner_ms": 68.00708799710264,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 760.0709180005651,
-     "first_solve_wall_ms": 68.59389600140275,
-     "first_solve_inner_ms": 69.31719100248301,
+     "spawn_to_ready_ms": 783.4980940024252,
+     "first_solve_wall_ms": 71.42056400334695,
+     "first_solve_inner_ms": 68.92712799890433,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 777.4086799981887,
-     "first_solve_wall_ms": 71.78406300226925,
-     "first_solve_inner_ms": 70.6153089995496,
+     "spawn_to_ready_ms": 791.9436299998779,
+     "first_solve_wall_ms": 72.22154999908525,
+     "first_solve_inner_ms": 65.94590200256789,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 797.8302880001138,
-     "first_solve_wall_ms": 71.63612300064415,
-     "first_solve_inner_ms": 69.74234900189913,
+     "spawn_to_ready_ms": 804.2271899976186,
+     "first_solve_wall_ms": 72.2138300043298,
+     "first_solve_inner_ms": 67.75347700022394,
      "status": "ok"
     }
    ],
-   "maxrss_kb": 67636,
+   "maxrss_kb": 67640,
    "timeouts": 0,
    "crashes": 0,
    "protocol": {
@@ -381,7 +381,7 @@
      "L12"
     ],
     "cpu_count": 2,
-    "started_unix": 1796033354.5926657
+    "started_unix": 1796069104.8646767
    },
    "public_methods": null,
    "operations": [
@@ -488,13 +488,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.6281700007093605,
-   "wall_ms": 1.8236540017824154,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.4179479985614307,
    "warm_times_ms": [
-    0.30233000143198296,
-    0.3496910067042336
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.3260105040681083,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -557,13 +557,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.3984499999205582,
-   "wall_ms": 0.4011329983768519,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.8313200014526956,
    "warm_times_ms": [
-    0.30539900035364553,
-    0.3068470032303594
+    0.32289699447574094,
+    0.40389199421042576
    ],
-   "warm_median_ms": 0.30612300179200247,
+   "warm_median_ms": 0.36339449434308335,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -626,13 +626,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.24188599854824133,
-   "wall_ms": 0.6135410003480501,
+   "time_first_call_ms": 0.2186069978051819,
+   "wall_ms": 0.6994509967626072,
    "warm_times_ms": [
-    0.19994800095446408,
-    0.20902599862893112
+    0.21000899869250134,
+    0.22069699480198324
    ],
-   "warm_median_ms": 0.2044869997916976,
+   "warm_median_ms": 0.2153529967472423,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -695,13 +695,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 229.21528299775673,
-   "wall_ms": 230.9259989997372,
+   "time_first_call_ms": 239.5772579984623,
+   "wall_ms": 240.31187400396448,
    "warm_times_ms": [
-    7.7983019982639235,
-    7.951701001729816
+    5.313540998031385,
+    8.119869999063667
    ],
-   "warm_median_ms": 7.87500149999687,
+   "warm_median_ms": 6.716705498547526,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -764,13 +764,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.7135690029826947,
-   "wall_ms": 0.43999500121572055,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.2590699989232235,
    "warm_times_ms": [
-    0.7291260008059908,
-    0.9939929987012874
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.8615594997536391,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -833,13 +833,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.568623003346147,
-   "wall_ms": 1.0989869988407008,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.0250709965475835,
    "warm_times_ms": [
-    0.35292399843456224,
-    0.3929089980374556
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.3729164982360089,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -902,13 +902,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.4144490012549795,
-   "wall_ms": 0.8212200009438675,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.963655998930335,
    "warm_times_ms": [
-    0.665321003907593,
-    0.7015120027062949
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.6834165033069439,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -971,13 +971,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.7732849990134127,
-   "wall_ms": 1.2113550001231488,
+   "time_first_call_ms": 0.7896380047895946,
+   "wall_ms": 1.1894460039911792,
    "warm_times_ms": [
-    0.8473839989164844,
-    0.8763749974605162
+    0.0,
+    0.14480099343927577
    ],
-   "warm_median_ms": 0.8618794981885003,
+   "warm_median_ms": 0.07240049671963789,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1040,13 +1040,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.474585999560077,
-   "wall_ms": 5.045269997935975,
+   "time_first_call_ms": 6.379307000315748,
+   "wall_ms": 5.274950002785772,
    "warm_times_ms": [
-    5.905973001063103,
-    6.012781996105332
+    4.211594998196233,
+    5.105408999952488
    ],
-   "warm_median_ms": 5.959377498584217,
+   "warm_median_ms": 4.65850199907436,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1109,13 +1109,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 6.2224319990491495,
-   "wall_ms": 7.16212000043015,
+   "time_first_call_ms": 5.483059001562651,
+   "wall_ms": 7.232415002363268,
    "warm_times_ms": [
-    7.965580000018235,
-    8.455010996840429
+    4.184474004432559,
+    6.425202001992147
    ],
-   "warm_median_ms": 8.210295498429332,
+   "warm_median_ms": 5.304838003212353,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1178,13 +1178,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.0643729983712547,
-   "wall_ms": 1.9183439981134143,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 2.2771020012442023,
    "warm_times_ms": [
-    1.7786249991331715,
-    1.7863369976112153
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 1.7824809983721934,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1247,13 +1247,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.7701869950979017,
-   "wall_ms": 6.029729000147199,
+   "time_first_call_ms": 0.5965550008113496,
+   "wall_ms": 5.429856995760929,
    "warm_times_ms": [
-    2.853594000043813,
-    2.970893998281099
+    0.25992500013671815,
+    2.9414069940685295
    ],
-   "warm_median_ms": 2.912243999162456,
+   "warm_median_ms": 1.6006659971026238,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1316,13 +1316,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.90466300045955,
-   "wall_ms": 2.241575002699392,
+   "time_first_call_ms": 0.06807500176364556,
+   "wall_ms": 3.266398998675868,
    "warm_times_ms": [
-    2.0398450033098925,
-    2.1370779977587517
+    0.47303099563578144,
+    4.000417000497691
    ],
-   "warm_median_ms": 2.088461500534322,
+   "warm_median_ms": 2.2367239980667364,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1387,13 +1387,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 16.19944499907433,
-   "wall_ms": 17.71697000003769,
+   "time_first_call_ms": 13.576600002124906,
+   "wall_ms": 17.0687080026255,
    "warm_times_ms": [
-    17.85025999924983,
-    17.863723998743808
+    14.307187004305888,
+    18.003226003202144
    ],
-   "warm_median_ms": 17.85699199899682,
+   "warm_median_ms": 16.155206503754016,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -1460,13 +1460,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.3608549995988142,
-   "wall_ms": 0.2126180006598588,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.744838995160535,
    "warm_times_ms": [
-    0.3130749973934144,
-    0.3306139988126233
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.32184449810301885,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -1534,13 +1534,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.616887000243878,
-   "wall_ms": 9.299076999013778,
+   "time_first_call_ms": 8.212572000047658,
+   "wall_ms": 9.50712600024417,
    "warm_times_ms": [
-    10.343023001041729,
-    10.72222199945827
+    6.123660001321696,
+    9.770892997039482
    ],
-   "warm_median_ms": 10.53262250025,
+   "warm_median_ms": 7.947276499180589,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -1611,13 +1611,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 13.506029001291608,
-   "wall_ms": 14.3791959999362,
+   "time_first_call_ms": 10.665592999430373,
+   "wall_ms": 14.337199994770344,
    "warm_times_ms": [
-    6.4872410002863035,
-    6.7853370019292925
+    2.3256839995156042,
+    2.3791769999661483
    ],
-   "warm_median_ms": 6.636289001107798,
+   "warm_median_ms": 2.3524304997408763,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1686,13 +1686,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.1322250033554155,
-   "wall_ms": 4.000373002781998,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 3.6556390041369013,
    "warm_times_ms": [
-    6.5130199982377235,
-    6.707653996272711
+    1.9428930027061142,
+    2.1004340014769696
    ],
-   "warm_median_ms": 6.610336997255217,
+   "warm_median_ms": 2.021663502091542,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1761,13 +1761,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 7.867053998779738,
-   "wall_ms": 8.147054999426473,
+   "time_first_call_ms": 3.0048939952393994,
+   "wall_ms": 8.543545001884922,
    "warm_times_ms": [
-    10.855827000341378,
-    10.964106000756146
+    7.0975780035951175,
+    7.7403579998645
    ],
-   "warm_median_ms": 10.909966500548762,
+   "warm_median_ms": 7.418968001729809,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1836,13 +1836,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 5.945471999439178,
-   "wall_ms": 6.500152998341946,
+   "time_first_call_ms": 1.6306949983118102,
+   "wall_ms": 6.554970997967757,
    "warm_times_ms": [
-    7.28968999828794,
-    7.426140997267794
+    4.638395999791101,
+    5.370938997657504
    ],
-   "warm_median_ms": 7.357915497777867,
+   "warm_median_ms": 5.004667498724302,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1913,13 +1913,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 15.246342001773883,
-   "wall_ms": 16.083546997833764,
+   "time_first_call_ms": 12.776237002981361,
+   "wall_ms": 15.129849998629652,
    "warm_times_ms": [
-    17.683554997347528,
-    18.249757999001304
+    16.464407999592368,
+    17.251627999939956
    ],
-   "warm_median_ms": 17.966656498174416,
+   "warm_median_ms": 16.85801799976616,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1990,13 +1990,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 5.174551999516552,
-   "wall_ms": 5.876860999705968,
+   "time_first_call_ms": 2.8399689981597476,
+   "wall_ms": 5.986953998217359,
    "warm_times_ms": [
-    7.61013499868568,
-    7.689605998166371
+    5.544116000237409,
+    6.380447994160932
    ],
-   "warm_median_ms": 7.649870498426026,
+   "warm_median_ms": 5.96228199719917,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2067,13 +2067,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 16.856807000294793,
-   "wall_ms": 17.65236700157402,
+   "time_first_call_ms": 12.848890000896063,
+   "wall_ms": 18.091142002958804,
    "warm_times_ms": [
-    13.282936997711658,
-    13.45263400071417
+    9.438647000933997,
+    12.653502999455668
    ],
-   "warm_median_ms": 13.367785499212914,
+   "warm_median_ms": 11.046075000194833,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2145,13 +2145,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 10.427154000353767,
-   "wall_ms": 11.036582000087947,
+   "time_first_call_ms": 8.422547994996421,
+   "wall_ms": 11.36678499460686,
    "warm_times_ms": [
-    15.090109995071543,
-    15.09165999959805
+    13.227094998001121,
+    15.18641800066689
    ],
-   "warm_median_ms": 15.090884997334797,
+   "warm_median_ms": 14.206756499334006,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2214,13 +2214,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.4989640001440421,
-   "wall_ms": 1.0133670002687722,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.9877160046016797,
    "warm_times_ms": [
-    1.030657997034723,
-    1.123230998928193
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 1.076944497981458,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2284,13 +2284,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.29311899925232865,
-   "wall_ms": 1.1939159994653892,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.7444299990311265,
    "warm_times_ms": [
-    0.5988799966871738,
-    0.6406169995898381
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.619748498138506,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2373,13 +2373,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.984248997061513,
-   "wall_ms": 10.012230999564053,
+   "time_first_call_ms": 4.687868000473827,
+   "wall_ms": 10.503362005692907,
    "warm_times_ms": [
-    5.513482999958796,
-    5.646234003506834
+    4.984500999853481,
+    5.284803002723493
    ],
-   "warm_median_ms": 5.579858501732815,
+   "warm_median_ms": 5.134652001288487,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2462,13 +2462,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.21076799830189,
-   "wall_ms": 6.618593997700373,
+   "time_first_call_ms": 3.756638994673267,
+   "wall_ms": 6.819119000283536,
    "warm_times_ms": [
-    6.247254994377727,
-    6.602724995900644
+    5.39583000499988,
+    5.7742080025491305
    ],
-   "warm_median_ms": 6.424989995139185,
+   "warm_median_ms": 5.585019003774505,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2541,13 +2541,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.438982996158302,
-   "wall_ms": 7.253048999700695,
+   "time_first_call_ms": 3.7939800022286363,
+   "wall_ms": 7.458600994141307,
    "warm_times_ms": [
-    4.836234998947475,
-    4.9681860000418965
+    2.845460010576062,
+    4.662189006921835
    ],
-   "warm_median_ms": 4.902210499494686,
+   "warm_median_ms": 3.7538245087489486,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2626,13 +2626,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 18.872614000429166,
-   "wall_ms": 20.168422001006547,
+   "time_first_call_ms": 18.762047999189235,
+   "wall_ms": 19.97554799891077,
    "warm_times_ms": [
-    20.7984580010816,
-    20.940047998010414
+    21.116743999300525,
+    21.684480998374056
    ],
-   "warm_median_ms": 20.869252999546006,
+   "warm_median_ms": 21.40061249883729,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2711,13 +2711,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 19.485472002997994,
-   "wall_ms": 20.587802999216365,
+   "time_first_call_ms": 16.123164001328405,
+   "wall_ms": 20.820343001105357,
    "warm_times_ms": [
-    21.21272200383828,
-    22.017503997631138
+    21.52462599769933,
+    22.43985499808332
    ],
-   "warm_median_ms": 21.61511300073471,
+   "warm_median_ms": 21.982240497891326,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2808,13 +2808,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 20.765588003996527,
-   "wall_ms": 23.217820998979732,
+   "time_first_call_ms": 19.617231999291107,
+   "wall_ms": 23.623768000106793,
    "warm_times_ms": [
-    23.709714998403797,
-    24.315807997481897
+    24.00250299979234,
+    27.090349001809955
    ],
-   "warm_median_ms": 24.012761497942847,
+   "warm_median_ms": 25.546426000801148,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2877,13 +2877,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.70823700359324,
-   "wall_ms": 4.217957000946626,
+   "time_first_call_ms": 0.3793900032178499,
+   "wall_ms": 4.380509999464266,
    "warm_times_ms": [
-    5.514833999768598,
-    5.720231005398091
+    4.192330998193938,
+    5.016524002712686
    ],
-   "warm_median_ms": 5.6175325025833445,
+   "warm_median_ms": 4.604427500453312,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2948,13 +2948,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.305739999632351,
-   "wall_ms": 3.7895639979979023,
+   "time_first_call_ms": 0.37294600042514503,
+   "wall_ms": 3.8963469996815547,
    "warm_times_ms": [
-    5.5355180011247285,
-    5.884256002900656
+    3.475638004601933,
+    4.0004179973038845
    ],
-   "warm_median_ms": 5.709887002012692,
+   "warm_median_ms": 3.7380280009529088,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -3019,13 +3019,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.77438099833671,
-   "wall_ms": 1.2474309987737797,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.2416489989846013,
    "warm_times_ms": [
-    1.3416749970929231,
-    1.434939000318991
+    1.3125910045346245,
+    1.363108996883966
    ],
-   "warm_median_ms": 1.388306998705957,
+   "warm_median_ms": 1.3378500007092953,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3088,13 +3088,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.2744050000037532,
-   "wall_ms": 2.2460210020653903,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.4302479976322502,
    "warm_times_ms": [
-    1.7032389987434726,
-    1.8906879959104117
+    1.7466669960413128,
+    1.8781149992719293
    ],
-   "warm_median_ms": 1.7969634973269422,
+   "warm_median_ms": 1.812390997656621,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3157,13 +3157,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.32740499955252744,
-   "wall_ms": 0.14338799883262254,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.655222000204958,
    "warm_times_ms": [
-    0.4605020003509708,
-    0.6498940019810107
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.5551980011659907,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3226,13 +3226,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.8667680018988904,
-   "wall_ms": 4.277390999050112,
+   "time_first_call_ms": 3.9808930014260113,
+   "wall_ms": 4.352140000264626,
    "warm_times_ms": [
-    4.544310999335721,
-    4.827547003515065
+    2.4970540034701116,
+    4.000417000497691
    ],
-   "warm_median_ms": 4.685929001425393,
+   "warm_median_ms": 3.2487355019839015,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3295,13 +3295,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.3051739986403845,
-   "wall_ms": 0.6910970005264971,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.6100350001361221,
    "warm_times_ms": [
-    2.3683499966864474,
-    2.542801998060895
+    0.0,
+    0.5069279941380955
    ],
-   "warm_median_ms": 2.4555759973736713,
+   "warm_median_ms": 0.25346399706904776,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3364,13 +3364,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.2801550003350712,
-   "wall_ms": 2.773076997982571,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 2.5813329993980005,
    "warm_times_ms": [
-    3.4453580010449514,
-    3.464203000476118
+    0.9097320071305148,
+    4.000417000497691
    ],
-   "warm_median_ms": 3.454780500760535,
+   "warm_median_ms": 2.455074503814103,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3434,13 +3434,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.8556159993750043,
-   "wall_ms": 2.3595580023538787,
+   "time_first_call_ms": 1.8323760086786933,
+   "wall_ms": 2.491357001417782,
    "warm_times_ms": [
-    3.649566999229137,
-    3.7478040030691773
+    0.0,
+    1.8783999985316768
    ],
-   "warm_median_ms": 3.698685501149157,
+   "warm_median_ms": 0.9391999992658384,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3504,13 +3504,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.319318002671935,
-   "wall_ms": 5.604699999821605,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 5.527517998416442,
    "warm_times_ms": [
-    7.295561001228634,
-    7.392450999759603
+    3.0167849981808104,
+    4.0751859996817075
    ],
-   "warm_median_ms": 7.344006000494119,
+   "warm_median_ms": 3.545985498931259,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3574,13 +3574,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.465318997972645,
-   "wall_ms": 5.519378999451874,
+   "time_first_call_ms": 1.2519230003817938,
+   "wall_ms": 6.598717001907062,
    "warm_times_ms": [
-    6.782756001484813,
-    7.218177001050208
+    4.920225997921079,
+    5.9206940059084445
    ],
-   "warm_median_ms": 7.0004665012675105,
+   "warm_median_ms": 5.420460001914762,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3644,13 +3644,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.5502299975196365,
-   "wall_ms": 2.4381580005865544,
+   "time_first_call_ms": 0.32876699697226286,
+   "wall_ms": 2.234114996099379,
    "warm_times_ms": [
-    3.9479000006394926,
-    4.0490309984306805
+    0.15545199858024716,
+    1.478559999668505
    ],
-   "warm_median_ms": 3.9984654995350866,
+   "warm_median_ms": 0.8170059991243761,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3714,13 +3714,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.44346600043354556,
-   "wall_ms": 0.7099430004018359,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.900439998076763,
    "warm_times_ms": [
-    0.853995999932522,
-    0.8561229988117702
+    0.0,
+    0.9041799930855632
    ],
-   "warm_median_ms": 0.8550594993721461,
+   "warm_median_ms": 0.4520899965427816,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3784,13 +3784,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.344221000385005,
-   "wall_ms": 3.472103002422955,
+   "time_first_call_ms": 0.4614189965650439,
+   "wall_ms": 3.611920001276303,
    "warm_times_ms": [
-    3.6600900020857807,
-    3.700380999362096
+    3.126029005215969,
+    5.843832994287368
    ],
-   "warm_median_ms": 3.6802355007239385,
+   "warm_median_ms": 4.484930999751668,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3905,13 +3905,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 46.818089998851065,
-   "wall_ms": 58.50550899776863,
+   "time_first_call_ms": 45.76358399935998,
+   "wall_ms": 60.858127995743416,
    "warm_times_ms": [
-    3.69996299923514,
-    3.942973999073729
+    0.0,
+    0.5628579965559766
    ],
-   "warm_median_ms": 3.8214684991544345,
+   "warm_median_ms": 0.2814289982779883,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4020,13 +4020,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.5572020020044874,
-   "wall_ms": 6.753682999260491,
+   "time_first_call_ms": 0.20226199558237568,
+   "wall_ms": 6.841786002041772,
    "warm_times_ms": [
-    3.8087409993750043,
-    3.8608909999311436
+    0.0,
+    0.7258289988385513
    ],
-   "warm_median_ms": 3.834815999653074,
+   "warm_median_ms": 0.36291449941927567,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4135,13 +4135,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.3754989999579266,
-   "wall_ms": 8.17635400017025,
+   "time_first_call_ms": 0.9386589954374358,
+   "wall_ms": 8.223664000979625,
    "warm_times_ms": [
-    4.706394003733294,
-    4.892785000265576
+    2.4928700004238635,
+    3.6878950049867854
    ],
-   "warm_median_ms": 4.799589501999435,
+   "warm_median_ms": 3.0903825027053244,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4250,13 +4250,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.1543910006585065,
-   "wall_ms": 3.9607529979548417,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 4.180681993602775,
    "warm_times_ms": [
-    2.6214749996142928,
-    2.644530999532435
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 2.633002999573364,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4371,13 +4371,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 35.00544400230865,
-   "wall_ms": 131.69126699722256,
+   "time_first_call_ms": 30.90261699981056,
+   "wall_ms": 130.8540520039969,
    "warm_times_ms": [
-    33.34036500018556,
-    34.56432699749712
+    31.367279996629804,
+    31.37829499610234
    ],
-   "warm_median_ms": 33.95234599884134,
+   "warm_median_ms": 31.372787496366072,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4488,13 +4488,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 6.190830004925374,
-   "wall_ms": 8.141856000293046,
+   "time_first_call_ms": 3.377067005203571,
+   "wall_ms": 8.038614003453404,
    "warm_times_ms": [
-    8.595701001468115,
-    8.766997005295707
+    6.378687001415528,
+    8.036127001105342
    ],
-   "warm_median_ms": 8.68134900338191,
+   "warm_median_ms": 7.207407001260435,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4560,13 +4560,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.4312179994012695,
-   "wall_ms": 2.97180599955027,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 2.914561002398841,
    "warm_times_ms": [
-    3.0336389972944744,
-    3.267281997977989
+    1.2315109997871332,
+    1.7186660043080337
    ],
-   "warm_median_ms": 3.1504604976362316,
+   "warm_median_ms": 1.4750885020475835,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4632,13 +4632,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 29.625252998812357,
-   "wall_ms": 31.001585000922205,
+   "time_first_call_ms": 31.836299007409252,
+   "wall_ms": 31.58370500023011,
    "warm_times_ms": [
-    36.419572003069334,
-    38.23474099408486
+    36.05593000247609,
+    36.86694600037299
    ],
-   "warm_median_ms": 37.3271564985771,
+   "warm_median_ms": 36.46143800142454,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4704,13 +4704,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.183731999451993,
-   "wall_ms": 8.01199699708377,
+   "time_first_call_ms": 8.202237986552063,
+   "wall_ms": 8.884349001164082,
    "warm_times_ms": [
-    11.822279004263692,
-    11.936834995140089
+    9.378300994285382,
+    10.887622003792785
    ],
-   "warm_median_ms": 11.87955699970189,
+   "warm_median_ms": 10.132961499039084,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4776,13 +4776,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 42.880330998741556,
-   "wall_ms": 43.9235159974487,
+   "time_first_call_ms": 36.83650200400734,
+   "wall_ms": 40.69170100410702,
    "warm_times_ms": [
-    50.99847700330429,
-    51.81492699921364
+    52.47523599973647,
+    55.81082299613627
    ],
-   "warm_median_ms": 51.406702001258964,
+   "warm_median_ms": 54.14302949793637,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4865,13 +4865,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.470050000032643,
-   "wall_ms": 4.00037299914402,
+   "time_first_call_ms": 1.4019139998708852,
+   "wall_ms": 4.414001996337902,
    "warm_times_ms": [
-    5.747748997237068,
-    7.31150000137859
+    5.551046007894911,
+    5.741683999076486
    ],
-   "warm_median_ms": 6.529624499307829,
+   "warm_median_ms": 5.646365003485698,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4952,13 +4952,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.038297999708447605,
-   "wall_ms": 0.42347400085418485,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.6175200032885186,
    "warm_times_ms": [
-    0.036522997106658295,
-    0.11249100134591572
+    0.03157299943268299,
+    0.039018996176309884
    ],
-   "warm_median_ms": 0.07450699922628701,
+   "warm_median_ms": 0.03529599780449644,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5057,13 +5057,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.4028149996884167,
-   "wall_ms": 1.1209609983779956,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.135733000410255,
    "warm_times_ms": [
-    0.32049400033429265,
-    0.40660200102138333
+    0.3424019960220903,
+    0.4680499987443909
    ],
-   "warm_median_ms": 0.363548000677838,
+   "warm_median_ms": 0.4052259973832406,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5170,13 +5170,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.12811900160158984,
-   "wall_ms": 0.929837999137817,
+   "time_first_call_ms": 4.000417000497691,
+   "wall_ms": 0.9699369984446093,
    "warm_times_ms": [
-    0.11928800086025149,
-    0.12678599887294695
+    0.11848500435007736,
+    0.12905499897897243
    ],
-   "warm_median_ms": 0.12303699986659922,
+   "warm_median_ms": 0.1237700016645249,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5243,13 +5243,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 52.89571600224008,
-   "wall_ms": 54.1234379998059,
+   "time_first_call_ms": 50.719405997369904,
+   "wall_ms": 54.82644400035497,
    "warm_times_ms": [
-    56.630760002008174,
-    60.033866997400764
+    51.57675699592801,
+    53.941685997415334
    ],
-   "warm_median_ms": 58.33231349970447,
+   "warm_median_ms": 52.75922149667167,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5316,13 +5316,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 43.46707299919217,
-   "wall_ms": 44.81561699867598,
+   "time_first_call_ms": 40.34136999689508,
+   "wall_ms": 45.91393099690322,
    "warm_times_ms": [
-    50.526275001175236,
-    51.59589100003359
+    48.66968700662255,
+    52.095974002440926
    ],
-   "warm_median_ms": 51.06108300060441,
+   "warm_median_ms": 50.38283050453174,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5390,13 +5390,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.598130002297694,
-   "wall_ms": 3.4320169979764614,
+   "time_first_call_ms": 0.8516120069543831,
+   "wall_ms": 3.9485570014221594,
    "warm_times_ms": [
-    4.03642499804846,
-    4.102270999283064
+    0.0,
+    1.9573879981180653
    ],
-   "warm_median_ms": 4.069347998665762,
+   "warm_median_ms": 0.9786939990590326,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5469,13 +5469,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.444339999987278,
-   "wall_ms": 4.953686999215279,
+   "time_first_call_ms": 1.3296380056999624,
+   "wall_ms": 5.115984000440221,
    "warm_times_ms": [
-    6.552774000738282,
-    6.82108199907816
+    2.863219997379929,
+    3.576041002816055
    ],
-   "warm_median_ms": 6.686927999908221,
+   "warm_median_ms": 3.219630500097992,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5539,13 +5539,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.10660299976007,
-   "wall_ms": 10.565865999524249,
+   "time_first_call_ms": 3.143843001453206,
+   "wall_ms": 10.613096004817635,
    "warm_times_ms": [
-    10.345353999582585,
-    11.070893000578508
+    7.531823001045268,
+    9.031374000187498
    ],
-   "warm_median_ms": 10.708123500080546,
+   "warm_median_ms": 8.281598500616383,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5618,13 +5618,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 56.871347998821875,
-   "wall_ms": 59.38840100134257,
+   "time_first_call_ms": 54.57268299505813,
+   "wall_ms": 59.438547999889124,
    "warm_times_ms": [
-    63.28120000398485,
-    63.69739299771027
+    63.470774999586865,
+    64.00667399429949
    ],
-   "warm_median_ms": 63.48929650084756,
+   "warm_median_ms": 63.73872449694318,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5695,13 +5695,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 22.80754200182855,
-   "wall_ms": 23.679570000240346,
+   "time_first_call_ms": 7.8416790056508034,
+   "wall_ms": 11.399324997910298,
    "warm_times_ms": [
-    2.1442370052682236,
-    2.432602006592788
+    0.0,
+    2.0232539900462143
    ],
-   "warm_median_ms": 2.2884195059305057,
+   "warm_median_ms": 1.0116269950231072,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5777,13 +5777,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 10.457698001118843,
-   "wall_ms": 14.762123999389587,
+   "time_first_call_ms": 7.3486339970259,
+   "wall_ms": 15.135691006435081,
    "warm_times_ms": [
-    10.43471799857798,
-    10.610297995299334
+    8.90860499930568,
+    9.319229997345246
    ],
-   "warm_median_ms": 10.522507996938657,
+   "warm_median_ms": 9.113917498325463,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5855,13 +5855,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 20.443126995814964,
-   "wall_ms": 20.008429000881733,
+   "time_first_call_ms": 16.27705399732804,
+   "wall_ms": 21.19126899924595,
    "warm_times_ms": [
-    25.99879199624411,
-    26.493442001083167
+    24.770859999989625,
+    24.797109996143263
    ],
-   "warm_median_ms": 26.246116998663638,
+   "warm_median_ms": 24.783984998066444,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5933,13 +5933,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 25.66227899660589,
-   "wall_ms": 26.275662999978522,
+   "time_first_call_ms": 24.549230001866817,
+   "wall_ms": 28.219719999469817,
    "warm_times_ms": [
-    31.725695000204723,
-    32.31631199741969
+    29.075693993945606,
+    31.490447996475268
    ],
-   "warm_median_ms": 32.021003498812206,
+   "warm_median_ms": 30.283070995210437,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6002,13 +6002,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.478754001960624,
-   "wall_ms": 1.5790520010341424,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.0477100004209206,
    "warm_times_ms": [
-    1.3305159991432447,
-    1.4541959972120821
+    0.0,
+    4.000417000497691
    ],
-   "warm_median_ms": 1.3923559981776634,
+   "warm_median_ms": 2.0002085002488457,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6071,13 +6071,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.38182499338290654,
-   "wall_ms": 0.1565629972901661,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.8159429999068379,
    "warm_times_ms": [
-    0.31608700010110624,
-    0.35424899760982953
+    0.0,
+    0.32344600913347676
    ],
-   "warm_median_ms": 0.3351679988554679,
+   "warm_median_ms": 0.16172300456673838,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -6142,13 +6142,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.3695960003824439,
-   "wall_ms": 0.6949469971004874,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.790730002336204,
    "warm_times_ms": [
-    1.0333469981560484,
-    1.190875998872798
+    0.9906409977702424,
+    1.049719998263754
    ],
-   "warm_median_ms": 1.1121114985144231,
+   "warm_median_ms": 1.0201804980169982,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6211,13 +6211,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.20173100347165018,
-   "wall_ms": 0.5267369997454807,
+   "time_first_call_ms": 0.20850300643360242,
+   "wall_ms": 0.5685889991582371,
    "warm_times_ms": [
-    0.6448359999922104,
-    0.7311159970413428
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.6879759985167766,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6280,13 +6280,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.37698899905080907,
-   "wall_ms": 0.706318998709321,
+   "time_first_call_ms": 0.3328500024508685,
+   "wall_ms": 0.6837679975433275,
    "warm_times_ms": [
-    0.8565339994675014,
-    0.8688739981153049
+    0.9195950042339973,
+    0.9274559997720644
    ],
-   "warm_median_ms": 0.8627039987914031,
+   "warm_median_ms": 0.9235255020030309,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6349,13 +6349,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.8081539999693632,
-   "wall_ms": 1.762359999702312,
+   "time_first_call_ms": 0.8788770064711571,
+   "wall_ms": 1.2494100010371767,
    "warm_times_ms": [
-    0.9696409979369491,
-    1.0555190019658767
+    0.0,
+    1.008568004181143
    ],
-   "warm_median_ms": 1.012579999951413,
+   "warm_median_ms": 0.5042840020905714,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6418,13 +6418,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.5661139948642813,
-   "wall_ms": 0.32818500039866194,
+   "time_first_call_ms": 0.6106300061219372,
+   "wall_ms": 0.938680001127068,
    "warm_times_ms": [
-    1.1579199999687262,
-    1.332175001152791
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 1.2450475005607586,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6487,13 +6487,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.0074240021349397,
-   "wall_ms": 4.255583000485785,
+   "time_first_call_ms": 3.0736179905943573,
+   "wall_ms": 4.372893003164791,
    "warm_times_ms": [
-    3.8635970013274346,
-    3.9876689988886937
+    2.01035200007027,
+    4.000418004579842
    ],
-   "warm_median_ms": 3.925633000108064,
+   "warm_median_ms": 3.005385002325056,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6558,13 +6558,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 30.157952998706605,
-   "wall_ms": 31.354593000287423,
+   "time_first_call_ms": 26.70623900485225,
+   "wall_ms": 31.871330000285525,
    "warm_times_ms": [
-    36.116003000643104,
-    38.92840800108388
+    36.54454299976351,
+    36.73746400454547
    ],
-   "warm_median_ms": 37.52220550086349,
+   "warm_median_ms": 36.64100350215449,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -6629,13 +6629,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.8135229984181933,
-   "wall_ms": 3.919675000361167,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 3.457605002040509,
    "warm_times_ms": [
-    3.109706001851009,
-    3.371826001966838
+    0.0,
+    2.1553199985646643
    ],
-   "warm_median_ms": 3.2407660019089235,
+   "warm_median_ms": 1.0776599992823321,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6700,13 +6700,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 12.010913003905443,
-   "wall_ms": 12.302225000894396,
+   "time_first_call_ms": 8.098701997369062,
+   "wall_ms": 13.320070000190753,
    "warm_times_ms": [
-    21.603278997645248,
-    22.224123000341933
+    20.24778299528407,
+    20.59131699934369
    ],
-   "warm_median_ms": 21.91370099899359,
+   "warm_median_ms": 20.41954999731388,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -6771,13 +6771,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.53699500192306,
-   "wall_ms": 5.261144000542117,
+   "time_first_call_ms": 0.6620209969696589,
+   "wall_ms": 5.669656995451078,
    "warm_times_ms": [
-    4.256939002516447,
-    4.3022529971494805
+    1.3747080010944046,
+    2.245502000732813
    ],
-   "warm_median_ms": 4.279595999832964,
+   "warm_median_ms": 1.8101050009136088,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6846,13 +6846,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 7.638389997737249,
-   "wall_ms": 8.259959999122657,
+   "time_first_call_ms": 2.616430996567942,
+   "wall_ms": 8.493021996400785,
    "warm_times_ms": [
-    9.865433999948436,
-    9.880244000669336
+    5.618750001303852,
+    6.455952003307175
    ],
-   "warm_median_ms": 9.872839000308886,
+   "warm_median_ms": 6.037351002305513,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6923,13 +6923,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 11.611734997131862,
-   "wall_ms": 12.243796001712326,
+   "time_first_call_ms": 7.32581799820764,
+   "wall_ms": 12.64542099670507,
    "warm_times_ms": [
-    16.060133999417303,
-    16.300713006785372
+    12.88342299812939,
+    15.207666001515463
    ],
-   "warm_median_ms": 16.180423503101338,
+   "warm_median_ms": 14.045544499822427,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7000,13 +7000,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 41.44720800104551,
-   "wall_ms": 43.02418700171984,
+   "time_first_call_ms": 37.93565300293267,
+   "wall_ms": 43.51809000218054,
    "warm_times_ms": [
-    50.45883799903095,
-    51.38164300296921
+    48.08299800060922,
+    50.074166007107124
    ],
-   "warm_median_ms": 50.92024050100008,
+   "warm_median_ms": 49.07858200385817,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7070,13 +7070,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 6.1558189991046675,
-   "wall_ms": 6.750929002009798,
+   "time_first_call_ms": 2.5953700023819692,
+   "wall_ms": 7.605425998917781,
    "warm_times_ms": [
-    10.528412003623089,
-    10.61649999974179
+    9.204920999764,
+    12.001251001493074
    ],
-   "warm_median_ms": 10.57245600168244,
+   "warm_median_ms": 10.603086000628537,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7139,13 +7139,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.7028870022622868,
-   "wall_ms": 1.1032859983970411,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.1739379988284782,
    "warm_times_ms": [
-    2.5832760002231225,
-    3.048292997846147
+    1.0529110004426911,
+    4.000417000497691
    ],
-   "warm_median_ms": 2.815784499034635,
+   "warm_median_ms": 2.5266640004701912,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7219,13 +7219,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 21.042188003775664,
-   "wall_ms": 22.647842997685075,
+   "time_first_call_ms": 18.812065995007288,
+   "wall_ms": 22.902588003489655,
    "warm_times_ms": [
-    25.13605700005428,
-    25.603545000194572
+    22.87349000107497,
+    24.217885002144612
    ],
-   "warm_median_ms": 25.369801000124426,
+   "warm_median_ms": 23.54568750160979,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7308,13 +7308,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 5.20235400472302,
-   "wall_ms": 12.00112000151421,
+   "time_first_call_ms": 4.226504999678582,
+   "wall_ms": 11.675346999254543,
    "warm_times_ms": [
-    6.899848005559761,
-    7.374235003226204
+    6.145883999124635,
+    6.444129998271819
    ],
-   "warm_median_ms": 7.1370415043929825,
+   "warm_median_ms": 6.295006998698227,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7387,13 +7387,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.843049999180948,
-   "wall_ms": 9.014881998155033,
+   "time_first_call_ms": 4.4202560020494275,
+   "wall_ms": 10.637967003276572,
    "warm_times_ms": [
-    6.391273003828246,
-    6.70791200172971
+    5.973804007226136,
+    6.030206008290406
    ],
-   "warm_median_ms": 6.549592502778978,
+   "warm_median_ms": 6.002005007758271,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7484,13 +7484,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 50.258109004062135,
-   "wall_ms": 53.2895450014621,
+   "time_first_call_ms": 50.25781400036067,
+   "wall_ms": 53.80744399735704,
    "warm_times_ms": [
-    53.71559099876322,
-    53.965861996402964
+    54.71781700180145,
+    54.89881300309207
    ],
-   "warm_median_ms": 53.84072649758309,
+   "warm_median_ms": 54.80831500244676,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7581,13 +7581,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 55.578832998435246,
-   "wall_ms": 57.96082300003036,
+   "time_first_call_ms": 53.43733899644576,
+   "wall_ms": 58.506460998614784,
    "warm_times_ms": [
-    60.291793997748755,
-    60.65769900305895
+    61.16250200284412,
+    62.642059005156625
    ],
-   "warm_median_ms": 60.47474650040385,
+   "warm_median_ms": 61.90228050400037,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7666,13 +7666,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 21.37463500184822,
-   "wall_ms": 23.535576001449954,
+   "time_first_call_ms": 21.785012999316677,
+   "wall_ms": 24.337242997717112,
    "warm_times_ms": [
-    25.271940998209175,
-    25.521069001115393
+    26.07655099563999,
+    26.661313997465186
    ],
-   "warm_median_ms": 25.396504999662284,
+   "warm_median_ms": 26.36893249655259,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7735,13 +7735,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.510389997245511,
-   "wall_ms": 4.194692999590188,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 3.9192740005091764,
    "warm_times_ms": [
-    5.48877899927902,
-    5.763400997238932
+    4.000417000497691,
+    4.399250996357296
    ],
-   "warm_median_ms": 5.626089998258976,
+   "warm_median_ms": 4.1998339984274935,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7804,13 +7804,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 6.840766000095755,
-   "wall_ms": 7.740081000520149,
+   "time_first_call_ms": 2.1383700004662387,
+   "wall_ms": 8.241682997322641,
    "warm_times_ms": [
-    9.510406998742837,
-    9.895350001897896
+    7.5111839978490025,
+    7.7368210040731356
    ],
-   "warm_median_ms": 9.702878500320367,
+   "warm_median_ms": 7.624002500961069,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7873,13 +7873,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 63.51198099946487,
-   "wall_ms": 64.08253499830607,
+   "time_first_call_ms": 58.95828500069911,
+   "wall_ms": 64.52952599647688,
    "warm_times_ms": [
-    73.2297130052757,
-    73.54942799793207
+    71.99366699933307,
+    73.98966700566234
    ],
-   "warm_median_ms": 73.38957050160388,
+   "warm_median_ms": 72.9916670024977,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7942,13 +7942,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.1004589941876475,
-   "wall_ms": 1.525852996564936,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.4000240043969825,
    "warm_times_ms": [
-    2.0202159976179246,
-    2.100236000842415
+    0.5503930005943403,
+    1.4810369975748472
    ],
-   "warm_median_ms": 2.0602259992301697,
+   "warm_median_ms": 1.0157149990845937,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8011,13 +8011,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 5.543631999898935,
-   "wall_ms": 6.271063000895083,
+   "time_first_call_ms": 2.8107510006520897,
+   "wall_ms": 6.255526997847483,
    "warm_times_ms": [
-    10.813147000590106,
-    10.853112002223497
+    8.960710998508148,
+    9.003942992421798
    ],
-   "warm_median_ms": 10.833129501406802,
+   "warm_median_ms": 8.982326995464973,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8081,13 +8081,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 6.136687999969581,
-   "wall_ms": 8.000746001926018,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 5.250661000900436,
    "warm_times_ms": [
-    6.65620499785291,
-    6.6892189970531035
+    4.83012999757193,
+    5.429657001513988
    ],
-   "warm_median_ms": 6.672711997453007,
+   "warm_median_ms": 5.129893499542959,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8151,13 +8151,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.101752001384739,
-   "wall_ms": 4.00037299914402,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 3.7104000002727844,
    "warm_times_ms": [
-    4.497848000028171,
-    4.556449999654433
+    0.0,
+    2.6197740007773973
    ],
-   "warm_median_ms": 4.527148999841302,
+   "warm_median_ms": 1.3098870003886987,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8221,13 +8221,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 10.454366998601472,
-   "wall_ms": 12.713869000435807,
+   "time_first_call_ms": 6.895853002788499,
+   "wall_ms": 12.619711000297684,
    "warm_times_ms": [
-    12.948802999744657,
-    13.195717998314649
+    9.6149949968094,
+    11.65803999901982
    ],
-   "warm_median_ms": 13.072260499029653,
+   "warm_median_ms": 10.63651749791461,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8291,13 +8291,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 5.413931998191401,
-   "wall_ms": 7.3212919996876735,
+   "time_first_call_ms": 3.257862997998018,
+   "wall_ms": 7.923004995973315,
    "warm_times_ms": [
-    9.04722999985097,
-    35.72146900114603
+    9.916674003761727,
+    32.326276996172965
    ],
-   "warm_median_ms": 22.3843495004985,
+   "warm_median_ms": 21.121475499967346,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8365,13 +8365,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 7.500370003981516,
-   "wall_ms": 8.926965998398373,
+   "time_first_call_ms": 4.281839006580412,
+   "wall_ms": 8.659302999149077,
    "warm_times_ms": [
-    10.699877002480207,
-    11.646249000477837
+    10.116085002664477,
+    10.487219005881343
    ],
-   "warm_median_ms": 11.173063001479022,
+   "warm_median_ms": 10.30165200427291,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8444,13 +8444,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.2083369987958577,
-   "wall_ms": 4.432049998285947,
+   "time_first_call_ms": 0.8824840042507276,
+   "wall_ms": 4.3721370020648465,
    "warm_times_ms": [
-    7.992088998435065,
-    8.181040997442324
+    5.03413599653868,
+    6.9990870033507235
    ],
-   "warm_median_ms": 8.086564997938694,
+   "warm_median_ms": 6.016611499944702,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8559,13 +8559,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 5.124408999108709,
-   "wall_ms": 20.23018700128887,
+   "time_first_call_ms": 3.2970989996101707,
+   "wall_ms": 20.3881889974582,
    "warm_times_ms": [
-    9.967266003513942,
-    10.253258999000536
+    7.180055996286683,
+    7.532584000728093
    ],
-   "warm_median_ms": 10.110262501257239,
+   "warm_median_ms": 7.356319998507388,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8676,13 +8676,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 5.7015730017155875,
-   "wall_ms": 56.078921999869635,
+   "time_first_call_ms": 4.422601996338926,
+   "wall_ms": 59.211658997810446,
    "warm_times_ms": [
-    7.749559001240414,
-    8.294644998386502
+    5.875260001630522,
+    6.5670109979691915
    ],
-   "warm_median_ms": 8.022101999813458,
+   "warm_median_ms": 6.221135499799857,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -8793,13 +8793,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.72787499873084,
-   "wall_ms": 34.781991998897865,
+   "time_first_call_ms": 2.1264109964249656,
+   "wall_ms": 36.59830700053135,
    "warm_times_ms": [
-    6.8037720011489,
-    7.396644999971613
+    4.290347998903599,
+    4.9846140027511865
    ],
-   "warm_median_ms": 7.100208500560257,
+   "warm_median_ms": 4.637481000827393,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8908,13 +8908,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 16.93952499772422,
-   "wall_ms": 43.0167429985886,
+   "time_first_call_ms": 21.20156999444589,
+   "wall_ms": 52.145286004815716,
    "warm_times_ms": [
-    20.18204100022558,
-    20.644306001486257
+    18.74129600037122,
+    19.48127600189764
    ],
-   "warm_median_ms": 20.41317350085592,
+   "warm_median_ms": 19.11128600113443,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9023,13 +9023,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 91.71987199806608,
-   "wall_ms": 188.75731400112272,
+   "time_first_call_ms": 88.00917999906233,
+   "wall_ms": 191.6782459957176,
    "warm_times_ms": [
-    87.39038699786761,
-    88.40510399750201
+    85.11525300127687,
+    93.69832000083989
    ],
-   "warm_median_ms": 87.89774549768481,
+   "warm_median_ms": 89.40678650105838,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9140,13 +9140,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 10.036176998255542,
-   "wall_ms": 15.13162899937015,
+   "time_first_call_ms": 4.823698000109289,
+   "wall_ms": 14.35279099678155,
    "warm_times_ms": [
-    12.190812994958833,
-    13.030728998273844
+    11.735113999748137,
+    15.089544998772908
    ],
-   "warm_median_ms": 12.610770996616338,
+   "warm_median_ms": 13.412329499260522,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9255,13 +9255,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 30.349920998560265,
-   "wall_ms": 36.61722900142195,
+   "time_first_call_ms": 28.21201600454515,
+   "wall_ms": 38.13344099762617,
    "warm_times_ms": [
-    38.24204700140399,
-    38.255233001109445
+    37.82569499890087,
+    40.00492200430017
    ],
-   "warm_median_ms": 38.24864000125672,
+   "warm_median_ms": 38.91530850160052,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9327,13 +9327,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 18.051081002340652,
-   "wall_ms": 19.30983400234254,
+   "time_first_call_ms": 14.812292996793985,
+   "wall_ms": 20.094624000194017,
    "warm_times_ms": [
-    29.91790599844535,
-    31.02158899855567
+    27.962562002358027,
+    30.755090003367513
    ],
-   "warm_median_ms": 30.46974749850051,
+   "warm_median_ms": 29.35882600286277,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9399,13 +9399,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 75.93100799931563,
-   "wall_ms": 76.00709200050915,
+   "time_first_call_ms": 72.53661600407213,
+   "wall_ms": 77.66390700271586,
    "warm_times_ms": [
-    86.0139690048527,
-    91.50014600163558
+    84.18104599695653,
+    87.05540400114842
    ],
-   "warm_median_ms": 88.75705750324414,
+   "warm_median_ms": 85.61822499905247,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9471,13 +9471,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.000398999574827,
-   "wall_ms": 4.0003739995881915,
+   "time_first_call_ms": 0.32771099358797073,
+   "wall_ms": 3.5911590020987205,
    "warm_times_ms": [
-    5.391516999225132,
-    6.4060669974423945
+    4.000418004579842,
+    4.557479995128233
    ],
-   "warm_median_ms": 5.898791998333763,
+   "warm_median_ms": 4.2789489998540375,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9543,13 +9543,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 29.572147999715526,
-   "wall_ms": 29.599182998936158,
+   "time_first_call_ms": 31.071126002643723,
+   "wall_ms": 31.65818799607223,
    "warm_times_ms": [
-    40.85998299342464,
-    44.73747699739761
+    38.47925100126304,
+    38.66686300170841
    ],
-   "warm_median_ms": 42.79872999541112,
+   "warm_median_ms": 38.57305700148572,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9615,13 +9615,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.713285998150241,
-   "wall_ms": 6.3388340022356715,
+   "time_first_call_ms": 1.873774999694433,
+   "wall_ms": 5.836022995936219,
    "warm_times_ms": [
-    8.183619996998459,
-    8.89808899955824
+    4.000417000497691,
+    7.89680500747636
    ],
-   "warm_median_ms": 8.54085449827835,
+   "warm_median_ms": 5.9486110039870255,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9716,13 +9716,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.0904219996300526,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.8273900020867586,
    "warm_times_ms": [
-    0.07846300286473706,
-    0.08848599827615544
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.08347450057044625,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9821,13 +9821,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.3393850020074751,
-   "wall_ms": 0.7858209974074271,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.2302090035518631,
    "warm_times_ms": [
-    0.33916699976543896,
-    0.3524040002957918
+    0.0,
+    0.17094999930122867
    ],
-   "warm_median_ms": 0.34578550003061537,
+   "warm_median_ms": 0.08547499965061434,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9966,13 +9966,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.2813060018524993,
-   "wall_ms": 1.790803999028867,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.267788997211028,
    "warm_times_ms": [
-    0.1779550002538599,
-    0.19036600133404136
+    0.16314100503223017,
+    0.18343100236961618
    ],
-   "warm_median_ms": 0.18416050079395063,
+   "warm_median_ms": 0.17328600370092317,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10055,13 +10055,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 5.2955709979869425,
-   "wall_ms": 13.853749998816056,
+   "time_first_call_ms": 10.652310993464198,
+   "wall_ms": 16.696516002411954,
    "warm_times_ms": [
-    7.591613004478859,
-    7.657265003217617
+    6.140141005744226,
+    6.271296995691955
    ],
-   "warm_median_ms": 7.624439003848238,
+   "warm_median_ms": 6.205719000718091,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10188,13 +10188,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.16026600133045577,
-   "wall_ms": 2.0999879998271354,
+   "time_first_call_ms": 0.16270999913103878,
+   "wall_ms": 1.19460400310345,
    "warm_times_ms": [
-    0.1559509983053431,
-    0.1709950010990724
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.16347299970220774,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10261,13 +10261,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 45.6446739990497,
-   "wall_ms": 45.60949399819947,
+   "time_first_call_ms": 49.46823300269898,
+   "wall_ms": 50.40321600245079,
    "warm_times_ms": [
-    57.241447997512296,
-    62.816540001222165
+    52.117476996500045,
+    56.00583999330411
    ],
-   "warm_median_ms": 60.02899399936723,
+   "warm_median_ms": 54.061658494902076,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10334,13 +10334,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 149.5939160013222,
-   "wall_ms": 151.0199910007941,
+   "time_first_call_ms": 149.35269499983406,
+   "wall_ms": 155.19362600025488,
    "warm_times_ms": [
-    169.07185899617616,
-    170.2163859990833
+    166.7900690008537,
+    167.45899699890288
    ],
-   "warm_median_ms": 169.64412249762972,
+   "warm_median_ms": 167.12453299987828,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10408,13 +10408,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.032387001236202,
-   "wall_ms": 3.184113000315847,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 2.8203679976286367,
    "warm_times_ms": [
-    2.9137839992472436,
-    3.038810995349195
+    1.3275199962663464,
+    3.716149993124418
    ],
-   "warm_median_ms": 2.9762974972982192,
+   "warm_median_ms": 2.521834994695382,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10487,13 +10487,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 6.295312996371649,
-   "wall_ms": 8.000746998732211,
+   "time_first_call_ms": 5.154263999429531,
+   "wall_ms": 9.363937002490275,
    "warm_times_ms": [
-    11.49751399861998,
-    11.54922499699751
+    8.918455998355057,
+    12.069022006471641
    ],
-   "warm_median_ms": 11.523369497808744,
+   "warm_median_ms": 10.49373900241335,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10568,13 +10568,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 37.41265900316648,
-   "wall_ms": 40.00373300004867,
+   "time_first_call_ms": 32.76205099973595,
+   "wall_ms": 39.92315600044094,
    "warm_times_ms": [
-    41.619984000135446,
-    47.75070899995626
+    39.25166299450211,
+    45.54916299821343
    ],
-   "warm_median_ms": 44.68534650004585,
+   "warm_median_ms": 42.40041299635777,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10649,13 +10649,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 17.80750000034459,
-   "wall_ms": 18.505069998354884,
+   "time_first_call_ms": 12.627932999748737,
+   "wall_ms": 18.098046006343793,
    "warm_times_ms": [
-    21.164132002013503,
-    21.97223099938128
+    19.22773799742572,
+    19.978121999884024
    ],
-   "warm_median_ms": 21.568181500697392,
+   "warm_median_ms": 19.602929998654872,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10722,13 +10722,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 9.586866002791794,
-   "wall_ms": 11.181227000633953,
+   "time_first_call_ms": 7.74738600011915,
+   "wall_ms": 11.808655995992012,
    "warm_times_ms": [
-    11.874439001985593,
-    12.365982998744585
+    8.326294999278616,
+    9.814381999603938
    ],
-   "warm_median_ms": 12.120211000365089,
+   "warm_median_ms": 9.070338499441277,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -10801,13 +10801,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.4267990011139773,
-   "wall_ms": 2.983201000461122,
+   "time_first_call_ms": 0.023023996618576348,
+   "wall_ms": 3.19676299841376,
    "warm_times_ms": [
-    2.8413760010153055,
-    3.0259170016506687
+    1.6987409981084056,
+    1.7010699957609177
    ],
-   "warm_median_ms": 2.933646501332987,
+   "warm_median_ms": 1.6999054969346616,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10878,13 +10878,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.9814779989246745,
-   "wall_ms": 3.1117140024434775,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 2.780669994535856,
    "warm_times_ms": [
-    2.6395830027468037,
-    2.7065860012953635
+    1.734823003062047,
+    1.8039749993477017
    ],
-   "warm_median_ms": 2.6730845020210836,
+   "warm_median_ms": 1.7693990012048744,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10955,13 +10955,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.8672460028028581,
-   "wall_ms": 1.9575579972297419,
+   "time_first_call_ms": 1.3834229976055212,
+   "wall_ms": 2.4483779998263344,
    "warm_times_ms": [
-    2.0144009940850083,
-    2.227965000201948
+    0.15344600251410156,
+    0.9512250035186298
    ],
-   "warm_median_ms": 2.121182997143478,
+   "warm_median_ms": 0.5523355030163657,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11032,13 +11032,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.88262399751693,
-   "wall_ms": 2.374951000092551,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 2.4802580010145903,
    "warm_times_ms": [
-    1.9774860047618859,
-    2.024841000093147
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 2.0011635024275165,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11111,13 +11111,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 127.16909000300802,
-   "wall_ms": 129.64773600106128,
+   "time_first_call_ms": 129.57896099396748,
+   "wall_ms": 135.84803100093268,
    "warm_times_ms": [
-    151.9627630004834,
-    155.0879360002
+    153.95026600162964,
+    154.27952299796743
    ],
-   "warm_median_ms": 153.5253495003417,
+   "warm_median_ms": 154.11489449979854,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11182,13 +11182,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 6.958145000680815,
-   "wall_ms": 7.808084999851417,
+   "time_first_call_ms": 4.000417000497691,
+   "wall_ms": 7.190072996309027,
    "warm_times_ms": [
-    8.214116001909133,
-    8.63793900134624
+    5.391735001467168,
+    6.953011004952714
    ],
-   "warm_median_ms": 8.426027501627686,
+   "warm_median_ms": 6.172373003209941,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -11261,13 +11261,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 33.88967999489978,
-   "wall_ms": 34.54993299965281,
+   "time_first_call_ms": 34.10591499414295,
+   "wall_ms": 35.24178099905839,
    "warm_times_ms": [
-    40.323512999748345,
-    40.55499500100268
+    38.908639005967416,
+    40.24042299715802
    ],
-   "warm_median_ms": 40.43925400037551,
+   "warm_median_ms": 39.57453100156272,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11332,13 +11332,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 27.49825000137207,
-   "wall_ms": 28.16518600229756,
+   "time_first_call_ms": 23.330882999289315,
+   "wall_ms": 29.055810999125242,
    "warm_times_ms": [
-    35.28823300075601,
-    35.5219649936771
+    32.00333599670557,
+    36.003754001285415
    ],
-   "warm_median_ms": 35.405098997216555,
+   "warm_median_ms": 34.003544998995494,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11404,13 +11404,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.4182559969194699,
-   "wall_ms": 0.9605320010450669,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.0312189988326281,
    "warm_times_ms": [
-    0.4242020004312508,
-    0.4909669987682719
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.45758449959976133,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11476,13 +11476,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.398752997076372,
-   "wall_ms": 6.0930910003662575,
+   "time_first_call_ms": 4.000417000497691,
+   "wall_ms": 5.344963996321894,
    "warm_times_ms": [
-    6.706757005304098,
-    6.829586000094423
+    4.000417000497691,
+    6.5377249993616715
    ],
-   "warm_median_ms": 6.768171502699261,
+   "warm_median_ms": 5.269070999929681,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11545,13 +11545,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.35754600321524777,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.8469590029562823,
    "warm_times_ms": [
-    0.373587005014997,
-    0.38714799666195177
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.38036750083847437,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -11618,13 +11618,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.29455799813149497,
-   "wall_ms": 0.2857020008377731,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.6153340000309981,
    "warm_times_ms": [
-    0.4922620064462535,
-    0.497709999763174
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.49498600310471375,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -11698,13 +11698,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 25.036901999555994,
-   "wall_ms": 25.62674200089532,
+   "time_first_call_ms": 24.528239999199286,
+   "wall_ms": 25.186424994899426,
    "warm_times_ms": [
-    30.87956099989242,
-    30.956670994783053
+    27.960963001532946,
+    28.768621996277943
    ],
-   "warm_median_ms": 30.918115997337736,
+   "warm_median_ms": 28.364792498905445,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11713,7 +11713,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A01",
    "category": "A",
    "operation": "evaluate",
@@ -11817,13 +11817,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 7.83520700133522,
-   "wall_ms": 9.77042500016978,
+   "time_first_call_ms": 8.000834000995383,
+   "wall_ms": 9.574092000548262,
    "warm_times_ms": [
-    0.6494779991044197,
-    0.7845510008337442
+    0.0,
+    0.5517109966604039
    ],
-   "warm_median_ms": 0.717014499969082,
+   "warm_median_ms": 0.27585549833020195,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11832,7 +11832,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A02",
    "category": "A",
    "operation": "evaluate",
@@ -11936,13 +11936,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.7925710015115328,
-   "wall_ms": 0.40353100121137686,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.419690997863654,
    "warm_times_ms": [
-    0.5414550032583065,
-    0.6159679978736676
+    0.5626860001939349,
+    0.6192789951455779
    ],
-   "warm_median_ms": 0.5787115005659871,
+   "warm_median_ms": 0.5909824976697564,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11951,7 +11951,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A03",
    "category": "A",
    "operation": "evaluate",
@@ -12063,13 +12063,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 42.41774300317047,
-   "wall_ms": 43.54159699869342,
+   "time_first_call_ms": 42.79199900338426,
+   "wall_ms": 46.700897997652646,
    "warm_times_ms": [
-    2.9729600028076675,
-    3.0542540007445496
+    3.9889379986561835,
+    4.010468001069967
    ],
-   "warm_median_ms": 3.0136070017761085,
+   "warm_median_ms": 3.999702999863075,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12078,7 +12078,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A04",
    "category": "A",
    "operation": "evaluate",
@@ -12190,13 +12190,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 173.1067799992161,
-   "wall_ms": 173.34792900146567,
+   "time_first_call_ms": 173.79660499864258,
+   "wall_ms": 178.9500040031271,
    "warm_times_ms": [
-    8.995477997814305,
-    9.250072998838732
+    5.526640001335181,
+    10.928527000942267
    ],
-   "warm_median_ms": 9.122775498326519,
+   "warm_median_ms": 8.227583501138724,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12205,7 +12205,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A05",
    "category": "A",
    "operation": "evaluate",
@@ -12309,13 +12309,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.9805360023165122,
-   "wall_ms": 2.5790049985516816,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.5809600008651614,
    "warm_times_ms": [
-    1.337630001216894,
-    1.4160350001475308
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 1.3768325006822124,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12324,7 +12324,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A06",
    "category": "A",
    "operation": "evaluate",
@@ -12428,13 +12428,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.5361000003176741,
-   "wall_ms": 0.07869299952290021,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.1028529988834634,
    "warm_times_ms": [
-    0.49730799946701154,
-    0.5207419999351259
+    0.0,
+    0.5207860012887977
    ],
-   "warm_median_ms": 0.5090249997010687,
+   "warm_median_ms": 0.26039300064439885,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12443,7 +12443,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A07",
    "category": "A",
    "operation": "evaluate",
@@ -12547,13 +12547,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.6471070009865798,
-   "wall_ms": 1.0927969997283071,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.291484004468657,
    "warm_times_ms": [
-    1.0406159999547526,
-    1.1905879982805345
+    0.0,
+    1.1185699986526743
    ],
-   "warm_median_ms": 1.1156019991176436,
+   "warm_median_ms": 0.5592849993263371,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12562,7 +12562,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A08",
    "category": "A",
    "operation": "evaluate",
@@ -12674,13 +12674,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.1065830003644805,
-   "wall_ms": 2.719377000175882,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.778289006324485,
    "warm_times_ms": [
-    1.2432799994712695,
-    1.3355760020203888
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 1.2894280007458292,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12689,7 +12689,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B01",
    "category": "B",
    "operation": "simplify",
@@ -12793,13 +12793,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 5.065661000116961,
-   "wall_ms": 4.480855001020245,
+   "time_first_call_ms": 4.000417000497691,
+   "wall_ms": 6.430234003346413,
    "warm_times_ms": [
-    6.873574002383975,
-    6.982997001614422
+    3.6540720029734075,
+    3.7817340053152293
    ],
-   "warm_median_ms": 6.9282855019991985,
+   "warm_median_ms": 3.7179030041443184,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12808,7 +12808,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B02",
    "category": "B",
    "operation": "simplify",
@@ -12912,13 +12912,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 7.629791998624569,
-   "wall_ms": 8.145281000906834,
+   "time_first_call_ms": 8.00083300418919,
+   "wall_ms": 8.65126899589086,
    "warm_times_ms": [
-    9.594197999831522,
-    10.033751001174096
+    5.8565449944580905,
+    7.033897003566381
    ],
-   "warm_median_ms": 9.813974500502809,
+   "warm_median_ms": 6.4452209990122356,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12927,7 +12927,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B03",
    "category": "B",
    "operation": "expand",
@@ -13031,13 +13031,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.8114769993408117,
-   "wall_ms": 3.3168920017487835,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 3.8448109989985824,
    "warm_times_ms": [
-    4.126979998545721,
-    4.294701000617351
+    0.05789999704575166,
+    3.0517509949277155
    ],
-   "warm_median_ms": 4.210840499581536,
+   "warm_median_ms": 1.5548254959867336,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -13046,7 +13046,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B04",
    "category": "B",
    "operation": "factor",
@@ -13150,13 +13150,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.337239999586018,
-   "wall_ms": 4.9077490002673585,
+   "time_first_call_ms": 4.000417000497691,
+   "wall_ms": 5.717987005482428,
    "warm_times_ms": [
-    6.1719780023850035,
-    6.237950001377612
+    1.8119910018867813,
+    2.958379001938738
    ],
-   "warm_median_ms": 6.204964001881308,
+   "warm_median_ms": 2.3851850019127596,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -13165,7 +13165,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B05",
    "category": "B",
    "operation": "factor",
@@ -13269,13 +13269,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.163727000559447,
-   "wall_ms": 6.935124001756776,
+   "time_first_call_ms": 2.1743010001955554,
+   "wall_ms": 5.342293996363878,
    "warm_times_ms": [
-    5.641159998049261,
-    5.708973003493156
+    2.8759699998772703,
+    4.528440003923606
    ],
-   "warm_median_ms": 5.675066500771209,
+   "warm_median_ms": 3.702205001900438,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -13284,7 +13284,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B06",
    "category": "B",
    "operation": "simplify",
@@ -13399,13 +13399,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 11.376197999197757,
-   "wall_ms": 12.00111999787623,
+   "time_first_call_ms": 6.705613996018656,
+   "wall_ms": 12.399590996210463,
    "warm_times_ms": [
-    12.23954599845456,
-    12.444542000594083
+    8.455012997728772,
+    10.640758999215905
    ],
-   "warm_median_ms": 12.342043999524321,
+   "warm_median_ms": 9.547885998472339,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -13416,7 +13416,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B07",
    "category": "B",
    "operation": "simplify",
@@ -13531,13 +13531,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.194074997940334,
-   "wall_ms": 4.000373002781998,
+   "time_first_call_ms": 0.06936299905646592,
+   "wall_ms": 5.2674309990834445,
    "warm_times_ms": [
-    4.625059002137277,
-    4.87803400028497
+    1.1651109962258488,
+    4.000415996415541
    ],
-   "warm_median_ms": 4.7515465012111235,
+   "warm_median_ms": 2.5827634963206947,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -13548,7 +13548,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B08",
    "category": "B",
    "operation": "simplify",
@@ -13670,13 +13670,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 9.564593001414323,
-   "wall_ms": 8.8774010000634,
+   "time_first_call_ms": 7.157148000260349,
+   "wall_ms": 11.06999199691927,
    "warm_times_ms": [
-    11.103925000497838,
-    11.783918002038263
+    9.365933998196851,
+    12.221928998769727
    ],
-   "warm_median_ms": 11.44392150126805,
+   "warm_median_ms": 10.793931498483289,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -13687,7 +13687,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C01",
    "category": "C",
    "operation": "solve",
@@ -13848,13 +13848,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 21.61567200164427,
-   "wall_ms": 23.058088998368476,
+   "time_first_call_ms": 17.15926299948478,
+   "wall_ms": 22.291722998488694,
    "warm_times_ms": [
-    16.573064000112936,
-    16.86633300050744
+    11.551482006325386,
+    13.711177998629864
    ],
-   "warm_median_ms": 16.719698500310187,
+   "warm_median_ms": 12.631330002477625,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -13863,7 +13863,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C02",
    "category": "C",
    "operation": "solve",
@@ -14018,13 +14018,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 11.173596998560242,
-   "wall_ms": 12.00112000151421,
+   "time_first_call_ms": 9.91975700162584,
+   "wall_ms": 12.636915002076421,
    "warm_times_ms": [
-    16.795324998383876,
-    16.991659002087545
+    13.419959002931137,
+    15.667037005187012
    ],
-   "warm_median_ms": 16.89349200023571,
+   "warm_median_ms": 14.543498004059074,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -14033,7 +14033,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C03",
    "category": "C",
    "operation": "solve",
@@ -14215,13 +14215,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 21.479201001056936,
-   "wall_ms": 24.002238998946268,
+   "time_first_call_ms": 17.21207600348862,
+   "wall_ms": 23.416732001351193,
    "warm_times_ms": [
-    24.388687997998204,
-    24.953238000307465
+    22.136956999020185,
+    24.00249900529161
    ],
-   "warm_median_ms": 24.670962999152835,
+   "warm_median_ms": 23.069728002155898,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -14230,7 +14230,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C04",
    "category": "C",
    "operation": "solve",
@@ -14385,13 +14385,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 24.242356998001924,
-   "wall_ms": 24.36759199918015,
+   "time_first_call_ms": 22.75911800097674,
+   "wall_ms": 25.15526599745499,
    "warm_times_ms": [
-    27.09159200094291,
-    28.196289000334218
+    24.002498998015653,
+    25.383909996889997
    ],
-   "warm_median_ms": 27.643940500638564,
+   "warm_median_ms": 24.693204497452825,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -14400,7 +14400,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C05",
    "category": "C",
    "operation": "solve",
@@ -14530,13 +14530,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 44.059321997337975,
-   "wall_ms": 44.928104001883185,
+   "time_first_call_ms": 40.88367900112644,
+   "wall_ms": 45.83763999835355,
    "warm_times_ms": [
-    38.17951500241179,
-    38.28982599952724
+    35.60363999713445,
+    40.00416799681261
    ],
-   "warm_median_ms": 38.234670500969514,
+   "warm_median_ms": 37.80390399697353,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -14545,7 +14545,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C06",
    "category": "C",
    "operation": "solve",
@@ -14675,13 +14675,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 28.225635000126204,
-   "wall_ms": 30.515039998135762,
+   "time_first_call_ms": 26.000680998549797,
+   "wall_ms": 29.0540579953813,
    "warm_times_ms": [
-    26.505974998144666,
-    27.21030199973029
+    23.84490199619904,
+    25.493130000540987
    ],
-   "warm_median_ms": 26.85813849893748,
+   "warm_median_ms": 24.669015998370014,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -14690,7 +14690,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C07",
    "category": "C",
    "operation": "solve",
@@ -14823,13 +14823,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 16.6417239997827,
-   "wall_ms": 16.215466002904577,
+   "time_first_call_ms": 12.099771003704518,
+   "wall_ms": 18.009468993113842,
    "warm_times_ms": [
-    21.91293299983954,
-    22.75082499909331
+    18.20189600402955,
+    24.00249900529161
    ],
-   "warm_median_ms": 22.331878999466426,
+   "warm_median_ms": 21.10219750466058,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -14838,7 +14838,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C08",
    "category": "C",
    "operation": "solve",
@@ -14969,13 +14969,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 30.892637998476857,
-   "wall_ms": 31.705895999039058,
+   "time_first_call_ms": 28.05701600300381,
+   "wall_ms": 31.883577998087276,
    "warm_times_ms": [
-    30.20408899828908,
-    31.20060800210922
+    26.680338000005577,
+    26.683025003876537
    ],
-   "warm_median_ms": 30.70234850019915,
+   "warm_median_ms": 26.681681501941057,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -14984,7 +14984,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C09",
    "category": "C",
    "operation": "solve",
@@ -15097,13 +15097,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.416116000356851,
-   "wall_ms": 5.002572001103545,
+   "time_first_call_ms": 1.4200279983924702,
+   "wall_ms": 5.045635996793862,
    "warm_times_ms": [
-    5.2466170018306,
-    5.498668000655016
+    1.5595709992339835,
+    8.000832996913232
    ],
-   "warm_median_ms": 5.372642501242808,
+   "warm_median_ms": 4.780201998073608,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -15112,7 +15112,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C10",
    "category": "C",
    "operation": "solve",
@@ -15227,13 +15227,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.4701869986311067,
-   "wall_ms": 2.845323997462401,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.885748999484349,
    "warm_times_ms": [
-    1.5068339998833835,
-    1.5524429982178845
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 1.529638499050634,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -15242,7 +15242,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "D01",
    "category": "D",
    "operation": "solve_system",
@@ -15395,13 +15395,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 13.362224002776202,
-   "wall_ms": 13.263254000776215,
+   "time_first_call_ms": 10.288982004567515,
+   "wall_ms": 15.048561996081844,
    "warm_times_ms": [
-    17.277635997743346,
-    17.791637998016085
+    11.833284996100701,
+    14.440607999858912
    ],
-   "warm_median_ms": 17.534636997879716,
+   "warm_median_ms": 13.136946497979807,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -15410,7 +15410,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "D02",
    "category": "D",
    "operation": "solve_system",
@@ -15563,13 +15563,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 13.161438000679482,
-   "wall_ms": 14.660602999356342,
+   "time_first_call_ms": 9.018379998451564,
+   "wall_ms": 14.70595699356636,
    "warm_times_ms": [
-    18.758793001325103,
-    18.79190000181552
+    14.665315997262951,
+    14.907021999533754
    ],
-   "warm_median_ms": 18.77534650157031,
+   "warm_median_ms": 14.786168998398352,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -15578,7 +15578,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "D03",
    "category": "D",
    "operation": "solve_system",
@@ -15707,13 +15707,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.87765799780027,
-   "wall_ms": 8.964966000348795,
+   "time_first_call_ms": 7.029619999229908,
+   "wall_ms": 9.632038003474008,
    "warm_times_ms": [
-    12.080959997547325,
-    12.146954002673738
+    8.51019199762959,
+    10.010756996052805
    ],
-   "warm_median_ms": 12.113957000110531,
+   "warm_median_ms": 9.260474496841198,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -15722,7 +15722,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "D04",
    "category": "D",
    "operation": "solve_inequality",
@@ -15867,13 +15867,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 49.581709998165024,
-   "wall_ms": 50.96388699894305,
+   "time_first_call_ms": 46.83071000181371,
+   "wall_ms": 51.87723300332436,
    "warm_times_ms": [
-    47.15245699844672,
-    47.50113699992653
+    44.49061999912374,
+    46.50983300234657
    ],
-   "warm_median_ms": 47.32679699918663,
+   "warm_median_ms": 45.50022650073515,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -15882,7 +15882,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "D05",
    "category": "D",
    "operation": "solve_inequality",
@@ -16027,13 +16027,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 42.33259199827444,
-   "wall_ms": 44.00410599919269,
+   "time_first_call_ms": 40.00416799681261,
+   "wall_ms": 44.4854960005614,
    "warm_times_ms": [
-    50.27524500110303,
-    50.29647900300915
+    44.96449999714969,
+    46.42080600024201
    ],
-   "warm_median_ms": 50.28586200205609,
+   "warm_median_ms": 45.69265299869585,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -16042,7 +16042,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "D06",
    "category": "D",
    "operation": "solve_inequality",
@@ -16201,13 +16201,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 98.47603399975924,
-   "wall_ms": 100.00933099945541,
+   "time_first_call_ms": 97.75645999616245,
+   "wall_ms": 102.26807399885729,
    "warm_times_ms": [
-    105.82957299993723,
-    106.50241099938285
+    102.17626299709082,
+    102.48442900046939
    ],
-   "warm_median_ms": 106.16599199966004,
+   "warm_median_ms": 102.3303459987801,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -16216,7 +16216,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E01",
    "category": "E",
    "operation": "simplify",
@@ -16320,13 +16320,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.157524999754969,
-   "wall_ms": 4.00037299914402,
+   "time_first_call_ms": 2.869808995455969,
+   "wall_ms": 4.801949005923234,
    "warm_times_ms": [
-    6.763847999536665,
-    6.810969000071054
+    2.6396300017950125,
+    2.784424999845214
    ],
-   "warm_median_ms": 6.78740849980386,
+   "warm_median_ms": 2.7120275008201133,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -16335,7 +16335,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E02",
    "category": "E",
    "operation": "simplify",
@@ -16450,13 +16450,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.389891998376697,
-   "wall_ms": 8.00074700237019,
+   "time_first_call_ms": 4.874147001828533,
+   "wall_ms": 9.993721003411338,
    "warm_times_ms": [
-    12.676229001954198,
-    13.135241999407299
+    8.538021997082978,
+    10.75175200094236
    ],
-   "warm_median_ms": 12.905735500680748,
+   "warm_median_ms": 9.64488699901267,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -16467,7 +16467,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E03",
    "category": "E",
    "operation": "simplify",
@@ -16571,13 +16571,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.1387369995645713,
-   "wall_ms": 3.999735999968834,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.699860004009679,
    "warm_times_ms": [
-    2.0108700009586755,
-    2.0694489976449404
+    0.0,
+    0.718450995918829
    ],
-   "warm_median_ms": 2.040159499301808,
+   "warm_median_ms": 0.3592254979594145,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -16586,7 +16586,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E04",
    "category": "E",
    "operation": "evaluate",
@@ -16698,13 +16698,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.3299359998200089,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.906907004013192,
    "warm_times_ms": [
-    2.039682000031462,
-    2.2548339984496124
+    2.039370003330987,
+    2.424792997771874
    ],
-   "warm_median_ms": 2.147257999240537,
+   "warm_median_ms": 2.2320815005514305,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -16713,7 +16713,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E05",
    "category": "E",
    "operation": "simplify",
@@ -16817,13 +16817,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.5823079991387203,
-   "wall_ms": 0.5796799996460322,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.1541249987203628,
    "warm_times_ms": [
-    0.9146080010395963,
-    1.0065419992315583
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.9605750001355773,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -16832,7 +16832,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E06",
    "category": "E",
    "operation": "evaluate",
@@ -16944,13 +16944,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.522348997852532,
-   "wall_ms": 7.372052998107392,
+   "time_first_call_ms": 3.48106100136647,
+   "wall_ms": 5.612975997792091,
    "warm_times_ms": [
-    5.664547999913339,
-    6.057802002032986
+    0.7521190054831095,
+    3.4025770000880584
    ],
-   "warm_median_ms": 5.861175000973162,
+   "warm_median_ms": 2.077348002785584,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -16959,7 +16959,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E07",
    "category": "E",
    "operation": "evaluate",
@@ -17071,13 +17071,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.4263769990066066,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 2.240349000203423,
    "warm_times_ms": [
-    3.539712997735478,
-    3.5683990026882384
+    0.0,
+    3.6695119997602887
    ],
-   "warm_median_ms": 3.554056000211858,
+   "warm_median_ms": 1.8347559998801444,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -17086,7 +17086,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E08",
    "category": "E",
    "operation": "evaluate",
@@ -17198,13 +17198,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.1884310010354966,
-   "wall_ms": 3.2161820017790888,
+   "time_first_call_ms": 2.103800004988443,
+   "wall_ms": 4.251765996741597,
    "warm_times_ms": [
-    4.243244999088347,
-    4.369296002550982
+    2.9199809941928834,
+    4.206226003589109
    ],
-   "warm_median_ms": 4.3062705008196644,
+   "warm_median_ms": 3.563103498890996,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -17213,7 +17213,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "F01",
    "category": "F",
    "operation": "diff",
@@ -17323,13 +17323,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.06269599989173,
-   "wall_ms": 4.739534000691492,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 4.556723994028289,
    "warm_times_ms": [
-    6.308733998594107,
-    6.331933000183199
+    1.1546560053830035,
+    2.2092629951657727
    ],
-   "warm_median_ms": 6.320333499388653,
+   "warm_median_ms": 1.6819595002743881,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -17338,7 +17338,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "F02",
    "category": "F",
    "operation": "diff",
@@ -17460,13 +17460,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 19.439342002442572,
-   "wall_ms": 20.174934001261136,
+   "time_first_call_ms": 15.295429002435412,
+   "wall_ms": 20.904012002574746,
    "warm_times_ms": [
-    25.38390699919546,
-    25.787217997276457
+    22.022462995664682,
+    23.61858500080416
    ],
-   "warm_median_ms": 25.58556249823596,
+   "warm_median_ms": 22.82052399823442,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -17475,7 +17475,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "F03",
    "category": "F",
    "operation": "diff",
@@ -17610,13 +17610,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 15.990313000656897,
-   "wall_ms": 16.92928999909782,
+   "time_first_call_ms": 12.691023999650497,
+   "wall_ms": 17.202540002472233,
    "warm_times_ms": [
-    19.693270998686785,
-    20.312212000135332
+    16.512071997567546,
+    19.051756004046183
    ],
-   "warm_median_ms": 20.00274149941106,
+   "warm_median_ms": 17.781914000806864,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -17625,7 +17625,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "F04",
    "category": "F",
    "operation": "diff",
@@ -17739,13 +17739,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 13.199937002355,
-   "wall_ms": 14.72820700291777,
+   "time_first_call_ms": 10.7188199981465,
+   "wall_ms": 13.767948003078345,
    "warm_times_ms": [
-    18.265684000652982,
-    18.326036999496864
+    14.464387997577433,
+    16.00166600110242
    ],
-   "warm_median_ms": 18.295860500074923,
+   "warm_median_ms": 15.233026999339927,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -17754,7 +17754,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "F05",
    "category": "F",
    "operation": "diff",
@@ -17873,13 +17873,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.2856670002511237,
-   "wall_ms": 4.00037299914402,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 3.3661299967207015,
    "warm_times_ms": [
-    3.271550998761086,
-    3.572354999050731
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 3.4219529989059083,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -17888,7 +17888,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "F06",
    "category": "F",
    "operation": "diff",
@@ -18007,13 +18007,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 7.438487999024801,
-   "wall_ms": 8.000746998732211,
+   "time_first_call_ms": 8.000833993719425,
+   "wall_ms": 8.421900995017495,
    "warm_times_ms": [
-    9.186219998809975,
-    9.764594000444049
+    3.9187350048450753,
+    6.111983995651826
    ],
-   "warm_median_ms": 9.475406999627012,
+   "warm_median_ms": 5.015359500248451,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -18022,7 +18022,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "G01",
    "category": "G",
    "operation": "integrate",
@@ -18136,13 +18136,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.279992001102073,
-   "wall_ms": 4.00037299914402,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 4.97708599868929,
    "warm_times_ms": [
-    4.793494001205545,
-    5.221720002737129
+    0.23608099581906572,
+    1.9063139989157207
    ],
-   "warm_median_ms": 5.007607001971337,
+   "warm_median_ms": 1.0711974973673932,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -18151,7 +18151,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "G02",
    "category": "G",
    "operation": "integrate",
@@ -18279,13 +18279,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.4185020014992915,
-   "wall_ms": 5.0633500031835865,
+   "time_first_call_ms": 4.000417000497691,
+   "wall_ms": 6.473416004155297,
    "warm_times_ms": [
-    6.53691800107481,
-    6.6229249969183
+    1.259078002476599,
+    5.068261998530943
    ],
-   "warm_median_ms": 6.579921498996555,
+   "warm_median_ms": 3.163670000503771,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -18294,7 +18294,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "G03",
    "category": "G",
    "operation": "integrate",
@@ -18404,13 +18404,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.1626249981636647,
-   "wall_ms": 2.825228999427054,
+   "time_first_call_ms": 1.4939539978513494,
+   "wall_ms": 3.039678995264694,
    "warm_times_ms": [
-    4.431987999851117,
-    4.613201999745797
+    0.08214900299208239,
+    2.661189006175846
    ],
-   "warm_median_ms": 4.522594999798457,
+   "warm_median_ms": 1.3716690045839641,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -18419,7 +18419,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "G04",
    "category": "G",
    "operation": "integrate",
@@ -18574,13 +18574,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 125.48402899847133,
-   "wall_ms": 127.99057499796618,
+   "time_first_call_ms": 127.222355993581,
+   "wall_ms": 128.0709209968336,
    "warm_times_ms": [
-    37.513832001423,
-    38.291422999463975
+    35.094307000690605,
+    35.249327003839426
    ],
-   "warm_median_ms": 37.90262750044349,
+   "warm_median_ms": 35.171817002265016,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -18589,7 +18589,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "G05",
    "category": "G",
    "operation": "integrate",
@@ -18727,13 +18727,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 82.47862099960912,
-   "wall_ms": 84.00783800243516,
+   "time_first_call_ms": 83.8750600014464,
+   "wall_ms": 86.4264439951512,
    "warm_times_ms": [
-    48.85880000074394,
-    48.9590870020038
+    43.67029000422917,
+    46.663158005685546
    ],
-   "warm_median_ms": 48.90894350137387,
+   "warm_median_ms": 45.16672400495736,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -18742,7 +18742,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "G06",
    "category": "G",
    "operation": "integrate",
@@ -18891,13 +18891,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 18.216921998828184,
-   "wall_ms": 17.1705180000572,
+   "time_first_call_ms": 16.958392996457405,
+   "wall_ms": 20.975266001187265,
    "warm_times_ms": [
-    19.604091998189688,
-    19.605086999945343
+    16.782976003014483,
+    17.567916002008133
    ],
-   "warm_median_ms": 19.604589499067515,
+   "warm_median_ms": 17.175446002511308,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -18906,7 +18906,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "H01",
    "category": "H",
    "operation": "limit",
@@ -19060,13 +19060,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.922780000924831,
-   "wall_ms": 6.73356699917349,
+   "time_first_call_ms": 2.7735059993574396,
+   "wall_ms": 5.666001001372933,
    "warm_times_ms": [
-    6.238076999579789,
-    6.794051001634216
+    5.073163003544323,
+    5.649082995660137
    ],
-   "warm_median_ms": 6.5160640006070025,
+   "warm_median_ms": 5.36112299960223,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -19075,7 +19075,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "H02",
    "category": "H",
    "operation": "limit",
@@ -19196,13 +19196,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 38.465957000880735,
-   "wall_ms": 40.00373300004867,
+   "time_first_call_ms": 35.110548000375275,
+   "wall_ms": 40.27822599891806,
    "warm_times_ms": [
-    45.47180000008666,
-    46.02457299915841
+    42.953117001161445,
+    44.038525003998075
    ],
-   "warm_median_ms": 45.748186499622534,
+   "warm_median_ms": 43.49582100257976,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -19211,7 +19211,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "H03",
    "category": "H",
    "operation": "limit",
@@ -19331,13 +19331,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 180.06058700120775,
-   "wall_ms": 180.0167949986644,
+   "time_first_call_ms": 175.23800100025255,
+   "wall_ms": 179.8920450019068,
    "warm_times_ms": [
-    190.10573100240435,
-    192.41404100102955
+    183.39456000103382,
+    184.00438600656344
    ],
-   "warm_median_ms": 191.25988600171695,
+   "warm_median_ms": 183.69947300379863,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -19346,7 +19346,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "H04",
    "category": "H",
    "operation": "limit",
@@ -19512,13 +19512,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 47.685019999335054,
-   "wall_ms": 48.15172199960216,
+   "time_first_call_ms": 44.06307700264733,
+   "wall_ms": 49.20833100186428,
    "warm_times_ms": [
-    60.861267000291264,
-    64.09768799858284
+    56.94416700134752,
+    57.86594699748093
    ],
-   "warm_median_ms": 62.47947749943705,
+   "warm_median_ms": 57.40505699941423,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -19527,7 +19527,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "I01",
    "category": "I",
    "operation": "solve_system",
@@ -19680,13 +19680,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 12.28749800065998,
-   "wall_ms": 13.113874003465753,
+   "time_first_call_ms": 12.00125000468688,
+   "wall_ms": 13.53272899723379,
    "warm_times_ms": [
-    17.087429001549026,
-    17.77679699807777
+    14.438974001677707,
+    16.2913780004601
    ],
-   "warm_median_ms": 17.4321129998134,
+   "warm_median_ms": 15.365176001068903,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -19695,7 +19695,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "I02",
    "category": "I",
    "operation": "det",
@@ -19831,13 +19831,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.34262799838325,
-   "wall_ms": 2.533921000576811,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 2.0689840021077543,
    "warm_times_ms": [
-    1.2559360002342146,
-    1.2868650010204874
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 1.271400500627351,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -19846,7 +19846,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "I03",
    "category": "I",
    "operation": "inverse",
@@ -20019,13 +20019,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.2240129985439125,
-   "wall_ms": 4.0003739995881915,
+   "time_first_call_ms": 0.8760249984334223,
+   "wall_ms": 4.714351998700295,
    "warm_times_ms": [
-    3.0276779980340507,
-    3.0356210008903872
+    3.063727999688126,
+    3.184599998348858
    ],
-   "warm_median_ms": 3.031649499462219,
+   "warm_median_ms": 3.124163999018492,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -20034,7 +20034,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "I04",
    "category": "I",
    "operation": "rref",
@@ -20190,13 +20190,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.1231190003163647,
-   "wall_ms": 4.000371998699848,
+   "time_first_call_ms": 0.05693500133929774,
+   "wall_ms": 2.9078320003463887,
    "warm_times_ms": [
-    1.9757450027100276,
-    2.156479000404943
+    2.084170999296475,
+    2.216788998339325
    ],
-   "warm_median_ms": 2.066112001557485,
+   "warm_median_ms": 2.1504799988179,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -20205,7 +20205,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "J01",
    "category": "J",
    "operation": "dsolve",
@@ -20350,13 +20350,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 286.61393099901034,
-   "wall_ms": 288.02687300049,
+   "time_first_call_ms": 286.61902400199324,
+   "wall_ms": 290.6125880035688,
    "warm_times_ms": [
-    296.2528639982338,
-    323.98227699741255
+    291.75144500186434,
+    325.9915620001266
    ],
-   "warm_median_ms": 310.1175704978232,
+   "warm_median_ms": 308.87150350099546,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -20365,7 +20365,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "J02",
    "category": "J",
    "operation": "dsolve",
@@ -20510,13 +20510,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 258.9972089990624,
-   "wall_ms": 260.0242599983176,
+   "time_first_call_ms": 262.08025599771645,
+   "wall_ms": 267.4551509990124,
    "warm_times_ms": [
-    277.81359200162115,
-    283.04822300196975
+    276.53844599990407,
+    279.93692900054157
    ],
-   "warm_median_ms": 280.43090750179545,
+   "warm_median_ms": 278.2376875002228,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -20525,7 +20525,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "J03",
    "category": "J",
    "operation": "partial_derivative",
@@ -20643,13 +20643,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 13.910424000641797,
-   "wall_ms": 13.044447001448134,
+   "time_first_call_ms": 8.000834000995383,
+   "wall_ms": 13.249101000837982,
    "warm_times_ms": [
-    12.796683000487974,
-    13.374579000810627
+    13.702832002309151,
+    13.941512996098027
    ],
-   "warm_median_ms": 13.0856310006493,
+   "warm_median_ms": 13.822172499203589,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -20658,7 +20658,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "J04",
    "category": "J",
    "operation": "gradient",
@@ -20823,13 +20823,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 38.806316995760426,
-   "wall_ms": 39.862003999587614,
+   "time_first_call_ms": 37.397749998490326,
+   "wall_ms": 41.97159499744885,
    "warm_times_ms": [
-    43.540271999518154,
-    45.226338999782456
+    39.867921004770324,
+    41.23714699380798
    ],
-   "warm_median_ms": 44.383305499650305,
+   "warm_median_ms": 40.55253399928915,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -20838,7 +20838,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "K01",
    "category": "K",
    "operation": "partial_fractions",
@@ -20958,13 +20958,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 18.31183100148337,
-   "wall_ms": 19.040254002902657,
+   "time_first_call_ms": 18.855412999982946,
+   "wall_ms": 21.058486003312282,
    "warm_times_ms": [
-    22.018989999196492,
-    22.116560001450125
+    20.700574001239147,
+    20.914541004458442
    ],
-   "warm_median_ms": 22.06777500032331,
+   "warm_median_ms": 20.807557502848795,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -20973,7 +20973,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "K02",
    "category": "K",
    "operation": "solve",
@@ -21105,13 +21105,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 168.99616600130685,
-   "wall_ms": 171.81016199901933,
+   "time_first_call_ms": 167.39839199726703,
+   "wall_ms": 172.7595209958963,
    "warm_times_ms": [
-    42.74312400229974,
-    43.31274499782012
+    40.357206999033224,
+    42.92811699997401
    ],
-   "warm_median_ms": 43.02793450005993,
+   "warm_median_ms": 41.642661999503616,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -21120,7 +21120,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "K03",
    "category": "K",
    "operation": "nsolve",
@@ -21271,13 +21271,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 12.282599000172922,
-   "wall_ms": 12.001121001958381,
+   "time_first_call_ms": 10.580714006209746,
+   "wall_ms": 14.820142998360097,
    "warm_times_ms": [
-    13.961215001472738,
-    14.079264001338743
+    11.242685999604873,
+    12.13356700463919
    ],
-   "warm_median_ms": 14.02023950140574,
+   "warm_median_ms": 11.688126502122032,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -21286,7 +21286,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "K04",
    "category": "K",
    "operation": "nsolve",
@@ -21404,13 +21404,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 115.22909999985131,
-   "wall_ms": 116.01082299966947,
+   "time_first_call_ms": 119.35376600013115,
+   "wall_ms": 124.59347000549315,
    "warm_times_ms": [
-    40.52436799975112,
-    42.88839699802338
+    36.273416997573804,
+    38.36654399492545
    ],
-   "warm_median_ms": 41.70638249888725,
+   "warm_median_ms": 37.31998049624963,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -21421,7 +21421,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "L01",
    "category": "L",
    "operation": "solve",
@@ -21600,13 +21600,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 52.80562899861252,
-   "wall_ms": 56.005225000262726,
+   "time_first_call_ms": 53.64215800364036,
+   "wall_ms": 58.65195299702464,
    "warm_times_ms": [
-    41.0280590003822,
-    41.367953999724705
+    37.52679999888642,
+    38.444950005214196
    ],
-   "warm_median_ms": 41.19800650005345,
+   "warm_median_ms": 37.98587500205031,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -21615,7 +21615,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "L02",
    "category": "L",
    "operation": "solve",
@@ -21791,13 +21791,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 77.52468699982273,
-   "wall_ms": 76.337626996974,
+   "time_first_call_ms": 87.48395000293385,
+   "wall_ms": 93.78677199856611,
    "warm_times_ms": [
-    78.69063699763501,
-    79.20542500141892
+    74.56576300319284,
+    74.74664299661526
    ],
-   "warm_median_ms": 78.94803099952696,
+   "warm_median_ms": 74.65620299990405,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -21806,7 +21806,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "L03",
    "category": "L",
    "operation": "simplify",
@@ -21910,13 +21910,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.8478080017084721,
-   "wall_ms": 3.4864240005845204,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.2853799998993054,
    "warm_times_ms": [
-    1.908169000671478,
-    2.2300819982774556
+    0.0,
+    3.8912109957891516
    ],
-   "warm_median_ms": 2.069125499474467,
+   "warm_median_ms": 1.9456054978945758,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -21925,7 +21925,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "L04",
    "category": "L",
    "operation": "solve",
@@ -22048,13 +22048,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.4512049999902956,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.9951990068657324,
    "warm_times_ms": [
-    0.4863949980062898,
-    0.5107209981360938
+    0.0,
+    0.5094699954497628
    ],
-   "warm_median_ms": 0.49855799807119183,
+   "warm_median_ms": 0.2547349977248814,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -22063,7 +22063,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A09",
    "category": "A",
    "operation": "evaluate",
@@ -22167,13 +22167,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.6844969975645654,
-   "wall_ms": 0.20530999972834252,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.1398450005799532,
    "warm_times_ms": [
-    1.5556789985566866,
-    1.654449002671754
+    0.0,
+    1.7309319955529645
    ],
-   "warm_median_ms": 1.6050640006142203,
+   "warm_median_ms": 0.8654659977764823,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -22182,7 +22182,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A10",
    "category": "A",
    "operation": "evaluate",
@@ -22286,13 +22286,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.4410920009831898,
-   "wall_ms": 0.9212879995175172,
+   "time_first_call_ms": 0.4910479983664118,
+   "wall_ms": 0.9785849979380146,
    "warm_times_ms": [
-    0.974639999185456,
-    1.096232001145836
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 1.035436000165646,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -22301,7 +22301,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A11",
    "category": "A",
    "operation": "evaluate",
@@ -22405,13 +22405,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.6431709989556111,
-   "wall_ms": 2.767464000498876,
+   "time_first_call_ms": 0.5638419970637187,
+   "wall_ms": 0.8944880028138869,
    "warm_times_ms": [
-    1.2723649997496977,
-    2.654251999047119
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 1.9633084993984085,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -22420,7 +22420,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A12",
    "category": "A",
    "operation": "evaluate",
@@ -22524,13 +22524,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.0941679975076113,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 2.080054000543896,
    "warm_times_ms": [
-    2.1498450005310588,
-    2.208404999691993
+    0.8493450004607439,
+    1.9647410008474253
    ],
-   "warm_median_ms": 2.179125000111526,
+   "warm_median_ms": 1.4070430006540846,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -22539,7 +22539,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "A13",
    "category": "A",
    "operation": "evaluate",
@@ -22643,13 +22643,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.7778459985274822,
-   "wall_ms": 1.1103079996246379,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.6583260003244504,
    "warm_times_ms": [
-    1.6515449970029294,
-    1.728159000776941
+    0.0,
+    0.27235099696554244
    ],
-   "warm_median_ms": 1.6898519988899352,
+   "warm_median_ms": 0.13617549848277122,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -22658,7 +22658,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B09",
    "category": "B",
    "operation": "factor",
@@ -22762,13 +22762,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 5.626747002679622,
-   "wall_ms": 6.845522999356035,
+   "time_first_call_ms": 6.045142996299546,
+   "wall_ms": 8.350778000021819,
    "warm_times_ms": [
-    8.745306000491837,
-    10.33713099968736
+    4.372770003101323,
+    7.244139000249561
    ],
-   "warm_median_ms": 9.541218500089599,
+   "warm_median_ms": 5.808454501675442,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -22777,7 +22777,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B10",
    "category": "B",
    "operation": "simplify",
@@ -22892,13 +22892,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 13.977006998175057,
-   "wall_ms": 16.00149300065823,
+   "time_first_call_ms": 9.36190700303996,
+   "wall_ms": 15.279165003448725,
    "warm_times_ms": [
-    17.97905700004776,
-    18.008073999226326
+    13.584041997091845,
+    14.964264002628624
    ],
-   "warm_median_ms": 17.993565499637043,
+   "warm_median_ms": 14.274152999860235,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -22909,7 +22909,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B11",
    "category": "B",
    "operation": "expand",
@@ -23013,13 +23013,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.818110002815956,
-   "wall_ms": 4.00037299914402,
+   "time_first_call_ms": 3.0281310027930886,
+   "wall_ms": 5.5707549981889315,
    "warm_times_ms": [
-    6.867911000881577,
-    7.1184370026458055
+    5.762797001807485,
+    5.772409997007344
    ],
-   "warm_median_ms": 6.993174001763691,
+   "warm_median_ms": 5.767603499407414,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -23028,7 +23028,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B12",
    "category": "B",
    "operation": "simplify",
@@ -23143,13 +23143,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 10.55149100284325,
-   "wall_ms": 12.00112000151421,
+   "time_first_call_ms": 6.854232997284271,
+   "wall_ms": 11.723278999852482,
    "warm_times_ms": [
-    13.692313998035388,
-    14.212351001333445
+    12.001249997410923,
+    12.37995999690611
    ],
-   "warm_median_ms": 13.952332499684417,
+   "warm_median_ms": 12.190604997158516,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -23160,7 +23160,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "B13",
    "category": "B",
    "operation": "factor",
@@ -23264,13 +23264,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 7.228147002024343,
-   "wall_ms": 8.00074599828804,
+   "time_first_call_ms": 3.8350040049408562,
+   "wall_ms": 8.979213002021424,
    "warm_times_ms": [
-    9.515759997157147,
-    9.576135002134833
+    5.591579996689688,
+    12.001249997410923
    ],
-   "warm_median_ms": 9.54594749964599,
+   "warm_median_ms": 8.796414997050306,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -23279,7 +23279,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C11",
    "category": "C",
    "operation": "solve",
@@ -23434,13 +23434,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 16.222637001192197,
-   "wall_ms": 16.187735000130488,
+   "time_first_call_ms": 18.473812997399364,
+   "wall_ms": 23.007196999969892,
    "warm_times_ms": [
-    21.316513000783743,
-    21.407987998827593
+    18.143697998311836,
+    19.445686004473828
    ],
-   "warm_median_ms": 21.36225049980567,
+   "warm_median_ms": 18.794692001392832,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -23449,7 +23449,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C12",
    "category": "C",
    "operation": "solve",
@@ -23579,13 +23579,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 35.06595300132176,
-   "wall_ms": 35.95128699816996,
+   "time_first_call_ms": 32.540437001443934,
+   "wall_ms": 37.63480400084518,
    "warm_times_ms": [
-    35.46306700081914,
-    37.82090499953483
+    32.2112899957574,
+    34.31485100009013
    ],
-   "warm_median_ms": 36.641986000176985,
+   "warm_median_ms": 33.26307049792376,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -23594,7 +23594,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C13",
    "category": "C",
    "operation": "solve",
@@ -23727,13 +23727,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 66.9340189997456,
-   "wall_ms": 67.79882699993323,
+   "time_first_call_ms": 62.63709400082007,
+   "wall_ms": 66.07412800076418,
    "warm_times_ms": [
-    77.68455599943991,
-    78.40431499789702
+    73.59995399747277,
+    73.83987399953185
    ],
-   "warm_median_ms": 78.04443549866846,
+   "warm_median_ms": 73.7199139985023,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -23742,7 +23742,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C14",
    "category": "C",
    "operation": "solve",
@@ -23857,13 +23857,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.8386129995633382,
-   "wall_ms": 3.790568000113126,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 3.118073000223376,
    "warm_times_ms": [
-    2.7547569989110343,
-    2.985330000228714
+    0.0,
+    2.258044005429838
    ],
-   "warm_median_ms": 2.8700434995698743,
+   "warm_median_ms": 1.129022002714919,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -23872,7 +23872,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C15",
    "category": "C",
    "operation": "solve",
@@ -23994,13 +23994,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 15.628593999281293,
-   "wall_ms": 16.00149300065823,
+   "time_first_call_ms": 15.185322001343593,
+   "wall_ms": 17.164682001748588,
    "warm_times_ms": [
-    22.931035000510747,
-    22.992211997916456
+    17.921341997862328,
+    18.392167999991216
    ],
-   "warm_median_ms": 22.9616234992136,
+   "warm_median_ms": 18.156754998926772,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -24009,7 +24009,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "C16",
    "category": "C",
    "operation": "solve",
@@ -24184,13 +24184,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 50.454681000701385,
-   "wall_ms": 52.00485199748073,
+   "time_first_call_ms": 52.24691499461187,
+   "wall_ms": 58.09290199977113,
    "warm_times_ms": [
-    42.00059199865791,
-    42.07945800226298
+    37.19105100026354,
+    37.73013099998934
    ],
-   "warm_median_ms": 42.040025000460446,
+   "warm_median_ms": 37.46059100012644,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -24199,7 +24199,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "D07",
    "category": "D",
    "operation": "solve_system",
@@ -24352,13 +24352,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 14.708425998833263,
-   "wall_ms": 16.00149300065823,
+   "time_first_call_ms": 16.001666997908615,
+   "wall_ms": 17.457521993492264,
    "warm_times_ms": [
-    20.247012998879654,
-    20.2870340035588
+    19.10040700022364,
+    20.002081997517962
    ],
-   "warm_median_ms": 20.267023501219228,
+   "warm_median_ms": 19.5512444988708,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -24367,7 +24367,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "D08",
    "category": "D",
    "operation": "solve_system",
@@ -24496,13 +24496,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 11.9363779995183,
-   "wall_ms": 12.00112000151421,
+   "time_first_call_ms": 9.487775998422876,
+   "wall_ms": 14.47539500077255,
    "warm_times_ms": [
-    15.472077000595164,
-    15.52163000087603
+    13.680244999704883,
+    14.39155299885897
    ],
-   "warm_median_ms": 15.496853500735597,
+   "warm_median_ms": 14.035898999281926,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -24511,7 +24511,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "D09",
    "category": "D",
    "operation": "solve_inequality",
@@ -24670,13 +24670,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 132.28366399926017,
-   "wall_ms": 132.5092789993505,
+   "time_first_call_ms": 135.76963199739112,
+   "wall_ms": 138.35126800404396,
    "warm_times_ms": [
-    142.5697679987934,
-    144.31685399904381
+    141.18544400116662,
+    144.65130800090265
    ],
-   "warm_median_ms": 143.4433109989186,
+   "warm_median_ms": 142.91837600103463,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -24685,7 +24685,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "D10",
    "category": "D",
    "operation": "solve_inequality",
@@ -24844,13 +24844,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 134.7521659990889,
-   "wall_ms": 135.52009599879966,
+   "time_first_call_ms": 136.40865700290306,
+   "wall_ms": 140.46228700317442,
    "warm_times_ms": [
-    143.85959699939121,
-    146.87004500228795
+    140.37351099977968,
+    146.33942000364186
    ],
-   "warm_median_ms": 145.36482100083958,
+   "warm_median_ms": 143.35646550171077,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -24859,7 +24859,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "D11",
    "category": "D",
    "operation": "solve_inequality",
@@ -25012,13 +25012,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 104.73786000147811,
-   "wall_ms": 107.77172300004167,
+   "time_first_call_ms": 110.21707599866204,
+   "wall_ms": 113.83191400091164,
    "warm_times_ms": [
-    113.58994500187691,
-    115.69823999889195
+    114.84707800264005,
+    114.85456200171029
    ],
-   "warm_median_ms": 114.64409250038443,
+   "warm_median_ms": 114.85082000217517,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -25027,7 +25027,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E09",
    "category": "E",
    "operation": "simplify",
@@ -25131,13 +25131,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.840433000732446,
-   "wall_ms": 4.00037400322617,
+   "time_first_call_ms": 0.9189120028167963,
+   "wall_ms": 6.451557004766073,
    "warm_times_ms": [
-    6.359813000017311,
-    6.728210999426665
+    3.0505280010402203,
+    3.6632799965445884
    ],
-   "warm_median_ms": 6.544011999721988,
+   "warm_median_ms": 3.3569039987924043,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -25146,7 +25146,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E10",
    "category": "E",
    "operation": "simplify",
@@ -25250,13 +25250,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.291882997582434,
-   "wall_ms": 8.00074599828804,
+   "time_first_call_ms": 6.309985001280438,
+   "wall_ms": 11.34753799851751,
    "warm_times_ms": [
-    11.067168998124544,
-    11.49977599925478
+    7.340033997024875,
+    7.896681003330741
    ],
-   "warm_median_ms": 11.283472498689662,
+   "warm_median_ms": 7.618357500177808,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -25265,7 +25265,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E11",
    "category": "E",
    "operation": "simplify",
@@ -25369,13 +25369,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 96.20908199940459,
-   "wall_ms": 96.5930689999368,
+   "time_first_call_ms": 97.49983400251949,
+   "wall_ms": 100.94218199810712,
    "warm_times_ms": [
-    105.0088899974071,
-    105.63567400095053
+    103.38911299913889,
+    108.01124200224876
    ],
-   "warm_median_ms": 105.32228199917881,
+   "warm_median_ms": 105.70017750069383,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -25384,7 +25384,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E12",
    "category": "E",
    "operation": "evaluate",
@@ -25488,13 +25488,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.6507879990967922,
-   "wall_ms": 3.335630000947276,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.9353759998921305,
    "warm_times_ms": [
-    2.3085600005288143,
-    2.513251998607302
+    0.3005679973284714,
+    2.6749789976747707
    ],
-   "warm_median_ms": 2.410905999568058,
+   "warm_median_ms": 1.487773497501621,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -25503,7 +25503,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "E13",
    "category": "E",
    "operation": "evaluate",
@@ -25607,13 +25607,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 6.17777300067246,
-   "wall_ms": 8.000746001926018,
+   "time_first_call_ms": 4.0210829974967055,
+   "wall_ms": 8.428342000115663,
    "warm_times_ms": [
-    11.538458002178231,
-    11.782172001403524
+    9.138113004155457,
+    10.370384996349458
    ],
-   "warm_median_ms": 11.660315001790877,
+   "warm_median_ms": 9.754249000252457,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -25622,7 +25622,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "F07",
    "category": "F",
    "operation": "diff",
@@ -25740,13 +25740,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 14.794362999964505,
-   "wall_ms": 16.00149299702025,
+   "time_first_call_ms": 11.793300000135787,
+   "wall_ms": 15.879389000474475,
    "warm_times_ms": [
-    17.839576001279056,
-    19.029164999665227
+    14.92454500112217,
+    20.00208100071177
    ],
-   "warm_median_ms": 18.43437050047214,
+   "warm_median_ms": 17.46331300091697,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -25755,7 +25755,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "F08",
    "category": "F",
    "operation": "diff",
@@ -25878,13 +25878,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 11.767580999730853,
-   "wall_ms": 12.001119001070037,
+   "time_first_call_ms": 8.001777001481969,
+   "wall_ms": 12.135571996623185,
    "warm_times_ms": [
-    14.90518799982965,
-    15.030394999484997
+    12.393394004902802,
+    13.05529000092065
    ],
-   "warm_median_ms": 14.967791499657324,
+   "warm_median_ms": 12.724342002911726,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -25893,7 +25893,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "F09",
    "category": "F",
    "operation": "diff",
@@ -26020,13 +26020,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 62.49954799932311,
-   "wall_ms": 64.00597199899494,
+   "time_first_call_ms": 59.07943399506621,
+   "wall_ms": 63.284394003858324,
    "warm_times_ms": [
-    69.66323500091676,
-    69.81542699941201
+    69.45061399892438,
+    70.05693300015992
    ],
-   "warm_median_ms": 69.73933100016438,
+   "warm_median_ms": 69.75377349954215,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -26035,7 +26035,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "F10",
    "category": "F",
    "operation": "diff",
@@ -26149,13 +26149,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 31.221631998050725,
-   "wall_ms": 32.00298600131646,
+   "time_first_call_ms": 29.76452899747528,
+   "wall_ms": 34.41944199585123,
    "warm_times_ms": [
-    36.50850299891317,
-    37.15556599854608
+    33.65751600358635,
+    35.750189003010746
    ],
-   "warm_median_ms": 36.83203449872963,
+   "warm_median_ms": 34.70385250329855,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -26164,7 +26164,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "F11",
    "category": "F",
    "operation": "partial_derivative",
@@ -26286,13 +26286,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.95465299981879,
-   "wall_ms": 8.000746001926018,
+   "time_first_call_ms": 5.709711993404198,
+   "wall_ms": 11.892760994669516,
    "warm_times_ms": [
-    14.816415998211596,
-    16.599475999100832
+    12.403230997733772,
+    12.930155993672088
    ],
-   "warm_median_ms": 15.707945998656214,
+   "warm_median_ms": 12.66669349570293,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -26301,7 +26301,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "F12",
    "category": "F",
    "operation": "gradient",
@@ -26458,13 +26458,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 18.816006995621137,
-   "wall_ms": 20.00186699660844,
+   "time_first_call_ms": 19.887722002749797,
+   "wall_ms": 22.97786599956453,
    "warm_times_ms": [
-    27.99288000096567,
-    28.113017997384304
+    25.76310600124998,
+    27.40213300421601
    ],
-   "warm_median_ms": 28.052948999174987,
+   "warm_median_ms": 26.582619502732996,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -26473,7 +26473,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "G07",
    "category": "G",
    "operation": "integrate",
@@ -26609,13 +26609,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 10.4540749998705,
-   "wall_ms": 12.00112000151421,
+   "time_first_call_ms": 10.074580000946298,
+   "wall_ms": 13.445327000226825,
    "warm_times_ms": [
-    13.34203499936848,
-    13.520243999664672
+    9.258566999051254,
+    13.68256800196832
    ],
-   "warm_median_ms": 13.431139499516576,
+   "warm_median_ms": 11.470567500509787,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -26624,7 +26624,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "G08",
    "category": "G",
    "operation": "integrate",
@@ -26787,13 +26787,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 38.63014400121756,
-   "wall_ms": 40.0037319996045,
+   "time_first_call_ms": 39.11410099681234,
+   "wall_ms": 44.829432998085395,
    "warm_times_ms": [
-    47.075125003175344,
-    47.24676600017119
+    45.25735499919392,
+    48.32216799695743
    ],
-   "warm_median_ms": 47.16094550167327,
+   "warm_median_ms": 46.78976149807568,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -26804,7 +26804,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "G09",
    "category": "G",
    "operation": "integrate",
@@ -26922,13 +26922,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.273056001693476,
-   "wall_ms": 4.455857000721153,
+   "time_first_call_ms": 2.7345819980837405,
+   "wall_ms": 7.220466999569908,
    "warm_times_ms": [
-    8.53825699959998,
-    8.672079999087146
+    5.481860003783368,
+    7.078460999764502
    ],
-   "warm_median_ms": 8.605168499343563,
+   "warm_median_ms": 6.280160501773935,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -26937,7 +26937,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "G10",
    "category": "G",
    "operation": "integrate",
@@ -27055,13 +27055,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.301734999695327,
-   "wall_ms": 3.9337689995591063,
+   "time_first_call_ms": 1.2676280020968989,
+   "wall_ms": 6.416023999918252,
    "warm_times_ms": [
-    8.279331999801798,
-    8.336368002346717
+    5.499981998582371,
+    7.533444004366174
    ],
-   "warm_median_ms": 8.307850001074257,
+   "warm_median_ms": 6.5167130014742725,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -27070,7 +27070,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "G11",
    "category": "G",
    "operation": "integrate",
@@ -27202,13 +27202,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 98.79261100286385,
-   "wall_ms": 99.62259399981122,
+   "time_first_call_ms": 97.43969000555808,
+   "wall_ms": 100.24007000174606,
    "warm_times_ms": [
-    99.02702499675797,
-    99.6166639997682
+    97.72018499643309,
+    99.22516000369797
    ],
-   "warm_median_ms": 99.32184449826309,
+   "warm_median_ms": 98.47267250006553,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -27217,7 +27217,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "G12",
    "category": "G",
    "operation": "integrate",
@@ -27360,13 +27360,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 24.590217999502784,
-   "wall_ms": 27.75701499922434,
+   "time_first_call_ms": 22.213195996300783,
+   "wall_ms": 24.785565001366194,
    "warm_times_ms": [
-    29.864623000321444,
-    32.01724500104319
+    29.52330699918093,
+    30.758865003008395
    ],
-   "warm_median_ms": 30.94093400068232,
+   "warm_median_ms": 30.141086001094664,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -27375,7 +27375,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "G13",
    "category": "G",
    "operation": "integrate",
@@ -27485,13 +27485,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 70.57564200295019,
-   "wall_ms": 69.2411890013318,
+   "time_first_call_ms": 75.20196200493956,
+   "wall_ms": 81.86811400082661,
    "warm_times_ms": [
-    87.01872199890204,
-    87.27902799728326
+    86.62136000202736,
+    89.21462499711197
    ],
-   "warm_median_ms": 87.14887499809265,
+   "warm_median_ms": 87.91799249956966,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -27500,7 +27500,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "H05",
    "category": "H",
    "operation": "limit",
@@ -27621,13 +27621,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 25.59265600211802,
-   "wall_ms": 24.002238998946268,
+   "time_first_call_ms": 28.002916995319538,
+   "wall_ms": 31.501630001002923,
    "warm_times_ms": [
-    39.147060000686906,
-    40.611360000184504
+    40.00416200142354,
+    40.004164999118075
    ],
-   "warm_median_ms": 39.879210000435705,
+   "warm_median_ms": 40.004163500270806,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -27636,7 +27636,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "H06",
    "category": "H",
    "operation": "limit",
@@ -27784,13 +27784,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 82.35177700044005,
-   "wall_ms": 84.00783900287934,
+   "time_first_call_ms": 86.21465099713532,
+   "wall_ms": 87.2570950014051,
    "warm_times_ms": [
-    92.44273000149406,
-    93.69730700200307
+    88.8852490024874,
+    92.21669800172094
    ],
-   "warm_median_ms": 93.07001850174856,
+   "warm_median_ms": 90.55097350210417,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -27799,7 +27799,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "H07",
    "category": "H",
    "operation": "limit",
@@ -27947,13 +27947,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 7.99414799985243,
-   "wall_ms": 8.041279997996753,
+   "time_first_call_ms": 8.82994999847142,
+   "wall_ms": 14.243427001929376,
    "warm_times_ms": [
-    10.814799999934621,
-    11.196491999726277
+    7.422087997838389,
+    11.217461003980134
    ],
-   "warm_median_ms": 11.005645999830449,
+   "warm_median_ms": 9.319774500909261,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -27962,7 +27962,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "H08",
    "category": "H",
    "operation": "limit",
@@ -28083,13 +28083,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 69.59759899837081,
-   "wall_ms": 71.87419100227999,
+   "time_first_call_ms": 68.73644000006607,
+   "wall_ms": 70.96444899798371,
    "warm_times_ms": [
-    82.93694199892343,
-    84.11988700026996
+    80.58635699853767,
+    80.72317500045756
    ],
-   "warm_median_ms": 83.52841449959669,
+   "warm_median_ms": 80.65476599949761,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -28098,7 +28098,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "H09",
    "category": "H",
    "operation": "limit",
@@ -28245,13 +28245,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 9.112093997828197,
-   "wall_ms": 8.648953000374604,
+   "time_first_call_ms": 6.673983996734023,
+   "wall_ms": 9.9641109991353,
    "warm_times_ms": [
-    12.607049000507686,
-    12.928385000122944
+    10.856613997020759,
+    12.427578003553208
    ],
-   "warm_median_ms": 12.767717000315315,
+   "warm_median_ms": 11.642096000286983,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -28260,7 +28260,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "I05",
    "category": "I",
    "operation": "det",
@@ -28415,13 +28415,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.1462730001076125,
-   "wall_ms": 3.254305996961193,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 3.0741379960090853,
    "warm_times_ms": [
-    2.0309799983806442,
-    2.150673000869574
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 2.090826499625109,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -28430,7 +28430,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "I06",
    "category": "I",
    "operation": "inverse",
@@ -28603,13 +28603,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.898284001275897,
-   "wall_ms": 4.000373002781998,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 3.7471870018634945,
    "warm_times_ms": [
-    2.486555000359658,
-    2.6256820019625593
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 2.5561185011611087,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -28618,7 +28618,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "I07",
    "category": "I",
    "operation": "rref",
@@ -28854,13 +28854,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.6813749977445696,
-   "wall_ms": 8.000746998732211,
+   "time_first_call_ms": 3.290487002232112,
+   "wall_ms": 6.009124001138844,
    "warm_times_ms": [
-    4.4779870004276745,
-    5.046999998739921
+    0.37820800207555294,
+    2.694261995202396
    ],
-   "warm_median_ms": 4.7624934995837975,
+   "warm_median_ms": 1.5362349986389745,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -28869,7 +28869,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "I08",
    "category": "I",
    "operation": "solve_system",
@@ -29022,13 +29022,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 20.868185001745587,
-   "wall_ms": 20.00186599980225,
+   "time_first_call_ms": 17.70399099768838,
+   "wall_ms": 21.876776998396963,
    "warm_times_ms": [
-    26.103100000909762,
-    26.112935000128346
+    23.294822000025306,
+    24.011681001866236
    ],
-   "warm_median_ms": 26.108017500519054,
+   "warm_median_ms": 23.65325150094577,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -29037,7 +29037,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "I09",
    "category": "I",
    "operation": "rref",
@@ -29264,13 +29264,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.791287999774795,
-   "wall_ms": 5.018027000915026,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 5.215785997279454,
    "warm_times_ms": [
-    3.9180819985631388,
-    4.00023499969393
+    0.0,
+    1.8222479993710294
    ],
-   "warm_median_ms": 3.9591584991285345,
+   "warm_median_ms": 0.9111239996855147,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -29279,7 +29279,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "J05",
    "category": "J",
    "operation": "dsolve",
@@ -29424,13 +29424,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 270.16304200151353,
-   "wall_ms": 271.12600699911127,
+   "time_first_call_ms": 276.3110899977619,
+   "wall_ms": 281.12282999791205,
    "warm_times_ms": [
-    286.05581800002255,
-    286.93608899993706
+    285.59843500261195,
+    293.17637399799423
    ],
-   "warm_median_ms": 286.4959534999798,
+   "warm_median_ms": 289.3874045003031,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -29439,7 +29439,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "J06",
    "category": "J",
    "operation": "dsolve",
@@ -29584,13 +29584,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 458.4469790024741,
-   "wall_ms": 459.66281199798686,
+   "time_first_call_ms": 445.1175830035936,
+   "wall_ms": 448.875340000086,
    "warm_times_ms": [
-    472.81292700063204,
-    525.2785309967294
+    476.09656900021946,
+    517.5427869980922
    ],
-   "warm_median_ms": 499.0457289986807,
+   "warm_median_ms": 496.81967799915583,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -29599,7 +29599,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "J07",
    "category": "J",
    "operation": "partial_derivative",
@@ -29717,13 +29717,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 13.932162000855897,
-   "wall_ms": 16.0014940011024,
+   "time_first_call_ms": 16.001666997908615,
+   "wall_ms": 14.56915600283537,
    "warm_times_ms": [
-    16.711615997337503,
-    16.948417000094196
+    14.942669004085474,
+    16.72783699905267
    ],
-   "warm_median_ms": 16.83001649871585,
+   "warm_median_ms": 15.835253001569072,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -29732,7 +29732,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "J08",
    "category": "J",
    "operation": "gradient",
@@ -29889,13 +29889,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 13.807659997837618,
-   "wall_ms": 16.00149300065823,
+   "time_first_call_ms": 10.285866002959665,
+   "wall_ms": 14.44455699675018,
    "warm_times_ms": [
-    21.676035998098087,
-    22.14766199904261
+    16.89420400361996,
+    20.449083000130486
    ],
-   "warm_median_ms": 21.91184899857035,
+   "warm_median_ms": 18.671643501875224,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -29904,7 +29904,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "K05",
    "category": "K",
    "operation": "solve",
@@ -30038,13 +30038,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 150.9827439986111,
-   "wall_ms": 152.01418099968578,
+   "time_first_call_ms": 150.6449760054238,
+   "wall_ms": 156.36417800124036,
    "warm_times_ms": [
-    48.15314399820636,
-    48.815197002113564
+    44.452466994698625,
+    45.92252099973848
    ],
-   "warm_median_ms": 48.48417050015996,
+   "warm_median_ms": 45.18749399721855,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -30053,7 +30053,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "K06",
    "category": "K",
    "operation": "solve",
@@ -30187,13 +30187,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 74.78163500127266,
-   "wall_ms": 76.00709100006497,
+   "time_first_call_ms": 71.8959680016269,
+   "wall_ms": 77.09561599767767,
    "warm_times_ms": [
-    52.37354500059155,
-    53.70007199962856
+    47.811269003432244,
+    49.95231499924557
    ],
-   "warm_median_ms": 53.036808500110055,
+   "warm_median_ms": 48.88179200133891,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -30202,7 +30202,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "K07",
    "category": "K",
    "operation": "partial_fractions",
@@ -30325,13 +30325,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 17.14772500054096,
-   "wall_ms": 16.0014940011024,
+   "time_first_call_ms": 14.453547999437433,
+   "wall_ms": 18.071920996590052,
    "warm_times_ms": [
-    20.3463220022968,
-    20.611926000128733
+    16.00166600110242,
+    18.46665399352787
    ],
-   "warm_median_ms": 20.479124001212767,
+   "warm_median_ms": 17.234159997315146,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -30342,7 +30342,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "K08",
    "category": "K",
    "operation": "nsolve",
@@ -30475,13 +30475,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 11.743433999072295,
-   "wall_ms": 12.464043000363745,
+   "time_first_call_ms": 6.696481999824755,
+   "wall_ms": 12.151675997301936,
    "warm_times_ms": [
-    14.781576999666868,
-    14.95603100192966
+    13.488705997588113,
+    13.820239000779111
    ],
-   "warm_median_ms": 14.868804000798264,
+   "warm_median_ms": 13.654472499183612,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -30490,7 +30490,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "K09",
    "category": "K",
    "operation": "nsolve",
@@ -30641,13 +30641,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 14.585196000552969,
-   "wall_ms": 15.430157000082545,
+   "time_first_call_ms": 11.06848399649607,
+   "wall_ms": 16.380050998122897,
    "warm_times_ms": [
-    16.67821100272704,
-    17.26370200049132
+    16.632523002044763,
+    17.25007499771891
    ],
-   "warm_median_ms": 16.97095650160918,
+   "warm_median_ms": 16.941298999881838,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -30656,7 +30656,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "K10",
    "category": "K",
    "operation": "nsolve",
@@ -30807,13 +30807,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.599836997746024,
-   "wall_ms": 11.96089299992309,
+   "time_first_call_ms": 4.710783003247343,
+   "wall_ms": 9.535103999951389,
    "warm_times_ms": [
-    9.384977998706745,
-    9.56498800223926
+    6.628178998653311,
+    7.909088999440428
    ],
-   "warm_median_ms": 9.474983000473003,
+   "warm_median_ms": 7.26863399904687,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -30822,7 +30822,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "K11",
    "category": "K",
    "operation": "nsolve",
@@ -30973,13 +30973,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 9.983268999349093,
-   "wall_ms": 8.494604000588879,
+   "time_first_call_ms": 7.975318003445864,
+   "wall_ms": 11.066396000387613,
    "warm_times_ms": [
-    10.918382999079768,
-    11.036241998226615
+    6.527291996462736,
+    6.5379719962948
    ],
-   "warm_median_ms": 10.977312498653191,
+   "warm_median_ms": 6.532631996378768,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -30988,7 +30988,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "K12",
    "category": "K",
    "operation": "solve",
@@ -31120,13 +31120,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 128.35277800331824,
-   "wall_ms": 131.4147890007007,
+   "time_first_call_ms": 127.84526599716628,
+   "wall_ms": 132.18274200335145,
    "warm_times_ms": [
-    58.707347001472954,
-    60.41302700032247
+    54.48595699999714,
+    54.50588499661535
    ],
-   "warm_median_ms": 59.56018700089771,
+   "warm_median_ms": 54.49592099830625,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -31135,7 +31135,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "L05",
    "category": "L",
    "operation": "simplify",
@@ -31250,13 +31250,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 16.58178300203872,
-   "wall_ms": 16.00149300065823,
+   "time_first_call_ms": 14.122278997092508,
+   "wall_ms": 17.68723499844782,
    "warm_times_ms": [
-    20.20405499933986,
-    20.56593799716211
+    17.033112002536654,
+    18.593122003949247
    ],
-   "warm_median_ms": 20.384996498250985,
+   "warm_median_ms": 17.81311700324295,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -31267,7 +31267,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "L06",
    "category": "L",
    "operation": "solve",
@@ -31442,13 +31442,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 100.14046499782125,
-   "wall_ms": 100.86124499866855,
+   "time_first_call_ms": 96.00999800022691,
+   "wall_ms": 99.76722599822097,
    "warm_times_ms": [
-    92.10198499931721,
-    93.81697099888697
+    88.69513800163986,
+    92.009574000258
    ],
-   "warm_median_ms": 92.95947799910209,
+   "warm_median_ms": 90.35235600094893,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -31457,7 +31457,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "L07",
    "category": "L",
    "operation": "solve",
@@ -31632,13 +31632,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 63.43724500038661,
-   "wall_ms": 66.92579599985038,
+   "time_first_call_ms": 60.00624899752438,
+   "wall_ms": 65.64915499620838,
    "warm_times_ms": [
-    47.31671199988341,
-    48.02605300210416
+    45.281976999831386,
+    52.00541100202827
    ],
-   "warm_median_ms": 47.671382500993786,
+   "warm_median_ms": 48.64369400092983,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -31647,7 +31647,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "L08",
    "category": "L",
    "operation": "solve",
@@ -31781,13 +31781,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.500426999584306,
-   "wall_ms": 4.00037299914402,
+   "time_first_call_ms": 1.0205299986409955,
+   "wall_ms": 5.175641003006604,
    "warm_times_ms": [
-    5.620492000161903,
-    5.7053159980569035
+    3.921928997442592,
+    5.138556000019889
    ],
-   "warm_median_ms": 5.662903999109403,
+   "warm_median_ms": 4.530242498731241,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -31796,7 +31796,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "L09",
    "category": "L",
    "operation": "solve",
@@ -31942,13 +31942,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 33.427582999138394,
-   "wall_ms": 36.00335900046048,
+   "time_first_call_ms": 32.00333200220484,
+   "wall_ms": 34.989070998562966,
    "warm_times_ms": [
-    31.471303998841904,
-    32.94349999850965
+    29.28833899932215,
+    30.339643002662342
    ],
-   "warm_median_ms": 32.20740199867578,
+   "warm_median_ms": 29.813991000992246,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -31957,7 +31957,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "L10",
    "category": "L",
    "operation": "solve",
@@ -32080,13 +32080,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.3904069999407511,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.9260310034733266,
    "warm_times_ms": [
-    0.47437000102945603,
-    0.5195420017116703
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.49695600137056317,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -32095,7 +32095,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "L11",
    "category": "L",
    "operation": "simplify",
@@ -32210,13 +32210,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 5.358457001420902,
-   "wall_ms": 4.4349029994918965,
+   "time_first_call_ms": 3.2061399979284033,
+   "wall_ms": 5.883238998649176,
    "warm_times_ms": [
-    10.653263998392504,
-    10.977588997775456
+    9.601050995115656,
+    9.734496001328807
    ],
-   "warm_median_ms": 10.81542649808398,
+   "warm_median_ms": 9.667773498222232,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -32227,7 +32227,7 @@
   {
    "solver": "stepsolver",
    "solver_version": "0.1.0",
-   "solver_commit": "V2-implementation-local",
+   "solver_commit": "907936f",
    "case_id": "L12",
    "category": "L",
    "operation": "solve",
@@ -32403,13 +32403,13 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 71.1679389969504,
-   "wall_ms": 72.2560659996816,
+   "time_first_call_ms": 68.00708200171357,
+   "wall_ms": 72.11966499744449,
    "warm_times_ms": [
-    77.62772599744494,
-    77.64187499924446
+    72.74424999923212,
+    74.12617900263285
    ],
-   "warm_median_ms": 77.6348004983447,
+   "warm_median_ms": 73.43521450093249,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,

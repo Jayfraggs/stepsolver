@@ -253,6 +253,26 @@ class SympyStepBuilder:
         if len(query.arguments) not in {1, 2} or not isinstance(backend_value, sp.Basic):
             return ()
         original = query.arguments[0]
+        if isinstance(original, Relation):
+            backend_expression = self._converter.to_sympy(original)
+            if sp.simplify(backend_expression) == sp.simplify(backend_value):
+                return (
+                    SolutionStep(
+                        rule="Evaluate relation",
+                        before=original,
+                        after=self._converter.step_expression(backend_value),
+                        explanation=(
+                            "Simplify both sides of the relation and evaluate whether it holds."
+                        ),
+                        verification=Verification(
+                            method=VerificationMethod.SYMBOLIC_EQUIVALENCE,
+                            detail=(
+                                "Simplifying the relation produces an equivalent relation "
+                                "or truth value."
+                            ),
+                        ),
+                    ),
+                )
         if not is_algebra_scalar(original):
             return ()
         backend_expression = self._converter.to_sympy(original)

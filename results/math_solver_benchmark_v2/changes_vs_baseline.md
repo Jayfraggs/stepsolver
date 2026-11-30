@@ -5,7 +5,7 @@ Baseline: **original benchmark run: SymPy 1.14.0, SmartSolver 0.4.1 @ f0d46a1, S
 | Engine | Baseline version | This run | Baseline overall | This overall | Delta |
 |---|---|---|---|---|---|
 | SymPy (direct) | 1.14.0  | 1.14.0  | 75.5 | 75.2 | -0.4 |
-| StepSolver | 0.1.0 bd8ea4ff | 0.1.0 V2-imple | 87.4 | 96.5 | 9.2 |
+| StepSolver | 0.1.0 bd8ea4ff | 0.1.0 907936f | 87.4 | 96.6 | 9.2 |
 
 | Component | SymPy (direct) (base -> now) | StepSolver (base -> now) |
 |---|---|---|
@@ -14,7 +14,7 @@ Baseline: **original benchmark run: SymPy 1.14.0, SmartSolver 0.4.1 @ f0d46a1, S
 | coverage | 98.6 -> 98.6 | 95.8 -> 100.0 |
 | reliability | 64.3 -> 64.5 | 90.2 -> 100.0 |
 | integration | 85.7 -> 85.7 | 78.6 -> 92.9 |
-| performance | 92.3 -> 86.4 | 64.8 -> 78.5 |
+| performance | 92.3 -> 87.0 | 64.8 -> 79.8 |
 
 ## Regressions (strictly correct before, not now): 0
 

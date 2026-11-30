@@ -319,6 +319,8 @@ class SympyConverter:
         """Convert a backend result to a typed public mathematical value."""
         if isinstance(value, bool):
             return BooleanValue(value=value)
+        if value is sp.true or value is sp.false:
+            return BooleanValue(value=(value is sp.true))
         if isinstance(value, int):
             return ScalarValue(expression=Number(value=Fraction(value)))
         if isinstance(value, sp.MatrixBase):
@@ -512,6 +514,8 @@ class SympyConverter:
 
     def step_expression(self, value: object) -> Expression:
         """Convert a backend result to an expression suitable for a fallback step."""
+        if value is sp.true or value is sp.false:
+            return OpaqueExpression(text="true" if value is sp.true else "false")
         if isinstance(value, sp.Basic):
             return self.from_sympy(value)
         if isinstance(value, bool):

@@ -30,7 +30,7 @@
    "attempted": 427,
    "crashes_timeouts": 0,
    "reliability_metrics": {
-    "R1_repeatability": 1.0,
+    "R1_repeatability": 0.995260663507109,
     "R2_engineering_probes": 0.5,
     "R3_stability": 1.0,
     "R4_domain_edge_cases": 0.9655172413793104,
@@ -61,38 +61,40 @@
     }
    },
    "performance": {
-    "cold_start_ready_ms_median": 479.95107599854236,
-    "cold_first_solve_ms_median": 1.3838249979016837,
-    "warm_median_common_ms": 11.443871999290423,
-    "warm_p95_common_ms": 140.7353016002162,
-    "warm_median_own_ms": 8.210024001527927,
-    "warm_p95_own_ms": 152.6888227015661,
-    "common_cases": 312,
+    "cold_start_ready_ms_median": 471.28631899977336,
+    "cold_first_solve_ms_median": 1.3729299971600994,
+    "warm_median_common_ms": 7.972941750267637,
+    "warm_p95_common_ms": 145.71806024650868,
+    "warm_median_own_ms": 7.334043748414842,
+    "warm_p95_own_ms": 147.39442390309694,
+    "common_cases": 398,
     "timeouts": 0,
     "crashes": 0,
-    "peak_rss_mb": 65.10546875,
+    "peak_rss_mb": 65.109375,
     "per_operation_median_ms": {
-     "det": 0.0,
-     "diff": 4.547796997940168,
-     "dsolve": 153.33221050059365,
-     "eigenvalues": 0.7577489996037912,
-     "evaluate": 2.6062699980684556,
-     "expand": 5.015712999011157,
-     "gradient": 5.314539001119556,
-     "integrate": 52.76881350073381,
-     "inverse": 0.0,
-     "limit": 40.536589000112144,
-     "matrix_expr": 0.18537800133344717,
-     "partial_derivative": 9.544091997668147,
-     "product": 2.870443500796682,
-     "rank": 0.5935929984843824,
-     "rref": 0.0791629990999354,
-     "series": 31.645695002225693,
-     "simplify": 35.64065600221511,
-     "solve": 47.63124899909599,
-     "solve_inequality": 68.54172449675389,
-     "solve_system": 10.229835499558249,
-     "sum": 18.913215999418753
+     "check_relation": 0.4178804974799277,
+     "det": 0.18203299987362698,
+     "diff": 2.925192500697449,
+     "dsolve": 154.01223900153127,
+     "eigenvalues": 0.0,
+     "eval_rows": 0.03303125049569644,
+     "evaluate": 0.9380439987580758,
+     "expand": 4.958573499607155,
+     "gradient": 4.701337500591762,
+     "integrate": 48.819651748999604,
+     "inverse": 0.2458987491991138,
+     "limit": 37.84854049808928,
+     "matrix_expr": 0.15990350220818073,
+     "partial_derivative": 5.946542500169016,
+     "product": 3.2630462483211886,
+     "rank": 0.9059284966497216,
+     "rref": 0.09408625010109972,
+     "series": 28.050171997165307,
+     "simplify": 30.836883997835685,
+     "solve": 23.555110999950557,
+     "solve_inequality": 68.6501424988819,
+     "solve_system": 9.965045503122383,
+     "sum": 15.777921498738579
     }
    },
    "integration": {
@@ -184,20 +186,20 @@
     "derivations": 44.79166666666667,
     "coverage": 92.7400468384075,
     "honesty": 60.46511627906976,
-    "reliability": 69.3103448275862,
+    "reliability": 69.21555809772839,
     "integration": 78.57142857142857,
-    "performance": 79.01850837278865
+    "performance": 79.77404234437957
    },
-   "overall": 73.20492421394091,
+   "overall": 73.21811156010286,
    "sensitivity": {
-    "primary (spec formula)": 73.20492421394091,
-    "value-only correctness (no domain-reporting requirement)": 73.20492421394091,
-    "value correctness ignoring form rules too": 74.3813948021762,
-    "unweighted correctness (tiers ignored)": 74.07763395357448,
-    "adversarial cases only for correctness": 63.19124432338004,
-    "availability-penalised derivations (unavailable=0 over all cases)": 63.265789748679396,
-    "automated-only derivation scores (no manual overlay)": 73.20492421394091,
-    "latency on each solver's own supported cases": 73.21700686904842
+    "primary (spec formula)": 73.21811156010286,
+    "value-only correctness (no domain-reporting requirement)": 73.21811156010286,
+    "value correctness ignoring form rules too": 74.39458214833816,
+    "unweighted correctness (tiers ignored)": 74.09082129973642,
+    "adversarial cases only for correctness": 63.20443166954198,
+    "availability-penalised derivations (unavailable=0 over all cases)": 63.278977094841345,
+    "automated-only derivation scores (no manual overlay)": 73.21811156010286,
+    "latency on each solver's own supported cases": 73.2155208911004
    },
    "by_category": {
     "AN": {
@@ -332,98 +334,100 @@
   },
   "stepsolver": {
    "version": "0.1.0",
-   "commit": "V2-implementation-local",
+   "commit": "907936f",
    "status_counts": {
-    "valid": 291,
+    "valid": 377,
     "invalid_answer": 26,
-    "runtime_error": 56,
-    "input_incompatible": 46,
+    "runtime_error": 16,
     "unsupported": 8
    },
    "defined": 427,
    "executed": 427,
    "skipped": 0,
-   "passed(strict_correct)": 291,
-   "failed(invalid+error)": 128,
+   "passed(strict_correct)": 377,
+   "failed(invalid+error)": 42,
    "unsupported": 8,
    "unsupported_no_api": 0,
    "unsolved_by_solver": 8,
-   "value_only_correct": 291,
-   "covered": 294,
+   "value_only_correct": 377,
+   "covered": 380,
    "attempted": 427,
-   "crashes_timeouts": 56,
+   "crashes_timeouts": 16,
    "reliability_metrics": {
     "R1_repeatability": 1.0,
     "R2_engineering_probes": 1.0,
-    "R3_stability": 0.8688524590163934,
+    "R3_stability": 0.9625292740046838,
     "R4_domain_edge_cases": 1.0,
     "R5_untrusted_input_safety": 1.0
    },
    "domain_sensitive_cases": 29,
    "domain_sensitive_strict_correct": 29,
    "derivation": {
-    "available": 316,
-    "available_pct_of_applicable": 74.00468384074941,
-    "scored": 316,
-    "mean_automated": 8.75,
-    "mean_final": 8.75,
+    "available": 402,
+    "available_pct_of_applicable": 94.14519906323186,
+    "scored": 402,
+    "mean_automated": 8.73134328358209,
+    "mean_final": 8.73134328358209,
     "mean_final_domain_sensitive": 9.357142857142858,
     "criterion_means": {
-     "correctness": 2.7246835443037973,
-     "completeness": 1.4462025316455696,
-     "explanation": 1.6993670886075949,
-     "consistency": 0.9082278481012658,
-     "domain": 0.9715189873417721,
+     "correctness": 2.689054726368159,
+     "completeness": 1.4577114427860696,
+     "explanation": 1.7263681592039801,
+     "consistency": 0.8805970149253731,
+     "domain": 0.9776119402985075,
      "presentation": 1
     },
     "manual_reviewed": 0,
     "distribution": {
-     "7": 28,
+     "7": 36,
      "3": 20,
-     "8": 35,
-     "10": 152,
-     "9": 75,
-     "6": 4,
-     "5": 2
+     "8": 41,
+     "4": 8,
+     "6": 6,
+     "5": 6,
+     "10": 207,
+     "9": 78
     }
    },
    "performance": {
-    "cold_start_ready_ms_median": 804.5098629991116,
-    "cold_first_solve_ms_median": 240.36273000092478,
-    "warm_median_common_ms": 31.996760999390972,
-    "warm_p95_common_ms": 533.8360442501651,
-    "warm_median_own_ms": 31.885570999293122,
-    "warm_p95_own_ms": 528.926143000717,
-    "common_cases": 312,
+    "cold_start_ready_ms_median": 780.3155739966314,
+    "cold_first_solve_ms_median": 234.59604600066086,
+    "warm_median_common_ms": 24.135442748956848,
+    "warm_p95_common_ms": 659.0985745006037,
+    "warm_median_own_ms": 23.972181497811107,
+    "warm_p95_own_ms": 656.8097505023616,
+    "common_cases": 398,
     "timeouts": 0,
     "crashes": 0,
-    "peak_rss_mb": 77.61328125,
+    "peak_rss_mb": 80.5078125,
     "per_operation_median_ms": {
-     "det": 0.9685035001893993,
-     "diff": 17.597616999410093,
-     "dsolve": 555.9873469992453,
-     "eigenvalues": 20.045698001922574,
-     "evaluate": 8.311402001709212,
-     "expand": 7.679434002056951,
-     "gradient": 25.954605000151787,
-     "integrate": 172.5548325011914,
-     "inverse": 4.235530999721959,
-     "limit": 104.88805450040672,
-     "matrix_expr": 0.9538210033497307,
-     "partial_derivative": 23.052439002640313,
-     "product": 5.832323000504402,
-     "rank": 5.7823690003715456,
-     "rref": 6.825940999988234,
-     "series": 133.65618800162338,
-     "simplify": 61.18947550203302,
-     "solve": 46.275106997200055,
-     "solve_inequality": 168.05495900007372,
-     "solve_system": 34.85722000004898,
-     "sum": 292.9854760004673
+     "check_relation": 1.9767177527683089,
+     "det": 2.5419032499485184,
+     "diff": 20.606889000191586,
+     "dsolve": 710.426816747713,
+     "eigenvalues": 16.720850002457155,
+     "eval_rows": 1.2169847504992504,
+     "evaluate": 7.507976750275702,
+     "expand": 8.395444499910809,
+     "gradient": 28.45257999797468,
+     "integrate": 170.07270800058905,
+     "inverse": 2.8481307472247863,
+     "limit": 104.44408049806952,
+     "matrix_expr": 1.084144998458214,
+     "partial_derivative": 23.007747000519885,
+     "product": 5.24122374918079,
+     "rank": 2.1928160022071097,
+     "rref": 4.400009749588207,
+     "series": 129.705039998953,
+     "simplify": 64.37408774945652,
+     "solve": 41.989915751400986,
+     "solve_inequality": 166.49804799817502,
+     "solve_system": 32.388050751251285,
+     "sum": 390.621728498445
     }
    },
    "integration": {
-    "points": 12,
+    "points": 13,
     "max": 14,
     "criteria": {
      "env_compat": {
@@ -435,12 +439,12 @@
       "evidence": "single install command succeeded"
      },
      "adaptation": {
-      "score": 1,
-      "evidence": "3.3% of cases needed per-case adapter handling (2 if <=2%, 1 if <=10%, else 0)"
+      "score": 2,
+      "evidence": "0.0% of cases needed per-case adapter handling (2 if <=2%, 1 if <=10%, else 0)"
      },
      "testability_extensibility": {
       "score": 2,
-      "evidence": "485 test functions found statically (2 if >=100, 1 if >=1); own suite run: 485 passed / 0 failed"
+      "evidence": "485 test functions found statically (2 if >=100, 1 if >=1); own suite run: 955 passed / 0 failed"
      },
      "licence": {
       "score": 2,
@@ -464,23 +468,23 @@
     "1": {
      "cases": 183,
      "weight": 1,
-     "strict_correct": 128,
-     "pct": 69.94535519125684,
-     "covered": 128
+     "strict_correct": 165,
+     "pct": 90.1639344262295,
+     "covered": 165
     },
     "2": {
      "cases": 201,
      "weight": 2,
-     "strict_correct": 134,
-     "pct": 66.66666666666667,
-     "covered": 137
+     "strict_correct": 181,
+     "pct": 90.04975124378109,
+     "covered": 184
     },
     "3": {
      "cases": 43,
      "weight": 3,
-     "strict_correct": 29,
-     "pct": 67.44186046511628,
-     "covered": 29
+     "strict_correct": 31,
+     "pct": 72.09302325581395,
+     "covered": 31
     }
    },
    "honesty": {
@@ -496,41 +500,41 @@
     "score": 86.04651162790698
    },
    "components": {
-    "correctness": 67.6470588235294,
-    "derivations": 87.5,
-    "coverage": 68.85245901639344,
+    "correctness": 86.83473389355743,
+    "derivations": 87.3134328358209,
+    "coverage": 88.99297423887587,
     "honesty": 86.04651162790698,
-    "reliability": 97.37704918032787,
-    "integration": 85.71428571428571,
-    "performance": 61.191050698835255
+    "reliability": 99.25058548009368,
+    "integration": 92.85714285714286,
+    "performance": 61.7283451919547
    },
-   "overall": 77.77171275676857,
+   "overall": 87.80816413123327,
    "sensitivity": {
-    "primary (spec formula)": 77.77171275676857,
-    "value-only correctness (no domain-reporting requirement)": 77.77171275676857,
-    "value correctness ignoring form rules too": 78.94818334500386,
-    "unweighted correctness (tiers ignored)": 77.94770118492671,
-    "adversarial cases only for correctness": 77.69989333132396,
-    "availability-penalised derivations (unavailable=0 over all cases)": 72.0852373469325,
-    "automated-only derivation scores (no manual overlay)": 77.77171275676857,
-    "latency on each solver's own supported cases": 77.77459390783375
+    "primary (spec formula)": 87.80816413123327,
+    "value-only correctness (no domain-reporting requirement)": 87.80816413123327,
+    "value correctness ignoring form rules too": 88.98463471946856,
+    "unweighted correctness (tiers ignored)": 88.31764661275047,
+    "adversarial cases only for correctness": 82.64856540802305,
+    "availability-penalised derivations (unavailable=0 over all cases)": 86.53015721033425,
+    "automated-only derivation scores (no manual overlay)": 87.80816413123327,
+    "latency on each solver's own supported cases": 87.81048926071287
    },
    "by_category": {
     "AN": {
      "n": 13,
-     "strict_correct": 0,
-     "covered": 0,
+     "strict_correct": 13,
+     "covered": 13,
      "unsupported": 0,
      "invalid": 0,
-     "errors": 13
+     "errors": 0
     },
     "CB": {
      "n": 19,
-     "strict_correct": 6,
-     "covered": 6,
+     "strict_correct": 19,
+     "covered": 19,
      "unsupported": 0,
      "invalid": 0,
-     "errors": 13
+     "errors": 0
     },
     "CX": {
      "n": 27,
@@ -542,11 +546,11 @@
     },
     "DM": {
      "n": 34,
-     "strict_correct": 9,
-     "covered": 9,
+     "strict_correct": 23,
+     "covered": 23,
      "unsupported": 5,
      "invalid": 6,
-     "errors": 14
+     "errors": 0
     },
     "DV": {
      "n": 29,
@@ -558,11 +562,11 @@
     },
     "FN": {
      "n": 16,
-     "strict_correct": 0,
-     "covered": 0,
+     "strict_correct": 16,
+     "covered": 16,
      "unsupported": 0,
      "invalid": 0,
-     "errors": 16
+     "errors": 0
     },
     "IN": {
      "n": 45,
@@ -598,19 +602,19 @@
     },
     "OD": {
      "n": 16,
-     "strict_correct": 2,
-     "covered": 2,
+     "strict_correct": 16,
+     "covered": 16,
      "unsupported": 0,
      "invalid": 0,
-     "errors": 14
+     "errors": 0
     },
     "PC": {
      "n": 27,
-     "strict_correct": 11,
-     "covered": 11,
+     "strict_correct": 27,
+     "covered": 27,
      "unsupported": 0,
      "invalid": 0,
-     "errors": 16
+     "errors": 0
     },
     "SG": {
      "n": 15,
@@ -935,11 +939,106 @@
    "G2_fabricated_or_invalid_derivations": {
     "status": "FAIL",
     "cases": [
+     "AN01",
+     "AN02",
+     "AN03",
+     "AN04",
+     "AN05",
+     "AN06",
+     "AN07",
+     "AN08",
+     "AN09",
+     "AN10",
+     "AN11",
+     "AN12",
+     "AN13",
+     "CB01",
+     "CB02",
+     "CB06",
+     "CB07",
+     "CB11",
+     "CB12",
      "DM01",
      "DM02",
      "DM14"
     ],
     "evidence": [
+     [
+      "AN01",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'sin(30 * pi / 180)' not equivalent to previous expression; step 1 (after): '1/2' not equivalent to previous expression"
+     ],
+     [
+      "AN02",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'cos(75 * pi / 180)' not equivalent to previous expression; step 1 (after): '-sqrt(2) / 4 + sqrt(6) / 4' not equivalent to previous expression"
+     ],
+     [
+      "AN03",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'tan(135 * pi / 180)' not equivalent to previous expression; step 1 (after): '-1' not equivalent to previous expression"
+     ],
+     [
+      "AN04",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'sec(60 * pi / 180) + csc(30 * pi / 180)' not equivalent to previous expression; step 1 (after): '4' not equivalent to previous expression"
+     ],
+     [
+      "AN05",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'sin(210 * pi / 180)' not equivalent to previous expression; step 1 (after): '-1/2' not equivalent to previous expression"
+     ],
+     [
+      "AN06",
+      "automated invalid-step detection: invalid step(s): step 1 (before): '150 * pi / 180' not equivalent to previous expression; step 1 (after): '5 * pi / 6' not equivalent to previous expression"
+     ],
+     [
+      "AN07",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'sin((30 + 0 / 60 + 0 / 3600) * pi / 180)' not equivalent to previous expression; step 1 (after): '1/2' not equivalent to previous expression"
+     ],
+     [
+      "AN08",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'tan((44 + 59 / 60 + 60 / 3600) * pi / 180)' not equivalent to previous expression; step 1 (after): '1' not equivalent to previous expression"
+     ],
+     [
+      "AN09",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'sin((29 + 60 / 60 + 0 / 3600) * pi / 180)' not equivalent to previous expression; step 1 (after): '1/2' not equivalent to previous expression"
+     ],
+     [
+      "AN10",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'cos(90 * pi / 180 - 30 * pi / 180)' not equivalent to previous expression; step 1 (after): '1/2' not equivalent to previous expression"
+     ],
+     [
+      "AN11",
+      "automated invalid-step detection: invalid step(s): step 1 (before): '180 * pi / 180 / pi' not equivalent to previous expression; step 1 (after): '1' not equivalent to previous expression"
+     ],
+     [
+      "AN12",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'sin(15 * pi / 180) * cos(15 * pi / 180)' not equivalent to previous expression; step 1 (after): '1/4' not equivalent to previous expression"
+     ],
+     [
+      "AN13",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'cot((0 + 0 / 60 + 0 / 3600) * pi / 180 + 45 * pi / 180)' not equivalent to previous expression; step 1 (after): '1' not equivalent to previous expression"
+     ],
+     [
+      "CB01",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'permutations(10, 3)' not equivalent to previous expression; step 1 (after): '720' not equivalent to previous expression"
+     ],
+     [
+      "CB02",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'combinations(12, 5)' not equivalent to previous expression; step 1 (after): '792' not equivalent to previous expression"
+     ],
+     [
+      "CB06",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'combinations(52, 5)' not equivalent to previous expression; step 1 (after): '2598960' not equivalent to previous expression"
+     ],
+     [
+      "CB07",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'combinations(30, 15)' not equivalent to previous expression; step 1 (after): '155117520' not equivalent to previous expression"
+     ],
+     [
+      "CB11",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'combinations(100, 98)' not equivalent to previous expression; step 1 (after): '4950' not equivalent to previous expression"
+     ],
+     [
+      "CB12",
+      "automated invalid-step detection: invalid step(s): step 1 (before): '7! / (7 - 3)! / (7! / (3! * (7 - 3)!))' not equivalent to previous expression; step 1 (after): '6' not equivalent to previous expression"
+     ],
      [
       "DM01",
       "automated invalid-step detection: invalid step(s): step 1 (before): '0' not equivalent to previous expression; step 1 (after): '0' not equivalent to previous expression"
@@ -967,12 +1066,38 @@
   }
  },
  "common_latency_cases": [
+  "AN01",
+  "AN02",
+  "AN03",
+  "AN04",
+  "AN05",
+  "AN06",
+  "AN07",
+  "AN08",
+  "AN09",
+  "AN10",
+  "AN11",
+  "AN12",
+  "AN13",
+  "CB01",
+  "CB02",
+  "CB03",
   "CB04",
   "CB05",
+  "CB06",
+  "CB07",
+  "CB08",
+  "CB09",
   "CB10",
+  "CB11",
+  "CB12",
   "CB13",
+  "CB14",
+  "CB15",
   "CB16",
   "CB17",
+  "CB18",
+  "CB19",
   "CX01",
   "CX02",
   "CX03",
@@ -1003,6 +1128,20 @@
   "DM11",
   "DM12",
   "DM14",
+  "DM15",
+  "DM16",
+  "DM17",
+  "DM18",
+  "DM19",
+  "DM20",
+  "DM21",
+  "DM22",
+  "DM23",
+  "DM24",
+  "DM25",
+  "DM26",
+  "DM27",
+  "DM28",
   "DM29",
   "DM30",
   "DM31",
@@ -1038,6 +1177,22 @@
   "DV27",
   "DV28",
   "DV29",
+  "FN01",
+  "FN02",
+  "FN03",
+  "FN04",
+  "FN05",
+  "FN06",
+  "FN07",
+  "FN08",
+  "FN09",
+  "FN10",
+  "FN11",
+  "FN12",
+  "FN13",
+  "FN14",
+  "FN15",
+  "FN16",
   "IN02",
   "IN03",
   "IN04",
@@ -1174,8 +1329,38 @@
   "MX37",
   "MX38",
   "MX39",
+  "OD01",
+  "OD02",
+  "OD03",
+  "OD04",
+  "OD05",
+  "OD06",
   "OD07",
+  "OD08",
+  "OD09",
+  "OD10",
+  "OD11",
+  "OD12",
   "OD13",
+  "OD14",
+  "OD15",
+  "OD16",
+  "PC01",
+  "PC02",
+  "PC03",
+  "PC04",
+  "PC05",
+  "PC06",
+  "PC07",
+  "PC08",
+  "PC09",
+  "PC10",
+  "PC11",
+  "PC12",
+  "PC13",
+  "PC14",
+  "PC15",
+  "PC16",
   "PC17",
   "PC18",
   "PC19",
