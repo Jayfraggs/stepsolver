@@ -1,0 +1,544 @@
+{
+ "validated": 72,
+ "all_ok": true,
+ "missing": [],
+ "failed": [],
+ "checks": {
+  "A01": {
+   "ok": true,
+   "methods": [
+    "Fraction arithmetic"
+   ],
+   "detail": ""
+  },
+  "A02": {
+   "ok": true,
+   "methods": [
+    "Fraction arithmetic"
+   ],
+   "detail": ""
+  },
+  "A03": {
+   "ok": true,
+   "methods": [
+    "Fraction arithmetic"
+   ],
+   "detail": ""
+  },
+  "A04": {
+   "ok": true,
+   "methods": [
+    "integer factorisation 72=6^2*2",
+    "float check"
+   ],
+   "detail": "largest square factor of 72 is 36"
+  },
+  "A05": {
+   "ok": true,
+   "methods": [
+    "integer arithmetic"
+   ],
+   "detail": ""
+  },
+  "A06": {
+   "ok": true,
+   "methods": [
+    "Fraction arithmetic (exact decimal)"
+   ],
+   "detail": ""
+  },
+  "A07": {
+   "ok": true,
+   "methods": [
+    "integer arithmetic"
+   ],
+   "detail": ""
+  },
+  "A08": {
+   "ok": true,
+   "methods": [
+    "integer arithmetic"
+   ],
+   "detail": ""
+  },
+  "B01": {
+   "ok": true,
+   "methods": [
+    "exact rational identity test at 10 random points"
+   ],
+   "detail": ""
+  },
+  "B02": {
+   "ok": true,
+   "methods": [
+    "exact rational identity test at 10 random points"
+   ],
+   "detail": ""
+  },
+  "B03": {
+   "ok": true,
+   "methods": [
+    "exact rational identity test at 10 random points"
+   ],
+   "detail": ""
+  },
+  "B04": {
+   "ok": true,
+   "methods": [
+    "exact rational identity test at 10 random points"
+   ],
+   "detail": ""
+  },
+  "B05": {
+   "ok": true,
+   "methods": [
+    "exact rational identity test at 10 random points"
+   ],
+   "detail": ""
+  },
+  "B06": {
+   "ok": true,
+   "methods": [
+    "exact rational identity test at 10 random points"
+   ],
+   "detail": "original undefined at x=1 (ZeroDivisionError confirmed below)"
+  },
+  "B07": {
+   "ok": true,
+   "methods": [
+    "exact rational identity test at 10 random points"
+   ],
+   "detail": ""
+  },
+  "B08": {
+   "ok": true,
+   "methods": [
+    "exact rational identity test at 15 (x,y) points"
+   ],
+   "detail": "original denominator 4*x*y^2 zero iff x=0 or y=0"
+  },
+  "C01": {
+   "ok": true,
+   "methods": [
+    "substitution",
+    "closed form"
+   ],
+   "detail": ""
+  },
+  "C02": {
+   "ok": true,
+   "methods": [
+    "substitution",
+    "closed form"
+   ],
+   "detail": ""
+  },
+  "C03": {
+   "ok": true,
+   "methods": [
+    "substitution"
+   ],
+   "detail": ""
+  },
+  "C04": {
+   "ok": true,
+   "methods": [
+    "substitution"
+   ],
+   "detail": ""
+  },
+  "C05": {
+   "ok": true,
+   "methods": [
+    "substitution",
+    "mpmath.polyroots",
+    "discriminant 1>0"
+   ],
+   "detail": ""
+  },
+  "C06": {
+   "ok": true,
+   "methods": [
+    "substitution",
+    "discriminant 16>0 (two real roots)"
+   ],
+   "detail": ""
+  },
+  "C07": {
+   "ok": true,
+   "methods": [
+    "complex substitution",
+    "mpmath.polyroots",
+    "discriminant -4<0 -> no real roots"
+   ],
+   "detail": ""
+  },
+  "C08": {
+   "ok": true,
+   "methods": [
+    "substitution",
+    "discriminant 0",
+    "p'(-1)=0 -> double root"
+   ],
+   "detail": ""
+  },
+  "C09": {
+   "ok": true,
+   "methods": [
+    "LHS-RHS == -2 identically (point test)"
+   ],
+   "detail": ""
+  },
+  "C10": {
+   "ok": true,
+   "methods": [
+    "LHS-RHS == 0 identically (point test)"
+   ],
+   "detail": ""
+  },
+  "D01": {
+   "ok": true,
+   "methods": [
+    "Cramer's rule (Fractions)",
+    "substitution"
+   ],
+   "detail": ""
+  },
+  "D02": {
+   "ok": true,
+   "methods": [
+    "Cramer's rule (Fractions)",
+    "substitution"
+   ],
+   "detail": ""
+  },
+  "D03": {
+   "ok": true,
+   "methods": [
+    "det=0 with inconsistent RHS (coefficients proportional, constants not)"
+   ],
+   "detail": ""
+  },
+  "D04": {
+   "ok": true,
+   "methods": [
+    "exhaustive grid truth table (161 pts incl. boundary x=4)"
+   ],
+   "detail": ""
+  },
+  "D05": {
+   "ok": true,
+   "methods": [
+    "grid truth table incl. boundary x=-3 and direction flip"
+   ],
+   "detail": ""
+  },
+  "D06": {
+   "ok": true,
+   "methods": [
+    "grid truth table incl. boundaries x=\u00b12"
+   ],
+   "detail": ""
+  },
+  "E01": {
+   "ok": true,
+   "methods": [
+    "exact rational identity test at 10 random points"
+   ],
+   "detail": ""
+  },
+  "E02": {
+   "ok": true,
+   "methods": [
+    "exact rational identity test at 10 random points"
+   ],
+   "detail": ""
+  },
+  "E03": {
+   "ok": true,
+   "methods": [
+    "float check at negative/positive x",
+    "sqrt((-3)^2)=3 != -3"
+   ],
+   "detail": ""
+  },
+  "E04": {
+   "ok": true,
+   "methods": [
+    "math.log",
+    "10^3==1000",
+    "mpmath.log"
+   ],
+   "detail": ""
+  },
+  "E05": {
+   "ok": true,
+   "methods": [
+    "float check over reals incl. negatives"
+   ],
+   "detail": ""
+  },
+  "E06": {
+   "ok": true,
+   "methods": [
+    "mpmath 40-digit"
+   ],
+   "detail": ""
+  },
+  "E07": {
+   "ok": true,
+   "methods": [
+    "mpmath 40-digit"
+   ],
+   "detail": ""
+  },
+  "E08": {
+   "ok": true,
+   "methods": [
+    "mpmath 40-digit"
+   ],
+   "detail": ""
+  },
+  "F01": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff numerical differentiation (40 digits) vs closed form at 5 pts"
+   ],
+   "detail": "max abs err 5.74e-42"
+  },
+  "F02": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff numerical differentiation (40 digits) vs closed form at 5 pts"
+   ],
+   "detail": "max abs err 0.0"
+  },
+  "F03": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff numerical differentiation (40 digits) vs closed form at 5 pts"
+   ],
+   "detail": "max abs err 4.59e-41"
+  },
+  "F04": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff numerical differentiation (40 digits) vs closed form at 5 pts"
+   ],
+   "detail": "max abs err 9.18e-41"
+  },
+  "F05": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff numerical differentiation (40 digits) vs closed form at 4 pts"
+   ],
+   "detail": "max abs err 0.0"
+  },
+  "F06": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff numerical differentiation (40 digits) vs closed form at 4 pts"
+   ],
+   "detail": "max abs err 4.81e-35"
+  },
+  "G01": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff of expected F equals integrand at 5 pts",
+    "second check: F(b)-F(a) == mpmath.quad"
+   ],
+   "detail": "max abs err 5.74e-42"
+  },
+  "G02": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff of expected F equals integrand at 5 pts",
+    "second check: F(b)-F(a) == mpmath.quad"
+   ],
+   "detail": "max abs err 0.0"
+  },
+  "G03": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff of expected F equals integrand at 5 pts",
+    "second check: F(b)-F(a) == mpmath.quad"
+   ],
+   "detail": "max abs err 0.0"
+  },
+  "G04": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff of ln|x| at x<0 and x>0",
+    "realness: ln|x| real, ln(x) complex for x<0"
+   ],
+   "detail": "err 0.0"
+  },
+  "G05": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff of expected F equals integrand at 5 pts",
+    "second check: F(b)-F(a) == mpmath.quad"
+   ],
+   "detail": "max abs err 1.93e-34"
+  },
+  "G06": {
+   "ok": true,
+   "methods": [
+    "mpmath.quad",
+    "exact (b^3-a^3)/3"
+   ],
+   "detail": ""
+  },
+  "H01": {
+   "ok": true,
+   "methods": [
+    "mpmath 60-digit evaluation approaching the point from both sides"
+   ],
+   "detail": "values ['1.0', '1.0']"
+  },
+  "H02": {
+   "ok": true,
+   "methods": [
+    "mpmath 60-digit evaluation approaching the point from both sides"
+   ],
+   "detail": "values ['4.0', '4.0']"
+  },
+  "H03": {
+   "ok": true,
+   "methods": [
+    "mpmath 60-digit evaluation approaching the point from both sides"
+   ],
+   "detail": "values ['3.0', '3.0']"
+  },
+  "H04": {
+   "ok": true,
+   "methods": [
+    "mpmath 60-digit evaluation approaching the point from both sides",
+    "mpmath.limit"
+   ],
+   "detail": "values ['0.5', '0.5']"
+  },
+  "I01": {
+   "ok": true,
+   "methods": [
+    "Cramer's rule (Fractions)",
+    "substitution"
+   ],
+   "detail": ""
+  },
+  "I02": {
+   "ok": true,
+   "methods": [
+    "2x2 formula ad-bc",
+    "Leibniz/cofactor by hand in Fractions"
+   ],
+   "detail": ""
+  },
+  "I03": {
+   "ok": true,
+   "methods": [
+    "A*A^-1 == I (Fractions)"
+   ],
+   "detail": ""
+  },
+  "I04": {
+   "ok": true,
+   "methods": [
+    "independent Gauss-Jordan in Fractions",
+    "rank-1 check: 2x2 minor determinant 0"
+   ],
+   "detail": ""
+  },
+  "J01": {
+   "ok": true,
+   "methods": [
+    "substitute y=C*exp(3x) into y'-3y=0 (mpmath.diff), 3 constants"
+   ],
+   "detail": "max residual 7.05e-38"
+  },
+  "J02": {
+   "ok": true,
+   "methods": [
+    "substitute y=C1 cos x + C2 sin x into y''+y=0 (mpmath.diff order 2)"
+   ],
+   "detail": "max residual 2.3e-41; Wronskian(cos,sin)=cos^2+sin^2=1 != 0 -> 2 independent solutions (second-order => general solution)"
+  },
+  "J03": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff in x with y fixed"
+   ],
+   "detail": "err 9.18e-41"
+  },
+  "J04": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff of each partial vs expected components"
+   ],
+   "detail": "err 0"
+  },
+  "K01": {
+   "ok": true,
+   "methods": [
+    "exact rational identity test at 10 random points"
+   ],
+   "detail": ""
+  },
+  "K02": {
+   "ok": true,
+   "methods": [
+    "mpmath.polyroots",
+    "complex substitution of each expected root",
+    "|r|=1 and 3 distinct cube roots of unity"
+   ],
+   "detail": ""
+  },
+  "K03": {
+   "ok": true,
+   "methods": [
+    "mpmath.findroot",
+    "float bisection on [0,1]"
+   ],
+   "detail": "root 0.739085133215161 ; bisection 0.739085133215"
+  },
+  "K04": {
+   "ok": true,
+   "methods": [
+    "mpmath.findroot",
+    "float bisection on [1,2]",
+    "mpmath.polyroots: exactly one real root"
+   ],
+   "detail": "root 1.16730397826142 ; polyroots real count 1 ; spec printed 1.167304015 differs by 3.67e-8"
+  },
+  "L01": {
+   "ok": true,
+   "methods": [
+    "original expression undefined at x=1 (ZeroDivisionError)",
+    "exhaustive scan of 321 rationals: only root is -1"
+   ],
+   "detail": ""
+  },
+  "L02": {
+   "ok": true,
+   "methods": [
+    "scan of 168 rationals in the domain x>=-1: only x=3 satisfies the ORIGINAL equation",
+    "squaring candidate x=0 is extraneous (sqrt(1)=1 != -1)"
+   ],
+   "detail": "x^2-3x=0 -> {0,3}; 0 rejected on substitution"
+  },
+  "L03": {
+   "ok": true,
+   "methods": [
+    "float check at negative/positive x"
+   ],
+   "detail": ""
+  },
+  "L04": {
+   "ok": true,
+   "methods": [
+    "denominator x-x is identically 0 -> expression undefined for every x (6 points, ZeroDivisionError)"
+   ],
+   "detail": ""
+  }
+ }
+}

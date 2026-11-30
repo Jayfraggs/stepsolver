@@ -1,16 +1,13 @@
-import pytest
 
 from stepsolver import (
     ExactResult,
     MethodRegistry,
-    MethodTitle,
     Solver,
     parse,
 )
 
 
 def test_quadratic_methods_are_registered_and_verified() -> None:
-    solver = Solver()
     query = parse("solve(x^2 - 5*x + 6 = 0, x)")
     registry = MethodRegistry.with_defaults()
 

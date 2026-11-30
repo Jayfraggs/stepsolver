@@ -2,8 +2,8 @@ import pytest
 
 from stepsolver import (
     AngleInfo,
-    TriangleSolution,
     Solver,
+    TriangleSolution,
 )
 
 

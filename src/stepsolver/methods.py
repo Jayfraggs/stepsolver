@@ -14,8 +14,6 @@ from stepsolver.results import (
     NumericResult,
     SolutionStep,
     SolveResult,
-    Verification,
-    VerificationMethod,
 )
 
 
@@ -73,7 +71,6 @@ class _QuadraticFactoringMethod(_BackendMethod):
     def applies(self, query: Query, ctx: MethodContext) -> Applicability:
         if query.operation is not Operation.SOLVE or len(query.arguments) != 2:
             return Applicability(yes=False, reason="This is not a two-variable solve query.")
-        from stepsolver.sympy_conversion import SympyConverter
 
         polynomial = _quadratic_polynomial(query)
         if polynomial is None:
@@ -102,7 +99,7 @@ class _QuadraticFormulaMethod(_BackendMethod):
 
     def derive(self, query: Query, ctx: MethodContext) -> Derivation:
         result = self._solve(query)
-        return Derivation(method_id=self.id, result=result, steps=getattr(result, "steps", ()) )
+        return Derivation(method_id=self.id, result=result, steps=getattr(result, "steps", ()))
 
 
 class _IntegerGCDFactorMethod(_BackendMethod):
@@ -158,7 +155,229 @@ class _NewtonMethod(_BackendMethod):
 
     def derive(self, query: Query, ctx: MethodContext) -> Derivation:
         result = self._solve(query)
-        return Derivation(method_id=self.id, result=result, steps=getattr(result, "steps", ()) )
+        return Derivation(method_id=self.id, result=result, steps=getattr(result, "steps", ()))
+
+
+def _extract_square_matrix(query: Query, expected_op: Operation) -> sp.Matrix | None:
+    if query.operation is not expected_op or len(query.arguments) != 1:
+        return None
+    from stepsolver.derivation.matrix_algebra import MatrixEvalSuccess, evaluate_matrix_expression
+    from stepsolver.sympy_conversion import SympyConverter
+
+    converter = SympyConverter()
+    outcome = evaluate_matrix_expression(query.arguments[0], converter)
+    if not isinstance(outcome, MatrixEvalSuccess) or not isinstance(outcome.value, sp.MatrixBase):
+        return None
+    mat = outcome.value
+    if not mat.is_square:
+        return None
+    return sp.Matrix([[mat[r, c] for c in range(mat.cols)] for r in range(mat.rows)])
+
+
+class _DeterminantCofactorMethod(_BackendMethod):
+    def __init__(self) -> None:
+        super().__init__(method_id="determinant-cofactor", title="Cofactor expansion")
+
+    def applies(self, query: Query, ctx: MethodContext) -> Applicability:
+        mat = _extract_square_matrix(query, Operation.DETERMINANT)
+        if mat is None:
+            return Applicability(yes=False, reason="Cofactor expansion requires a square matrix determinant query.")
+        return Applicability(yes=True, reason="Laplace cofactor expansion applies to any square matrix.")
+
+    def derive(self, query: Query, ctx: MethodContext) -> Derivation:
+        from stepsolver.sympy_conversion import SympyConverter
+        from stepsolver.sympy_matrix_steps import SympyMatrixStepBuilder
+
+        mat = _extract_square_matrix(query, Operation.DETERMINANT)
+        if mat is None:
+            raise ValueError("determinant-cofactor requires a square matrix")
+        converter = SympyConverter()
+        det_val = sp.simplify(mat.det())
+        steps = SympyMatrixStepBuilder(converter).steps(query, det_val)
+        result = ExactResult(query=query, value=converter.to_value(det_val), steps=steps)
+        return Derivation(method_id=self.id, result=result, steps=steps)
+
+
+class _DeterminantRowReductionMethod(_BackendMethod):
+    def __init__(self) -> None:
+        super().__init__(method_id="determinant-row-reduction", title="Row reduction")
+
+    def applies(self, query: Query, ctx: MethodContext) -> Applicability:
+        mat = _extract_square_matrix(query, Operation.DETERMINANT)
+        if mat is None:
+            return Applicability(yes=False, reason="Row reduction requires a square matrix determinant query.")
+        return Applicability(yes=True, reason="Gaussian row reduction reduces any square matrix to upper triangular form.")
+
+    def derive(self, query: Query, ctx: MethodContext) -> Derivation:
+        from stepsolver.derivation.matrix_algebra import MatrixEvalSuccess
+        from stepsolver.derivation.matrix_decompositions import determinant_row_reduction_steps
+        from stepsolver.sympy_conversion import SympyConverter
+
+        mat = _extract_square_matrix(query, Operation.DETERMINANT)
+        if mat is None:
+            raise ValueError("determinant-row-reduction requires a square matrix")
+        converter = SympyConverter()
+        outcome = determinant_row_reduction_steps(mat, converter, query=query)
+        if not isinstance(outcome, MatrixEvalSuccess):
+            raise ValueError(outcome.reason)
+        result = ExactResult(query=query, value=converter.to_value(outcome.value), steps=outcome.steps)
+        return Derivation(method_id=self.id, result=result, steps=outcome.steps)
+
+
+class _InverseAdjugateMethod(_BackendMethod):
+    def __init__(self) -> None:
+        super().__init__(method_id="inverse-adjugate", title="Adjugate formula")
+
+    def applies(self, query: Query, ctx: MethodContext) -> Applicability:
+        mat = _extract_square_matrix(query, Operation.INVERSE)
+        if mat is None:
+            return Applicability(yes=False, reason="Adjugate inverse requires a square matrix inverse query.")
+        if sp.simplify(mat.det()) == sp.Integer(0):
+            return Applicability(yes=False, reason="Matrix is singular (det = 0); no inverse exists.")
+        return Applicability(yes=True, reason="The adjugate over determinant formula applies to nonsingular square matrices.")
+
+    def derive(self, query: Query, ctx: MethodContext) -> Derivation:
+        from stepsolver.sympy_conversion import SympyConverter
+        from stepsolver.sympy_matrix_steps import SympyMatrixStepBuilder
+
+        mat = _extract_square_matrix(query, Operation.INVERSE)
+        if mat is None:
+            raise ValueError("inverse-adjugate requires a square matrix")
+        converter = SympyConverter()
+        inv_mat = mat.inv()
+        steps = SympyMatrixStepBuilder(converter).steps(query, inv_mat)
+        result = ExactResult(query=query, value=converter.to_value(inv_mat), steps=steps)
+        return Derivation(method_id=self.id, result=result, steps=steps)
+
+
+class _InverseGaussJordanMethod(_BackendMethod):
+    def __init__(self) -> None:
+        super().__init__(method_id="inverse-gauss-jordan", title="Gauss-Jordan elimination")
+
+    def applies(self, query: Query, ctx: MethodContext) -> Applicability:
+        mat = _extract_square_matrix(query, Operation.INVERSE)
+        if mat is None:
+            return Applicability(yes=False, reason="Gauss-Jordan inverse requires a square matrix inverse query.")
+        if sp.simplify(mat.det()) == sp.Integer(0):
+            return Applicability(yes=False, reason="Matrix is singular (det = 0); no inverse exists.")
+        return Applicability(yes=True, reason="Augmenting [A | I] and reducing to [I | A^(-1)] applies to any nonsingular matrix.")
+
+    def derive(self, query: Query, ctx: MethodContext) -> Derivation:
+        from stepsolver.derivation.matrix_algebra import MatrixEvalSuccess
+        from stepsolver.derivation.matrix_decompositions import inverse_gauss_jordan_steps
+        from stepsolver.sympy_conversion import SympyConverter
+
+        mat = _extract_square_matrix(query, Operation.INVERSE)
+        if mat is None:
+            raise ValueError("inverse-gauss-jordan requires a square matrix")
+        converter = SympyConverter()
+        outcome = inverse_gauss_jordan_steps(mat, converter)
+        if not isinstance(outcome, MatrixEvalSuccess):
+            raise ValueError(outcome.reason)
+        result = ExactResult(query=query, value=converter.to_value(outcome.value), steps=outcome.steps)
+        return Derivation(method_id=self.id, result=result, steps=outcome.steps)
+
+
+class _SystemGaussJordanMethod(_BackendMethod):
+    def __init__(self) -> None:
+        super().__init__(method_id="system-gauss-jordan", title="Gauss-Jordan elimination (matrix)")
+
+    def applies(self, query: Query, ctx: MethodContext) -> Applicability:
+        from stepsolver.derivation.matrix_systems import extract_linear_system
+        from stepsolver.sympy_conversion import SympyConverter
+
+        if extract_linear_system(query, SympyConverter()) is None:
+            return Applicability(yes=False, reason="Gauss-Jordan matrix elimination applies only to linear equation systems.")
+        return Applicability(yes=True, reason="The system is linear and can be solved by reducing its augmented matrix [A | b].")
+
+    def derive(self, query: Query, ctx: MethodContext) -> Derivation:
+        from stepsolver.derivation.matrix_systems import solve_system_gauss_jordan
+        from stepsolver.sympy_conversion import SympyConverter
+
+        result = solve_system_gauss_jordan(query, SympyConverter())
+        if result is None:
+            raise ValueError("system-gauss-jordan requires a linear system")
+        return Derivation(method_id=self.id, result=result, steps=result.steps)
+
+
+class _SystemCramerMethod(_BackendMethod):
+    def __init__(self) -> None:
+        super().__init__(method_id="system-cramer", title="Cramer's rule")
+
+    def applies(self, query: Query, ctx: MethodContext) -> Applicability:
+        from stepsolver.derivation.matrix_systems import cramer_applies
+        from stepsolver.sympy_conversion import SympyConverter
+
+        yes, reason = cramer_applies(query, SympyConverter())
+        return Applicability(yes=yes, reason=reason)
+
+    def derive(self, query: Query, ctx: MethodContext) -> Derivation:
+        from stepsolver.derivation.matrix_systems import solve_system_cramer
+        from stepsolver.sympy_conversion import SympyConverter
+
+        result = solve_system_cramer(query, SympyConverter())
+        if result is None:
+            raise ValueError("system-cramer requires a nonsingular square linear system")
+        return Derivation(method_id=self.id, result=result, steps=result.steps)
+
+
+class _LPGraphicalMethod(_BackendMethod):
+    def __init__(self) -> None:
+        super().__init__(method_id="lp-graphical", title="Graphical method (linear programming)")
+
+    def applies(self, query: Query, ctx: MethodContext) -> Applicability:
+        from stepsolver.derivation.linear_programming import extract_lp_query
+
+        spec = extract_lp_query(query)
+        if spec is None:
+            return Applicability(yes=False, reason="Query is not a linear program.")
+        if spec.integer:
+            return Applicability(yes=False, reason="Integer LP is outside continuous graphical LP scope.")
+        if len(spec.variables) != 2:
+            return Applicability(
+                yes=False,
+                reason=f"Graphical method requires 2 decision variables (got {len(spec.variables)}).",
+            )
+        return Applicability(
+            yes=True,
+            reason="Two-variable linear program can be solved by exact half-plane vertex enumeration.",
+        )
+
+    def derive(self, query: Query, ctx: MethodContext) -> Derivation:
+        from stepsolver.derivation.linear_programming import extract_lp_query, lp_graphical_steps
+
+        spec = extract_lp_query(query)
+        if spec is None:
+            raise ValueError("lp-graphical requires a 2-variable linear program query")
+        result = lp_graphical_steps(spec)
+        return Derivation(method_id=self.id, result=result, steps=result.steps)
+
+
+class _LPSimplexMethod(_BackendMethod):
+    def __init__(self) -> None:
+        super().__init__(method_id="lp-simplex", title="Two-phase simplex method (Bland's rule)")
+
+    def applies(self, query: Query, ctx: MethodContext) -> Applicability:
+        from stepsolver.derivation.linear_programming import extract_lp_query
+
+        spec = extract_lp_query(query)
+        if spec is None:
+            return Applicability(yes=False, reason="Query is not a linear program.")
+        if spec.integer:
+            return Applicability(yes=False, reason="Integer LP is outside continuous simplex LP scope.")
+        return Applicability(
+            yes=True,
+            reason="Two-phase simplex with Bland's rule applies to general finite-dimensional LPs.",
+        )
+
+    def derive(self, query: Query, ctx: MethodContext) -> Derivation:
+        from stepsolver.derivation.linear_programming import extract_lp_query, lp_simplex_steps
+
+        spec = extract_lp_query(query)
+        if spec is None:
+            raise ValueError("lp-simplex requires a linear program query")
+        result = lp_simplex_steps(spec)
+        return Derivation(method_id=self.id, result=result, steps=result.steps)
 
 
 class MethodRegistry:
@@ -176,6 +395,14 @@ class MethodRegistry:
             _IntegerGCDEuclidMethod(),
             _IntegerLCMFactorMethod(),
             _NewtonMethod(),
+            _DeterminantCofactorMethod(),
+            _DeterminantRowReductionMethod(),
+            _InverseAdjugateMethod(),
+            _InverseGaussJordanMethod(),
+            _SystemGaussJordanMethod(),
+            _SystemCramerMethod(),
+            _LPGraphicalMethod(),
+            _LPSimplexMethod(),
         ))
 
     def applicable_methods(self, query: Query, ctx: MethodContext | None = None) -> tuple[MethodTitle, ...]:

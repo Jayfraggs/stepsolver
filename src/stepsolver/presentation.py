@@ -1,18 +1,20 @@
 """Runtime-neutral serialization for graphical StepSolver clients."""
 
 from dataclasses import asdict, dataclass
-from typing import Literal
+from typing import Literal, cast
 
-from stepsolver.ast import FunctionCall, OpaqueExpression, Operation, Relation
-from stepsolver.formatter import format_ascii, format_expression
+from stepsolver.ast import FunctionCall, Number, OpaqueExpression, Operation, Relation
+from stepsolver.formatter import format_ascii, format_expression, format_value
 from stepsolver.latex import format_latex_expression, format_latex_value
 from stepsolver.results import (
     DivergenceKind,
     DivergentResult,
     ExactResult,
     ExplanationCompleteness,
+    FunctionAnalysis,
     MappingValue,
     MathValue,
+    MatrixValue,
     NumericResult,
     ScalarValue,
     SequenceValue,
@@ -21,6 +23,7 @@ from stepsolver.results import (
     UndefinedResult,
     UnsolvedResult,
 )
+from stepsolver.schemas import SCHEMA_VERSION, sanitize_json_value
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -76,10 +79,48 @@ class PreviewPayload:
     alternative_latex: str | None = None
     reason: str | None = None
     reason_code: str | None = None
+    schema_version: int = SCHEMA_VERSION
 
     def as_dict(self) -> dict[str, object]:
         """Convert the preview payload to a JSON-friendly dictionary."""
-        return asdict(self)
+        return cast("dict[str, object]", sanitize_json_value(asdict(self)))
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class MatrixPayload:
+    """Structured rows/columns payload for a matrix result."""
+
+    rows: tuple[tuple[str, ...], ...]
+    rows_latex: tuple[tuple[str, ...], ...]
+    row_count: int
+    col_count: int
+    ascii: str
+    latex: str
+    schema_version: int = SCHEMA_VERSION
+
+    def as_dict(self) -> dict[str, object]:
+        """Convert the matrix payload to a JSON-friendly dictionary."""
+        return cast("dict[str, object]", sanitize_json_value(asdict(self)))
+
+
+def matrix_payload(value: MatrixValue | ExactResult) -> MatrixPayload:
+    """Build structured rows/columns + ASCII/LaTeX views for a MatrixValue or ExactResult."""
+    mat = value.value if isinstance(value, ExactResult) else value
+    if not isinstance(mat, MatrixValue):
+        msg = "matrix_payload requires a MatrixValue or an ExactResult holding a MatrixValue"
+        raise TypeError(msg)
+    rows_ascii = tuple(tuple(format_expression(cell) for cell in row) for row in mat.rows)
+    rows_latex = tuple(tuple(format_latex_expression(cell) for cell in row) for row in mat.rows)
+    row_count = len(mat.rows)
+    col_count = len(mat.rows[0]) if mat.rows else 0
+    return MatrixPayload(
+        rows=rows_ascii,
+        rows_latex=rows_latex,
+        row_count=row_count,
+        col_count=col_count,
+        ascii=format_value(mat),
+        latex=format_latex_value(mat),
+    )
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -94,10 +135,13 @@ class SolvePayload:
     steps: tuple[StepPayload, ...]
     reason_code: str | None = None
     explanation_completeness: ExplanationCompleteness = ExplanationCompleteness.partial
+    matrix_data: MatrixPayload | None = None
+    scenes: tuple[dict[str, object], ...] = ()
+    schema_version: int = SCHEMA_VERSION
 
     def as_dict(self) -> dict[str, object]:
         """Convert this payload into standard JSON-compatible containers."""
-        return asdict(self)
+        return cast("dict[str, object]", sanitize_json_value(asdict(self)))
 
 
 def _single_variable_solutions_latex(value: MathValue) -> str | None:
@@ -235,9 +279,8 @@ def _alternative_latex(result: SolveResult) -> str | None:
     if not isinstance(value, ScalarValue):
         return None
     expr = value.expression
-    if isinstance(expr, Number):
-        if expr.value.denominator == 1:
-            return None
+    if isinstance(expr, Number) and expr.value.denominator == 1:
+        return None
     try:
         approximation = float(format_expression(expr).replace("^", "**"))
     except Exception:
@@ -302,11 +345,18 @@ def preview_payload(result: SolveResult) -> PreviewPayload:
     )
 
 
-def solve_payload(result: SolveResult) -> SolvePayload:
+def solve_payload(result: SolveResult, *, include_scenes: bool = False) -> SolvePayload:
     """Render a solver result for either the HTTP or in-browser runtime."""
     steps = _step_payloads(result)
     completeness = _explanation_completeness_for_result(result)
     if isinstance(result, ExactResult):
+        mat_data = matrix_payload(result.value) if isinstance(result.value, MatrixValue) else None
+        encoded_scenes: tuple[dict[str, object], ...] = ()
+        if result.scenes or include_scenes:
+            from stepsolver.scenes import scenes_for_result, visual_scene_to_dict
+
+            raw_scenes = result.scenes or scenes_for_result(result)
+            encoded_scenes = tuple(visual_scene_to_dict(item) for item in raw_scenes)
         return SolvePayload(
             status="exact",
             source=result.query.source,
@@ -315,6 +365,8 @@ def solve_payload(result: SolveResult) -> SolvePayload:
             reason=None,
             steps=steps,
             explanation_completeness=completeness,
+            matrix_data=mat_data,
+            scenes=encoded_scenes,
         )
     if isinstance(result, NumericResult):
         return SolvePayload(
@@ -371,3 +423,22 @@ def solve_payload(result: SolveResult) -> SolvePayload:
         reason_code=getattr(result, "reason_code", None),
         explanation_completeness=completeness,
     )
+
+
+def function_analysis_payload(analysis: FunctionAnalysis) -> dict[str, object]:
+    """Serialize FunctionAnalysis cleanly with schema_version and no SymPy/AST objects."""
+    findings_out = [
+        {
+            "kind": finding.kind,
+            "status": finding.status.value,
+            "analysis_ref": finding.analysis_ref,
+            "value": sanitize_json_value(finding.value),
+            "steps": sanitize_json_value(finding.steps),
+        }
+        for finding in analysis.findings
+    ]
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "expression": format_expression(analysis.expression),
+        "findings": findings_out,
+    }

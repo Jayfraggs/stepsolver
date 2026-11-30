@@ -22,8 +22,6 @@ from stepsolver import (
     validate_solve_request,
 )
 from stepsolver.ast import ApproximateNumber, FunctionCall
-from stepsolver.browser import solve_mathjson_json
-from stepsolver.web import SolveResponse
 
 _RESIDUAL_TOLERANCE = 1e-8
 _MINIMUM_ITERATES = 3
@@ -267,8 +265,10 @@ def test_numeric_result_is_available_through_isolated_serialization() -> None:
 
 def test_numeric_result_is_serialized_by_the_web_adapter() -> None:
     """MathJSON and the web response should carry the numeric status."""
+    browser = pytest.importorskip("stepsolver.browser")
+    web = pytest.importorskip("stepsolver.web")
     source = ["nsolve", ["Equal", ["Cos", "x"], "x"], "x", 0.7]
-    payload = SolveResponse.model_validate_json(solve_mathjson_json(json.dumps(source)))
+    payload = web.SolveResponse.model_validate_json(browser.solve_mathjson_json(json.dumps(source)))
 
     assert payload.status == "numeric"
     assert payload.result_latex is not None

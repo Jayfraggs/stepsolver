@@ -20,10 +20,13 @@ from stepsolver.ast import (
 )
 from stepsolver.results import (
     BooleanValue,
+    ComplexNumber,
+    ComplexRootsValue,
     MappingValue,
     MathValue,
     NoSolutionValue,
     NumericRootsValue,
+    PolarComplexNumber,
     ScalarValue,
     SequenceValue,
     UniversalSolutionValue,
@@ -454,6 +457,13 @@ def format_latex_value(value: MathValue) -> str:
         if len(value.roots) == 1:
             return format_latex_expression(value.roots[0])
         roots = ", ".join(format_latex_expression(root) for root in value.roots)
+        return rf"\left[{roots}\right]"
+    if isinstance(value, ComplexNumber):
+        return format_latex_expression(value.expression)
+    if isinstance(value, PolarComplexNumber):
+        return rf"{value.modulus} e^{{i \cdot {value.angle_expression}}}"
+    if isinstance(value, ComplexRootsValue):
+        roots = ", ".join(format_latex_expression(item.expression) for item in value.values)
         return rf"\left[{roots}\right]"
     rows = r" \\ ".join(
         " & ".join(format_latex_expression(item) for item in row) for row in value.rows

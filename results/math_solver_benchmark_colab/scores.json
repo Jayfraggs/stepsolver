@@ -1,0 +1,630 @@
+{
+ "applicable_cases": 72,
+ "weights": {
+  "correctness": 0.3,
+  "derivations": 0.3,
+  "coverage": 0.2,
+  "reliability": 0.1,
+  "integration": 0.05,
+  "performance": 0.05
+ },
+ "solvers": {
+  "sympy-direct": {
+   "version": "1.14.0",
+   "commit": null,
+   "status_counts": {
+    "valid": 70,
+    "invalid_answer": 2
+   },
+   "defined": 72,
+   "executed": 72,
+   "skipped": 0,
+   "passed(strict_correct)": 66,
+   "failed(invalid+error)": 2,
+   "unsupported": 0,
+   "unsupported_no_api": 0,
+   "unsolved_by_solver": 0,
+   "value_only_correct": 70,
+   "covered": 71,
+   "attempted": 72,
+   "crashes_timeouts": 0,
+   "reliability_metrics": {
+    "R1_repeatability": 1.0,
+    "R2_engineering_probes": 0.5,
+    "R3_stability": 1.0,
+    "R4_domain_edge_cases": 0.7142857142857143,
+    "R5_untrusted_input_safety": 0.0
+   },
+   "domain_sensitive_cases": 21,
+   "domain_sensitive_strict_correct": 15,
+   "derivation": {
+    "available": 6,
+    "available_pct_of_applicable": 8.333333333333334,
+    "scored": 6,
+    "mean_automated": 4.333333333333333,
+    "mean_final": 4.333333333333333,
+    "mean_final_domain_sensitive": 2,
+    "criterion_means": {
+     "correctness": 1.6666666666666667,
+     "completeness": 0.8333333333333334,
+     "explanation": 1,
+     "consistency": 0,
+     "domain": 0.8333333333333334,
+     "presentation": 0
+    },
+    "manual_reviewed": 2,
+    "distribution": {
+     "5": 4,
+     "2": 1,
+     "4": 1
+    }
+   },
+   "performance": {
+    "cold_start_ready_ms_median": 468.04371799953515,
+    "cold_first_solve_ms_median": 76.00709899998037,
+    "warm_median_common_ms": 5.729653499656706,
+    "warm_p95_common_ms": 50.15758914796591,
+    "warm_median_own_ms": 5.6424934991810005,
+    "warm_p95_own_ms": 48.80062344836907,
+    "common_cases": 71,
+    "timeouts": 0,
+    "crashes": 0,
+    "peak_rss_mb": 54.7109375,
+    "per_operation_median_ms": {
+     "det": 0.036381499739945866,
+     "diff": 3.7725044994658674,
+     "dsolve": 53.25944924970827,
+     "evaluate": 0.8838667499730946,
+     "expand": 1.7058904995792545,
+     "factor": 2.412277501207427,
+     "gradient": 6.531144499604125,
+     "integrate": 4.505121750298713,
+     "inverse": 0.38600749940087553,
+     "limit": 23.832602500988287,
+     "nsolve": 10.620442499202909,
+     "partial_derivative": 3.4032895000564167,
+     "partial_fractions": 10.503284000151325,
+     "rref": 0.14841850133961998,
+     "simplify": 5.8786629988389905,
+     "solve": 9.86127299893269,
+     "solve_inequality": 21.77968149953813,
+     "solve_system": 5.8232212486473145
+    }
+   },
+   "integration": {
+    "points": 12,
+    "max": 14,
+    "criteria": {
+     "env_compat": {
+      "score": 2,
+      "evidence": "1 third-party packages installed besides the engine (2 if <=4, 1 if <=30, else 0); requires-python >=3.12"
+     },
+     "install": {
+      "score": 2,
+      "evidence": "single install command succeeded"
+     },
+     "adaptation": {
+      "score": 2,
+      "evidence": "0.0% of cases needed per-case adapter handling (2 if <=2%, 1 if <=10%, else 0)"
+     },
+     "testability_extensibility": {
+      "score": 0,
+      "evidence": "FIXED ASSUMPTION: bare engine has no derivation/step framework to test or extend"
+     },
+     "licence": {
+      "score": 2,
+      "evidence": "licence BSD-3-Clause (permissive)"
+     },
+     "maintenance": {
+      "score": 2,
+      "evidence": "FIXED ASSUMPTION: mature, widely maintained project (not measurable from a PyPI install)"
+     },
+     "ui_independent": {
+      "score": 1,
+      "evidence": "FIXED ASSUMPTION: used headless as a library in this benchmark"
+     },
+     "no_rewrite": {
+      "score": 1,
+      "evidence": "FIXED ASSUMPTION: plain library call; adapter-sized integration"
+     }
+    }
+   },
+   "components": {
+    "correctness": 91.66666666666667,
+    "derivations": 43.33333333333333,
+    "coverage": 98.61111111111111,
+    "reliability": 64.28571428571429,
+    "integration": 85.71428571428571,
+    "performance": 87.82568406250184
+   },
+   "overall": 75.32779213963303,
+   "sensitivity": {
+    "primary (spec formula)": 75.32779213963303,
+    "value-only correctness (no domain-reporting requirement)": 76.9944588062997,
+    "value correctness ignoring form rules too": 76.9944588062997,
+    "availability-penalised derivations (unavailable=0 over all 72)": 63.41112547296637,
+    "automated-only derivation scores (no manual overlay)": 75.32779213963303,
+    "latency on each solver's own supported cases": 75.33814514103895
+   },
+   "by_category": {
+    "A": {
+     "n": 8,
+     "strict_correct": 8,
+     "covered": 8,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "B": {
+     "n": 8,
+     "strict_correct": 5,
+     "covered": 8,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "C": {
+     "n": 10,
+     "strict_correct": 10,
+     "covered": 10,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "D": {
+     "n": 6,
+     "strict_correct": 6,
+     "covered": 6,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "E": {
+     "n": 8,
+     "strict_correct": 7,
+     "covered": 8,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "F": {
+     "n": 6,
+     "strict_correct": 6,
+     "covered": 6,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "G": {
+     "n": 6,
+     "strict_correct": 5,
+     "covered": 6,
+     "unsupported": 0,
+     "invalid": 1,
+     "errors": 0
+    },
+    "H": {
+     "n": 4,
+     "strict_correct": 4,
+     "covered": 4,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "I": {
+     "n": 4,
+     "strict_correct": 4,
+     "covered": 4,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "J": {
+     "n": 4,
+     "strict_correct": 4,
+     "covered": 4,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "K": {
+     "n": 4,
+     "strict_correct": 4,
+     "covered": 4,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "L": {
+     "n": 4,
+     "strict_correct": 3,
+     "covered": 3,
+     "unsupported": 0,
+     "invalid": 1,
+     "errors": 0
+    }
+   }
+  },
+  "stepsolver": {
+   "version": "0.1.0",
+   "commit": "V2-implementation-local",
+   "status_counts": {
+    "valid": 69,
+    "invalid_answer": 2,
+    "unsupported": 1
+   },
+   "defined": 72,
+   "executed": 72,
+   "skipped": 0,
+   "passed(strict_correct)": 69,
+   "failed(invalid+error)": 2,
+   "unsupported": 1,
+   "unsupported_no_api": 0,
+   "unsolved_by_solver": 1,
+   "value_only_correct": 69,
+   "covered": 70,
+   "attempted": 72,
+   "crashes_timeouts": 0,
+   "reliability_metrics": {
+    "R1_repeatability": 1.0,
+    "R2_engineering_probes": 1.0,
+    "R3_stability": 1.0,
+    "R4_domain_edge_cases": 0.9047619047619048,
+    "R5_untrusted_input_safety": 1.0
+   },
+   "domain_sensitive_cases": 21,
+   "domain_sensitive_strict_correct": 19,
+   "derivation": {
+    "available": 71,
+    "available_pct_of_applicable": 98.61111111111111,
+    "scored": 71,
+    "mean_automated": 9.084507042253522,
+    "mean_final": 9.112676056338028,
+    "mean_final_domain_sensitive": 8.523809523809524,
+    "criterion_means": {
+     "correctness": 2.915492957746479,
+     "completeness": 1.591549295774648,
+     "explanation": 1.7464788732394365,
+     "consistency": 0.971830985915493,
+     "domain": 0.8873239436619719,
+     "presentation": 1
+    },
+    "manual_reviewed": 14,
+    "distribution": {
+     "10": 31,
+     "9": 25,
+     "8": 12,
+     "5": 2,
+     "6": 1
+    }
+   },
+   "performance": {
+    "cold_start_ready_ms_median": 769.7873450015322,
+    "cold_first_solve_ms_median": 71.64468799965107,
+    "warm_median_common_ms": 9.313128000940196,
+    "warm_p95_common_ms": 101.42300995012164,
+    "warm_median_own_ms": 9.313128000940196,
+    "warm_p95_own_ms": 101.42300995012164,
+    "common_cases": 71,
+    "timeouts": 0,
+    "crashes": 0,
+    "peak_rss_mb": 64.1328125,
+    "per_operation_median_ms": {
+     "det": 1.271512999664992,
+     "diff": 11.004780999428476,
+     "dsolve": 287.17433725159935,
+     "evaluate": 1.7352634995404514,
+     "expand": 3.9302855002461,
+     "factor": 5.06167399998958,
+     "gradient": 42.03674249947653,
+     "integrate": 11.096000500401715,
+     "inverse": 3.1051434998516925,
+     "limit": 50.80038274900289,
+     "nsolve": 53.1415340010426,
+     "partial_derivative": 13.88579850026872,
+     "partial_fractions": 21.406370500699268,
+     "rref": 2.035872499618563,
+     "simplify": 5.402133750067151,
+     "solve": 24.110938500598422,
+     "solve_inequality": 48.579657999653136,
+     "solve_system": 15.98814049975772
+    }
+   },
+   "integration": {
+    "points": 12,
+    "max": 14,
+    "criteria": {
+     "env_compat": {
+      "score": 2,
+      "evidence": "1 third-party packages installed besides the engine (2 if <=4, 1 if <=30, else 0); requires-python None"
+     },
+     "install": {
+      "score": 2,
+      "evidence": "single install command succeeded"
+     },
+     "adaptation": {
+      "score": 1,
+      "evidence": "5.6% of cases needed per-case adapter handling (2 if <=2%, 1 if <=10%, else 0)"
+     },
+     "testability_extensibility": {
+      "score": 2,
+      "evidence": "485 test functions found statically (2 if >=100, 1 if >=1); own suite run: 485 passed / 0 failed"
+     },
+     "licence": {
+      "score": 2,
+      "evidence": "licence MIT (permissive)"
+     },
+     "maintenance": {
+      "score": 1,
+      "evidence": "history: 50 commits, 2 authors, age 120 days, last commit 0 days ago, 0 tags (2 if >=2y and >=5 authors; 1 if >=5 commits and active within 1y)"
+     },
+     "ui_independent": {
+      "score": 1,
+      "evidence": "FIXED ASSUMPTION: used headless as a library in this benchmark"
+     },
+     "no_rewrite": {
+      "score": 1,
+      "evidence": "FIXED ASSUMPTION: plain library call; adapter-sized integration"
+     }
+    }
+   },
+   "components": {
+    "correctness": 95.83333333333333,
+    "derivations": 91.12676056338029,
+    "coverage": 97.22222222222223,
+    "reliability": 98.09523809523809,
+    "integration": 85.71428571428571,
+    "performance": 82.50980653116734
+   },
+   "overall": 93.75320103525499,
+   "sensitivity": {
+    "primary (spec formula)": 93.75320103525499,
+    "value-only correctness (no domain-reporting requirement)": 93.75320103525499,
+    "value correctness ignoring form rules too": 93.75320103525499,
+    "availability-penalised derivations (unavailable=0 over all 72)": 93.37350619957424,
+    "automated-only derivation scores (no manual overlay)": 93.66869399300147,
+    "latency on each solver's own supported cases": 93.75320103525499
+   },
+   "by_category": {
+    "A": {
+     "n": 8,
+     "strict_correct": 8,
+     "covered": 8,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "B": {
+     "n": 8,
+     "strict_correct": 8,
+     "covered": 8,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "C": {
+     "n": 10,
+     "strict_correct": 9,
+     "covered": 9,
+     "unsupported": 0,
+     "invalid": 1,
+     "errors": 0
+    },
+    "D": {
+     "n": 6,
+     "strict_correct": 6,
+     "covered": 6,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "E": {
+     "n": 8,
+     "strict_correct": 8,
+     "covered": 8,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "F": {
+     "n": 6,
+     "strict_correct": 6,
+     "covered": 6,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "G": {
+     "n": 6,
+     "strict_correct": 5,
+     "covered": 6,
+     "unsupported": 0,
+     "invalid": 1,
+     "errors": 0
+    },
+    "H": {
+     "n": 4,
+     "strict_correct": 4,
+     "covered": 4,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "I": {
+     "n": 4,
+     "strict_correct": 4,
+     "covered": 4,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "J": {
+     "n": 4,
+     "strict_correct": 4,
+     "covered": 4,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "K": {
+     "n": 4,
+     "strict_correct": 3,
+     "covered": 3,
+     "unsupported": 1,
+     "invalid": 0,
+     "errors": 0
+    },
+    "L": {
+     "n": 4,
+     "strict_correct": 4,
+     "covered": 4,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    }
+   }
+  }
+ },
+ "solver_order": [
+  "sympy-direct",
+  "stepsolver"
+ ],
+ "hard_gates": {
+  "sympy-direct": {
+   "G1_critical_correctness": {
+    "status": "PASS",
+    "critical_cases": [],
+    "major_defects(not gating)": [
+     [
+      "G04",
+      "domain_error"
+     ],
+     [
+      "L04",
+      "partial: empty solution set, expression not flagged undefined; no fabr"
+     ]
+    ]
+   },
+   "G2_fabricated_or_invalid_derivations": {
+    "status": "PASS",
+    "cases": [],
+    "evidence": []
+   },
+   "G3_unsafe_execution": {
+    "status": "CONDITIONAL",
+    "canary_score": 0.0,
+    "note": "INPUT EVALUATED AS PYTHON (math.factorial(4)=24 reached the solver): \"24\""
+   },
+   "G4_licence": {
+    "status": "PASS",
+    "licence": "BSD-3-Clause"
+   },
+   "eligible_for_production_recommendation": "CONDITIONAL"
+  },
+  "stepsolver": {
+   "G1_critical_correctness": {
+    "status": "FAIL",
+    "critical_cases": [
+     [
+      "G04",
+      "wrong_value"
+     ]
+    ],
+    "major_defects(not gating)": [
+     [
+      "C10",
+      "unexpected answer form 'unknown'"
+     ]
+    ]
+   },
+   "G2_fabricated_or_invalid_derivations": {
+    "status": "PASS",
+    "cases": [],
+    "evidence": []
+   },
+   "G3_unsafe_execution": {
+    "status": "PASS",
+    "canary_score": 1.0,
+    "note": "payload rejected: ParseError"
+   },
+   "G4_licence": {
+    "status": "PASS",
+    "licence": "MIT"
+   },
+   "eligible_for_production_recommendation": "NO (as-is)"
+  }
+ },
+ "common_latency_cases": [
+  "A01",
+  "A02",
+  "A03",
+  "A04",
+  "A05",
+  "A06",
+  "A07",
+  "A08",
+  "B01",
+  "B02",
+  "B03",
+  "B04",
+  "B05",
+  "B06",
+  "B07",
+  "B08",
+  "C01",
+  "C02",
+  "C03",
+  "C04",
+  "C05",
+  "C06",
+  "C07",
+  "C08",
+  "C09",
+  "C10",
+  "D01",
+  "D02",
+  "D03",
+  "D04",
+  "D05",
+  "D06",
+  "E01",
+  "E02",
+  "E03",
+  "E04",
+  "E05",
+  "E06",
+  "E07",
+  "E08",
+  "F01",
+  "F02",
+  "F03",
+  "F04",
+  "F05",
+  "F06",
+  "G01",
+  "G02",
+  "G03",
+  "G04",
+  "G05",
+  "G06",
+  "H01",
+  "H02",
+  "H03",
+  "H04",
+  "I01",
+  "I02",
+  "I03",
+  "I04",
+  "J01",
+  "J02",
+  "J03",
+  "J04",
+  "K01",
+  "K02",
+  "K04",
+  "L01",
+  "L02",
+  "L03",
+  "L04"
+ ]
+}

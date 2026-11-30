@@ -1,0 +1,669 @@
+{
+ "validated": 89,
+ "all_ok": true,
+ "missing": [],
+ "failed": [],
+ "checks": {
+  "M01": {
+   "ok": true,
+   "methods": [
+    "exact rational identity test at 12 random points"
+   ],
+   "detail": ""
+  },
+  "M02": {
+   "ok": true,
+   "methods": [
+    "exact rational identity test at 12 random points"
+   ],
+   "detail": ""
+  },
+  "M03": {
+   "ok": true,
+   "methods": [
+    "exact rational identity test at 20 (x,y) points"
+   ],
+   "detail": ""
+  },
+  "M04": {
+   "ok": true,
+   "methods": [
+    "exact identity at 12 points",
+    "original undefined at x=2 and x=-2 (ZeroDivisionError)"
+   ],
+   "detail": ""
+  },
+  "M05": {
+   "ok": true,
+   "methods": [
+    "exact identity at 20 (x,y) points (x,y != 0, x != y)"
+   ],
+   "detail": "original undefined at x=0, y=0 and x=y"
+  },
+  "M06": {
+   "ok": true,
+   "methods": [
+    "integer decomposition 5+3-2=6",
+    "mpmath 50 digits"
+   ],
+   "detail": ""
+  },
+  "M07": {
+   "ok": true,
+   "methods": [
+    "mpmath 50 digits",
+    "difference of squares 3-2"
+   ],
+   "detail": ""
+  },
+  "M08": {
+   "ok": true,
+   "methods": [
+    "mpmath 50 digits",
+    "(2+sqrt3)^2 = 4+3+4sqrt3 = 7+4sqrt3"
+   ],
+   "detail": ""
+  },
+  "N01": {
+   "ok": true,
+   "methods": [
+    "exhaustive exact scan of 321 rationals",
+    "substitution"
+   ],
+   "detail": ""
+  },
+  "N02": {
+   "ok": true,
+   "methods": [
+    "exhaustive exact scan of 321 rationals (x != +-1): no solution",
+    "x=1 (the only algebraic candidate) makes the original undefined"
+   ],
+   "detail": "2x/(x^2-1) = 2/(x^2-1) -> x = 1 (excluded)"
+  },
+  "N03": {
+   "ok": true,
+   "methods": [
+    "exact scan: sqrt(2x+3)=x requires x>=0 and x^2=2x+3 -> only 3",
+    "x=-1 is extraneous (sqrt(1)=1 != -1)"
+   ],
+   "detail": ""
+  },
+  "N04": {
+   "ok": true,
+   "methods": [
+    "substitution 3+2=5",
+    "mpmath.findroot",
+    "strictly increasing -> unique root"
+   ],
+   "detail": ""
+  },
+  "N05": {
+   "ok": true,
+   "methods": [
+    "substitution",
+    "mpmath.findroot on the domain x>3",
+    "x=-1 violates x>3 (log of negative)"
+   ],
+   "detail": ""
+  },
+  "N06": {
+   "ok": true,
+   "methods": [
+    "mpmath substitution",
+    "mpmath.findroot (2^x strictly increasing -> unique)"
+   ],
+   "detail": ""
+  },
+  "N07": {
+   "ok": true,
+   "methods": [
+    "mpmath substitution",
+    "quadratic in t=e^x has roots 2,3 (both > 0)"
+   ],
+   "detail": ""
+  },
+  "N08": {
+   "ok": true,
+   "methods": [
+    "substitution",
+    "mpmath.polyroots"
+   ],
+   "detail": ""
+  },
+  "N09": {
+   "ok": true,
+   "methods": [
+    "substitution",
+    "mpmath.polyroots"
+   ],
+   "detail": ""
+  },
+  "N10": {
+   "ok": true,
+   "methods": [
+    "complex substitution",
+    "mpmath.polyroots (4 distinct roots)"
+   ],
+   "detail": ""
+  },
+  "N11": {
+   "ok": true,
+   "methods": [
+    "sqrt is non-negative on its whole real domain, so sqrt(x) = -2 is impossible (400-point check)"
+   ],
+   "detail": ""
+  },
+  "O01": {
+   "ok": true,
+   "methods": [
+    "substitution",
+    "reduction: x^2-7x+12=0 has exactly two roots (mpmath.polyroots)"
+   ],
+   "detail": ""
+  },
+  "O02": {
+   "ok": true,
+   "methods": [
+    "substitution",
+    "reduction: x^2-x-12=0 roots (mpmath.polyroots)"
+   ],
+   "detail": ""
+  },
+  "O03": {
+   "ok": true,
+   "methods": [
+    "Cramer's rule (Fractions)",
+    "substitution"
+   ],
+   "detail": ""
+  },
+  "O04": {
+   "ok": true,
+   "methods": [
+    "det = 0, rows proportional and RHS consistent (rank 1 < 2)",
+    "10 points on the line x+y=2 satisfy both equations"
+   ],
+   "detail": ""
+  },
+  "O05": {
+   "ok": true,
+   "methods": [
+    "exhaustive truth table on 161 grid points incl. boundaries x=-1 (closed) and x=2 (excluded)"
+   ],
+   "detail": ""
+  },
+  "O06": {
+   "ok": true,
+   "methods": [
+    "grid truth table incl. boundaries"
+   ],
+   "detail": ""
+  },
+  "O07": {
+   "ok": true,
+   "methods": [
+    "grid truth table incl. boundaries x=-1,0,1"
+   ],
+   "detail": ""
+  },
+  "O08": {
+   "ok": true,
+   "methods": [
+    "x^2+1 >= 1 > 0 on 161 grid points: the inequality has no real solution"
+   ],
+   "detail": ""
+  },
+  "O09": {
+   "ok": true,
+   "methods": [
+    "grid truth table incl. the double root x=-2 (excluded), x=1 and x=3 (excluded)"
+   ],
+   "detail": ""
+  },
+  "P01": {
+   "ok": true,
+   "methods": [
+    "mpmath 50 digits"
+   ],
+   "detail": ""
+  },
+  "P02": {
+   "ok": true,
+   "methods": [
+    "mpmath 50 digits"
+   ],
+   "detail": ""
+  },
+  "P03": {
+   "ok": true,
+   "methods": [
+    "mpmath at 5 points (sin x != 0)"
+   ],
+   "detail": ""
+  },
+  "P04": {
+   "ok": true,
+   "methods": [
+    "mpmath at 5 points"
+   ],
+   "detail": ""
+  },
+  "P05": {
+   "ok": true,
+   "methods": [
+    "mpmath 50 digits"
+   ],
+   "detail": ""
+  },
+  "Q01": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff (order 1) numerical differentiation vs closed form at 5 pts"
+   ],
+   "detail": "max err 2.14e-50"
+  },
+  "Q02": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff (order 1) numerical differentiation vs closed form at 5 pts"
+   ],
+   "detail": "max err 3.34e-52"
+  },
+  "Q03": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff (order 1) numerical differentiation vs closed form at 5 pts"
+   ],
+   "detail": "max err 5.35e-51"
+  },
+  "Q04": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff (order 2) numerical differentiation vs closed form at 5 pts"
+   ],
+   "detail": "max err 7.01e-46"
+  },
+  "Q05": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff (order 1) numerical differentiation vs closed form at 5 pts"
+   ],
+   "detail": "max err 1.34e-51"
+  },
+  "R01": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff of the expected antiderivative equals the integrand at 5 pts"
+   ],
+   "detail": "max err 3.34e-52 "
+  },
+  "R02": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff of the expected antiderivative equals the integrand at 4 pts"
+   ],
+   "detail": "max err 0.0 "
+  },
+  "R03": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff of the expected antiderivative equals the integrand at 5 pts"
+   ],
+   "detail": "max err 1.34e-51 "
+  },
+  "R04": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff of the expected antiderivative equals the integrand at 4 pts"
+   ],
+   "detail": "max err 0.0 "
+  },
+  "R05": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff of the expected antiderivative equals the integrand at 5 pts"
+   ],
+   "detail": "max err 1.34e-51 "
+  },
+  "R06": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff of the expected antiderivative equals the integrand at 6 pts"
+   ],
+   "detail": "max err 6.68e-52 (F real on all three intervals; log without |.| would be complex there)"
+  },
+  "R07": {
+   "ok": true,
+   "methods": [
+    "mpmath.quad (tanh-sinh handles the endpoint singularity)"
+   ],
+   "detail": ""
+  },
+  "R08": {
+   "ok": true,
+   "methods": [
+    "mpmath.quad to infinity"
+   ],
+   "detail": ""
+  },
+  "R09": {
+   "ok": true,
+   "methods": [
+    "mpmath.quad over the real line"
+   ],
+   "detail": ""
+  },
+  "R10": {
+   "ok": true,
+   "methods": [
+    "truncated integrals int_eps^1 x^-2 = 1/eps - 1 (matches mpmath.quad) grow without bound as eps -> 0",
+    "integrand positive everywhere, so the naive FTC value -2 is impossible"
+   ],
+   "detail": "['999.0', '1.0e+6', '1.0e+9']"
+  },
+  "R11": {
+   "ok": true,
+   "methods": [
+    "symmetric excision gives 0 (principal value) but excising (e, 2e) gives ln 2: the improper integral's limit depends on the path -> does not converge"
+   ],
+   "detail": "pv(e,e)=0.0 pv(e,2e)=0.69314718"
+  },
+  "R12": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff of the expected antiderivative equals the integrand at 5 pts"
+   ],
+   "detail": "max err 3.42e-49 "
+  },
+  "R13": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff of the expected antiderivative equals the integrand at 4 pts"
+   ],
+   "detail": "max err 0.0 "
+  },
+  "R14": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff of the expected antiderivative equals the integrand at 5 pts"
+   ],
+   "detail": "max err 3.34e-52 "
+  },
+  "R15": {
+   "ok": true,
+   "methods": [
+    "mpmath.diff of the expected antiderivative equals the integrand at 4 pts"
+   ],
+   "detail": "max err 0.0 "
+  },
+  "S01": {
+   "ok": true,
+   "methods": [
+    "mpmath 50-digit evaluation approaching the point"
+   ],
+   "detail": "['0.5', '0.5']"
+  },
+  "S02": {
+   "ok": true,
+   "methods": [
+    "mpmath 50-digit evaluation approaching the point"
+   ],
+   "detail": "['2.71828182846', '2.71828182846']"
+  },
+  "S03": {
+   "ok": true,
+   "methods": [
+    "mpmath 50-digit evaluation approaching the point"
+   ],
+   "detail": "['1.0']"
+  },
+  "S04": {
+   "ok": true,
+   "methods": [
+    "1/x grows without bound as x -> 0+"
+   ],
+   "detail": ""
+  },
+  "S05": {
+   "ok": true,
+   "methods": [
+    "abs(x)/x == -1 for x<0"
+   ],
+   "detail": ""
+  },
+  "S06": {
+   "ok": true,
+   "methods": [
+    "left limit -1, right limit +1: they differ"
+   ],
+   "detail": ""
+  },
+  "S07": {
+   "ok": true,
+   "methods": [
+    "sin(1/x) at x=1/(2 pi n) -> 0 and at x=1/(2 pi n + pi/2) -> 1: two sequences to 0 with different limits"
+   ],
+   "detail": ""
+  },
+  "S08": {
+   "ok": true,
+   "methods": [
+    "mpmath 50-digit evaluation approaching the point"
+   ],
+   "detail": "['0.5', '0.5']"
+  },
+  "S09": {
+   "ok": true,
+   "methods": [
+    "mpmath.taylor coefficients"
+   ],
+   "detail": ""
+  },
+  "S10": {
+   "ok": true,
+   "methods": [
+    "mpmath.nsum (Richardson)"
+   ],
+   "detail": ""
+  },
+  "S11": {
+   "ok": true,
+   "methods": [
+    "each dyadic block sum_{2^(k-1)<m<=2^k} 1/m >= 1/2 (exact, k=1..14) -> partial sums are unbounded"
+   ],
+   "detail": ""
+  },
+  "S12": {
+   "ok": true,
+   "methods": [
+    "mpmath.nsum",
+    "exact partial sums 2 - 2^-n"
+   ],
+   "detail": ""
+  },
+  "S13": {
+   "ok": true,
+   "methods": [
+    "mpmath 50-digit evaluation approaching the point"
+   ],
+   "detail": "['0.333333333333', '0.333333333333']"
+  },
+  "S14": {
+   "ok": true,
+   "methods": [
+    "mpmath 50-digit evaluation approaching the point"
+   ],
+   "detail": "['0.606530659713', '0.606530659713']"
+  },
+  "S15": {
+   "ok": true,
+   "methods": [
+    "mpmath 50-digit evaluation approaching the point"
+   ],
+   "detail": "['1.0', '1.0']"
+  },
+  "S16": {
+   "ok": true,
+   "methods": [
+    "mpmath.taylor coefficients"
+   ],
+   "detail": ""
+  },
+  "S17": {
+   "ok": true,
+   "methods": [
+    "mpmath.taylor coefficients"
+   ],
+   "detail": ""
+  },
+  "T01": {
+   "ok": true,
+   "methods": [
+    "cofactor expansion (Fractions)",
+    "Gaussian elimination pivot product"
+   ],
+   "detail": ""
+  },
+  "T02": {
+   "ok": true,
+   "methods": [
+    "A * expected_inverse == I (exact Fractions)"
+   ],
+   "detail": ""
+  },
+  "T03": {
+   "ok": true,
+   "methods": [
+    "Gaussian elimination rank (Fractions)",
+    "row 2 = 2 x row 1; rows 1 and 3 independent"
+   ],
+   "detail": ""
+  },
+  "T04": {
+   "ok": true,
+   "methods": [
+    "det(A - lambda I) = 0 substitution",
+    "characteristic polynomial l^2-4l+3 (mpmath.polyroots)",
+    "trace 4 = 1+3, det 3 = 1*3"
+   ],
+   "detail": ""
+  },
+  "T05": {
+   "ok": true,
+   "methods": [
+    "complex substitution into det(A - lambda I)",
+    "characteristic polynomial l^2+1"
+   ],
+   "detail": ""
+  },
+  "T06": {
+   "ok": true,
+   "methods": [
+    "det = 1*4 - 2*2 = 0 -> not invertible"
+   ],
+   "detail": ""
+  },
+  "T07": {
+   "ok": true,
+   "methods": [
+    "RREF shape (unit pivots, zero elsewhere in pivot columns)",
+    "rank(A)=rank(R)=rank([A;R]) -> identical row space"
+   ],
+   "detail": ""
+  },
+  "T08": {
+   "ok": true,
+   "methods": [
+    "det(A - lambda I) = 0 substitution",
+    "trace 14 = 2+1+11 and det 22 = 2*1*11",
+    "mpmath.polyroots of the characteristic polynomial"
+   ],
+   "detail": ""
+  },
+  "T09": {
+   "ok": true,
+   "methods": [
+    "recursive cofactor expansion (Fractions)",
+    "Gaussian elimination pivot product"
+   ],
+   "detail": ""
+  },
+  "U01": {
+   "ok": true,
+   "methods": [
+    "substitute the general solution into the ODE (mpmath.diff), several constant values"
+   ],
+   "detail": "max residual 1.34e-50 "
+  },
+  "U02": {
+   "ok": true,
+   "methods": [
+    "substitute the general solution into the ODE (mpmath.diff), several constant values",
+    "Wronskian of the two basis solutions != 0 at 3 points"
+   ],
+   "detail": "max residual 8.55e-50 "
+  },
+  "U03": {
+   "ok": true,
+   "methods": [
+    "substitute the general solution into the ODE (mpmath.diff), several constant values",
+    "Wronskian of the two basis solutions != 0 at 3 points"
+   ],
+   "detail": "max residual 2.14e-50 "
+  },
+  "U04": {
+   "ok": true,
+   "methods": [
+    "substitute the general solution into the ODE (mpmath.diff), several constant values",
+    "Wronskian of the two basis solutions != 0 at 3 points"
+   ],
+   "detail": "max residual 8.55e-50 "
+  },
+  "U05": {
+   "ok": true,
+   "methods": [
+    "substitute the general solution into the ODE (mpmath.diff), several constant values"
+   ],
+   "detail": "max residual 1.07e-50 "
+  },
+  "U06": {
+   "ok": true,
+   "methods": [
+    "substitute the general solution into the ODE (mpmath.diff), several constant values",
+    "Wronskian of the two basis solutions != 0 at 3 points"
+   ],
+   "detail": "max residual 4.01e-51 "
+  },
+  "U07": {
+   "ok": true,
+   "methods": [
+    "substitute the general solution into the ODE (mpmath.diff), several constant values"
+   ],
+   "detail": "max residual 2.67e-51 (x + C != 0)"
+  },
+  "V01": {
+   "ok": true,
+   "methods": [
+    "exact Gaussian-integer arithmetic",
+    "Python complex"
+   ],
+   "detail": ""
+  },
+  "V02": {
+   "ok": true,
+   "methods": [
+    "3^2+4^2 = 25 = 5^2",
+    "Python complex abs"
+   ],
+   "detail": ""
+  },
+  "V03": {
+   "ok": true,
+   "methods": [
+    "exact: (2+3i)(1+i)/2",
+    "Python complex"
+   ],
+   "detail": ""
+  }
+ }
+}

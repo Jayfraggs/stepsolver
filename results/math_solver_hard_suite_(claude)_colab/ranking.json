@@ -1,0 +1,84 @@
+{
+ "tie_points": 2.0,
+ "bootstrap_resamples": 2000,
+ "separable_threshold": 0.9,
+ "final_rank": [
+  "stepsolver",
+  "sympy-direct"
+ ],
+ "ranks": {
+  "stepsolver": 1,
+  "sympy-direct": 2
+ },
+ "tie_group_decided_by_tiebreak": {
+  "stepsolver": false,
+  "sympy-direct": false
+ },
+ "copeland": {
+  "sympy-direct": 0,
+  "stepsolver": 1
+ },
+ "copeland_order": [
+  "stepsolver",
+  "sympy-direct"
+ ],
+ "head_to_head": {
+  "sympy-direct>stepsolver": {
+   "a_only_weight": 0,
+   "b_only_weight": 10,
+   "margin": -10,
+   "a_only_cases": []
+  },
+  "stepsolver>sympy-direct": {
+   "a_only_weight": 10,
+   "b_only_weight": 0,
+   "margin": 10,
+   "a_only_cases": [
+    "M04",
+    "M05",
+    "M08",
+    "N05",
+    "R06"
+   ]
+  }
+ },
+ "bootstrap": {
+  "sympy-direct": {
+   "rank_probability": [
+    0.0,
+    1.0
+   ],
+   "overall_ci95": [
+    74.96672272084086,
+    80.38113646324283
+   ],
+   "overall_mean": 77.87736079543767
+  },
+  "stepsolver": {
+   "rank_probability": [
+    1.0,
+    0.0
+   ],
+   "overall_ci95": [
+    96.33042385920685,
+    97.25739015134168
+   ],
+   "overall_mean": 96.8063648704428
+  }
+ },
+ "pairwise_prob_outranks": {
+  "sympy-direct>stepsolver": 0.0,
+  "stepsolver>sympy-direct": 1.0
+ },
+ "weight_sensitivity_p_first": {
+  "moderate reweighting (Dirichlet around the declared weights, concentration 20)": {
+   "sympy-direct": 0.0,
+   "stepsolver": 1.0
+  },
+  "arbitrary reweighting (uniform over all weight vectors)": {
+   "sympy-direct": 0.0365,
+   "stepsolver": 0.9635
+  }
+ },
+ "primary_vs_copeland_agree": true
+}

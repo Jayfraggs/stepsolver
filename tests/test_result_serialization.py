@@ -11,6 +11,8 @@ import pytest
 
 from stepsolver import (
     BooleanValue,
+    ComplexNumber,
+    ComplexRootsValue,
     DivergenceKind,
     DivergentResult,
     ExactResult,
@@ -21,6 +23,7 @@ from stepsolver import (
     NoSolutionValue,
     NumericResult,
     NumericRootsValue,
+    PolarComplexNumber,
     ScalarValue,
     SequenceValue,
     SingularMatrixResult,
@@ -57,6 +60,12 @@ RESULT_STATUS: dict[type[SolveResult], str] = {
     UnsolvedResult: "unsolved",
 }
 
+_COMPLEX_SAMPLE = ComplexNumber(
+    expression=parse_expression("1 + 2*i"),
+    real=parse_expression("1"),
+    imaginary=parse_expression("2"),
+)
+
 MATH_VALUES: dict[str, MathValue] = {
     "scalar": ScalarValue(expression=parse_expression("2")),
     "sequence": SequenceValue(items=(ScalarValue(expression=parse_expression("2")),)),
@@ -79,6 +88,13 @@ MATH_VALUES: dict[str, MathValue] = {
         roots=(parse_expression("0.5"),),
         tolerance=1e-12,
     ),
+    "complex": _COMPLEX_SAMPLE,
+    "polar_complex": PolarComplexNumber(
+        rectangular=_COMPLEX_SAMPLE,
+        modulus="sqrt(5)",
+        angle_expression="atan(2)",
+    ),
+    "complex_roots": ComplexRootsValue(values=(_COMPLEX_SAMPLE,)),
 }
 
 

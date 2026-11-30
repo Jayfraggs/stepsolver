@@ -1,11 +1,9 @@
-from fractions import Fraction
 
 import pytest
 
 from stepsolver import (
     ExactResult,
     PolynomialDivisionResult,
-    ScalarValue,
     Solver,
     format_expression,
 )
@@ -40,7 +38,7 @@ def test_factor_expand_property(solver: Solver) -> None:
     factor = solver.solve("factor(x^2-4)")
     expand = solver.solve("expand((x-2)*(x+2))")
     assert isinstance(factor, ExactResult)
-    assert isinstance(expansion := expand, ExactResult)
+    assert isinstance(expand, ExactResult)
 
 
 def test_counting_formula_helpers(solver: Solver) -> None:

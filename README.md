@@ -42,61 +42,42 @@ cd stepsolver
 poetry install
 ```
 
-Use the CLI:
+Use the CLI across all 8 subcommands (`solve`, `explain`, `preview`, `analyze`, `graph`, `convert`, `practice`, `bench`):
 
 ```console
-poetry run stepsolver "solve(x^2 - 4 = 0, x)"
-poetry run stepsolver "limit(sin(3*x)/x, x, 0)"
-poetry run stepsolver "integrate(1/(sqrt(x)*(x+1)), x)"
+poetry run stepsolver solve "solve(x^2 - 4 = 0, x)" --domain complex --json
+poetry run stepsolver preview "factor(x^2 - 1)" --json
+poetry run stepsolver explain "integrate(x*exp(x), x)" --json
+poetry run stepsolver analyze "x^2 - 4" --json
+poetry run stepsolver graph "x^2 - 1" --svg out.svg
+poetry run stepsolver convert "5 km" m --json
+poetry run stepsolver practice --topic linear_equation --difficulty medium --seed 1 --json
+poetry run stepsolver bench --repeats 3
 ```
 
 ## Python API
 
 The steps shown by the web app come from the library result. The frontend does not infer or rewrite them.
 
-```python
-from stepsolver import ExactResult, Solver, format_expression
+Top-level entrypoints (`solve`, `preview`, `explain`, `analyze_function`, `graph`, `convert`, `practice`, `hint`, `check_step`, `parse`, `format_ascii`, `format_latex`, `clear_caches`) accept `SolveOptions`, and result dataclasses expose `.to_payload()` returning `schema_version`-stamped JSON-safe dictionaries:
 
-result = Solver().solve("integrate(x*exp(x), x)")
+```python
+from stepsolver import ExactResult, SolveOptions, clear_caches, format_latex, preview, solve
+
+prev = preview("integrate(x*exp(x), x)")
+result = solve("integrate(x*exp(x), x)", options=SolveOptions(time_budget_ms=2000))
 
 if isinstance(result, ExactResult):
+    payload_dict = result.to_payload()
+    print(format_latex(result))
     for step in result.steps:
-        print(step.rule)
-        print(step.explanation)
-        print(format_expression(step.before), "->", format_expression(step.after))
+        print(step.rule, step.explanation)
+        print(step.verification.method.value, step.verification.detail)
 
-        for note in step.notes:
-            print(note.label, format_expression(note.expression))
-
-        print(step.verification.method.value)
-        print(step.verification.detail)
+clear_caches()
 ```
 
-`SolutionStep` contains the rule name, prose explanation, before and after AST nodes, supporting identities or substitutions, and a verification record. Results and steps are immutable. Exact, divergent, and unsolved outcomes are separate result types.
-
-### Render steps like the web app
-
-`solve_payload()` is the presentation adapter used by the HTTP and browser runtimes. It converts the domain result into ASCII and LaTeX without changing the derivation.
-
-```python
-from stepsolver import Solver, solve_payload
-
-result = Solver().solve("integrate(x*exp(x), x)")
-payload = solve_payload(result)
-
-print(payload.status)
-print(payload.result_latex)
-
-for step in payload.steps:
-    print(step.number, step.rule)
-    print(step.explanation)
-    print(step.before_latex, r"\longrightarrow", step.after_latex)
-
-    for note in step.notes:
-        print(note.label, note.expression_latex)
-```
-
-`payload.as_dict()` returns standard Python containers suitable for JSON serialization.
+For cross-process (`stepsolver-isolated`) and C-API embedding rules, see [`docs/embedding.md`](docs/embedding.md); versioned JSON Schemas live under [`docs/schemas/`](docs/schemas/) and benchmark metrics under [`docs/benchmarks/`](docs/benchmarks/).
 
 ### Numerical root finding
 

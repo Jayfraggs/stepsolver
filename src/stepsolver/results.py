@@ -7,10 +7,12 @@ from enum import Enum
 from fractions import Fraction
 from typing import TYPE_CHECKING
 
-from stepsolver.ast import Number, SolutionDomain as SolutionDomain  # ruff: ignore[useless-import-alias]
+from stepsolver.ast import Number
+from stepsolver.ast import SolutionDomain as SolutionDomain
 
 if TYPE_CHECKING:
     from stepsolver.ast import Expression, Query
+    from stepsolver.scenes import VisualScene
 
 
 class VerificationMethod(Enum):
@@ -203,6 +205,19 @@ class UnitConversionResult:
     decimal_value: float
     steps: tuple[ConversionStep, ...]
 
+    def to_payload(self) -> dict[str, object]:
+        """Serialize this unit conversion result into a versioned JSON dictionary."""
+        from stepsolver.schemas import SCHEMA_VERSION, sanitize_json_value
+
+        return {
+            "schema_version": SCHEMA_VERSION,
+            "source": self.source,
+            "target_unit": self.target_unit,
+            "exact_value": str(self.exact_value),
+            "decimal_value": sanitize_json_value(self.decimal_value),
+            "steps": sanitize_json_value(self.steps),
+        }
+
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class SequenceValue:
@@ -295,6 +310,16 @@ class MethodTitle:
     applicability_reason: str
 
 
+def _solve_result_to_payload(
+    result: SolveResult,
+    *,
+    include_scenes: bool = False,
+) -> dict[str, object]:
+    from stepsolver.presentation import solve_payload
+
+    return solve_payload(result, include_scenes=include_scenes).as_dict()
+
+
 @dataclass(frozen=True, slots=True, kw_only=True)
 class ExactResult:
     """A successfully solved exact query."""
@@ -304,6 +329,11 @@ class ExactResult:
     steps: tuple[SolutionStep, ...]
     alternative_methods: tuple[MethodTitle, ...] = ()
     solution_set: SolutionSet | None = None
+    scenes: tuple[VisualScene, ...] = ()
+
+    def to_payload(self, *, include_scenes: bool = False) -> dict[str, object]:
+        """Serialize this exact result into a versioned JSON dictionary."""
+        return _solve_result_to_payload(self, include_scenes=include_scenes)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -316,6 +346,10 @@ class NumericResult:
     method: str
     residuals: tuple[float, ...]
 
+    def to_payload(self, *, include_scenes: bool = False) -> dict[str, object]:
+        """Serialize this numeric result into a versioned JSON dictionary."""
+        return _solve_result_to_payload(self, include_scenes=include_scenes)
+
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class UnsolvedResult:
@@ -325,6 +359,10 @@ class UnsolvedResult:
     reason: str
     steps: tuple[SolutionStep, ...]
     reason_code: str | None = None
+
+    def to_payload(self, *, include_scenes: bool = False) -> dict[str, object]:
+        """Serialize this unsolved result into a versioned JSON dictionary."""
+        return _solve_result_to_payload(self, include_scenes=include_scenes)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -336,6 +374,10 @@ class DivergentResult:
     reason: str
     steps: tuple[SolutionStep, ...]
 
+    def to_payload(self, *, include_scenes: bool = False) -> dict[str, object]:
+        """Serialize this divergent result into a versioned JSON dictionary."""
+        return _solve_result_to_payload(self, include_scenes=include_scenes)
+
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class UndefinedResult:
@@ -344,6 +386,10 @@ class UndefinedResult:
     query: Query
     reason: str
     steps: tuple[SolutionStep, ...]
+
+    def to_payload(self, *, include_scenes: bool = False) -> dict[str, object]:
+        """Serialize this undefined result into a versioned JSON dictionary."""
+        return _solve_result_to_payload(self, include_scenes=include_scenes)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -356,6 +402,10 @@ class SingularMatrixResult:
     determinant: Expression | None = None
     rank: int | None = None
     size: int | None = None
+
+    def to_payload(self, *, include_scenes: bool = False) -> dict[str, object]:
+        """Serialize this singular-matrix result into a versioned JSON dictionary."""
+        return _solve_result_to_payload(self, include_scenes=include_scenes)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -509,3 +559,9 @@ class FunctionAnalysis:
 
     expression: Expression
     findings: tuple[Finding, ...]
+
+    def to_payload(self) -> dict[str, object]:
+        """Serialize this function analysis into a versioned JSON dictionary without SymPy objects."""
+        from stepsolver.presentation import function_analysis_payload
+
+        return function_analysis_payload(self)

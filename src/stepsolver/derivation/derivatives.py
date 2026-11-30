@@ -517,6 +517,58 @@ def _inverse_hyperbolic_sine_derivative(argument: sp.Basic) -> sp.Basic:
     return sp.Pow(1 + argument**2, sp.Rational(-1, 2), evaluate=False)
 
 
+def _secant_derivative(argument: sp.Basic) -> sp.Basic:
+    return sp.sec(argument) * sp.tan(argument)
+
+
+def _cosecant_derivative(argument: sp.Basic) -> sp.Basic:
+    return -sp.csc(argument) * sp.cot(argument)
+
+
+def _cotangent_derivative(argument: sp.Basic) -> sp.Basic:
+    return -(1 + sp.cot(argument) ** 2)
+
+
+def _inverse_secant_derivative(argument: sp.Basic) -> sp.Basic:
+    return sp.Pow(argument**2 * sp.sqrt(1 - argument**-2), -1, evaluate=False)
+
+
+def _inverse_cosecant_derivative(argument: sp.Basic) -> sp.Basic:
+    return -_inverse_secant_derivative(argument)
+
+
+def _inverse_cotangent_derivative(argument: sp.Basic) -> sp.Basic:
+    return -_inverse_tangent_derivative(argument)
+
+
+def _hyperbolic_secant_derivative(argument: sp.Basic) -> sp.Basic:
+    return -sp.sech(argument) * sp.tanh(argument)
+
+
+def _hyperbolic_cosecant_derivative(argument: sp.Basic) -> sp.Basic:
+    return -sp.csch(argument) * sp.coth(argument)
+
+
+def _hyperbolic_cotangent_derivative(argument: sp.Basic) -> sp.Basic:
+    return -sp.Pow(sp.sinh(argument), -2, evaluate=False)
+
+
+def _inverse_hyperbolic_cosine_derivative(argument: sp.Basic) -> sp.Basic:
+    return sp.Pow(sp.sqrt(argument - 1) * sp.sqrt(argument + 1), -1, evaluate=False)
+
+
+def _inverse_hyperbolic_tangent_derivative(argument: sp.Basic) -> sp.Basic:
+    return sp.Pow(1 - argument**2, -1, evaluate=False)
+
+
+def _inverse_hyperbolic_secant_derivative(argument: sp.Basic) -> sp.Basic:
+    return -sp.Pow(argument * sp.sqrt(1 - argument**2), -1, evaluate=False)
+
+
+def _inverse_hyperbolic_cosecant_derivative(argument: sp.Basic) -> sp.Basic:
+    return -sp.Pow(argument**2 * sp.sqrt(1 + argument**-2), -1, evaluate=False)
+
+
 def _derive_function_chain(
     expression: sp.Basic,
     variable: sp.Symbol,
@@ -531,20 +583,50 @@ def _derive_function_chain(
         (sp.exp, sp.exp, "Differentiate the exponential"),
         (sp.log, _reciprocal, "Differentiate the logarithm"),
         (sp.tan, _tangent_derivative, "Differentiate the tangent"),
+        (sp.sec, _secant_derivative, "Differentiate the secant"),
+        (sp.csc, _cosecant_derivative, "Differentiate the cosecant"),
+        (sp.cot, _cotangent_derivative, "Differentiate the cotangent"),
         (sp.asin, _inverse_sine_derivative, "Differentiate the inverse sine"),
         (sp.acos, _inverse_cosine_derivative, "Differentiate the inverse cosine"),
         (sp.atan, _inverse_tangent_derivative, "Differentiate the inverse tangent"),
+        (sp.asec, _inverse_secant_derivative, "Differentiate the inverse secant"),
+        (sp.acsc, _inverse_cosecant_derivative, "Differentiate the inverse cosecant"),
+        (sp.acot, _inverse_cotangent_derivative, "Differentiate the inverse cotangent"),
         (sp.sinh, sp.cosh, "Differentiate the hyperbolic sine"),
         (sp.cosh, sp.sinh, "Differentiate the hyperbolic cosine"),
-        (
-            sp.tanh,
-            _hyperbolic_tangent_derivative,
-            "Differentiate the hyperbolic tangent",
-        ),
+        (sp.tanh, _hyperbolic_tangent_derivative, "Differentiate the hyperbolic tangent"),
+        (sp.sech, _hyperbolic_secant_derivative, "Differentiate the hyperbolic secant"),
+        (sp.csch, _hyperbolic_cosecant_derivative, "Differentiate the hyperbolic cosecant"),
+        (sp.coth, _hyperbolic_cotangent_derivative, "Differentiate the hyperbolic cotangent"),
         (
             sp.asinh,
             _inverse_hyperbolic_sine_derivative,
             "Differentiate the inverse hyperbolic sine",
+        ),
+        (
+            sp.acosh,
+            _inverse_hyperbolic_cosine_derivative,
+            "Differentiate the inverse hyperbolic cosine",
+        ),
+        (
+            sp.atanh,
+            _inverse_hyperbolic_tangent_derivative,
+            "Differentiate the inverse hyperbolic tangent",
+        ),
+        (
+            sp.acoth,
+            _inverse_hyperbolic_tangent_derivative,
+            "Differentiate the inverse hyperbolic cotangent",
+        ),
+        (
+            sp.asech,
+            _inverse_hyperbolic_secant_derivative,
+            "Differentiate the inverse hyperbolic secant",
+        ),
+        (
+            sp.acsch,
+            _inverse_hyperbolic_cosecant_derivative,
+            "Differentiate the inverse hyperbolic cosecant",
         ),
     )
     for function, outer_derivative, direct_rule in candidates:
@@ -617,6 +699,31 @@ def _derive_power_chain(
     if not expression.is_Pow or len(expression.args) != _BINARY_ARITY:
         return ()
     base, exponent = expression.args
+    if not base.has(variable) and exponent.has(variable):
+        exponent_derivative = sp.diff(exponent, variable)
+        outer = sp.Mul(expression, sp.log(base), evaluate=False)
+        raw_derivative = (
+            outer
+            if exponent_derivative == sp.Integer(1)
+            else sp.Mul(outer, exponent_derivative, evaluate=False)
+        )
+        return _verified_derivative_steps(
+            rule="Differentiate the general exponential",
+            expression=expression,
+            variable=variable,
+            raw_derivative=raw_derivative,
+            result=result,
+            explanation="Apply d/dx(a^u) = a^u * ln(a) * du/dx.",
+            notes=(
+                BackendMathNote(
+                    label="Exponent derivative",
+                    expression=BackendIdentity(
+                        left=BackendDerivative(expression=exponent, variable=variable),
+                        right=exponent_derivative,
+                    ),
+                ),
+            ),
+        )
     if exponent.has(variable):
         return ()
     base_derivative = sp.diff(base, variable)

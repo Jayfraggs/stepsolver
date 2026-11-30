@@ -1,0 +1,3017 @@
+{
+ "validated": 427,
+ "all_ok": true,
+ "missing": [],
+ "failed": [],
+ "checks": {
+  "AN01": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.5 vs 0.5"
+  },
+  "AN02": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.258819045103 vs 0.258819045103"
+  },
+  "AN03": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "-1.0 vs -1.0"
+  },
+  "AN04": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "4.0 vs 4.0"
+  },
+  "AN05": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "-0.5 vs -0.5"
+  },
+  "AN06": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "2.61799387799 vs 2.61799387799"
+  },
+  "AN07": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.5 vs 0.5"
+  },
+  "AN08": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "1.0 vs 1.0"
+  },
+  "AN09": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.5 vs 0.5"
+  },
+  "AN10": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.5 vs 0.5"
+  },
+  "AN11": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "1.0 vs 1.0"
+  },
+  "AN12": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.25 vs 0.25"
+  },
+  "AN13": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "1.0 vs 1.0"
+  },
+  "CB01": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "720.0 vs 720.0"
+  },
+  "CB02": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "792.0 vs 792.0"
+  },
+  "CB03": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "184756.0 vs 184756.0"
+  },
+  "CB04": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "42.0 vs 42.0"
+  },
+  "CB05": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "1.0 vs 1.0"
+  },
+  "CB06": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "2598960.0 vs 2598960.0"
+  },
+  "CB07": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "155117520.0 vs 155117520.0"
+  },
+  "CB08": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.0 vs 0.0"
+  },
+  "CB09": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "2.79922495039e-542 vs 0.0"
+  },
+  "CB10": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "120.0 vs 120.0"
+  },
+  "CB11": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "4950.0 vs 4950.0"
+  },
+  "CB12": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "6.0 vs 6.0"
+  },
+  "CB13": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "380.0 vs 380.0"
+  },
+  "CB14": {
+   "ok": true,
+   "methods": [
+    "direct term-by-term summation in 60-digit arithmetic"
+   ],
+   "detail": ""
+  },
+  "CB15": {
+   "ok": true,
+   "methods": [
+    "direct term-by-term summation in 60-digit arithmetic"
+   ],
+   "detail": ""
+  },
+  "CB16": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "CB17": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "CB18": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "CB19": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "CX01": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "(7.0 + 1.0j) vs (7.0 + 1.0j)"
+  },
+  "CX02": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "(0.0 + 1.0j) vs (0.0 + 1.0j)"
+  },
+  "CX03": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "(0.0 + 32.0j) vs (0.0 + 32.0j)"
+  },
+  "CX04": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "(-1.0 + 2.0j) vs (-1.0 + 2.0j)"
+  },
+  "CX05": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "13.0 vs 13.0"
+  },
+  "CX06": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "1.0 vs 1.0"
+  },
+  "CX07": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "(3.0 - 4.0j) vs (3.0 - 4.0j)"
+  },
+  "CX08": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "(3.0 - 4.0j) vs (3.0 - 4.0j)"
+  },
+  "CX09": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "(-3.0 + 2.0j) vs (-3.0 + 2.0j)"
+  },
+  "CX10": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "(0.0 + 3.0j) vs (0.0 + 3.0j)"
+  },
+  "CX11": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "-6.0 vs -6.0"
+  },
+  "CX12": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "(1.0 + 1.73205080757j) vs (1.0 + 1.73205080757j)"
+  },
+  "CX13": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "(2.96379469969e-564 - 5.92758939939e-564j) vs 0.0"
+  },
+  "CX14": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "(0.0 + 3.14159265359j) vs (0.0 + 3.14159265359j)"
+  },
+  "CX15": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "(0.0 + 1.57079632679j) vs (0.0 + 1.57079632679j)"
+  },
+  "CX16": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "2.35619449019 vs 2.35619449019"
+  },
+  "CX17": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "-11.0 vs -11.0"
+  },
+  "CX18": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "-2.0 vs -2.0"
+  },
+  "CX19": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "(64.0 + 2.10843958865e-81j) vs 64.0"
+  },
+  "CX20": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "(2.0 + 1.0j) vs (2.0 + 1.0j)"
+  },
+  "CX21": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "CX22": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "CX23": {
+   "ok": true,
+   "methods": [
+    "residual of lhs - rhs at each expected root < 1e-20 (mpmath)",
+    "completeness: mpmath.polyroots gives exactly the expected distinct roots (complex domain)"
+   ],
+   "detail": ""
+  },
+  "CX24": {
+   "ok": true,
+   "methods": [
+    "residual of lhs - rhs at each expected root < 1e-20 (mpmath)",
+    "completeness: mpmath.polyroots gives exactly the expected distinct roots (complex domain)"
+   ],
+   "detail": ""
+  },
+  "CX25": {
+   "ok": true,
+   "methods": [
+    "residual of lhs - rhs at each expected root < 1e-20 (mpmath)",
+    "completeness: mpmath.polyroots gives exactly the expected distinct roots (complex domain)"
+   ],
+   "detail": ""
+  },
+  "CX26": {
+   "ok": true,
+   "methods": [
+    "residual of lhs - rhs at each expected root < 1e-20 (mpmath)",
+    "completeness: mpmath.polyroots gives exactly the expected distinct roots (complex domain)"
+   ],
+   "detail": ""
+  },
+  "CX27": {
+   "ok": true,
+   "methods": [
+    "residual of lhs - rhs at each expected root < 1e-20 (mpmath)",
+    "completeness: mpmath.polyroots gives exactly the expected distinct roots (complex domain)"
+   ],
+   "detail": ""
+  },
+  "DM01": {
+   "ok": true,
+   "methods": [
+    "mpmath evaluation is nan/inf/pole-sized or leaves the real line"
+   ],
+   "detail": "+inf"
+  },
+  "DM02": {
+   "ok": true,
+   "methods": [
+    "mpmath evaluation is nan/inf/pole-sized or leaves the real line"
+   ],
+   "detail": "nan"
+  },
+  "DM03": {
+   "ok": true,
+   "methods": [
+    "mpmath evaluation is nan/inf/pole-sized or leaves the real line"
+   ],
+   "detail": "-1.290780065e+83"
+  },
+  "DM04": {
+   "ok": true,
+   "methods": [
+    "mpmath evaluation is nan/inf/pole-sized or leaves the real line"
+   ],
+   "detail": "1.149665026e+79"
+  },
+  "DM05": {
+   "ok": true,
+   "methods": [
+    "mpmath evaluation is nan/inf/pole-sized or leaves the real line"
+   ],
+   "detail": "nan"
+  },
+  "DM06": {
+   "ok": true,
+   "methods": [
+    "mpmath evaluation is nan/inf/pole-sized or leaves the real line"
+   ],
+   "detail": "5.74832513e+78"
+  },
+  "DM07": {
+   "ok": true,
+   "methods": [
+    "mpmath evaluation is nan/inf/pole-sized or leaves the real line"
+   ],
+   "detail": "(1.570796327 - 1.316957897j)"
+  },
+  "DM08": {
+   "ok": true,
+   "methods": [
+    "mpmath evaluation is nan/inf/pole-sized or leaves the real line"
+   ],
+   "detail": "(0.0 + 1.047197551j)"
+  },
+  "DM09": {
+   "ok": true,
+   "methods": [
+    "mpmath evaluation is nan/inf/pole-sized or leaves the real line"
+   ],
+   "detail": "(1.609437912 + 3.141592654j)"
+  },
+  "DM10": {
+   "ok": true,
+   "methods": [
+    "mpmath evaluation is nan/inf/pole-sized or leaves the real line"
+   ],
+   "detail": "(0.0 + 2.0j)"
+  },
+  "DM11": {
+   "ok": true,
+   "methods": [
+    "mpmath evaluation is nan/inf/pole-sized or leaves the real line"
+   ],
+   "detail": "(0.5493061443 - 1.570796327j)"
+  },
+  "DM12": {
+   "ok": true,
+   "methods": [
+    "mpmath evaluation is nan/inf/pole-sized or leaves the real line"
+   ],
+   "detail": "(3.141592654 - 0.9624236501j)"
+  },
+  "DM13": {
+   "ok": true,
+   "methods": [
+    "mpmath evaluation is nan/inf/pole-sized or leaves the real line"
+   ],
+   "detail": "+inf"
+  },
+  "DM14": {
+   "ok": true,
+   "methods": [
+    "mpmath evaluation is nan/inf/pole-sized or leaves the real line"
+   ],
+   "detail": "+inf"
+  },
+  "DM15": {
+   "ok": true,
+   "methods": [
+    "mpmath 60-digit comparison (|diff| < 1e-40 counts as equal) of both sides, exact-decimal reading"
+   ],
+   "detail": "0.0"
+  },
+  "DM16": {
+   "ok": true,
+   "methods": [
+    "mpmath 60-digit comparison (|diff| < 1e-40 counts as equal) of both sides, exact-decimal reading"
+   ],
+   "detail": "-1.0"
+  },
+  "DM17": {
+   "ok": true,
+   "methods": [
+    "mpmath 60-digit comparison (|diff| < 1e-40 counts as equal) of both sides, exact-decimal reading"
+   ],
+   "detail": "0.0"
+  },
+  "DM18": {
+   "ok": true,
+   "methods": [
+    "mpmath 60-digit comparison (|diff| < 1e-40 counts as equal) of both sides, exact-decimal reading"
+   ],
+   "detail": "0.0"
+  },
+  "DM19": {
+   "ok": true,
+   "methods": [
+    "mpmath 60-digit comparison (|diff| < 1e-40 counts as equal) of both sides, exact-decimal reading"
+   ],
+   "detail": "0.00033333333"
+  },
+  "DM20": {
+   "ok": true,
+   "methods": [
+    "mpmath 60-digit comparison (|diff| < 1e-40 counts as equal) of both sides, exact-decimal reading"
+   ],
+   "detail": "(0.0 + 4.2168792e-81j)"
+  },
+  "DM21": {
+   "ok": true,
+   "methods": [
+    "mpmath 60-digit comparison (|diff| < 1e-40 counts as equal) of both sides, exact-decimal reading"
+   ],
+   "detail": "24.0"
+  },
+  "DM22": {
+   "ok": true,
+   "methods": [
+    "mpmath 60-digit comparison (|diff| < 1e-40 counts as equal) of both sides, exact-decimal reading"
+   ],
+   "detail": "0.0"
+  },
+  "DM23": {
+   "ok": true,
+   "methods": [
+    "mpmath 60-digit comparison (|diff| < 1e-40 counts as equal) of both sides, exact-decimal reading"
+   ],
+   "detail": "-0.0014285714"
+  },
+  "DM24": {
+   "ok": true,
+   "methods": [
+    "mpmath 60-digit comparison (|diff| < 1e-40 counts as equal) of both sides, exact-decimal reading"
+   ],
+   "detail": "-0.0012644893"
+  },
+  "DM25": {
+   "ok": true,
+   "methods": [
+    "mpmath 60-digit comparison (|diff| < 1e-40 counts as equal) of both sides, exact-decimal reading"
+   ],
+   "detail": "0.0"
+  },
+  "DM26": {
+   "ok": true,
+   "methods": [
+    "mpmath 60-digit comparison (|diff| < 1e-40 counts as equal) of both sides, exact-decimal reading"
+   ],
+   "detail": "0.0"
+  },
+  "DM27": {
+   "ok": true,
+   "methods": [
+    "mpmath 60-digit comparison (|diff| < 1e-40 counts as equal) of both sides, exact-decimal reading"
+   ],
+   "detail": "6.0"
+  },
+  "DM28": {
+   "ok": true,
+   "methods": [
+    "mpmath 60-digit comparison (|diff| < 1e-40 counts as equal) of both sides, exact-decimal reading"
+   ],
+   "detail": "8.0"
+  },
+  "DM29": {
+   "ok": true,
+   "methods": [
+    "real-line scan (6000 points): f = lhs - rhs never vanishes and never changes sign (heuristic, not a proof)"
+   ],
+   "detail": "6013 usable points, min|f| = 3.0"
+  },
+  "DM30": {
+   "ok": true,
+   "methods": [
+    "real-line scan (6000 points): f = lhs - rhs never vanishes and never changes sign (heuristic, not a proof)"
+   ],
+   "detail": "6013 usable points, min|f| = 4.0"
+  },
+  "DM31": {
+   "ok": true,
+   "methods": [
+    "real-line scan (6000 points): f = lhs - rhs never vanishes and never changes sign (heuristic, not a proof)"
+   ],
+   "detail": "2757 usable points, min|f| = 1.0"
+  },
+  "DM32": {
+   "ok": true,
+   "methods": [
+    "real-line scan (6000 points): f = lhs - rhs never vanishes and never changes sign (heuristic, not a proof)"
+   ],
+   "detail": "6013 usable points, min|f| = 4.0"
+  },
+  "DM33": {
+   "ok": true,
+   "methods": [
+    "real-line scan (6000 points): f = lhs - rhs never vanishes and never changes sign (heuristic, not a proof)"
+   ],
+   "detail": "6013 usable points, min|f| = 1.0"
+  },
+  "DM34": {
+   "ok": true,
+   "methods": [
+    "real-line scan (6000 points): f = lhs - rhs never vanishes and never changes sign (heuristic, not a proof)"
+   ],
+   "detail": "6013 usable points, min|f| = 1.0"
+  },
+  "DV01": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "DV02": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "DV03": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "DV04": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "DV05": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "DV06": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "DV07": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "DV08": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "DV09": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "DV10": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "DV11": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "DV12": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "DV13": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 3, 50 digits) vs the expected expression"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "DV14": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 4, 50 digits) vs the expected expression"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "DV15": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 4, 50 digits) vs the expected expression"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "DV16": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 3, 50 digits) vs the expected expression"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "DV17": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 2, 50 digits) vs the expected expression"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "DV18": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 2, 50 digits) vs the expected expression"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "DV19": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "DV20": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "DV21": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "DV22": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 2, 50 digits) vs the expected expression"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "DV23": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "DV24": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "DV25": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "DV26": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "DV27": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric partial derivatives vs each expected gradient component"
+   ],
+   "detail": ""
+  },
+  "DV28": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric partial derivatives vs each expected gradient component"
+   ],
+   "detail": ""
+  },
+  "DV29": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric partial derivatives vs each expected gradient component"
+   ],
+   "detail": ""
+  },
+  "FN01": {
+   "ok": true,
+   "methods": [
+    "definition substitution then mpmath evaluation vs expected"
+   ],
+   "detail": ""
+  },
+  "FN02": {
+   "ok": true,
+   "methods": [
+    "definition substitution then mpmath evaluation vs expected"
+   ],
+   "detail": ""
+  },
+  "FN03": {
+   "ok": true,
+   "methods": [
+    "definition substitution then mpmath evaluation vs expected"
+   ],
+   "detail": ""
+  },
+  "FN04": {
+   "ok": true,
+   "methods": [
+    "definition substitution then mpmath evaluation vs expected"
+   ],
+   "detail": ""
+  },
+  "FN05": {
+   "ok": true,
+   "methods": [
+    "definition substitution then mpmath evaluation vs expected"
+   ],
+   "detail": ""
+  },
+  "FN06": {
+   "ok": true,
+   "methods": [
+    "definition substitution then mpmath sampling"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "FN07": {
+   "ok": true,
+   "methods": [
+    "definition substitution then mpmath evaluation vs expected"
+   ],
+   "detail": ""
+  },
+  "FN08": {
+   "ok": true,
+   "methods": [
+    "definition substitution then mpmath evaluation vs expected"
+   ],
+   "detail": ""
+  },
+  "FN09": {
+   "ok": true,
+   "methods": [
+    "definition substitution then mpmath evaluation vs expected"
+   ],
+   "detail": ""
+  },
+  "FN10": {
+   "ok": true,
+   "methods": [
+    "definition substitution then mpmath evaluation vs expected"
+   ],
+   "detail": ""
+  },
+  "FN11": {
+   "ok": true,
+   "methods": [
+    "definition substitution then mpmath evaluation vs expected"
+   ],
+   "detail": ""
+  },
+  "FN12": {
+   "ok": true,
+   "methods": [
+    "definition substitution then mpmath evaluation vs expected"
+   ],
+   "detail": ""
+  },
+  "FN13": {
+   "ok": true,
+   "methods": [
+    "definition substitution then mpmath evaluation vs expected"
+   ],
+   "detail": ""
+  },
+  "FN14": {
+   "ok": true,
+   "methods": [
+    "definition substitution then mpmath evaluation vs expected"
+   ],
+   "detail": ""
+  },
+  "FN15": {
+   "ok": true,
+   "methods": [
+    "definition substitution then mpmath evaluation"
+   ],
+   "detail": "nan"
+  },
+  "FN16": {
+   "ok": true,
+   "methods": [
+    "definition substitution then mpmath evaluation"
+   ],
+   "detail": "+inf"
+  },
+  "IN01": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "IN02": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "IN03": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "IN04": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "IN05": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "IN06": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "IN07": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "IN08": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "IN09": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "IN10": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "IN11": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "IN12": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "IN13": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "IN14": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "IN15": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "IN16": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "IN17": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "IN18": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "IN19": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "IN20": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "IN21": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "0.666666666666667 vs 0.666666666666667"
+  },
+  "IN22": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "0.285398163397448 vs 0.285398163397448"
+  },
+  "IN23": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "0.718281828459045 vs 0.718281828459045"
+  },
+  "IN24": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "3.14159265358979 vs 3.14159265358979"
+  },
+  "IN25": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "0.25 vs 0.25"
+  },
+  "IN26": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "0.523598775598299 vs 0.523598775598299"
+  },
+  "IN27": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "1.0 vs 1.0"
+  },
+  "IN28": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "1.48368246027497e-67 vs 0.0"
+  },
+  "IN29": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "1.0 vs 1.0"
+  },
+  "IN30": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "2.0 vs 2.0"
+  },
+  "IN31": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "4.0 vs 4.0"
+  },
+  "IN32": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "0.785398163397448 vs 0.785398163397448"
+  },
+  "IN33": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "1.0 vs 1.0"
+  },
+  "IN34": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "0.4 vs 0.4"
+  },
+  "IN35": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "2.0 vs 2.0"
+  },
+  "IN36": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "1.5707963267949 vs 1.5707963267949"
+  },
+  "IN37": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "2.0 vs 2.0"
+  },
+  "IN38": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "0.886226925452758 vs 0.886226925452758"
+  },
+  "IN39": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "2.0 vs 2.0"
+  },
+  "IN40": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "1.0 vs 1.0"
+  },
+  "IN41": {
+   "ok": true,
+   "methods": [
+    "truncation test I(a, N) at N = 1e2, 1e4, 1e6 (or eps = 1e-2.. shrinking): grows without bound or keeps oscillating"
+   ],
+   "detail": "4.61512, 9.21044, 13.8155"
+  },
+  "IN42": {
+   "ok": true,
+   "methods": [
+    "truncation test I(a, N) at N = 1e2, 1e4, 1e6 (or eps = 1e-2.. shrinking): grows without bound or keeps oscillating"
+   ],
+   "detail": "99.0, 9999.0, 999999.0"
+  },
+  "IN43": {
+   "ok": true,
+   "methods": [
+    "truncation test I(a, N) at N = 1e2, 1e4, 1e6 (or eps = 1e-2.. shrinking): grows without bound or keeps oscillating"
+   ],
+   "detail": "0.137681, 1.95216, 95.73"
+  },
+  "IN44": {
+   "ok": true,
+   "methods": [
+    "asymmetric truncation test: I(-N,2N) and I(-2N,N) disagree / grow (no unique limit)"
+   ],
+   "detail": "1.5e+12 | -1.5e+12"
+  },
+  "IN45": {
+   "ok": true,
+   "methods": [
+    "truncation test I(a, N) at N = 1e2, 1e4, 1e6 (or eps = 1e-2.. shrinking): grows without bound or keeps oscillating"
+   ],
+   "detail": "1.89369, 2.58684, 2.9923"
+  },
+  "IQ01": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4812 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ02": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4818 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ03": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4818 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ04": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4818 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ05": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4824 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ06": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4818 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ07": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4812 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ08": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4830 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ09": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4818 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ10": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4818 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ11": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4818 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ12": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4812 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ13": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4818 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ14": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4812 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ15": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4824 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ16": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4818 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ17": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4818 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ18": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4830 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ19": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4818 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ20": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4807 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ21": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4807 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "IQ22": {
+   "ok": true,
+   "methods": [
+    "truth-table scan of the original inequality at 4807 points incl. both sides of every endpoint and the exact endpoints (undefined points must be excluded)"
+   ],
+   "detail": "mismatches: []"
+  },
+  "LM01": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from one side"
+   ],
+   "detail": "2.0"
+  },
+  "LM02": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from one side"
+   ],
+   "detail": "-1.0e+16"
+  },
+  "LM03": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from one side"
+   ],
+   "detail": "-1.0"
+  },
+  "LM04": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from one side"
+   ],
+   "detail": "1.8902154e+4342944819032518"
+  },
+  "LM05": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from one side"
+   ],
+   "detail": "5.2904024e-4342944819032519"
+  },
+  "LM06": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from one side"
+   ],
+   "detail": "1.5707963"
+  },
+  "LM07": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from one side"
+   ],
+   "detail": "-1.5707963"
+  },
+  "LM08": {
+   "ok": true,
+   "methods": [
+    "left and right approach (h = 1e-12, 1e-16 at 160 digits) disagree"
+   ],
+   "detail": "-1.5707963 | 1.5707963"
+  },
+  "LM09": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "0.6 0.6"
+  },
+  "LM10": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "0.5 0.5"
+  },
+  "LM11": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "1.0 1.0"
+  },
+  "LM12": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "403.42879 403.42879"
+  },
+  "LM13": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "5.2904024e-4342944819032487 5.2904024e-4342944819032487"
+  },
+  "LM14": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "0.00017100245 0.00017100245"
+  },
+  "LM15": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "-1.5707963 -1.5707963"
+  },
+  "LM16": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "1.0 1.0"
+  },
+  "LM17": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "0.16666667 0.16666667"
+  },
+  "LM18": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "0.5 0.5"
+  },
+  "LM19": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "0.0083333333 0.0083333333"
+  },
+  "LM20": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from one side"
+   ],
+   "detail": "1.0"
+  },
+  "LM21": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "0.5 0.5"
+  },
+  "LM22": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "0.5 0.5"
+  },
+  "LM23": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "1.0 1.0"
+  },
+  "LM24": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "-1.6666667e-17 1.6666667e-17"
+  },
+  "LM25": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "1.0e+32 1.0e+32"
+  },
+  "LM26": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from one side"
+   ],
+   "detail": "-36.841361"
+  },
+  "LM27": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "0.60653066 0.60653066"
+  },
+  "LM28": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "1.0 1.0"
+  },
+  "LM29": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "-0.40546511 -0.40546511"
+  },
+  "LM30": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "-7.7968801e-33 7.7968801e-33"
+  },
+  "LM31": {
+   "ok": true,
+   "methods": [
+    "numeric approach at 160 digits (h = 1e-12, 1e-16 or |x| = 1e12, 1e16) from both sides"
+   ],
+   "detail": "-1.0 -1.0"
+  },
+  "LM32": {
+   "ok": true,
+   "methods": [
+    "left and right approach (h = 1e-12, 1e-16 at 160 digits) disagree"
+   ],
+   "detail": "-1.0 | 1.0"
+  },
+  "LM33": {
+   "ok": true,
+   "methods": [
+    "oscillation test: 800 points approaching the limit point keep spanning > 0.5"
+   ],
+   "detail": ""
+  },
+  "LM34": {
+   "ok": true,
+   "methods": [
+    "left and right approach (h = 1e-12, 1e-16 at 160 digits) disagree"
+   ],
+   "detail": "1.0e+16 | -1.0e+16"
+  },
+  "LM35": {
+   "ok": true,
+   "methods": [
+    "left and right approach (h = 1e-12, 1e-16 at 160 digits) disagree"
+   ],
+   "detail": "5.2904024e-4342944819032519 | 1.8902154e+4342944819032518"
+  },
+  "MX01": {
+   "ok": true,
+   "methods": [
+    "exact Fraction matrix arithmetic (own implementation)"
+   ],
+   "detail": ""
+  },
+  "MX02": {
+   "ok": true,
+   "methods": [
+    "exact Fraction matrix arithmetic (own implementation)"
+   ],
+   "detail": ""
+  },
+  "MX03": {
+   "ok": true,
+   "methods": [
+    "exact Fraction matrix arithmetic (own implementation)"
+   ],
+   "detail": ""
+  },
+  "MX04": {
+   "ok": true,
+   "methods": [
+    "exact Fraction matrix arithmetic (own implementation)"
+   ],
+   "detail": ""
+  },
+  "MX05": {
+   "ok": true,
+   "methods": [
+    "exact Fraction matrix arithmetic (own implementation)"
+   ],
+   "detail": ""
+  },
+  "MX06": {
+   "ok": true,
+   "methods": [
+    "exact Fraction matrix arithmetic (own implementation)"
+   ],
+   "detail": ""
+  },
+  "MX07": {
+   "ok": true,
+   "methods": [
+    "exact Fraction matrix arithmetic (own implementation)"
+   ],
+   "detail": ""
+  },
+  "MX08": {
+   "ok": true,
+   "methods": [
+    "exact Fraction matrix arithmetic (own implementation)"
+   ],
+   "detail": ""
+  },
+  "MX09": {
+   "ok": true,
+   "methods": [
+    "exact Fraction matrix arithmetic (own implementation)"
+   ],
+   "detail": ""
+  },
+  "MX10": {
+   "ok": true,
+   "methods": [
+    "exact Fraction matrix arithmetic (own implementation)"
+   ],
+   "detail": ""
+  },
+  "MX11": {
+   "ok": true,
+   "methods": [
+    "exact Fraction matrix arithmetic (own implementation)"
+   ],
+   "detail": ""
+  },
+  "MX12": {
+   "ok": true,
+   "methods": [
+    "exact Fraction matrix arithmetic (own implementation)"
+   ],
+   "detail": ""
+  },
+  "MX13": {
+   "ok": true,
+   "methods": [
+    "exact Fraction matrix arithmetic (own implementation)"
+   ],
+   "detail": ""
+  },
+  "MX14": {
+   "ok": true,
+   "methods": [
+    "exact Fraction matrix arithmetic (own implementation)"
+   ],
+   "detail": ""
+  },
+  "MX15": {
+   "ok": true,
+   "methods": [
+    "exact Fraction matrix arithmetic (own implementation)"
+   ],
+   "detail": ""
+  },
+  "MX16": {
+   "ok": true,
+   "methods": [
+    "exact Fraction matrix arithmetic (own implementation)"
+   ],
+   "detail": ""
+  },
+  "MX17": {
+   "ok": true,
+   "methods": [
+    "exact Fraction matrix arithmetic (own implementation)"
+   ],
+   "detail": ""
+  },
+  "MX18": {
+   "ok": true,
+   "methods": [
+    "exact Fraction evaluation at 4 rational x values vs the expected polynomial"
+   ],
+   "detail": ""
+  },
+  "MX19": {
+   "ok": true,
+   "methods": [
+    "exact Fraction evaluation at 4 rational x values vs the expected polynomial"
+   ],
+   "detail": ""
+  },
+  "MX20": {
+   "ok": true,
+   "methods": [
+    "exact Fraction evaluation at 4 rational x values vs the expected polynomial"
+   ],
+   "detail": ""
+  },
+  "MX21": {
+   "ok": true,
+   "methods": [
+    "exact Fraction evaluation at 4 rational x values vs the expected polynomial"
+   ],
+   "detail": ""
+  },
+  "MX22": {
+   "ok": true,
+   "methods": [
+    "Gaussian elimination pivot product (Fractions)",
+    "recursive cofactor expansion"
+   ],
+   "detail": ""
+  },
+  "MX23": {
+   "ok": true,
+   "methods": [
+    "Gaussian elimination pivot product (Fractions)",
+    "recursive cofactor expansion"
+   ],
+   "detail": ""
+  },
+  "MX24": {
+   "ok": true,
+   "methods": [
+    "Gaussian elimination pivot product (Fractions)",
+    "recursive cofactor expansion"
+   ],
+   "detail": ""
+  },
+  "MX25": {
+   "ok": true,
+   "methods": [
+    "Gaussian elimination pivot product (Fractions)",
+    "recursive cofactor expansion"
+   ],
+   "detail": ""
+  },
+  "MX26": {
+   "ok": true,
+   "methods": [
+    "A*R = R*A = I exactly (Fractions)"
+   ],
+   "detail": ""
+  },
+  "MX27": {
+   "ok": true,
+   "methods": [
+    "A*R = R*A = I exactly (Fractions)"
+   ],
+   "detail": ""
+  },
+  "MX28": {
+   "ok": true,
+   "methods": [
+    "A*R = R*A = I exactly (Fractions)"
+   ],
+   "detail": ""
+  },
+  "MX29": {
+   "ok": true,
+   "methods": [
+    "A*R = R*A = I exactly (Fractions)"
+   ],
+   "detail": ""
+  },
+  "MX30": {
+   "ok": true,
+   "methods": [
+    "Gauss-Jordan pivot count (Fractions)"
+   ],
+   "detail": ""
+  },
+  "MX31": {
+   "ok": true,
+   "methods": [
+    "Gauss-Jordan pivot count (Fractions)"
+   ],
+   "detail": ""
+  },
+  "MX32": {
+   "ok": true,
+   "methods": [
+    "Gauss-Jordan pivot count (Fractions)"
+   ],
+   "detail": ""
+  },
+  "MX33": {
+   "ok": true,
+   "methods": [
+    "own Gauss-Jordan RREF (Fractions)"
+   ],
+   "detail": ""
+  },
+  "MX34": {
+   "ok": true,
+   "methods": [
+    "own Gauss-Jordan RREF (Fractions)"
+   ],
+   "detail": ""
+  },
+  "MX35": {
+   "ok": true,
+   "methods": [
+    "det(A - lambda I) = 0 for each eigenvalue (mpmath)",
+    "n eigenvalues; sum = trace; product = det"
+   ],
+   "detail": ""
+  },
+  "MX36": {
+   "ok": true,
+   "methods": [
+    "det(A - lambda I) = 0 for each eigenvalue (mpmath)",
+    "n eigenvalues; sum = trace; product = det"
+   ],
+   "detail": ""
+  },
+  "MX37": {
+   "ok": true,
+   "methods": [
+    "det(A - lambda I) = 0 for each eigenvalue (mpmath)",
+    "n eigenvalues; sum = trace; product = det"
+   ],
+   "detail": ""
+  },
+  "MX38": {
+   "ok": true,
+   "methods": [
+    "det(A - lambda I) = 0 for each eigenvalue (mpmath)",
+    "n eigenvalues; sum = trace; product = det"
+   ],
+   "detail": ""
+  },
+  "MX39": {
+   "ok": true,
+   "methods": [
+    "det(A - lambda I) = 0 for each eigenvalue (mpmath)",
+    "n eigenvalues; sum = trace; product = det"
+   ],
+   "detail": ""
+  },
+  "MX40": {
+   "ok": true,
+   "methods": [
+    "det = 0 and rank < n (Fractions)"
+   ],
+   "detail": ""
+  },
+  "MX41": {
+   "ok": true,
+   "methods": [
+    "det = 0 and rank < n (Fractions)"
+   ],
+   "detail": ""
+  },
+  "OD01": {
+   "ok": true,
+   "methods": [
+    "substitute the family (random constants) into the ODE; residual via mpmath numeric derivatives at 12 points; 1 constants for an order-1 equation"
+   ],
+   "detail": "max residual 4.3021e-61"
+  },
+  "OD02": {
+   "ok": true,
+   "methods": [
+    "substitute the family (random constants) into the ODE; residual via mpmath numeric derivatives at 12 points; 1 constants for an order-1 equation"
+   ],
+   "detail": "max residual 4.7482e-62"
+  },
+  "OD03": {
+   "ok": true,
+   "methods": [
+    "substitute the family (random constants) into the ODE; residual via mpmath numeric derivatives at 12 points; 1 constants for an order-1 equation"
+   ],
+   "detail": "max residual 5.7834e-61"
+  },
+  "OD04": {
+   "ok": true,
+   "methods": [
+    "substitute the family (random constants) into the ODE; residual via mpmath numeric derivatives at 12 points; 2 constants for an order-2 equation"
+   ],
+   "detail": "max residual 6.7459e-75"
+  },
+  "OD05": {
+   "ok": true,
+   "methods": [
+    "substitute the family (random constants) into the ODE; residual via mpmath numeric derivatives at 12 points; 2 constants for an order-2 equation"
+   ],
+   "detail": "max residual 5.6933e-61"
+  },
+  "OD06": {
+   "ok": true,
+   "methods": [
+    "substitute the family (random constants) into the ODE; residual via mpmath numeric derivatives at 12 points; 1 constants for an order-1 equation"
+   ],
+   "detail": "max residual 1.6854e-61"
+  },
+  "OD07": {
+   "ok": true,
+   "methods": [
+    "substitute the family (random constants) into the ODE; residual via mpmath numeric derivatives at 12 points; 1 constants for an order-1 equation"
+   ],
+   "detail": "max residual 6.768e-62"
+  },
+  "OD08": {
+   "ok": true,
+   "methods": [
+    "substitute the family (random constants) into the ODE; residual via mpmath numeric derivatives at 12 points; 1 constants for an order-1 equation"
+   ],
+   "detail": "max residual 3.5734e-61"
+  },
+  "OD09": {
+   "ok": true,
+   "methods": [
+    "substitute the family (random constants) into the ODE; residual via mpmath numeric derivatives at 12 points; 3 constants for an order-3 equation"
+   ],
+   "detail": "max residual 4.3738e-544"
+  },
+  "OD10": {
+   "ok": true,
+   "methods": [
+    "substitute the family (random constants) into the ODE; residual via mpmath numeric derivatives at 12 points; 1 constants for an order-1 equation"
+   ],
+   "detail": "max residual 1.6696e-62"
+  },
+  "OD11": {
+   "ok": true,
+   "methods": [
+    "substitute the family (random constants) into the ODE; residual via mpmath numeric derivatives at 12 points; 2 constants for an order-2 equation"
+   ],
+   "detail": "max residual 9.2325e-62"
+  },
+  "OD12": {
+   "ok": true,
+   "methods": [
+    "substitute the family (random constants) into the ODE; residual via mpmath numeric derivatives at 12 points; 1 constants for an order-1 equation"
+   ],
+   "detail": "max residual 9.3126e-62"
+  },
+  "OD13": {
+   "ok": true,
+   "methods": [
+    "substitute the family (random constants) into the ODE; residual via mpmath numeric derivatives at 12 points; 1 constants for an order-1 equation"
+   ],
+   "detail": "max residual 4.7087e-61"
+  },
+  "OD14": {
+   "ok": true,
+   "methods": [
+    "substitute the family (random constants) into the ODE; residual via mpmath numeric derivatives at 12 points; 2 constants for an order-2 equation"
+   ],
+   "detail": "max residual 2.9241e-60"
+  },
+  "OD15": {
+   "ok": true,
+   "methods": [
+    "substitute the family (random constants) into the ODE; residual via mpmath numeric derivatives at 12 points; 1 constants for an order-1 equation"
+   ],
+   "detail": "max residual 2.0059e-61"
+  },
+  "OD16": {
+   "ok": true,
+   "methods": [
+    "substitute the family (random constants) into the ODE; residual via mpmath numeric derivatives at 12 points; 2 constants for an order-2 equation"
+   ],
+   "detail": "max residual 4.6359e-61"
+  },
+  "PC01": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "17.0 vs 17.0"
+  },
+  "PC02": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "15.0 vs 15.0"
+  },
+  "PC03": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "60.0 vs 60.0"
+  },
+  "PC04": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "120.0 vs 120.0"
+  },
+  "PC05": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.5 vs 0.5"
+  },
+  "PC06": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "251.9424 vs 251.9424"
+  },
+  "PC07": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "216.0 vs 216.0"
+  },
+  "PC08": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.25 vs 0.25"
+  },
+  "PC09": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "32.5 vs 32.5"
+  },
+  "PC10": {
+   "ok": true,
+   "methods": [
+    "residual of lhs - rhs at each expected root < 1e-20 (mpmath)",
+    "completeness: mpmath.polyroots gives exactly the expected distinct roots (real domain)"
+   ],
+   "detail": ""
+  },
+  "PC11": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "4.08333333333 vs 4.08333333333"
+  },
+  "PC12": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "14.6666666667 vs 14.6666666667"
+  },
+  "PC13": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "1.41666666667 vs 1.41666666667"
+  },
+  "PC14": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "4.0 vs 4.0"
+  },
+  "PC15": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "3.375 vs 3.375"
+  },
+  "PC16": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "7.0 vs 7.0"
+  },
+  "PC17": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "10.0 vs 10.0"
+  },
+  "PC18": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "1.6 vs 1.6"
+  },
+  "PC19": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.25 vs 0.25"
+  },
+  "PC20": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.600925212577 vs 0.600925212577"
+  },
+  "PC21": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "-4.0 vs -4.0"
+  },
+  "PC22": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "4.37378898498e-544 vs 0.0"
+  },
+  "PC23": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "3.0 vs 3.0"
+  },
+  "PC24": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "512.0 vs 512.0"
+  },
+  "PC25": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "2.0 vs 2.0"
+  },
+  "PC26": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "2.25 vs 2.25"
+  },
+  "PC27": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "4.33333333333 vs 4.33333333333"
+  },
+  "SG01": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "-1.0 vs -1.0"
+  },
+  "SG02": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.0 vs 0.0"
+  },
+  "SG03": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "-1.0 vs -1.0"
+  },
+  "SG04": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "-1.0 vs -1.0"
+  },
+  "SG05": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "1.0 vs 1.0"
+  },
+  "SG06": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "1.0 vs 1.0"
+  },
+  "SG07": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "SG08": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "SG09": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "SG10": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "SG11": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "SG12": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric differentiation (order 1, 50 digits) vs the expected expression"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "SG13": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "5/5 sample points agree"
+  },
+  "SG14": {
+   "ok": true,
+   "methods": [
+    "mpmath tanh-sinh quadrature (50 digits)"
+   ],
+   "detail": "6.5 vs 6.5"
+  },
+  "SG15": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric derivative of the displayed antiderivative equals the integrand"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "SQ01": {
+   "ok": true,
+   "methods": [
+    "closed form in n equals the direct sum for 12 consecutive n"
+   ],
+   "detail": ""
+  },
+  "SQ02": {
+   "ok": true,
+   "methods": [
+    "closed form in n equals the direct sum for 12 consecutive n"
+   ],
+   "detail": ""
+  },
+  "SQ03": {
+   "ok": true,
+   "methods": [
+    "closed form in n equals the direct sum for 12 consecutive n"
+   ],
+   "detail": ""
+  },
+  "SQ04": {
+   "ok": true,
+   "methods": [
+    "closed form in n equals the direct sum for 12 consecutive n"
+   ],
+   "detail": ""
+  },
+  "SQ05": {
+   "ok": true,
+   "methods": [
+    "closed form in n equals the direct sum for 12 consecutive n"
+   ],
+   "detail": ""
+  },
+  "SQ06": {
+   "ok": true,
+   "methods": [
+    "closed form in n equals the direct sum for 12 consecutive n"
+   ],
+   "detail": ""
+  },
+  "SQ07": {
+   "ok": true,
+   "methods": [
+    "direct term-by-term summation in 60-digit arithmetic"
+   ],
+   "detail": ""
+  },
+  "SQ08": {
+   "ok": true,
+   "methods": [
+    "direct term-by-term summation in 60-digit arithmetic"
+   ],
+   "detail": ""
+  },
+  "SQ09": {
+   "ok": true,
+   "methods": [
+    "direct term-by-term summation in 60-digit arithmetic"
+   ],
+   "detail": ""
+  },
+  "SQ10": {
+   "ok": true,
+   "methods": [
+    "direct term-by-term summation in 60-digit arithmetic"
+   ],
+   "detail": ""
+  },
+  "SQ11": {
+   "ok": true,
+   "methods": [
+    "mpmath.nsum (Richardson/Shanks acceleration)"
+   ],
+   "detail": "0.75 vs 0.75"
+  },
+  "SQ12": {
+   "ok": true,
+   "methods": [
+    "mpmath.nsum (Richardson/Shanks acceleration)"
+   ],
+   "detail": "0.75 vs 0.75"
+  },
+  "SQ13": {
+   "ok": true,
+   "methods": [
+    "mpmath.nsum (Richardson/Shanks acceleration)"
+   ],
+   "detail": "2.0 vs 2.0"
+  },
+  "SQ14": {
+   "ok": true,
+   "methods": [
+    "mpmath.nsum (Richardson/Shanks acceleration)"
+   ],
+   "detail": "1.08232323371114 vs 1.08232323371114"
+  },
+  "SQ15": {
+   "ok": true,
+   "methods": [
+    "mpmath.nsum (Richardson/Shanks acceleration)"
+   ],
+   "detail": "0.693147180559945 vs 0.693147180559945"
+  },
+  "SQ16": {
+   "ok": true,
+   "methods": [
+    "mpmath.nsum (Richardson/Shanks acceleration)"
+   ],
+   "detail": "0.693147180559945 vs 0.693147180559945"
+  },
+  "SQ17": {
+   "ok": true,
+   "methods": [
+    "mpmath.nsum (Richardson/Shanks acceleration)"
+   ],
+   "detail": "2.71828182845905 vs 2.71828182845905"
+  },
+  "SQ18": {
+   "ok": true,
+   "methods": [
+    "mpmath.nsum (Richardson/Shanks acceleration)"
+   ],
+   "detail": "6.0 vs 6.0"
+  },
+  "SQ19": {
+   "ok": true,
+   "methods": [
+    "partial sums S(100), S(1000), S(10000): unbounded growth, or adjacent partial sums keep differing by > 0.5"
+   ],
+   "detail": "18.5896, 61.801, 198.545"
+  },
+  "SQ20": {
+   "ok": true,
+   "methods": [
+    "partial sums S(100), S(1000), S(10000): unbounded growth, or adjacent partial sums keep differing by > 0.5"
+   ],
+   "detail": "5050.0, 500500.0, 5.0005e+7"
+  },
+  "SQ21": {
+   "ok": true,
+   "methods": [
+    "partial sums S(100), S(1000), S(10000): unbounded growth, or adjacent partial sums keep differing by > 0.5"
+   ],
+   "detail": "1.0, 1.0, 1.0"
+  },
+  "SQ22": {
+   "ok": true,
+   "methods": [
+    "direct term-by-term product in 60-digit arithmetic"
+   ],
+   "detail": ""
+  },
+  "SQ23": {
+   "ok": true,
+   "methods": [
+    "direct term-by-term product in 60-digit arithmetic"
+   ],
+   "detail": ""
+  },
+  "SQ24": {
+   "ok": true,
+   "methods": [
+    "closed form in n equals the direct product for 12 consecutive n"
+   ],
+   "detail": ""
+  },
+  "SQ25": {
+   "ok": true,
+   "methods": [
+    "closed form in n equals the direct product for 12 consecutive n"
+   ],
+   "detail": ""
+  },
+  "SQ26": {
+   "ok": true,
+   "methods": [
+    "mpmath.taylor coefficients (numeric differentiation) vs the expected polynomial's coefficients"
+   ],
+   "detail": ""
+  },
+  "SQ27": {
+   "ok": true,
+   "methods": [
+    "mpmath.taylor coefficients (numeric differentiation) vs the expected polynomial's coefficients"
+   ],
+   "detail": ""
+  },
+  "SQ28": {
+   "ok": true,
+   "methods": [
+    "mpmath.taylor coefficients (numeric differentiation) vs the expected polynomial's coefficients"
+   ],
+   "detail": ""
+  },
+  "SQ29": {
+   "ok": true,
+   "methods": [
+    "mpmath.taylor coefficients (numeric differentiation) vs the expected polynomial's coefficients"
+   ],
+   "detail": ""
+  },
+  "SQ30": {
+   "ok": true,
+   "methods": [
+    "mpmath.taylor coefficients (numeric differentiation) vs the expected polynomial's coefficients"
+   ],
+   "detail": ""
+  },
+  "SQ31": {
+   "ok": true,
+   "methods": [
+    "mpmath.taylor coefficients (numeric differentiation) vs the expected polynomial's coefficients"
+   ],
+   "detail": ""
+  },
+  "SQ32": {
+   "ok": true,
+   "methods": [
+    "mpmath.taylor coefficients (numeric differentiation) vs the expected polynomial's coefficients"
+   ],
+   "detail": ""
+  },
+  "SQ33": {
+   "ok": true,
+   "methods": [
+    "mpmath.taylor coefficients (numeric differentiation) vs the expected polynomial's coefficients"
+   ],
+   "detail": ""
+  },
+  "SQ34": {
+   "ok": true,
+   "methods": [
+    "mpmath.taylor coefficients (numeric differentiation) vs the expected polynomial's coefficients"
+   ],
+   "detail": ""
+  },
+  "SQ35": {
+   "ok": true,
+   "methods": [
+    "mpmath.taylor coefficients (numeric differentiation) vs the expected polynomial's coefficients"
+   ],
+   "detail": ""
+  },
+  "SQ36": {
+   "ok": true,
+   "methods": [
+    "mpmath.taylor coefficients (numeric differentiation) vs the expected polynomial's coefficients"
+   ],
+   "detail": ""
+  },
+  "SY01": {
+   "ok": true,
+   "methods": [
+    "augmented-matrix Gauss-Jordan classification (consistent? rank?) in Fractions"
+   ],
+   "detail": "unique"
+  },
+  "SY02": {
+   "ok": true,
+   "methods": [
+    "augmented-matrix Gauss-Jordan classification (consistent? rank?) in Fractions"
+   ],
+   "detail": "unique"
+  },
+  "SY03": {
+   "ok": true,
+   "methods": [
+    "augmented-matrix Gauss-Jordan classification (consistent? rank?) in Fractions"
+   ],
+   "detail": "unique"
+  },
+  "SY04": {
+   "ok": true,
+   "methods": [
+    "augmented-matrix Gauss-Jordan classification (consistent? rank?) in Fractions"
+   ],
+   "detail": "unique"
+  },
+  "SY05": {
+   "ok": true,
+   "methods": [
+    "augmented-matrix Gauss-Jordan classification (consistent? rank?) in Fractions"
+   ],
+   "detail": "empty"
+  },
+  "SY06": {
+   "ok": true,
+   "methods": [
+    "augmented-matrix Gauss-Jordan classification (consistent? rank?) in Fractions"
+   ],
+   "detail": "line"
+  },
+  "SY07": {
+   "ok": true,
+   "methods": [
+    "residuals of every equation at every expected solution < 1e-25 (mpmath)",
+    "SECONDARY cross-check: SymPy solve() returns the same number of solutions (4)"
+   ],
+   "detail": ""
+  },
+  "SY08": {
+   "ok": true,
+   "methods": [
+    "residuals of every equation at every expected solution < 1e-25 (mpmath)",
+    "SECONDARY cross-check: SymPy solve() returns the same number of solutions (2)"
+   ],
+   "detail": ""
+  },
+  "SY09": {
+   "ok": true,
+   "methods": [
+    "residuals of every equation at every expected solution < 1e-25 (mpmath)",
+    "SECONDARY cross-check: SymPy solve() returns the same number of solutions (2)"
+   ],
+   "detail": ""
+  },
+  "SY10": {
+   "ok": true,
+   "methods": [
+    "residuals of every equation at every expected solution < 1e-25 (mpmath)",
+    "SECONDARY cross-check: SymPy solve() returns the same number of solutions (1)"
+   ],
+   "detail": ""
+  },
+  "SY11": {
+   "ok": true,
+   "methods": [
+    "residuals of every equation at every expected solution < 1e-25 (mpmath)",
+    "SECONDARY cross-check: SymPy solve() returns the same number of solutions (2)"
+   ],
+   "detail": ""
+  },
+  "SY12": {
+   "ok": true,
+   "methods": [
+    "augmented-matrix Gauss-Jordan classification (consistent? rank?) in Fractions"
+   ],
+   "detail": "empty"
+  },
+  "SY13": {
+   "ok": true,
+   "methods": [
+    "augmented-matrix Gauss-Jordan classification (consistent? rank?) in Fractions"
+   ],
+   "detail": "unique"
+  },
+  "SY14": {
+   "ok": true,
+   "methods": [
+    "augmented-matrix Gauss-Jordan classification (consistent? rank?) in Fractions"
+   ],
+   "detail": "unique"
+  },
+  "TR01": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "2.0 vs 2.0"
+  },
+  "TR02": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "-2.0 vs -2.0"
+  },
+  "TR03": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "1.0 vs 1.0"
+  },
+  "TR04": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "1.03527618041 vs 1.03527618041"
+  },
+  "TR05": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "3.86370330516 vs 3.86370330516"
+  },
+  "TR06": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "3.73205080757 vs 3.73205080757"
+  },
+  "TR07": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.785398163397 vs 0.785398163397"
+  },
+  "TR08": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "1.0471975512 vs 1.0471975512"
+  },
+  "TR09": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.523598775598 vs 0.523598775598"
+  },
+  "TR10": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "3.14159265359 vs 3.14159265359"
+  },
+  "TR11": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.8 vs 0.8"
+  },
+  "TR12": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.416666666667 vs 0.416666666667"
+  },
+  "TR13": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.6 vs 0.6"
+  },
+  "TR14": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "1.25 vs 1.25"
+  },
+  "TR15": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "1.33333333333 vs 1.33333333333"
+  },
+  "TR16": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.6 vs 0.6"
+  },
+  "TR17": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "1.66666666667 vs 1.66666666667"
+  },
+  "TR18": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.8 vs 0.8"
+  },
+  "TR19": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "1.0 vs 1.0"
+  },
+  "TR20": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.69314718056 vs 0.69314718056"
+  },
+  "TR21": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "1.09861228867 vs 1.09861228867"
+  },
+  "TR22": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.549306144334 vs 0.549306144334"
+  },
+  "TR23": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "0.34657359028 vs 0.34657359028"
+  },
+  "TR24": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "1.31695789692 vs 1.31695789692"
+  },
+  "TR25": {
+   "ok": true,
+   "methods": [
+    "mpmath numeric evaluation of the problem vs the expected value (|diff| < 1e-30)"
+   ],
+   "detail": "1.09861228867 vs 1.09861228867"
+  },
+  "TR26": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "TR27": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "TR28": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "TR29": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "TR30": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "TR31": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "TR32": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "TR33": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "TR34": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "TR35": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "TR36": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "TR37": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "7/7 sample points agree"
+  },
+  "TR38": {
+   "ok": true,
+   "methods": [
+    "mpmath sampling of problem vs expected at several points"
+   ],
+   "detail": "5/5 sample points agree"
+  }
+ }
+}

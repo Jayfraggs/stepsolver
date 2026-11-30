@@ -509,6 +509,35 @@ class SympyExecutor:
             case Operation.EIGENVALUES:
                 expect_arity(query, 1)
                 return self._converter.matrix_from_expression(arguments[0]).eigenvals()
+            case Operation.TRANSPOSE:
+                expect_arity(query, 1)
+                return self._converter.matrix_from_expression(arguments[0]).T
+            case Operation.TRACE:
+                expect_arity(query, 1)
+                return self._converter.matrix_from_expression(arguments[0]).trace()
+            case Operation.NULLSPACE:
+                expect_arity(query, 1)
+                return self._converter.matrix_from_expression(arguments[0]).nullspace()
+            case Operation.EIGENVECTORS:
+                expect_arity(query, 1)
+                return self._converter.matrix_from_expression(arguments[0]).eigenvects()
+            case Operation.LU:
+                expect_arity(query, 1)
+                mat = self._converter.matrix_from_expression(arguments[0])
+                l_mat, u_mat, swaps = mat.LUdecomposition()
+                p_mat = sp.eye(mat.rows)
+                for r1, r2 in swaps:
+                    p_mat.row_swap(r1, r2)
+                return (l_mat, u_mat, p_mat)
+            case Operation.MATRIX_SOLVE:
+                expect_arity(query, 2)
+                mat_a = self._converter.matrix_from_expression(arguments[0])
+                mat_b = self._converter.matrix_from_expression(arguments[1])
+                return (mat_a, mat_b)
+            case Operation.LINEAR_INDEPENDENCE:
+                expect_arity(query, 1)
+                mat = self._converter.matrix_from_expression(arguments[0])
+                return mat.rank() == mat.cols
             case Operation.DSOLVE:
                 expect_arity(query, 2)
                 return sp.dsolve(

@@ -24,3 +24,15 @@ CLI export:
 ```text
 stepsolver graph --svg out.svg "x^2"
 ```
+
+## Advanced graphing (Part 15)
+
+See [graph-scene-format.md](graph-scene-format.md) for the complete versioned schema.
+
+- **Implicit relations:** adaptive marching squares (`Solver.graph_implicit` or `Solver.graph("x^2 + y^2 = 9", vp)`)
+- **Inequality regions & number lines:** 1D intervals (`Solver.graph_number_line`), 2D solid/dashed boundaries + region masks, and exact `Fraction` half-plane clipping for linear systems (`clip_half_planes`)
+- **Piecewise, parametric & polar curves:** `Solver.graph_piecewise`, `Solver.graph_parametric`, `Solver.graph_polar`
+- **Conic identification & analytic plots:** `Solver.analyze_conic`, `Solver.graph_conic`
+- **Parameters / sliders & keyframes:** `ParameterSet`, `Solver.compile_parametric_graph`, `Solver.graph_scene_pair`, `Solver.graph_keyframes`, `Solver.graph_transformation_keyframes`
+- **ODE direction fields:** `Solver.graph_direction_field`
+- **Optional 3D / complex-plane helpers:** `Solver.sample_surface_grid`, `Solver.classify_quadric`, `Solver.graph_complex_plane`

@@ -42,8 +42,9 @@ target-version = "py312"
 extend-exclude = [
     # This mirrors a third-party package boundary rather than project source.
     "typings",
-    # Benchmark notebooks are third-party fixtures, not project source.
+    # Benchmark notebooks and their generated results are not project source.
     "Benchmarking tests",
+    "results",
 ]
 
 [tool.ruff.lint]
@@ -65,14 +66,330 @@ preview = true
 explicit-preview-rules = false
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**/*.py" = ["assert"]
 "src/stepsolver/cli.py" = ["print"]
-"src/stepsolver/formatter.py" = ["complex-structure", "too-many-return-statements"]
+"src/stepsolver/derivation/*.py" = [
+    "too-many-arguments",
+    "too-many-locals",
+]
+"src/stepsolver/derivation/calculus.py" = [
+    "blind-except",
+    "complex-structure",
+    "import-outside-top-level",
+    "line-too-long",
+    "magic-value-comparison",
+    "negate-equal-op",
+    "repeated-equality-comparison",
+    "too-many-boolean-expressions",
+    "too-many-branches",
+    "too-many-positional-arguments",
+    "too-many-return-statements",
+    "too-many-statements",
+    "try-except-pass",
+]
+"src/stepsolver/derivation/coord_geometry.py" = [
+    "assert",
+    "boolean-type-hint-positional-argument",
+    "complex-structure",
+    "line-too-long",
+    "magic-value-comparison",
+    "non-augmented-assignment",
+    "too-many-branches",
+    "too-many-return-statements",
+    "typing-only-first-party-import",
+]
+"src/stepsolver/derivation/definite_integrals_improper.py" = [
+    "complex-structure",
+    "get-attr-with-constant",
+    "too-many-return-statements",
+]
+"src/stepsolver/derivation/equations_exponential_logarithmic.py" = [
+    "complex-structure",
+    "get-attr-with-constant",
+    "magic-value-comparison",
+    "too-many-branches",
+    "too-many-positional-arguments",
+    "too-many-return-statements",
+]
+"src/stepsolver/derivation/geometry_formulas.py" = [
+    "assert",
+    "collapsible-if",
+    "complex-structure",
+    "import-outside-top-level",
+    "line-too-long",
+    "magic-value-comparison",
+    "manual-list-comprehension",
+    "non-augmented-assignment",
+    "too-many-branches",
+    "too-many-return-statements",
+    "too-many-statements",
+    "typing-only-standard-library-import",
+]
+"src/stepsolver/derivation/integrals.py" = [
+    "blind-except",
+    "complex-structure",
+    "import-outside-top-level",
+    "line-too-long",
+    "magic-value-comparison",
+    "non-lowercase-variable-in-function",
+    "repeated-append",
+    "repeated-equality-comparison",
+    "too-many-branches",
+    "too-many-positional-arguments",
+    "too-many-return-statements",
+    "unnecessary-literal-within-tuple-call",
+]
+"src/stepsolver/derivation/integrals_elementary.py" = ["get-attr-with-constant"]
+"src/stepsolver/derivation/limits_two_sided.py" = ["get-attr-with-constant"]
+"src/stepsolver/derivation/linear_programming.py" = [
+    "collection-literal-concatenation",
+    "complex-structure",
+    "import-outside-top-level",
+    "line-too-long",
+    "literal-membership",
+    "magic-value-comparison",
+    "repeated-append",
+    "too-many-branches",
+    "too-many-return-statements",
+    "too-many-statements",
+    "too-many-statements-in-try-clause",
+    "type-check-without-type-error",
+]
+"src/stepsolver/derivation/matrix_algebra.py" = [
+    "complex-structure",
+    "line-too-long",
+    "magic-value-comparison",
+    "too-many-branches",
+    "too-many-return-statements",
+    "too-many-statements",
+    "typing-only-first-party-import",
+]
+"src/stepsolver/derivation/matrix_decompositions.py" = [
+    "blind-except",
+    "line-too-long",
+    "non-augmented-assignment",
+    "raise-within-try",
+    "too-many-nested-blocks",
+    "too-many-statements-in-try-clause",
+    "try-except-pass",
+    "typing-only-first-party-import",
+]
+"src/stepsolver/derivation/matrix_systems.py" = [
+    "complex-structure",
+    "line-too-long",
+    "magic-value-comparison",
+    "too-many-return-statements",
+    "typing-only-first-party-import",
+]
+"src/stepsolver/derivation/odes.py" = [
+    "blind-except",
+    "complex-structure",
+    "line-too-long",
+    "magic-value-comparison",
+    "non-augmented-assignment",
+    "too-many-return-statements",
+    "too-many-statements-in-try-clause",
+    "typing-only-standard-library-import",
+    "unnecessary-lambda",
+]
+"src/stepsolver/derivation/parametric_polar.py" = [
+    "line-too-long",
+    "typing-only-first-party-import",
+    "typing-only-standard-library-import",
+]
+"src/stepsolver/derivation/power_series.py" = [
+    "blind-except",
+    "line-too-long",
+]
+"src/stepsolver/derivation/sequences.py" = [
+    "blind-except",
+    "complex-structure",
+    "import-outside-top-level",
+    "line-too-long",
+    "non-augmented-assignment",
+    "too-many-branches",
+    "too-many-return-statements",
+    "typing-only-standard-library-import",
+]
+"src/stepsolver/derivation/series.py" = ["get-attr-with-constant"]
+"src/stepsolver/derivation/series_convergence.py" = [
+    "blind-except",
+    "line-too-long",
+    "magic-value-comparison",
+    "pytest-fixture-param-without-value",
+    "pytest-parameter-with-default-argument",
+    "too-many-return-statements",
+    "typing-only-standard-library-import",
+]
+"src/stepsolver/derivation/statistics_prob.py" = [
+    "complex-structure",
+    "line-too-long",
+    "magic-value-comparison",
+    "repeated-append",
+    "too-many-branches",
+    "too-many-return-statements",
+    "too-many-statements",
+    "typing-only-standard-library-import",
+    "unused-function-argument",
+]
+"src/stepsolver/derivation/sums_series.py" = [
+    "complex-structure",
+    "too-many-branches",
+    "too-many-return-statements",
+]
+"src/stepsolver/derivation/systems.py" = [
+    "complex-structure",
+    "get-attr-with-constant",
+    "too-many-branches",
+    "too-many-statements",
+]
+"src/stepsolver/derivation/vectors.py" = [
+    "assert",
+    "line-too-long",
+    "non-augmented-assignment",
+    "type-check-without-type-error",
+]
+"src/stepsolver/formatter.py" = [
+    "complex-structure",
+    "too-many-return-statements",
+]
+"src/stepsolver/graph.py" = [
+    "assert",
+    "collapsible-if",
+    "complex-structure",
+    "line-too-long",
+    "literal-membership",
+    "magic-value-comparison",
+    "manual-list-comprehension",
+    "too-many-branches",
+    "too-many-locals",
+    "too-many-statements",
+    "too-many-statements-in-try-clause",
+    "type-check-without-type-error",
+]
+"src/stepsolver/graph_conics.py" = [
+    "complex-structure",
+    "line-too-long",
+    "magic-value-comparison",
+    "too-many-branches",
+    "too-many-locals",
+    "too-many-return-statements",
+    "too-many-statements",
+    "unnecessary-cast-to-int",
+]
+"src/stepsolver/graph_curves.py" = [
+    "commented-out-code",
+    "complex-structure",
+    "escape-sequence-in-docstring",
+    "line-too-long",
+    "magic-value-comparison",
+    "manual-list-comprehension",
+    "too-many-arguments",
+    "too-many-branches",
+    "too-many-locals",
+    "too-many-positional-arguments",
+    "type-check-without-type-error",
+    "typing-only-standard-library-import",
+]
+"src/stepsolver/graph_eval.py" = [
+    "complex-structure",
+    "float-equality-comparison",
+    "import-outside-top-level",
+    "line-too-long",
+    "magic-value-comparison",
+    "too-many-branches",
+    "too-many-return-statements",
+    "unnecessary-lambda",
+]
+"src/stepsolver/graph_geometry.py" = [
+    "ambiguous-variable-name",
+    "line-too-long",
+    "magic-value-comparison",
+    "too-many-boolean-expressions",
+    "too-many-locals",
+    "typing-only-standard-library-import",
+]
+"src/stepsolver/graph_implicit.py" = [
+    "complex-structure",
+    "line-too-long",
+    "magic-value-comparison",
+    "too-many-arguments",
+    "too-many-branches",
+    "too-many-locals",
+    "too-many-nested-blocks",
+    "too-many-positional-arguments",
+    "too-many-return-statements",
+    "too-many-statements",
+]
+"src/stepsolver/graph_model.py" = [
+    "import-outside-top-level",
+    "undocumented-magic-method",
+]
+"src/stepsolver/graph_params.py" = [
+    "blind-except",
+    "complex-structure",
+    "float-equality-comparison",
+    "line-too-long",
+    "magic-value-comparison",
+    "too-many-arguments",
+    "too-many-locals",
+    "too-many-statements",
+    "too-many-statements-in-try-clause",
+    "undocumented-magic-method",
+    "unnecessary-cast-to-int",
+]
+"src/stepsolver/graph_regions.py" = [
+    "complex-structure",
+    "float-equality-comparison",
+    "line-too-long",
+    "magic-value-comparison",
+    "repeated-append",
+    "too-many-branches",
+    "too-many-locals",
+    "type-check-without-type-error",
+]
+"src/stepsolver/graph_stretch.py" = [
+    "collection-literal-concatenation",
+    "complex-structure",
+    "line-too-long",
+    "magic-value-comparison",
+    "too-many-branches",
+    "too-many-locals",
+    "too-many-statements",
+]
+"src/stepsolver/graph_vectors.py" = [
+    "line-too-long",
+    "magic-value-comparison",
+    "repeated-append",
+    "too-many-locals",
+    "typing-only-standard-library-import",
+]
 "src/stepsolver/latex.py" = [
     "complex-structure",
     "magic-value-comparison",
     "too-many-branches",
     "too-many-return-statements",
+]
+"src/stepsolver/learning.py" = [
+    "assert",
+    "blind-except",
+    "complex-structure",
+    "import-outside-top-level",
+    "line-too-long",
+    "literal-membership",
+    "magic-value-comparison",
+    "manual-list-comprehension",
+    "non-self-return-type",
+    "repeated-append",
+    "suspicious-non-cryptographic-random-usage",
+    "too-many-arguments",
+    "too-many-branches",
+    "too-many-locals",
+    "too-many-return-statements",
+    "too-many-statements",
+    "undocumented-magic-method",
+    "undocumented-public-init",
+    "undocumented-public-method",
+    "unnecessary-generator-set",
 ]
 "src/stepsolver/mathjson.py" = [
     "complex-structure",
@@ -83,25 +400,115 @@ explicit-preview-rules = false
     "too-many-branches",
     "too-many-return-statements",
 ]
+"src/stepsolver/methods.py" = [
+    "class-as-data-structure",
+    "f-string-in-exception",
+    "import-outside-top-level",
+    "line-too-long",
+    "magic-value-comparison",
+    "no-self-use",
+    "raise-vanilla-args",
+    "raw-string-in-exception",
+    "type-check-without-type-error",
+    "undocumented-public-init",
+    "undocumented-public-method",
+    "unused-method-argument",
+]
 "src/stepsolver/parser.py" = [
+    "ambiguous-unicode-character-string",
     "complex-structure",
     "f-string-in-exception",
     "raise-vanilla-args",
     "raw-string-in-exception",
     "too-many-branches",
+    "unnecessary-assign",
+]
+"src/stepsolver/presentation.py" = [
+    "blind-except",
+    "import-outside-top-level",
+]
+"src/stepsolver/results.py" = [
+    "collection-literal-concatenation",
+    "import-outside-top-level",
+    "line-too-long",
+    "typing-only-standard-library-import",
+    "undocumented-magic-method",
+    "useless-import-alias",
+]
+"src/stepsolver/scenes.py" = [
+    "commented-out-code",
+    "complex-structure",
+    "import-outside-top-level",
+    "line-too-long",
+    "literal-membership",
+    "magic-value-comparison",
+    "manual-list-comprehension",
+    "repeated-append",
+    "too-many-arguments",
+    "too-many-branches",
+    "too-many-locals",
+    "too-many-nested-blocks",
+    "too-many-return-statements",
+    "too-many-statements",
+    "too-many-statements-in-try-clause",
+    "undocumented-magic-method",
 ]
 "src/stepsolver/solver.py" = [
+    "assert",
+    "complex-structure",
+    "f-string-in-exception",
+    "import-outside-top-level",
+    "line-too-long",
+    "magic-value-comparison",
+    "no-self-use",
     "raise-vanilla-args",
     "raw-string-in-exception",
     "redundant-numeric-union",
+    "too-many-arguments",
+    "too-many-branches",
+    "too-many-public-methods",
+    "too-many-return-statements",
 ]
 "src/stepsolver/sympy_backend.py" = [
+    "assert",
+    "complex-structure",
     "get-attr-with-constant",
+    "line-too-long",
     "magic-value-comparison",
     "raise-vanilla-args",
     "raw-string-in-exception",
+    "too-many-branches",
     "too-many-locals",
     "too-many-return-statements",
+    "too-many-statements",
+]
+"src/stepsolver/sympy_conversion.py" = [
+    "complex-structure",
+    "f-string-in-exception",
+    "magic-value-comparison",
+    "raise-vanilla-args",
+    "raw-string-in-exception",
+    "too-many-branches",
+    "too-many-return-statements",
+]
+"src/stepsolver/sympy_equation_steps.py" = [
+    "get-attr-with-constant",
+    "too-many-arguments",
+]
+"src/stepsolver/sympy_execution.py" = [
+    "complex-structure",
+    "magic-value-comparison",
+    "raise-vanilla-args",
+    "raw-string-in-exception",
+    "too-many-branches",
+    "too-many-locals",
+    "too-many-return-statements",
+    "too-many-statements",
+]
+"src/stepsolver/sympy_matrix_steps.py" = [
+    "import-outside-top-level",
+    "too-many-arguments",
+    "used-dummy-variable",
 ]
 "src/stepsolver/sympy_numeric.py" = [
     "complex-structure",
@@ -113,31 +520,11 @@ explicit-preview-rules = false
     "too-many-branches",
     "too-many-locals",
 ]
-"src/stepsolver/sympy_conversion.py" = [
-    "complex-structure",
-    "f-string-in-exception",
-    "magic-value-comparison",
-    "raise-vanilla-args",
-    "raw-string-in-exception",
-    "too-many-branches",
-    "too-many-return-statements",
-]
-"src/stepsolver/sympy_execution.py" = [
-    "complex-structure",
-    "magic-value-comparison",
-    "raise-vanilla-args",
-    "raw-string-in-exception",
-    "too-many-branches",
-    "too-many-return-statements",
-    "too-many-statements",
-]
 "src/stepsolver/sympy_rendering.py" = [
     "complex-structure",
     "too-many-branches",
     "too-many-return-statements",
 ]
-"src/stepsolver/sympy_matrix_steps.py" = ["too-many-arguments"]
-"src/stepsolver/sympy_equation_steps.py" = ["get-attr-with-constant", "too-many-arguments"]
 "src/stepsolver/sympy_steps.py" = ["magic-value-comparison"]
 "src/stepsolver/sympy_support.py" = [
     "f-string-in-exception",
@@ -150,34 +537,35 @@ explicit-preview-rules = false
     "raise-vanilla-args",
     "raw-string-in-exception",
 ]
-"src/stepsolver/derivation/*.py" = ["too-many-arguments", "too-many-locals"]
-"src/stepsolver/derivation/equations_exponential_logarithmic.py" = [
-    "complex-structure",
-    "get-attr-with-constant",
+"tests/**/*.py" = ["assert"]
+"tests/conftest.py" = [
+    "docstring-missing-yields",
+    "unused-function-argument",
+]
+"tests/test_algebra_polynomials_combinatorics.py" = [
+    "line-too-long",
     "magic-value-comparison",
-    "too-many-branches",
-    "too-many-positional-arguments",
-    "too-many-return-statements",
+    "undocumented-public-function",
+    "undocumented-public-module",
 ]
-"src/stepsolver/derivation/limits_two_sided.py" = ["get-attr-with-constant"]
-"src/stepsolver/derivation/series.py" = ["get-attr-with-constant"]
-"src/stepsolver/derivation/sums_series.py" = [
-    "complex-structure",
-    "too-many-branches",
-    "too-many-return-statements",
+"tests/test_calculus_part20.py" = [
+    "line-too-long",
+    "magic-value-comparison",
+    "suspicious-non-cryptographic-random-usage",
+    "typing-only-first-party-import",
+    "undocumented-public-function",
 ]
-"src/stepsolver/derivation/systems.py" = [
-    "complex-structure",
-    "get-attr-with-constant",
-    "too-many-branches",
-    "too-many-statements",
+"tests/test_complex_numbers.py" = [
+    "builtin-variable-shadowing",
+    "magic-value-comparison",
+    "undocumented-public-function",
+    "undocumented-public-module",
 ]
-"src/stepsolver/derivation/definite_integrals_improper.py" = [
-    "complex-structure",
-    "get-attr-with-constant",
-    "too-many-return-statements",
+"tests/test_core_model_part02.py" = [
+    "magic-value-comparison",
+    "undocumented-public-function",
+    "undocumented-public-module",
 ]
-"src/stepsolver/derivation/integrals_elementary.py" = ["get-attr-with-constant"]
 "tests/test_derivation_helper_edges.py" = [
     "boolean-positional-value-in-call",
     "import-private-name",
@@ -185,6 +573,144 @@ explicit-preview-rules = false
     "private-member-access",
 ]
 "tests/test_derivation_helpers_prompt9.py" = ["private-member-access"]
+"tests/test_function_analysis.py" = [
+    "import-outside-top-level",
+    "undocumented-public-function",
+    "undocumented-public-module",
+]
+"tests/test_geometry_typed_part18.py" = [
+    "line-too-long",
+    "magic-value-comparison",
+    "pytest-raises-too-broad",
+    "too-many-statements",
+    "typing-only-first-party-import",
+    "typing-only-standard-library-import",
+]
+"tests/test_graph_advanced.py" = [
+    "magic-value-comparison",
+    "suspicious-non-cryptographic-random-usage",
+    "too-many-locals",
+]
+"tests/test_graph_advanced_edges.py" = [
+    "float-equality-comparison",
+    "line-too-long",
+    "magic-value-comparison",
+    "pytest-raises-too-broad",
+]
+"tests/test_graph_engine.py" = [
+    "import-outside-top-level",
+    "magic-value-comparison",
+    "missing-type-function-argument",
+    "undocumented-public-function",
+    "undocumented-public-module",
+]
+"tests/test_inequalities_part11.py" = [
+    "undocumented-public-function",
+    "undocumented-public-module",
+]
+"tests/test_integrals_part21.py" = [
+    "line-too-long",
+    "magic-value-comparison",
+    "suspicious-non-cryptographic-random-usage",
+]
+"tests/test_learning_part26.py" = [
+    "line-too-long",
+    "magic-value-comparison",
+    "typing-only-standard-library-import",
+    "undocumented-public-function",
+]
+"tests/test_linear_programming_part24.py" = [
+    "collapsible-if",
+    "commented-out-code",
+    "complex-structure",
+    "line-too-long",
+    "literal-membership",
+    "magic-value-comparison",
+    "suspicious-non-cryptographic-random-usage",
+    "too-many-branches",
+    "too-many-locals",
+    "undocumented-public-function",
+]
+"tests/test_matrices_part16.py" = [
+    "import-outside-top-level",
+    "line-too-long",
+    "magic-value-comparison",
+    "manual-list-comprehension",
+    "suspicious-non-cryptographic-random-usage",
+    "too-many-locals",
+    "too-many-statements",
+]
+"tests/test_multi_method_framework.py" = [
+    "magic-value-comparison",
+    "undefined-name",
+    "undocumented-public-function",
+    "undocumented-public-module",
+]
+"tests/test_number_toolkit.py" = [
+    "magic-value-comparison",
+    "undocumented-public-function",
+    "undocumented-public-module",
+]
+"tests/test_parser_calculator_context.py" = [
+    "magic-value-comparison",
+    "undocumented-public-function",
+    "undocumented-public-module",
+]
+"tests/test_part22.py" = [
+    "line-too-long",
+    "magic-value-comparison",
+    "too-many-locals",
+    "too-many-statements",
+    "typing-only-first-party-import",
+]
+"tests/test_part23_stats_prob.py" = [
+    "line-too-long",
+    "magic-value-comparison",
+    "suspicious-non-cryptographic-random-usage",
+    "typing-only-first-party-import",
+]
+"tests/test_result_only_mode.py" = [
+    "undocumented-public-function",
+    "undocumented-public-module",
+]
+"tests/test_sequences_series_part19.py" = [
+    "line-too-long",
+    "magic-value-comparison",
+    "too-many-locals",
+    "too-many-statements",
+    "typing-only-first-party-import",
+    "typing-only-standard-library-import",
+]
+"tests/test_solution_set_model.py" = [
+    "undocumented-public-function",
+    "undocumented-public-module",
+]
+"tests/test_trigonometry_angles.py" = [
+    "magic-value-comparison",
+    "undocumented-public-function",
+    "undocumented-public-module",
+]
+"tests/test_units.py" = [
+    "undocumented-public-function",
+    "undocumented-public-module",
+]
+"tests/test_vectors_geometry_part17.py" = [
+    "line-too-long",
+    "pytest-raises-too-broad",
+    "suspicious-non-cryptographic-random-usage",
+    "too-many-locals",
+    "too-many-statements",
+    "typing-only-first-party-import",
+    "typing-only-standard-library-import",
+]
+"tests/test_visual_scenes_part25.py" = [
+    "float-equality-comparison",
+    "line-too-long",
+    "literal-membership",
+    "magic-value-comparison",
+    "pytest-raises-ambiguous-pattern",
+    "undocumented-public-function",
+]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"

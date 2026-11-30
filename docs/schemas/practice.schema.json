@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StepSolver PracticeProblemPayload",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "topic",
+    "difficulty",
+    "difficulty_score",
+    "features",
+    "prompt",
+    "query",
+    "answer_ascii",
+    "seed"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "topic": {
+      "type": "string"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    },
+    "difficulty_score": {
+      "type": "number"
+    },
+    "features": {
+      "type": "object"
+    },
+    "prompt": {
+      "type": "string"
+    },
+    "query": {
+      "type": "string"
+    },
+    "answer_ascii": {
+      "type": "string"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "word_problem_schema": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

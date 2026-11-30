@@ -138,6 +138,9 @@ def _derive_indefinite_integral(
     return ()
 
 
+derive_indefinite_integral = _derive_indefinite_integral
+
+
 def domain_denominators(expression: Expression) -> tuple[Expression, ...]:
     """Collect denominator expressions whose zeros are outside the input domain."""
     if isinstance(expression, BinaryExpression):
@@ -226,6 +229,13 @@ class SympyStepBuilder:
                 | Operation.RANK
                 | Operation.RREF
                 | Operation.EIGENVALUES
+                | Operation.TRANSPOSE
+                | Operation.TRACE
+                | Operation.NULLSPACE
+                | Operation.EIGENVECTORS
+                | Operation.LU
+                | Operation.MATRIX_SOLVE
+                | Operation.LINEAR_INDEPENDENCE
             ):
                 steps = self._matrix_steps.steps(query, backend_value)
             case Operation.DSOLVE | Operation.RSOLVE | Operation.SOLVE_INEQUALITY:
