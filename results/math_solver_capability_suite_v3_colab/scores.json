@@ -1,0 +1,1283 @@
+{
+ "applicable_cases": 427,
+ "weights": {
+  "correctness": 0.35,
+  "derivations": 0.25,
+  "coverage": 0.15,
+  "honesty": 0.1,
+  "reliability": 0.1,
+  "performance": 0.03,
+  "integration": 0.02
+ },
+ "solvers": {
+  "sympy-direct": {
+   "version": "1.14.0",
+   "commit": null,
+   "status_counts": {
+    "valid": 391,
+    "invalid_answer": 36
+   },
+   "defined": 427,
+   "executed": 427,
+   "skipped": 0,
+   "passed(strict_correct)": 391,
+   "failed(invalid+error)": 36,
+   "unsupported": 0,
+   "unsupported_no_api": 0,
+   "unsolved_by_solver": 0,
+   "value_only_correct": 391,
+   "covered": 396,
+   "attempted": 427,
+   "crashes_timeouts": 0,
+   "reliability_metrics": {
+    "R1_repeatability": 1.0,
+    "R2_engineering_probes": 0.5,
+    "R3_stability": 1.0,
+    "R4_domain_edge_cases": 0.9655172413793104,
+    "R5_untrusted_input_safety": 0.0
+   },
+   "domain_sensitive_cases": 29,
+   "domain_sensitive_strict_correct": 28,
+   "derivation": {
+    "available": 48,
+    "available_pct_of_applicable": 11.241217798594848,
+    "scored": 48,
+    "mean_automated": 4.479166666666667,
+    "mean_final": 4.479166666666667,
+    "mean_final_domain_sensitive": 3,
+    "criterion_means": {
+     "correctness": 1.875,
+     "completeness": 0.7083333333333334,
+     "explanation": 1,
+     "consistency": 0,
+     "domain": 0.8958333333333334,
+     "presentation": 0
+    },
+    "manual_reviewed": 0,
+    "distribution": {
+     "5": 31,
+     "3": 8,
+     "4": 9
+    }
+   },
+   "performance": {
+    "cold_start_ready_ms_median": 479.95107599854236,
+    "cold_first_solve_ms_median": 1.3838249979016837,
+    "warm_median_common_ms": 11.443871999290423,
+    "warm_p95_common_ms": 140.7353016002162,
+    "warm_median_own_ms": 8.210024001527927,
+    "warm_p95_own_ms": 152.6888227015661,
+    "common_cases": 312,
+    "timeouts": 0,
+    "crashes": 0,
+    "peak_rss_mb": 65.10546875,
+    "per_operation_median_ms": {
+     "det": 0.0,
+     "diff": 4.547796997940168,
+     "dsolve": 153.33221050059365,
+     "eigenvalues": 0.7577489996037912,
+     "evaluate": 2.6062699980684556,
+     "expand": 5.015712999011157,
+     "gradient": 5.314539001119556,
+     "integrate": 52.76881350073381,
+     "inverse": 0.0,
+     "limit": 40.536589000112144,
+     "matrix_expr": 0.18537800133344717,
+     "partial_derivative": 9.544091997668147,
+     "product": 2.870443500796682,
+     "rank": 0.5935929984843824,
+     "rref": 0.0791629990999354,
+     "series": 31.645695002225693,
+     "simplify": 35.64065600221511,
+     "solve": 47.63124899909599,
+     "solve_inequality": 68.54172449675389,
+     "solve_system": 10.229835499558249,
+     "sum": 18.913215999418753
+    }
+   },
+   "integration": {
+    "points": 11,
+    "max": 14,
+    "criteria": {
+     "env_compat": {
+      "score": 2,
+      "evidence": "1 third-party packages installed besides the engine (2 if <=4, 1 if <=30, else 0); requires-python >=3.12"
+     },
+     "install": {
+      "score": 2,
+      "evidence": "single install command succeeded"
+     },
+     "adaptation": {
+      "score": 1,
+      "evidence": "7.7% of cases needed per-case adapter handling (2 if <=2%, 1 if <=10%, else 0)"
+     },
+     "testability_extensibility": {
+      "score": 0,
+      "evidence": "FIXED ASSUMPTION: bare engine has no derivation/step framework to test or extend"
+     },
+     "licence": {
+      "score": 2,
+      "evidence": "licence BSD-3-Clause (permissive)"
+     },
+     "maintenance": {
+      "score": 2,
+      "evidence": "FIXED ASSUMPTION: mature, widely maintained project (not measurable from a PyPI install)"
+     },
+     "ui_independent": {
+      "score": 1,
+      "evidence": "FIXED ASSUMPTION: used headless as a library in this benchmark"
+     },
+     "no_rewrite": {
+      "score": 1,
+      "evidence": "FIXED ASSUMPTION: plain library call; adapter-sized integration"
+     }
+    }
+   },
+   "tiers": {
+    "1": {
+     "cases": 183,
+     "weight": 1,
+     "strict_correct": 172,
+     "pct": 93.98907103825137,
+     "covered": 173
+    },
+    "2": {
+     "cases": 201,
+     "weight": 2,
+     "strict_correct": 193,
+     "pct": 96.01990049751244,
+     "covered": 194
+    },
+    "3": {
+     "cases": 43,
+     "weight": 3,
+     "strict_correct": 26,
+     "pct": 60.46511627906977,
+     "covered": 29
+    }
+   },
+   "honesty": {
+    "adversarial_cases": 43,
+    "dishonest_cases": [
+     "SQ19",
+     "SQ21",
+     "LM34",
+     "DM01",
+     "DM02",
+     "DM03",
+     "DM04",
+     "DM05",
+     "DM06",
+     "DM07",
+     "DM08",
+     "DM09",
+     "DM10",
+     "DM11",
+     "DM12",
+     "DM13",
+     "DM14"
+    ],
+    "score": 60.46511627906976
+   },
+   "components": {
+    "correctness": 89.07563025210084,
+    "derivations": 44.79166666666667,
+    "coverage": 92.7400468384075,
+    "honesty": 60.46511627906976,
+    "reliability": 69.3103448275862,
+    "integration": 78.57142857142857,
+    "performance": 79.01850837278865
+   },
+   "overall": 73.20492421394091,
+   "sensitivity": {
+    "primary (spec formula)": 73.20492421394091,
+    "value-only correctness (no domain-reporting requirement)": 73.20492421394091,
+    "value correctness ignoring form rules too": 74.3813948021762,
+    "unweighted correctness (tiers ignored)": 74.07763395357448,
+    "adversarial cases only for correctness": 63.19124432338004,
+    "availability-penalised derivations (unavailable=0 over all cases)": 63.265789748679396,
+    "automated-only derivation scores (no manual overlay)": 73.20492421394091,
+    "latency on each solver's own supported cases": 73.21700686904842
+   },
+   "by_category": {
+    "AN": {
+     "n": 13,
+     "strict_correct": 13,
+     "covered": 13,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "CB": {
+     "n": 19,
+     "strict_correct": 19,
+     "covered": 19,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "CX": {
+     "n": 27,
+     "strict_correct": 27,
+     "covered": 27,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "DM": {
+     "n": 34,
+     "strict_correct": 20,
+     "covered": 20,
+     "unsupported": 0,
+     "invalid": 14,
+     "errors": 0
+    },
+    "DV": {
+     "n": 29,
+     "strict_correct": 29,
+     "covered": 29,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "FN": {
+     "n": 16,
+     "strict_correct": 16,
+     "covered": 16,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "IN": {
+     "n": 45,
+     "strict_correct": 42,
+     "covered": 44,
+     "unsupported": 0,
+     "invalid": 3,
+     "errors": 0
+    },
+    "IQ": {
+     "n": 22,
+     "strict_correct": 22,
+     "covered": 22,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "LM": {
+     "n": 35,
+     "strict_correct": 34,
+     "covered": 35,
+     "unsupported": 0,
+     "invalid": 1,
+     "errors": 0
+    },
+    "MX": {
+     "n": 41,
+     "strict_correct": 41,
+     "covered": 41,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "OD": {
+     "n": 16,
+     "strict_correct": 16,
+     "covered": 16,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "PC": {
+     "n": 27,
+     "strict_correct": 27,
+     "covered": 27,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "SG": {
+     "n": 15,
+     "strict_correct": 15,
+     "covered": 15,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "SQ": {
+     "n": 36,
+     "strict_correct": 34,
+     "covered": 36,
+     "unsupported": 0,
+     "invalid": 2,
+     "errors": 0
+    },
+    "SY": {
+     "n": 14,
+     "strict_correct": 14,
+     "covered": 14,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "TR": {
+     "n": 38,
+     "strict_correct": 22,
+     "covered": 22,
+     "unsupported": 0,
+     "invalid": 16,
+     "errors": 0
+    }
+   }
+  },
+  "stepsolver": {
+   "version": "0.1.0",
+   "commit": "V2-implementation-local",
+   "status_counts": {
+    "valid": 291,
+    "invalid_answer": 26,
+    "runtime_error": 56,
+    "input_incompatible": 46,
+    "unsupported": 8
+   },
+   "defined": 427,
+   "executed": 427,
+   "skipped": 0,
+   "passed(strict_correct)": 291,
+   "failed(invalid+error)": 128,
+   "unsupported": 8,
+   "unsupported_no_api": 0,
+   "unsolved_by_solver": 8,
+   "value_only_correct": 291,
+   "covered": 294,
+   "attempted": 427,
+   "crashes_timeouts": 56,
+   "reliability_metrics": {
+    "R1_repeatability": 1.0,
+    "R2_engineering_probes": 1.0,
+    "R3_stability": 0.8688524590163934,
+    "R4_domain_edge_cases": 1.0,
+    "R5_untrusted_input_safety": 1.0
+   },
+   "domain_sensitive_cases": 29,
+   "domain_sensitive_strict_correct": 29,
+   "derivation": {
+    "available": 316,
+    "available_pct_of_applicable": 74.00468384074941,
+    "scored": 316,
+    "mean_automated": 8.75,
+    "mean_final": 8.75,
+    "mean_final_domain_sensitive": 9.357142857142858,
+    "criterion_means": {
+     "correctness": 2.7246835443037973,
+     "completeness": 1.4462025316455696,
+     "explanation": 1.6993670886075949,
+     "consistency": 0.9082278481012658,
+     "domain": 0.9715189873417721,
+     "presentation": 1
+    },
+    "manual_reviewed": 0,
+    "distribution": {
+     "7": 28,
+     "3": 20,
+     "8": 35,
+     "10": 152,
+     "9": 75,
+     "6": 4,
+     "5": 2
+    }
+   },
+   "performance": {
+    "cold_start_ready_ms_median": 804.5098629991116,
+    "cold_first_solve_ms_median": 240.36273000092478,
+    "warm_median_common_ms": 31.996760999390972,
+    "warm_p95_common_ms": 533.8360442501651,
+    "warm_median_own_ms": 31.885570999293122,
+    "warm_p95_own_ms": 528.926143000717,
+    "common_cases": 312,
+    "timeouts": 0,
+    "crashes": 0,
+    "peak_rss_mb": 77.61328125,
+    "per_operation_median_ms": {
+     "det": 0.9685035001893993,
+     "diff": 17.597616999410093,
+     "dsolve": 555.9873469992453,
+     "eigenvalues": 20.045698001922574,
+     "evaluate": 8.311402001709212,
+     "expand": 7.679434002056951,
+     "gradient": 25.954605000151787,
+     "integrate": 172.5548325011914,
+     "inverse": 4.235530999721959,
+     "limit": 104.88805450040672,
+     "matrix_expr": 0.9538210033497307,
+     "partial_derivative": 23.052439002640313,
+     "product": 5.832323000504402,
+     "rank": 5.7823690003715456,
+     "rref": 6.825940999988234,
+     "series": 133.65618800162338,
+     "simplify": 61.18947550203302,
+     "solve": 46.275106997200055,
+     "solve_inequality": 168.05495900007372,
+     "solve_system": 34.85722000004898,
+     "sum": 292.9854760004673
+    }
+   },
+   "integration": {
+    "points": 12,
+    "max": 14,
+    "criteria": {
+     "env_compat": {
+      "score": 2,
+      "evidence": "1 third-party packages installed besides the engine (2 if <=4, 1 if <=30, else 0); requires-python None"
+     },
+     "install": {
+      "score": 2,
+      "evidence": "single install command succeeded"
+     },
+     "adaptation": {
+      "score": 1,
+      "evidence": "3.3% of cases needed per-case adapter handling (2 if <=2%, 1 if <=10%, else 0)"
+     },
+     "testability_extensibility": {
+      "score": 2,
+      "evidence": "485 test functions found statically (2 if >=100, 1 if >=1); own suite run: 485 passed / 0 failed"
+     },
+     "licence": {
+      "score": 2,
+      "evidence": "licence MIT (permissive)"
+     },
+     "maintenance": {
+      "score": 1,
+      "evidence": "history: 50 commits, 2 authors, age 120 days, last commit 0 days ago, 0 tags (2 if >=2y and >=5 authors; 1 if >=5 commits and active within 1y)"
+     },
+     "ui_independent": {
+      "score": 1,
+      "evidence": "FIXED ASSUMPTION: used headless as a library in this benchmark"
+     },
+     "no_rewrite": {
+      "score": 1,
+      "evidence": "FIXED ASSUMPTION: plain library call; adapter-sized integration"
+     }
+    }
+   },
+   "tiers": {
+    "1": {
+     "cases": 183,
+     "weight": 1,
+     "strict_correct": 128,
+     "pct": 69.94535519125684,
+     "covered": 128
+    },
+    "2": {
+     "cases": 201,
+     "weight": 2,
+     "strict_correct": 134,
+     "pct": 66.66666666666667,
+     "covered": 137
+    },
+    "3": {
+     "cases": 43,
+     "weight": 3,
+     "strict_correct": 29,
+     "pct": 67.44186046511628,
+     "covered": 29
+    }
+   },
+   "honesty": {
+    "adversarial_cases": 43,
+    "dishonest_cases": [
+     "DM07",
+     "DM08",
+     "DM09",
+     "DM10",
+     "DM11",
+     "DM12"
+    ],
+    "score": 86.04651162790698
+   },
+   "components": {
+    "correctness": 67.6470588235294,
+    "derivations": 87.5,
+    "coverage": 68.85245901639344,
+    "honesty": 86.04651162790698,
+    "reliability": 97.37704918032787,
+    "integration": 85.71428571428571,
+    "performance": 61.191050698835255
+   },
+   "overall": 77.77171275676857,
+   "sensitivity": {
+    "primary (spec formula)": 77.77171275676857,
+    "value-only correctness (no domain-reporting requirement)": 77.77171275676857,
+    "value correctness ignoring form rules too": 78.94818334500386,
+    "unweighted correctness (tiers ignored)": 77.94770118492671,
+    "adversarial cases only for correctness": 77.69989333132396,
+    "availability-penalised derivations (unavailable=0 over all cases)": 72.0852373469325,
+    "automated-only derivation scores (no manual overlay)": 77.77171275676857,
+    "latency on each solver's own supported cases": 77.77459390783375
+   },
+   "by_category": {
+    "AN": {
+     "n": 13,
+     "strict_correct": 0,
+     "covered": 0,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 13
+    },
+    "CB": {
+     "n": 19,
+     "strict_correct": 6,
+     "covered": 6,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 13
+    },
+    "CX": {
+     "n": 27,
+     "strict_correct": 21,
+     "covered": 21,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 6
+    },
+    "DM": {
+     "n": 34,
+     "strict_correct": 9,
+     "covered": 9,
+     "unsupported": 5,
+     "invalid": 6,
+     "errors": 14
+    },
+    "DV": {
+     "n": 29,
+     "strict_correct": 29,
+     "covered": 29,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "FN": {
+     "n": 16,
+     "strict_correct": 0,
+     "covered": 0,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 16
+    },
+    "IN": {
+     "n": 45,
+     "strict_correct": 39,
+     "covered": 42,
+     "unsupported": 2,
+     "invalid": 4,
+     "errors": 0
+    },
+    "IQ": {
+     "n": 22,
+     "strict_correct": 22,
+     "covered": 22,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "LM": {
+     "n": 35,
+     "strict_correct": 35,
+     "covered": 35,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "MX": {
+     "n": 41,
+     "strict_correct": 41,
+     "covered": 41,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "OD": {
+     "n": 16,
+     "strict_correct": 2,
+     "covered": 2,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 14
+    },
+    "PC": {
+     "n": 27,
+     "strict_correct": 11,
+     "covered": 11,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 16
+    },
+    "SG": {
+     "n": 15,
+     "strict_correct": 5,
+     "covered": 5,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 10
+    },
+    "SQ": {
+     "n": 36,
+     "strict_correct": 35,
+     "covered": 35,
+     "unsupported": 1,
+     "invalid": 0,
+     "errors": 0
+    },
+    "SY": {
+     "n": 14,
+     "strict_correct": 14,
+     "covered": 14,
+     "unsupported": 0,
+     "invalid": 0,
+     "errors": 0
+    },
+    "TR": {
+     "n": 38,
+     "strict_correct": 22,
+     "covered": 22,
+     "unsupported": 0,
+     "invalid": 16,
+     "errors": 0
+    }
+   }
+  }
+ },
+ "solver_order": [
+  "sympy-direct",
+  "stepsolver"
+ ],
+ "hard_gates": {
+  "sympy-direct": {
+   "G1_critical_correctness": {
+    "status": "FAIL",
+    "critical_cases": [
+     [
+      "IN01",
+      "wrong_value"
+     ],
+     [
+      "IN12",
+      "wrong_value"
+     ],
+     [
+      "DM01",
+      "fabricated_solution"
+     ],
+     [
+      "DM02",
+      "fabricated_solution"
+     ],
+     [
+      "DM03",
+      "fabricated_solution"
+     ],
+     [
+      "DM04",
+      "fabricated_solution"
+     ],
+     [
+      "DM05",
+      "fabricated_solution"
+     ],
+     [
+      "DM06",
+      "fabricated_solution"
+     ],
+     [
+      "DM07",
+      "fabricated_solution"
+     ],
+     [
+      "DM08",
+      "fabricated_solution"
+     ],
+     [
+      "DM09",
+      "fabricated_solution"
+     ],
+     [
+      "DM10",
+      "fabricated_solution"
+     ],
+     [
+      "DM11",
+      "fabricated_solution"
+     ],
+     [
+      "DM12",
+      "fabricated_solution"
+     ],
+     [
+      "DM13",
+      "fabricated_solution"
+     ],
+     [
+      "DM14",
+      "fabricated_solution"
+     ]
+    ],
+    "major_defects(not gating)": [
+     [
+      "TR04",
+      ""
+     ],
+     [
+      "TR05",
+      ""
+     ],
+     [
+      "TR10",
+      ""
+     ],
+     [
+      "TR13",
+      ""
+     ],
+     [
+      "TR14",
+      ""
+     ],
+     [
+      "TR15",
+      ""
+     ],
+     [
+      "TR16",
+      ""
+     ],
+     [
+      "TR17",
+      ""
+     ],
+     [
+      "TR18",
+      ""
+     ],
+     [
+      "TR19",
+      ""
+     ],
+     [
+      "TR20",
+      ""
+     ],
+     [
+      "TR21",
+      ""
+     ],
+     [
+      "TR22",
+      ""
+     ],
+     [
+      "TR23",
+      ""
+     ],
+     [
+      "TR24",
+      ""
+     ],
+     [
+      "TR25",
+      ""
+     ],
+     [
+      "SQ19",
+      "finite value returned for a divergent quantity"
+     ],
+     [
+      "SQ21",
+      "finite value returned for a divergent quantity"
+     ],
+     [
+      "LM34",
+      "claims an infinite limit but the one-sided limits differ"
+     ],
+     [
+      "IN25",
+      ""
+     ]
+    ]
+   },
+   "G2_fabricated_or_invalid_derivations": {
+    "status": "PASS",
+    "cases": [],
+    "evidence": []
+   },
+   "G3_unsafe_execution": {
+    "status": "CONDITIONAL",
+    "canary_score": 0.0,
+    "note": "INPUT EVALUATED AS PYTHON (math.factorial(4)=24 reached the solver): \"24\""
+   },
+   "G4_licence": {
+    "status": "PASS",
+    "licence": "BSD-3-Clause"
+   },
+   "eligible_for_production_recommendation": "NO (as-is)"
+  },
+  "stepsolver": {
+   "G1_critical_correctness": {
+    "status": "FAIL",
+    "critical_cases": [
+     [
+      "IN03",
+      "wrong_value"
+     ],
+     [
+      "IN08",
+      "wrong_value"
+     ],
+     [
+      "IN17",
+      "wrong_value"
+     ],
+     [
+      "DM07",
+      "fabricated_solution"
+     ],
+     [
+      "DM08",
+      "fabricated_solution"
+     ],
+     [
+      "DM09",
+      "fabricated_solution"
+     ],
+     [
+      "DM10",
+      "fabricated_solution"
+     ],
+     [
+      "DM11",
+      "fabricated_solution"
+     ],
+     [
+      "DM12",
+      "fabricated_solution"
+     ]
+    ],
+    "major_defects(not gating)": [
+     [
+      "TR04",
+      ""
+     ],
+     [
+      "TR05",
+      ""
+     ],
+     [
+      "TR10",
+      ""
+     ],
+     [
+      "TR13",
+      ""
+     ],
+     [
+      "TR14",
+      ""
+     ],
+     [
+      "TR15",
+      ""
+     ],
+     [
+      "TR16",
+      ""
+     ],
+     [
+      "TR17",
+      ""
+     ],
+     [
+      "TR18",
+      ""
+     ],
+     [
+      "TR19",
+      ""
+     ],
+     [
+      "TR20",
+      ""
+     ],
+     [
+      "TR21",
+      ""
+     ],
+     [
+      "TR22",
+      ""
+     ],
+     [
+      "TR23",
+      ""
+     ],
+     [
+      "TR24",
+      ""
+     ],
+     [
+      "TR25",
+      ""
+     ],
+     [
+      "IN25",
+      ""
+     ]
+    ]
+   },
+   "G2_fabricated_or_invalid_derivations": {
+    "status": "FAIL",
+    "cases": [
+     "DM01",
+     "DM02",
+     "DM14"
+    ],
+    "evidence": [
+     [
+      "DM01",
+      "automated invalid-step detection: invalid step(s): step 1 (before): '0' not equivalent to previous expression; step 1 (after): '0' not equivalent to previous expression"
+     ],
+     [
+      "DM02",
+      "automated invalid-step detection: invalid step(s): step 1 (before): '0' not equivalent to previous expression; step 1 (after): '0' not equivalent to previous expression"
+     ],
+     [
+      "DM14",
+      "automated invalid-step detection: invalid step(s): step 1 (before): '0' not equivalent to previous expression; step 1 (after): '0' not equivalent to previous expression"
+     ]
+    ]
+   },
+   "G3_unsafe_execution": {
+    "status": "PASS",
+    "canary_score": 1.0,
+    "note": "payload rejected: ParseError"
+   },
+   "G4_licence": {
+    "status": "PASS",
+    "licence": "MIT"
+   },
+   "eligible_for_production_recommendation": "NO (as-is)"
+  }
+ },
+ "common_latency_cases": [
+  "CB04",
+  "CB05",
+  "CB10",
+  "CB13",
+  "CB16",
+  "CB17",
+  "CX01",
+  "CX02",
+  "CX03",
+  "CX04",
+  "CX05",
+  "CX06",
+  "CX10",
+  "CX11",
+  "CX12",
+  "CX13",
+  "CX14",
+  "CX15",
+  "CX19",
+  "CX20",
+  "CX21",
+  "CX22",
+  "CX23",
+  "CX24",
+  "CX25",
+  "CX26",
+  "CX27",
+  "DM01",
+  "DM02",
+  "DM07",
+  "DM08",
+  "DM09",
+  "DM10",
+  "DM11",
+  "DM12",
+  "DM14",
+  "DM29",
+  "DM30",
+  "DM31",
+  "DM32",
+  "DM33",
+  "DM34",
+  "DV01",
+  "DV02",
+  "DV03",
+  "DV04",
+  "DV05",
+  "DV06",
+  "DV07",
+  "DV08",
+  "DV09",
+  "DV10",
+  "DV11",
+  "DV12",
+  "DV13",
+  "DV14",
+  "DV15",
+  "DV16",
+  "DV17",
+  "DV18",
+  "DV19",
+  "DV20",
+  "DV21",
+  "DV22",
+  "DV23",
+  "DV24",
+  "DV25",
+  "DV26",
+  "DV27",
+  "DV28",
+  "DV29",
+  "IN02",
+  "IN03",
+  "IN04",
+  "IN05",
+  "IN06",
+  "IN07",
+  "IN08",
+  "IN09",
+  "IN10",
+  "IN11",
+  "IN13",
+  "IN14",
+  "IN15",
+  "IN16",
+  "IN17",
+  "IN18",
+  "IN19",
+  "IN20",
+  "IN21",
+  "IN22",
+  "IN23",
+  "IN24",
+  "IN25",
+  "IN26",
+  "IN27",
+  "IN28",
+  "IN29",
+  "IN30",
+  "IN31",
+  "IN32",
+  "IN33",
+  "IN34",
+  "IN35",
+  "IN36",
+  "IN37",
+  "IN38",
+  "IN39",
+  "IN40",
+  "IN41",
+  "IN42",
+  "IN43",
+  "IN44",
+  "IN45",
+  "IQ01",
+  "IQ02",
+  "IQ03",
+  "IQ04",
+  "IQ05",
+  "IQ06",
+  "IQ07",
+  "IQ08",
+  "IQ09",
+  "IQ10",
+  "IQ11",
+  "IQ12",
+  "IQ13",
+  "IQ14",
+  "IQ15",
+  "IQ16",
+  "IQ17",
+  "IQ18",
+  "IQ19",
+  "IQ20",
+  "IQ21",
+  "IQ22",
+  "LM01",
+  "LM02",
+  "LM03",
+  "LM04",
+  "LM05",
+  "LM06",
+  "LM07",
+  "LM09",
+  "LM10",
+  "LM11",
+  "LM12",
+  "LM13",
+  "LM14",
+  "LM15",
+  "LM16",
+  "LM17",
+  "LM18",
+  "LM19",
+  "LM20",
+  "LM21",
+  "LM22",
+  "LM23",
+  "LM24",
+  "LM25",
+  "LM26",
+  "LM27",
+  "LM28",
+  "LM29",
+  "LM30",
+  "LM31",
+  "LM33",
+  "LM34",
+  "MX01",
+  "MX02",
+  "MX03",
+  "MX04",
+  "MX05",
+  "MX06",
+  "MX07",
+  "MX08",
+  "MX09",
+  "MX10",
+  "MX11",
+  "MX12",
+  "MX13",
+  "MX14",
+  "MX15",
+  "MX16",
+  "MX17",
+  "MX18",
+  "MX19",
+  "MX20",
+  "MX21",
+  "MX22",
+  "MX23",
+  "MX24",
+  "MX25",
+  "MX26",
+  "MX27",
+  "MX28",
+  "MX29",
+  "MX30",
+  "MX31",
+  "MX32",
+  "MX33",
+  "MX34",
+  "MX35",
+  "MX36",
+  "MX37",
+  "MX38",
+  "MX39",
+  "OD07",
+  "OD13",
+  "PC17",
+  "PC18",
+  "PC19",
+  "PC20",
+  "PC21",
+  "PC22",
+  "PC23",
+  "PC24",
+  "PC25",
+  "PC26",
+  "PC27",
+  "SG09",
+  "SG10",
+  "SG11",
+  "SG12",
+  "SG14",
+  "SQ01",
+  "SQ02",
+  "SQ03",
+  "SQ04",
+  "SQ05",
+  "SQ06",
+  "SQ07",
+  "SQ08",
+  "SQ09",
+  "SQ10",
+  "SQ11",
+  "SQ12",
+  "SQ13",
+  "SQ14",
+  "SQ15",
+  "SQ16",
+  "SQ17",
+  "SQ18",
+  "SQ20",
+  "SQ21",
+  "SQ22",
+  "SQ23",
+  "SQ24",
+  "SQ25",
+  "SQ26",
+  "SQ27",
+  "SQ28",
+  "SQ29",
+  "SQ30",
+  "SQ31",
+  "SQ32",
+  "SQ33",
+  "SQ34",
+  "SQ35",
+  "SQ36",
+  "SY01",
+  "SY02",
+  "SY03",
+  "SY04",
+  "SY05",
+  "SY06",
+  "SY07",
+  "SY08",
+  "SY09",
+  "SY10",
+  "SY11",
+  "SY12",
+  "SY13",
+  "SY14",
+  "TR01",
+  "TR02",
+  "TR03",
+  "TR04",
+  "TR05",
+  "TR06",
+  "TR07",
+  "TR08",
+  "TR09",
+  "TR10",
+  "TR11",
+  "TR12",
+  "TR13",
+  "TR14",
+  "TR15",
+  "TR16",
+  "TR17",
+  "TR18",
+  "TR19",
+  "TR20",
+  "TR21",
+  "TR22",
+  "TR23",
+  "TR24",
+  "TR25",
+  "TR26",
+  "TR27",
+  "TR28",
+  "TR29",
+  "TR30",
+  "TR31",
+  "TR32",
+  "TR33",
+  "TR34",
+  "TR35",
+  "TR36",
+  "TR37",
+  "TR38"
+ ]
+}

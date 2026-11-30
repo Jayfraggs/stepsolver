@@ -368,6 +368,13 @@ class SympyMatrixStepBuilder:
     ) -> tuple[SolutionStep, ...]:
         if not isinstance(backend_value, sp.MatrixBase) or not matrix.is_square:
             return ()
+        _adjugate_max_size = 3
+        if matrix.rows > _adjugate_max_size:
+            from stepsolver.derivation.matrix_algebra import MatrixEvalSuccess
+            from stepsolver.derivation.matrix_decompositions import inverse_gauss_jordan_steps
+
+            outcome = inverse_gauss_jordan_steps(matrix, self._converter)
+            return outcome.steps if isinstance(outcome, MatrixEvalSuccess) else ()
         determinant = matrix.det()
         adjugate = matrix.adjugate()
         if self._is_zero(determinant) or not self._same_matrix(

@@ -1,6 +1,7 @@
 """SymPy implementation of the StepSolver symbolic backend."""
 
 from fractions import Fraction
+from typing import cast
 
 import sympy as sp
 
@@ -26,6 +27,21 @@ from stepsolver.ast import (
     UnaryOperator,
 )
 from stepsolver.derivation.equations_support import original_denominator_restrictions
+from stepsolver.derivation.matrix_algebra import (
+    MatrixEvalFailure,
+    contains_matrix_call,
+    evaluate_matrix_expression,
+    matrix_to_ast,
+    trace_matrix,
+    transpose_matrix,
+)
+from stepsolver.derivation.matrix_decompositions import (
+    eigen_steps,
+    linear_independence_steps,
+    lu_decomposition_steps,
+    nullspace_steps,
+    solve_matrix_equation,
+)
 from stepsolver.derivation.sums import find_undefined_summation
 from stepsolver.errors import BackendError, QueryError
 from stepsolver.results import (
@@ -361,6 +377,9 @@ class SympyBackend:
         singular_inverse = self._singular_inverse_result(query)
         if singular_inverse is not None:
             return singular_inverse
+        matrix_result = self._matrix_operation_result(query)
+        if matrix_result is not None:
+            return matrix_result
         identity_result = self._identity_equation_result(query)
         if identity_result is not None:
             return identity_result
@@ -414,6 +433,249 @@ class SympyBackend:
             rank=int(matrix.rank()),
             size=int(matrix.rows),
         )
+
+    def _matrix_failure_to_result(
+        self,
+        query: Query,
+        failure: MatrixEvalFailure,
+    ) -> SolveResult:
+        if failure.singular_matrix is not None:
+            mat = failure.singular_matrix
+            return SingularMatrixResult(
+                query=query,
+                reason=failure.reason,
+                steps=failure.steps,
+                determinant=self._converter.from_sympy(mat.det()),
+                rank=int(mat.rank()),
+                size=int(mat.rows),
+            )
+        return UnsolvedResult(
+            query=query,
+            reason=failure.reason,
+            reason_code=failure.reason_code,
+            steps=failure.steps,
+        )
+
+    def _resolve_matrix_arg(
+        self,
+        query: Query,
+        arg: Expression,
+    ) -> tuple[sp.Matrix | None, tuple[SolutionStep, ...], SolveResult | None]:
+        if isinstance(arg, FunctionCall) and str(arg.name) == "matrix":
+            mat = cast("sp.Matrix", self._converter.matrix_from_expression(arg))
+            return mat, (), None
+        outcome = evaluate_matrix_expression(arg, self._converter)
+        if isinstance(outcome, MatrixEvalFailure):
+            return None, (), self._matrix_failure_to_result(query, outcome)
+        if not isinstance(outcome.value, sp.MatrixBase):
+            return (
+                None,
+                (),
+                UnsolvedResult(
+                    query=query,
+                    reason="Expected a matrix argument for this matrix operation.",
+                    reason_code="invalid_matrix",
+                    steps=(),
+                ),
+            )
+        return cast("sp.Matrix", outcome.value), outcome.steps, None
+
+    def _matrix_operation_result(self, query: Query) -> SolveResult | None:
+        """Handle matrix expressions and Part 16 linear-algebra operations with explained errors."""
+        op = query.operation
+        if op is Operation.SIMPLIFY and len(query.arguments) == 1 and contains_matrix_call(query.arguments[0]):
+            arg = query.arguments[0]
+            if isinstance(arg, FunctionCall) and str(arg.name) == "matrix":
+                mat_query = Query(operation=Operation.MATRIX, arguments=(arg,), source=query.source)
+                return self._solve(mat_query)
+            outcome = evaluate_matrix_expression(arg, self._converter)
+            if isinstance(outcome, MatrixEvalFailure):
+                return self._matrix_failure_to_result(query, outcome)
+            value = self._converter.to_value(outcome.value)
+            steps = outcome.steps or (
+                SolutionStep(
+                    rule="Evaluate the matrix expression",
+                    before=query_expression(query),
+                    after=self._converter.step_expression(outcome.value),
+                    explanation="Evaluate the matrix expression entrywise.",
+                    verification=Verification(
+                        method=VerificationMethod.EXACT_ARITHMETIC,
+                        detail="Verified every entry of the evaluated matrix result.",
+                    ),
+                ),
+            )
+            return ExactResult(query=query, value=value, steps=steps)
+
+        if op in {Operation.DETERMINANT, Operation.INVERSE, Operation.RANK, Operation.RREF, Operation.EIGENVALUES}:
+            if len(query.arguments) != 1:
+                return None
+            arg = query.arguments[0]
+            mat, pre_steps, err = self._resolve_matrix_arg(query, arg)
+            if err is not None:
+                return err
+            assert mat is not None
+            if op in {Operation.DETERMINANT, Operation.INVERSE, Operation.EIGENVALUES} and not mat.is_square:
+                return UnsolvedResult(
+                    query=query,
+                    reason=(
+                        f"Operation '{op.value}' requires a square matrix, got "
+                        f"{mat.rows} by {mat.cols}."
+                    ),
+                    reason_code="non_square_matrix",
+                    steps=pre_steps,
+                )
+            if op is Operation.EIGENVALUES:
+                eig = eigen_steps(mat, self._converter, include_vectors=False)
+                if isinstance(eig, MatrixEvalFailure):
+                    return self._matrix_failure_to_result(query, eig)
+                if not eig.exact:
+                    return NumericResult(
+                        query=query,
+                        value=cast("NumericRootsValue", eig.value),
+                        steps=(*pre_steps, *eig.steps),
+                        method=eig.method_name,
+                        residuals=eig.residuals,
+                    )
+            if pre_steps:
+                eval_query = Query(
+                    operation=op,
+                    arguments=(matrix_to_ast(mat, self._converter),),
+                    source=query.source,
+                )
+                sub = self._solve(eval_query)
+                if isinstance(sub, ExactResult):
+                    return ExactResult(
+                        query=query,
+                        value=sub.value,
+                        steps=(*pre_steps, *sub.steps),
+                    )
+                return sub
+            return None
+
+        if op is Operation.TRANSPOSE and len(query.arguments) == 1:
+            mat, pre_steps, err = self._resolve_matrix_arg(query, query.arguments[0])
+            if err is not None:
+                return err
+            assert mat is not None
+            res = transpose_matrix(mat, self._converter)
+            return ExactResult(
+                query=query,
+                value=self._converter.to_value(res.value),
+                steps=(*pre_steps, *res.steps),
+            )
+
+        if op is Operation.TRACE and len(query.arguments) == 1:
+            mat, pre_steps, err = self._resolve_matrix_arg(query, query.arguments[0])
+            if err is not None:
+                return err
+            assert mat is not None
+            outcome = trace_matrix(mat, self._converter)
+            if isinstance(outcome, MatrixEvalFailure):
+                return self._matrix_failure_to_result(query, outcome)
+            return ExactResult(
+                query=query,
+                value=self._converter.to_value(outcome.value),
+                steps=(*pre_steps, *outcome.steps),
+            )
+
+        if op is Operation.NULLSPACE and len(query.arguments) == 1:
+            mat, pre_steps, err = self._resolve_matrix_arg(query, query.arguments[0])
+            if err is not None:
+                return err
+            assert mat is not None
+            basis, steps = nullspace_steps(mat, self._converter)
+            return ExactResult(
+                query=query,
+                value=self._converter.to_value(basis),
+                steps=(*pre_steps, *steps),
+            )
+
+        if op is Operation.EIGENVECTORS and len(query.arguments) == 1:
+            mat, pre_steps, err = self._resolve_matrix_arg(query, query.arguments[0])
+            if err is not None:
+                return err
+            assert mat is not None
+            eig = eigen_steps(mat, self._converter, include_vectors=True)
+            if isinstance(eig, MatrixEvalFailure):
+                return self._matrix_failure_to_result(query, eig)
+            if not eig.exact:
+                return NumericResult(
+                    query=query,
+                    value=cast("NumericRootsValue", eig.value),
+                    steps=(*pre_steps, *eig.steps),
+                    method=eig.method_name,
+                    residuals=eig.residuals,
+                )
+            return ExactResult(
+                query=query,
+                value=self._converter.to_value(eig.value),
+                steps=(*pre_steps, *eig.steps),
+            )
+
+        if op is Operation.LU and len(query.arguments) == 1:
+            mat, pre_steps, err = self._resolve_matrix_arg(query, query.arguments[0])
+            if err is not None:
+                return err
+            assert mat is not None
+            (l_mat, u_mat, p_mat), steps = lu_decomposition_steps(mat, self._converter)
+            return ExactResult(
+                query=query,
+                value=self._converter.to_value((l_mat, u_mat, p_mat)),
+                steps=(*pre_steps, *steps),
+            )
+
+        if op is Operation.MATRIX_SOLVE and len(query.arguments) == _EQUATION_ARITY:
+            mat_a, steps_a, err_a = self._resolve_matrix_arg(query, query.arguments[0])
+            if err_a is not None:
+                return err_a
+            mat_b, steps_b, err_b = self._resolve_matrix_arg(query, query.arguments[1])
+            if err_b is not None:
+                return err_b
+            assert mat_a is not None
+            assert mat_b is not None
+            solved = solve_matrix_equation(mat_a, mat_b, self._converter)
+            if isinstance(solved, MatrixEvalFailure):
+                return self._matrix_failure_to_result(query, solved)
+            val = (
+                NoSolutionValue()
+                if isinstance(solved.value, NoSolutionValue)
+                else self._converter.to_value(solved.value)
+            )
+            return ExactResult(
+                query=query,
+                value=val,
+                steps=(*steps_a, *steps_b, *solved.steps),
+            )
+
+        if op is Operation.LINEAR_INDEPENDENCE and query.arguments:
+            cols: list[sp.Matrix] = []
+            if len(query.arguments) == 1:
+                mat, pre_steps, err = self._resolve_matrix_arg(query, query.arguments[0])
+                if err is not None:
+                    return err
+                assert mat is not None
+                cols = [
+                    sp.Matrix([[mat[r, idx]] for r in range(mat.rows)]) for idx in range(mat.cols)
+                ]
+            else:
+                pre_steps = ()
+                for arg in query.arguments:
+                    vec, v_steps, err = self._resolve_matrix_arg(query, arg)
+                    if err is not None:
+                        return err
+                    assert vec is not None
+                    pre_steps = (*pre_steps, *v_steps)
+                    cols.append(vec)
+            outcome = linear_independence_steps(cols, self._converter)
+            if isinstance(outcome, MatrixEvalFailure):
+                return self._matrix_failure_to_result(query, outcome)
+            return ExactResult(
+                query=query,
+                value=self._converter.to_value(outcome.value == sp.true),
+                steps=(*pre_steps, *outcome.steps),
+            )
+
+        return None
 
     def _undefined_division_result(self, query: Query) -> UndefinedResult | None:
         """Return the typed undefined result for an identically zero denominator."""

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StepSolver VisualScene",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "version",
+    "scene_kind"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "version": {
+      "type": "integer"
+    },
+    "scene_kind": {
+      "type": "string",
+      "enum": [
+        "fraction_bar",
+        "algebra_tiles",
+        "equation_balance",
+        "graph_transformation",
+        "geometry_construction",
+        "number_line",
+        "step_animation"
+      ]
+    }
+  }
+}

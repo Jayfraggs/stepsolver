@@ -1,0 +1,12 @@
+Add foundational components for StepSolver V2
+
+- Introduced shared context documentation in 00_CONTEXT_paste_into_every_session.md outlining product goals, constraints, architecture, honesty, step quality, performance budgets, testing, and working agreements.
+- Created a port map in 00_PORT_MAP.md detailing existing modules and their extensions across parts.
+- Established a README in 00_README.md to guide usage and outline build order and dependencies for the project.
+- Documented the adoption of the existing repository in 01_adopt_repo_license_web_split_baseline.md, focusing on ownership, license bookkeeping, web runtime separation, and baseline measurements.
+- Defined core model components including options, outcomes, steps, verification, and limits in 02_core_model_status_steps_verification.md.
+- Implemented result-only mode functionality in 03_result_only_mode.md, allowing for fast answer previews and lazy step explanations.
+- Developed a comprehensive number toolkit in 04_numbers_and_quantity.md, emphasizing exact arithmetic and classroom-style steps.
+- Introduced unit conversion capabilities in 05_units_and_conversions.md, featuring a deterministic unit registry and dimensional analysis.
+- Enhanced parser functionality and scientific calculator context in 06_parser_and_calculator_context.md, improving input tolerance and evaluation context.
+- Established a complex number toolkit in 07_complex_numbers.md, ensuring explicit domain semantics and comprehensive operations.

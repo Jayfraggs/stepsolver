@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StepSolver FunctionAnalysisPayload",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "expression",
+    "findings"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "expression": {
+      "type": "string"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "status",
+          "analysis_ref",
+          "value",
+          "steps"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "exact",
+              "approximate",
+              "unresolved",
+              "not_applicable"
+            ]
+          },
+          "analysis_ref": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StepSolver PreviewPayload",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "result_latex"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "exact",
+        "numeric",
+        "divergent",
+        "undefined",
+        "singular",
+        "unsolved"
+      ]
+    },
+    "result_latex": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "alternative_latex": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reason_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

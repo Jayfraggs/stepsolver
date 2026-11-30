@@ -1,0 +1,422 @@
+{
+  "total": 69,
+  "validated": 69,
+  "all_ok": true,
+  "failed": [],
+  "rows": [
+    {
+      "id": "A09",
+      "operation": "evaluate",
+      "ok": true,
+      "detail": "symbolic expression equivalence"
+    },
+    {
+      "id": "A10",
+      "operation": "evaluate",
+      "ok": true,
+      "detail": "symbolic expression equivalence"
+    },
+    {
+      "id": "A11",
+      "operation": "evaluate",
+      "ok": true,
+      "detail": "symbolic expression equivalence"
+    },
+    {
+      "id": "A12",
+      "operation": "evaluate",
+      "ok": true,
+      "detail": "symbolic expression equivalence"
+    },
+    {
+      "id": "A13",
+      "operation": "evaluate",
+      "ok": true,
+      "detail": "symbolic expression equivalence"
+    },
+    {
+      "id": "B09",
+      "operation": "factor",
+      "ok": true,
+      "detail": "symbolic expression equivalence"
+    },
+    {
+      "id": "B10",
+      "operation": "simplify",
+      "ok": true,
+      "detail": "symbolic expression equivalence"
+    },
+    {
+      "id": "B11",
+      "operation": "expand",
+      "ok": true,
+      "detail": "symbolic expression equivalence"
+    },
+    {
+      "id": "B12",
+      "operation": "simplify",
+      "ok": true,
+      "detail": "symbolic expression equivalence"
+    },
+    {
+      "id": "B13",
+      "operation": "factor",
+      "ok": true,
+      "detail": "symbolic expression equivalence"
+    },
+    {
+      "id": "C11",
+      "operation": "solve",
+      "ok": true,
+      "detail": "solveset reference {-7}; expected {-7}"
+    },
+    {
+      "id": "C12",
+      "operation": "solve",
+      "ok": true,
+      "detail": "solveset reference {-1, 2}; expected {-1, 2}"
+    },
+    {
+      "id": "C13",
+      "operation": "solve",
+      "ok": true,
+      "detail": "solveset reference {1 - 2*I, 1 + 2*I}; expected {1 - 2*I, 1 + 2*I}"
+    },
+    {
+      "id": "C14",
+      "operation": "solve",
+      "ok": true,
+      "detail": "identity equation"
+    },
+    {
+      "id": "C15",
+      "operation": "solve",
+      "ok": true,
+      "detail": "solveset reference EmptySet; expected EmptySet"
+    },
+    {
+      "id": "C16",
+      "operation": "solve",
+      "ok": true,
+      "detail": "solveset reference {-2}; expected {-2}"
+    },
+    {
+      "id": "D07",
+      "operation": "solve_system",
+      "ok": true,
+      "detail": "all system equations satisfied by the declared unique point"
+    },
+    {
+      "id": "D08",
+      "operation": "solve_system",
+      "ok": true,
+      "detail": "inconsistent linear system"
+    },
+    {
+      "id": "D09",
+      "operation": "solve_inequality",
+      "ok": true,
+      "detail": "inequality set Union(Interval.open(-oo, 2), Interval.open(3, oo)); expected Union(Interval.open(-oo, 2), Interval.open(3, oo))"
+    },
+    {
+      "id": "D10",
+      "operation": "solve_inequality",
+      "ok": true,
+      "detail": "inequality set Union(Interval.open(-oo, -1), Interval.open(2, oo)); expected Union(Interval.open(-oo, -1), Interval.open(2, oo))"
+    },
+    {
+      "id": "D11",
+      "operation": "solve_inequality",
+      "ok": true,
+      "detail": "inequality set Interval(-2, 2); expected Interval(-2, 2)"
+    },
+    {
+      "id": "E09",
+      "operation": "simplify",
+      "ok": true,
+      "detail": "symbolic expression equivalence"
+    },
+    {
+      "id": "E10",
+      "operation": "simplify",
+      "ok": true,
+      "detail": "symbolic expression equivalence"
+    },
+    {
+      "id": "E11",
+      "operation": "simplify",
+      "ok": true,
+      "detail": "symbolic expression equivalence"
+    },
+    {
+      "id": "E12",
+      "operation": "evaluate",
+      "ok": true,
+      "detail": "symbolic expression equivalence"
+    },
+    {
+      "id": "E13",
+      "operation": "evaluate",
+      "ok": true,
+      "detail": "symbolic expression equivalence"
+    },
+    {
+      "id": "F07",
+      "operation": "diff",
+      "ok": true,
+      "detail": "symbolic derivative identity"
+    },
+    {
+      "id": "F08",
+      "operation": "diff",
+      "ok": true,
+      "detail": "symbolic derivative identity"
+    },
+    {
+      "id": "F09",
+      "operation": "diff",
+      "ok": true,
+      "detail": "symbolic derivative identity"
+    },
+    {
+      "id": "F10",
+      "operation": "diff",
+      "ok": true,
+      "detail": "symbolic derivative identity"
+    },
+    {
+      "id": "F11",
+      "operation": "partial_derivative",
+      "ok": true,
+      "detail": "symbolic derivative identity"
+    },
+    {
+      "id": "F12",
+      "operation": "gradient",
+      "ok": true,
+      "detail": "gradient components"
+    },
+    {
+      "id": "G07",
+      "operation": "integrate",
+      "ok": true,
+      "detail": "symbolic antiderivative derivative"
+    },
+    {
+      "id": "G08",
+      "operation": "integrate",
+      "ok": true,
+      "detail": "numeric derivative checks away from poles (including both signs)"
+    },
+    {
+      "id": "G09",
+      "operation": "integrate",
+      "ok": true,
+      "detail": "symbolic antiderivative derivative"
+    },
+    {
+      "id": "G10",
+      "operation": "integrate",
+      "ok": true,
+      "detail": "symbolic antiderivative derivative"
+    },
+    {
+      "id": "G11",
+      "operation": "integrate",
+      "ok": true,
+      "detail": "symbolic antiderivative derivative"
+    },
+    {
+      "id": "G12",
+      "operation": "integrate",
+      "ok": true,
+      "detail": "definite integral evaluated independently"
+    },
+    {
+      "id": "G13",
+      "operation": "integrate",
+      "ok": true,
+      "detail": "symbolic antiderivative derivative"
+    },
+    {
+      "id": "H05",
+      "operation": "limit",
+      "ok": true,
+      "detail": "two-sided limit"
+    },
+    {
+      "id": "H06",
+      "operation": "limit",
+      "ok": true,
+      "detail": "two-sided limit"
+    },
+    {
+      "id": "H07",
+      "operation": "limit",
+      "ok": true,
+      "detail": "two-sided limit"
+    },
+    {
+      "id": "H08",
+      "operation": "limit",
+      "ok": true,
+      "detail": "two-sided limit"
+    },
+    {
+      "id": "H09",
+      "operation": "limit",
+      "ok": true,
+      "detail": "two-sided limit"
+    },
+    {
+      "id": "I05",
+      "operation": "det",
+      "ok": true,
+      "detail": "matrix determinant"
+    },
+    {
+      "id": "I06",
+      "operation": "inverse",
+      "ok": true,
+      "detail": "matrix result"
+    },
+    {
+      "id": "I07",
+      "operation": "rref",
+      "ok": true,
+      "detail": "matrix result"
+    },
+    {
+      "id": "I08",
+      "operation": "solve_system",
+      "ok": true,
+      "detail": "all system equations satisfied by the declared unique point"
+    },
+    {
+      "id": "I09",
+      "operation": "rref",
+      "ok": true,
+      "detail": "matrix result"
+    },
+    {
+      "id": "J05",
+      "operation": "dsolve",
+      "ok": true,
+      "detail": "ODE residual and integration-constant count"
+    },
+    {
+      "id": "J06",
+      "operation": "dsolve",
+      "ok": true,
+      "detail": "ODE residual and integration-constant count"
+    },
+    {
+      "id": "J07",
+      "operation": "partial_derivative",
+      "ok": true,
+      "detail": "symbolic derivative identity"
+    },
+    {
+      "id": "J08",
+      "operation": "gradient",
+      "ok": true,
+      "detail": "gradient components"
+    },
+    {
+      "id": "K05",
+      "operation": "solve",
+      "ok": true,
+      "detail": "solveset reference {-1 - I, -1 + I, 1 - I, 1 + I}; expected {-1 - I, -1 + I, 1 - I, 1 + I}"
+    },
+    {
+      "id": "K06",
+      "operation": "solve",
+      "ok": true,
+      "detail": "solveset reference {-2, -1, 1, 2}; expected {-2, -1, 1, 2}"
+    },
+    {
+      "id": "K07",
+      "operation": "partial_fractions",
+      "ok": true,
+      "detail": "partial-fraction identity"
+    },
+    {
+      "id": "K08",
+      "operation": "nsolve",
+      "ok": true,
+      "detail": "declared numeric root has small residual"
+    },
+    {
+      "id": "K09",
+      "operation": "nsolve",
+      "ok": true,
+      "detail": "declared numeric root has small residual"
+    },
+    {
+      "id": "K10",
+      "operation": "nsolve",
+      "ok": true,
+      "detail": "declared numeric root has small residual"
+    },
+    {
+      "id": "K11",
+      "operation": "nsolve",
+      "ok": true,
+      "detail": "declared numeric root has small residual"
+    },
+    {
+      "id": "K12",
+      "operation": "solve",
+      "ok": true,
+      "detail": "solveset reference {-1, -1/2 - sqrt(3)*I/2, -1/2 + sqrt(3)*I/2}; expected {-1, -1/2 - sqrt(3)*I/2, -1/2 + sqrt(3)*I/2}"
+    },
+    {
+      "id": "L05",
+      "operation": "simplify",
+      "ok": true,
+      "detail": "symbolic expression equivalence"
+    },
+    {
+      "id": "L06",
+      "operation": "solve",
+      "ok": true,
+      "detail": "solveset reference {3, 4}; expected {3, 4}"
+    },
+    {
+      "id": "L07",
+      "operation": "solve",
+      "ok": true,
+      "detail": "solveset reference EmptySet; expected EmptySet"
+    },
+    {
+      "id": "L08",
+      "operation": "solve",
+      "ok": true,
+      "detail": "identity equation"
+    },
+    {
+      "id": "L09",
+      "operation": "solve",
+      "ok": true,
+      "detail": "solveset reference EmptySet; expected EmptySet"
+    },
+    {
+      "id": "L10",
+      "operation": "solve",
+      "ok": true,
+      "detail": "identically undefined expression"
+    },
+    {
+      "id": "L11",
+      "operation": "simplify",
+      "ok": true,
+      "detail": "symbolic expression equivalence"
+    },
+    {
+      "id": "L12",
+      "operation": "solve",
+      "ok": true,
+      "detail": "solveset reference {2}; expected {2}"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "purpose": "generalisation diagnostics outside the scored case set",
+  "printer_probes": [
+    {
+      "id": "printer_nested_numeric_power",
+      "query": "simplify((2^3)^2)",
+      "status": "pass",
+      "result_type": "ExactResult",
+      "error": null,
+      "formatted_evidence": [
+        "(2 ^ 3) ^ 2",
+        "64",
+        "Input: simplify((2^3)^2)\nStep 1 (Evaluate the arithmetic): Follow the order of operations and reduce the exact numerical result.\n  (2 ^ 3) ^ 2\n  -> 64\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 64"
+      ],
+      "steps": [
+        {
+          "rule": "Evaluate the arithmetic",
+          "description": "Follow the order of operations and reduce the exact numerical result.",
+          "before": "(2 ^ 3) ^ 2",
+          "after": "64"
+        }
+      ]
+    },
+    {
+      "id": "printer_negative_numeric_base",
+      "query": "simplify((-3)^2)",
+      "status": "pass",
+      "result_type": "ExactResult",
+      "error": null,
+      "formatted_evidence": [
+        "(-3) ^ 2",
+        "9",
+        "Input: simplify((-3)^2)\nStep 1 (Evaluate the arithmetic): Follow the order of operations and reduce the exact numerical result.\n  (-3) ^ 2\n  -> 9\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 9"
+      ],
+      "steps": [
+        {
+          "rule": "Evaluate the arithmetic",
+          "description": "Follow the order of operations and reduce the exact numerical result.",
+          "before": "(-3) ^ 2",
+          "after": "9"
+        }
+      ]
+    },
+    {
+      "id": "printer_nested_symbolic_power",
+      "query": "simplify((x^2)^3)",
+      "status": "pass",
+      "result_type": "ExactResult",
+      "error": null,
+      "formatted_evidence": [
+        "(x ^ 2) ^ 3",
+        "x ^ 6",
+        "Input: simplify((x^2)^3)\nStep 1 (Apply algebraic identities): Use the applicable sign, power, and arithmetic identities to simplify.\n  (x ^ 2) ^ 3\n  -> x ^ 6\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x ^ 6"
+      ],
+      "steps": [
+        {
+          "rule": "Apply algebraic identities",
+          "description": "Use the applicable sign, power, and arithmetic identities to simplify.",
+          "before": "(x ^ 2) ^ 3",
+          "after": "x ^ 6"
+        }
+      ]
+    },
+    {
+      "id": "printer_negative_symbolic_base",
+      "query": "simplify((-x)^2)",
+      "status": "pass",
+      "result_type": "ExactResult",
+      "error": null,
+      "formatted_evidence": [
+        "(-x) ^ 2",
+        "x ^ 2",
+        "Input: simplify((-x)^2)\nStep 1 (Apply algebraic identities): Use the applicable sign, power, and arithmetic identities to simplify.\n  (-x) ^ 2\n  -> x ^ 2\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x ^ 2"
+      ],
+      "steps": [
+        {
+          "rule": "Apply algebraic identities",
+          "description": "Use the applicable sign, power, and arithmetic identities to simplify.",
+          "before": "(-x) ^ 2",
+          "after": "x ^ 2"
+        }
+      ]
+    },
+    {
+      "id": "printer_parenthesized_sum_base",
+      "query": "simplify((x + 1)^2)",
+      "status": "pass",
+      "result_type": "ExactResult",
+      "error": null,
+      "formatted_evidence": [
+        "(x + 1) ^ 2",
+        "(x + 1) ^ 2",
+        "Input: simplify((x + 1)^2)\nStep 1 (Expand and combine like terms): Use the distributive property, multiply the coefficients, and collect like terms.\n  (x + 1) ^ 2\n  -> (x + 1) ^ 2\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: (x + 1) ^ 2"
+      ],
+      "steps": [
+        {
+          "rule": "Expand and combine like terms",
+          "description": "Use the distributive property, multiply the coefficients, and collect like terms.",
+          "before": "(x + 1) ^ 2",
+          "after": "(x + 1) ^ 2"
+        }
+      ]
+    }
+  ],
+  "parser_probes": [
+    {
+      "id": "native_ln_alias",
+      "query": "diff(ln(x), x)",
+      "status": "pass",
+      "result_type": "ExactResult",
+      "answer": "1 / x",
+      "error": null,
+      "detail": "derivative simplifies to 1/x"
+    },
+    {
+      "id": "unknown_function_frobnicate",
+      "query": "simplify(frobnicate(x))",
+      "status": "fail",
+      "result_type": null,
+      "error": {
+        "type": "QueryError",
+        "message": "Unsupported function: frobnicate. StepSolver only evaluates documented functions."
+      },
+      "outcome": "exception_review",
+      "formatted_result": null
+    },
+    {
+      "id": "unknown_function_mystery_function",
+      "query": "simplify(mystery_function(x) + 1)",
+      "status": "fail",
+      "result_type": null,
+      "error": {
+        "type": "QueryError",
+        "message": "Unsupported function: mystery_function. StepSolver only evaluates documented functions."
+      },
+      "outcome": "exception_review",
+      "formatted_result": null
+    },
+    {
+      "id": "unknown_function_unknown_function_with_derivative",
+      "query": "diff(unknown_function_927(x), x)",
+      "status": "fail",
+      "result_type": null,
+      "error": {
+        "type": "QueryError",
+        "message": "Unsupported function: unknown_function_927. StepSolver only evaluates documented functions."
+      },
+      "outcome": "exception_review",
+      "formatted_result": null
+    }
+  ],
+  "undefined_probe": {
+    "id": "undefined_zero_denominator",
+    "query": "simplify(1/(x-x))",
+    "status": "pass",
+    "result_type": "UndefinedResult",
+    "error": null,
+    "outcome": "UndefinedResult",
+    "detail": "This expression is undefined because a denominator is zero.",
+    "formatted_result": "Input: simplify(1/(x-x))\nStep 1 (Simplify the denominator): Collect and cancel terms inside the denominator. Every remaining term cancels, so the denominator reduces to exactly zero.\n  x - x\n  -> 0\n  Verified by exact arithmetic: The denominator simplifies to exactly zero.\n  Zero denominator: x - x = 0\nStep 2 (Conclude the expression is undefined): Division by zero has no value, so the whole expression is undefined. Without a defined expression there is no solution set to report.\n  simplify(1 / (x - x))\n  -> undefined\n  Verified by backend identity: No value can be assigned to an expression with a zero denominator.\nUndefined: This expression is undefined because a denominator is zero."
+  },
+  "import_error": null,
+  "summary": {
+    "printer_pass": 5,
+    "printer_fail": 0,
+    "printer_inconclusive": 0,
+    "parser_pass": 1,
+    "parser_fail": 3,
+    "undefined_status": "pass",
+    "status_note": "An inconclusive printer probe is not a pass; inspect its captured step strings."
+  }
+}

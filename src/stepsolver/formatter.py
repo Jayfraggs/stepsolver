@@ -20,6 +20,8 @@ from stepsolver.ast import (
 )
 from stepsolver.results import (
     BooleanValue,
+    ComplexNumber,
+    ComplexRootsValue,
     DivergentResult,
     ExactResult,
     MappingValue,
@@ -27,6 +29,7 @@ from stepsolver.results import (
     NoSolutionValue,
     NumericResult,
     NumericRootsValue,
+    PolarComplexNumber,
     ScalarValue,
     SequenceValue,
     SingularMatrixResult,
@@ -176,6 +179,12 @@ def format_value(value: MathValue) -> str:
         if len(value.roots) == 1:
             return format_expression(value.roots[0])
         return f"[{', '.join(format_expression(root) for root in value.roots)}]"
+    if isinstance(value, ComplexNumber):
+        return format_expression(value.expression)
+    if isinstance(value, PolarComplexNumber):
+        return f"{value.modulus} * exp(i * {value.angle_expression})"
+    if isinstance(value, ComplexRootsValue):
+        return f"[{', '.join(format_expression(item.expression) for item in value.values)}]"
     rows = ", ".join(
         f"[{', '.join(format_expression(item) for item in row)}]" for row in value.rows
     )

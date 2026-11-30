@@ -1,5 +1,6 @@
 """Safe ASCII lexer and parser for StepSolver queries."""
 
+import re
 from dataclasses import dataclass
 from enum import Enum, auto
 from fractions import Fraction
@@ -310,16 +311,53 @@ class _Parser:
         return SequenceExpression(items=tuple(items))
 
 
-def parse_expression(source: str, *, allow_implicit_multiplication: bool = False) -> Expression:
-    """Parse one ASCII mathematical expression."""
+def _normalize_input(source: str) -> str:
+    """Normalize common calculator glyphs to an equivalent ASCII expression."""
+    normalized = source.strip()
+    if not normalized:
+        return normalized
+    replacements = {
+        "×": "*",
+        "÷": "/",
+        "−": "-",
+        "–": "-",
+        "—": "-",
+        "π": "pi",
+        "∞": "oo",
+        "≤": "<=",
+        "≥": ">=",
+        "≠": "!=",
+        "²": "^2",
+        "³": "^3",
+    }
+    for glyph, ascii_text in replacements.items():
+        normalized = normalized.replace(glyph, ascii_text)
+    normalized = re.sub(r"(?P<number>\d+(?:\.\d+)?)°", r"(\g<number>*pi/180)", normalized)
+    return normalized
+
+
+def parse_expression(
+    source: str,
+    *,
+    allow_implicit_multiplication: bool = False,
+    normalize_unicode: bool = True,
+) -> Expression:
+    """Parse one mathematical expression with optional calculator compatibility normalization."""
     if not source.strip():
         raise ParseError("input cannot be empty", position=0)
-    return _Parser(source, allow_implicit_multiplication=allow_implicit_multiplication).parse()
+    candidate = _normalize_input(source) if normalize_unicode else source
+    if not candidate.strip():
+        raise ParseError("input cannot be empty", position=0)
+    return _Parser(candidate, allow_implicit_multiplication=allow_implicit_multiplication).parse()
 
 
 def parse(source: str) -> Query:
     """Parse an ASCII solver query, defaulting bare expressions to simplification."""
-    expression = parse_expression(source)
+    if not source.strip():
+        raise ParseError("input cannot be empty", position=0)
+    if not source.isascii():
+        raise ParseError("input must contain ASCII characters only", position=0)
+    expression = parse_expression(source, normalize_unicode=False)
     if isinstance(expression, FunctionCall):
         operation = _OPERATIONS.get(expression.name)
         if operation is not None:

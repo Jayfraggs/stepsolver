@@ -279,6 +279,13 @@ def _validate_matrix(query: Query, limits: IsolatedLimits) -> None:
         Operation.RANK,
         Operation.RREF,
         Operation.EIGENVALUES,
+        Operation.TRANSPOSE,
+        Operation.TRACE,
+        Operation.NULLSPACE,
+        Operation.EIGENVECTORS,
+        Operation.LU,
+        Operation.MATRIX_SOLVE,
+        Operation.LINEAR_INDEPENDENCE,
     }
     if query.operation not in matrix_operations or len(query.arguments) != 1:
         return
