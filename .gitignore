@@ -6,6 +6,7 @@
 /dist/
 /_site/
 /frontend/node_modules/
+/clients/mobile/node_modules/
 /htmlcov/
 /.coverage
 __pycache__/
