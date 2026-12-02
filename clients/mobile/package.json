@@ -5,6 +5,7 @@
   "scripts": {
     "contracts:generate": "node scripts/generate-contracts.mjs",
     "contracts:check": "node scripts/generate-contracts.mjs --check",
+    "golden:check": "node scripts/check-golden-drift.mjs",
     "rulecopy:check": "node scripts/check-rule-copy.mjs",
     "perf:check": "node scripts/check-perf-budgets.mjs",
     "build:editor": "node scripts/build-editor-assets.mjs",
@@ -12,7 +13,8 @@
     "lint": "eslint src __tests__",
     "typecheck": "tsc --noEmit",
     "test": "jest",
-    "check": "npm run contracts:check && npm run rulecopy:check && npm run perf:check && npm run typecheck && npm run lint && npm test"
+    "check": "npm run contracts:check && npm run golden:check && npm run rulecopy:check && npm run perf:check && npm run typecheck && npm run lint && npm test",
+    "premerge": "npm run check"
   },
   "dependencies": {
     "@cortex-js/compute-engine": "^0.58.0",

@@ -1,0 +1,48 @@
+name: Mobile Client CI
+
+on:
+  pull_request:
+    branches: [mobile-client]
+    paths:
+      - "clients/mobile/**"
+      - "docs/mobile/**"
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  pr-gate:
+    name: Contracts, Drift, Lint, Typecheck & Unit/E2E
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: clients/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: clients/mobile/package-lock.json
+      - run: npm ci
+      - run: npm run premerge
+      - run: git diff --check
+
+  nightly-e2e-and-budgets:
+    name: Nightly Editor Assets, Budgets & E2E Flow Verification
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: clients/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: clients/mobile/package-lock.json
+      - run: npm ci
+      - run: npm run build:editor
+      - run: npm run perf:check
+      - run: npm test -- __tests__/e2eCalculatorFlow.test.tsx

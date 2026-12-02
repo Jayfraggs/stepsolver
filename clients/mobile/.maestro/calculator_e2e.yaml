@@ -1,0 +1,58 @@
+appId: com.stepsolver.mobile
+name: M10 Calculator Keypad End-to-End Flow
+---
+# 1. Golden basic expression: 12 + 7 * 3 -> Preview 33 -> Show Solution
+- launchApp
+- assertVisible:
+    id: "keypad-sheet"
+- tapOn:
+    id: "keypad-key-digit_1"
+- tapOn:
+    id: "keypad-key-digit_2"
+- tapOn:
+    id: "keypad-key-op_add"
+- tapOn:
+    id: "keypad-key-digit_7"
+- tapOn:
+    id: "keypad-key-op_mul"
+- tapOn:
+    id: "keypad-key-digit_3"
+- assertVisible:
+    id: "preview-result-text"
+    text: ".*33.*"
+- tapOn:
+    id: "show-solution-button"
+- assertVisible:
+    id: "solution-steps-list"
+
+# 2. Stub key press remains inert and announces toast
+- tapOn:
+    id: "keypad-tab-trig"
+- tapOn:
+    id: "keypad-key-csc"
+- assertVisible:
+    id: "keypad-stub-toast"
+
+# 3. Two-row system entry
+- tapOn:
+    id: "keypad-tab-basic"
+- tapOn:
+    id: "keypad-key-enter_row"
+- assertVisible:
+    id: "preview-result-card"
+
+# 4. Unsolved -> AI/LLM verified result badge flow
+- assertVisible:
+    id: "preview-ai-badge"
+
+# 5. Offline queue & cached history reopen without network
+- toggleAirplaneMode
+- tapOn:
+    id: "history-list"
+- toggleAirplaneMode
+
+# 6. Device rotation keeps keypad responsive
+- setOrientation: LANDSCAPE_LEFT
+- assertVisible:
+    id: "keypad-sheet"
+- setOrientation: PORTRAIT
