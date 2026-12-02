@@ -5,6 +5,7 @@
   "scripts": {
     "contracts:generate": "node scripts/generate-contracts.mjs",
     "contracts:check": "node scripts/generate-contracts.mjs --check",
+    "golden:check": "node scripts/check-golden-drift.mjs",
     "rulecopy:check": "node scripts/check-rule-copy.mjs",
     "perf:check": "node scripts/check-perf-budgets.mjs",
     "mathjson:spike": "node scripts/mathjson-spike.mjs",
@@ -13,7 +14,8 @@
     "build": "node build.mjs",
     "build:pages": "node build-pages.mjs",
     "test": "node --test *.test.mjs",
-    "check": "npm run contracts:check && npm run rulecopy:check && npm run typecheck && npm run lint && npm run build && npm run perf:check && npm test"
+    "check": "npm run contracts:check && npm run golden:check && npm run rulecopy:check && npm run typecheck && npm run lint && npm run build && npm run perf:check && npm test",
+    "premerge": "npm run check"
   },
   "dependencies": {
     "@cortex-js/compute-engine": "0.58.0",

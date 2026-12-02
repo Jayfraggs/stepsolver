@@ -4817,9 +4817,32 @@ function saveA11yPreferences(prefs) {
   } catch {
   }
 }
+
+// src/perf/crashReporter.ts
+var CrashReporter = class {
+  crumbs = [];
+  reports = [];
+  addBreadcrumb(msg) {
+    if (this.crumbs.length >= 30) this.crumbs.shift();
+    this.crumbs.push(msg);
+  }
+  captureError(err) {
+    const message = err instanceof Error ? err.message : typeof err === "string" ? err : "Unknown error";
+    const entry = { message, breadcrumbs: [...this.crumbs], recordedAtMs: Date.now() };
+    this.reports.push(entry);
+    return entry;
+  }
+  getReports() {
+    return [...this.reports];
+  }
+  getBreadcrumbs() {
+    return [...this.crumbs];
+  }
+};
 export {
   CalcClient,
   CalcServiceError,
+  CrashReporter,
   DEFAULT_A11Y_PREFERENCES,
   DEFAULT_EXPRESSION_MAX_CHARS,
   DEFAULT_SOFT_LIMITS,

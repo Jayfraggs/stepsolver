@@ -3,6 +3,7 @@
 import { createSolverClient } from "./runtime.mjs";
 import { chooseRandomProblem } from "./random-problems.mjs";
 import {
+  CrashReporter,
   OfflineSolveQueue,
   PERFORMANCE_BUDGETS,
   PerfMonitor,
@@ -793,6 +794,14 @@ function buildPayload() {
 }
 
 const perfMonitor = new PerfMonitor();
+const crashReporter = new CrashReporter();
+window.__stepSolverCrashReporter = crashReporter;
+window.addEventListener("error", (event) => {
+  crashReporter.captureError(event.error ?? event.message);
+});
+window.addEventListener("unhandledrejection", (event) => {
+  crashReporter.captureError(event.reason);
+});
 const offlineSolveQueue = new OfflineSolveQueue(20);
 let activeLimits = null;
 

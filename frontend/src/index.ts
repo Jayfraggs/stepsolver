@@ -25,3 +25,4 @@ export * from "./a11y/locale";
 export * from "./a11y/spokenMath";
 export * from "./a11y/contrast";
 export * from "./a11y/preferences";
+export * from "./perf/crashReporter";
