@@ -26,3 +26,8 @@ export * from "./services/mockCalcServer";
 export * from "./preview/previewStateMachine";
 export * from "./preview/useLivePreview";
 export * from "./components/PreviewResultCard";
+export * from "./steps/ruleCopy";
+export * from "./steps/stepsController";
+export * from "./history/historyStore";
+export * from "./components/SolutionStepsScreen";
+export * from "./components/HistorySheet";
