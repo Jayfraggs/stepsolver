@@ -11,3 +11,4 @@ export * from "./ui/glyphs";
 export * from "./ui/keypadController";
 export * from "./editor/rowAnalysis";
 export * from "./editor/multiRowEditor";
+export * from "./adapters/mathjsonAdapter";

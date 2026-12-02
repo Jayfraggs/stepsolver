@@ -2534,6 +2534,104 @@ function mapCommandNameToMathLive(name) {
   }
 }
 
+// src/adapters/mathjsonAdapter.ts
+function isMathJsonArray(value) {
+  return Array.isArray(value);
+}
+function isMathJsonRecord(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+function unwrapSequence(node) {
+  if (!isMathJsonArray(node)) {
+    return null;
+  }
+  const head = node[0];
+  if (head === "Sequence") {
+    return node.slice(1);
+  }
+  return null;
+}
+function adaptMathJson(node) {
+  if (isMathJsonRecord(node)) {
+    const out = {};
+    for (const [key, value] of Object.entries(node)) {
+      out[key] = adaptMathJson(value);
+    }
+    return out;
+  }
+  if (!isMathJsonArray(node)) {
+    return node;
+  }
+  if (node.length === 0) {
+    return [];
+  }
+  const head = node[0];
+  if (head === void 0) {
+    return [];
+  }
+  const args = node.slice(1);
+  if (head === "Matrix" && args.length >= 1) {
+    const body = args[0];
+    if (body !== void 0) {
+      return adaptMathJson(body);
+    }
+  }
+  if (head === "Lb" && args.length === 1) {
+    const arg = args[0];
+    if (arg !== void 0) {
+      return ["Log", adaptMathJson(arg), 2];
+    }
+  }
+  if (head === "Delimiter" && args.length >= 1 && args[0] !== void 0) {
+    const seq = unwrapSequence(args[0]);
+    if (seq !== null) {
+      return ["List", ...seq.map(adaptMathJson)];
+    }
+  }
+  if (head === "Sequence") {
+    return ["List", ...args.map(adaptMathJson)];
+  }
+  return [adaptMathJson(head), ...args.map(adaptMathJson)];
+}
+function adaptRowsToMathJson(rows) {
+  const adapted = rows.filter((row) => row !== null).map(adaptMathJson);
+  if (adapted.length === 0) {
+    return null;
+  }
+  if (adapted.length === 1) {
+    return adapted[0] ?? null;
+  }
+  return ["List", ...adapted];
+}
+function collectMathJsonHeads(node) {
+  const seen = /* @__PURE__ */ new Set();
+  const visit = (current) => {
+    if (current === null) {
+      return;
+    }
+    if (isMathJsonArray(current)) {
+      const head = current[0];
+      if (typeof head === "string") {
+        seen.add(head);
+      }
+      for (let i = 1; i < current.length; i += 1) {
+        const child = current[i];
+        if (child !== void 0) {
+          visit(child);
+        }
+      }
+      return;
+    }
+    if (isMathJsonRecord(current)) {
+      for (const val of Object.values(current)) {
+        visit(val);
+      }
+    }
+  };
+  visit(node);
+  return Array.from(seen);
+}
+
 // src/editor/multiRowEditor.ts
 var DEFAULT_DEBOUNCE_MS = 75;
 var DEFAULT_MAX_ROWS = 8;
@@ -2743,28 +2841,15 @@ var MultiRowWebEditor = class {
     }
   }
   buildSubmissionPayload() {
-    const nonEmpty = this.rows.map((row) => row.adapter.getLatex().trim()).filter((latex) => latex.length > 0);
+    const nonEmpty = this.rows.map((row) => row.adapter.getLatex().trim()).filter((latex2) => latex2.length > 0);
     if (nonEmpty.length === 0) {
       return { latex: "", math_json: null };
     }
-    if (nonEmpty.length === 1) {
-      const single = nonEmpty[0] ?? "";
-      return {
-        latex: single,
-        math_json: this.parser.parse(single)
-      };
-    }
-    const combinedLatex = `\\begin{cases}${nonEmpty.join("\\\\")}\\end{cases}`;
-    const parsedRows = [];
-    for (const item of nonEmpty) {
-      const node = this.parser.parse(item);
-      if (node !== null) {
-        parsedRows.push(node);
-      }
-    }
+    const parsedRows = nonEmpty.map((item) => this.parser.parse(item));
+    const latex = nonEmpty.length === 1 ? nonEmpty[0] ?? "" : `\\begin{cases}${nonEmpty.join("\\\\")}\\end{cases}`;
     return {
-      latex: combinedLatex,
-      math_json: ["List", ...parsedRows]
+      latex,
+      math_json: adaptRowsToMathJson(parsedRows)
     };
   }
   notifyInput(rowIndex) {
@@ -2987,9 +3072,12 @@ export {
   PersistedCapabilitiesStorage,
   SOLVER_STATUSES,
   STUB_ANNOUNCEMENT,
+  adaptMathJson,
+  adaptRowsToMathJson,
   analyzeEditorRow,
   assertValidKeyRegistry,
   cacheStorageKey,
+  collectMathJsonHeads,
   containsMathJsonError,
   createBrowserCapabilitiesStorage,
   createCapabilitiesStore,

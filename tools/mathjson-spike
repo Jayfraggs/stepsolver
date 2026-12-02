@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+if [[ -f "${ROOT_DIR}/clients/mobile/scripts/mathjson-spike.mjs" ]]; then
+  exec node "${ROOT_DIR}/clients/mobile/scripts/mathjson-spike.mjs" "$@"
+elif [[ -f "${ROOT_DIR}/frontend/scripts/mathjson-spike.mjs" ]]; then
+  exec node "${ROOT_DIR}/frontend/scripts/mathjson-spike.mjs" "$@"
+else
+  echo "No mathjson-spike.mjs found in clients/mobile/scripts or frontend/scripts" >&2
+  exit 1
+fi

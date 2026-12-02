@@ -1,3 +1,4 @@
+import { adaptRowsToMathJson } from "../adapters/mathjsonAdapter";
 import type { EditorCommandName, KeyAction } from "../keypad/types";
 import type { MathJsonNode } from "../types/generated/contracts";
 import {
@@ -284,24 +285,14 @@ export class MultiRowWebEditor {
     if (nonEmpty.length === 0) {
       return { latex: "", math_json: null };
     }
-    if (nonEmpty.length === 1) {
-      const single = nonEmpty[0] ?? "";
-      return {
-        latex: single,
-        math_json: this.parser.parse(single),
-      };
-    }
-    const combinedLatex = `\\begin{cases}${nonEmpty.join("\\\\")}\\end{cases}`;
-    const parsedRows: MathJsonNode[] = [];
-    for (const item of nonEmpty) {
-      const node = this.parser.parse(item);
-      if (node !== null) {
-        parsedRows.push(node);
-      }
-    }
+    const parsedRows = nonEmpty.map((item) => this.parser.parse(item));
+    const latex =
+      nonEmpty.length === 1
+        ? (nonEmpty[0] ?? "")
+        : `\\begin{cases}${nonEmpty.join("\\\\")}\\end{cases}`;
     return {
-      latex: combinedLatex,
-      math_json: ["List", ...parsedRows],
+      latex,
+      math_json: adaptRowsToMathJson(parsedRows),
     };
   }
 
