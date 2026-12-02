@@ -19,3 +19,4 @@ export * from "./bridge/protocol";
 export * from "./bridge/WebViewBridge";
 export * from "./editor-webview/rowAnalysis";
 export * from "./components/MathEditorWebView";
+export * from "./adapters/mathjsonAdapter";

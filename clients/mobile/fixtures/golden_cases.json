@@ -1,0 +1,488 @@
+[
+  {
+    "id": "arith_01",
+    "feature": "arith",
+    "rows": ["12+7\\cdot3"],
+    "op": "evaluate",
+    "expected": "33",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "percent_01",
+    "feature": "percent",
+    "rows": ["100-(10\\%\\cdot100)"],
+    "op": "evaluate",
+    "expected": "90",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "fraction_01",
+    "feature": "fraction",
+    "rows": ["\\frac{3}{4}+\\frac{1}{6}"],
+    "op": "evaluate",
+    "expected": "11/12",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "mixed_01",
+    "feature": "mixed_number",
+    "rows": ["2\\frac{1}{3}+1\\frac{1}{2}"],
+    "op": "evaluate",
+    "expected": "23/6",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "power_01",
+    "feature": "power",
+    "rows": ["(-3)^2"],
+    "op": "evaluate",
+    "expected": "9",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "power_02",
+    "feature": "power",
+    "rows": ["-3^2"],
+    "op": "evaluate",
+    "expected": "-9",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "power_03",
+    "feature": "power",
+    "rows": ["2^{10}"],
+    "op": "evaluate",
+    "expected": "1024",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "root_01",
+    "feature": "root",
+    "rows": ["\\sqrt{50}"],
+    "op": "evaluate",
+    "expected": "5*sqrt(2)",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "root_02",
+    "feature": "root",
+    "rows": ["\\sqrt[3]{27}"],
+    "op": "evaluate",
+    "expected": "3",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "constants_01",
+    "feature": "pi_e",
+    "rows": ["2\\pi"],
+    "op": "evaluate",
+    "expected": "2*pi",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "abs_01",
+    "feature": "abs",
+    "rows": ["\\left|-7\\right|+\\left|3-9\\right|"],
+    "op": "evaluate",
+    "expected": "13",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "factorial_01",
+    "feature": "factorial",
+    "rows": ["5!"],
+    "op": "evaluate",
+    "expected": "120",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "equation_01",
+    "feature": "equation",
+    "rows": ["2x+3=11"],
+    "op": "solve",
+    "expected": "[\"4\"]",
+    "compare": "solution_set",
+    "status": "exact"
+  },
+  {
+    "id": "equation_02",
+    "feature": "equation",
+    "rows": ["x^2-4=0"],
+    "op": "solve",
+    "expected": "[\"-2\", \"2\"]",
+    "compare": "solution_set",
+    "status": "exact"
+  },
+  {
+    "id": "inequality_01",
+    "feature": "inequality",
+    "rows": ["2x+3>7"],
+    "op": "solve_inequality",
+    "expected": "(2 < x) & (x < oo)",
+    "compare": "relational",
+    "status": "exact"
+  },
+  {
+    "id": "system_01",
+    "feature": "system",
+    "rows": ["x+y=5", "x-y=1"],
+    "op": "solve_system",
+    "expected": "{\"x\": \"3\", \"y\": \"2\"}",
+    "compare": "solution_map",
+    "status": "exact"
+  },
+  {
+    "id": "log_01",
+    "feature": "log",
+    "rows": ["\\log_{2}(8)"],
+    "op": "evaluate",
+    "expected": "3",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "log_02",
+    "feature": "log",
+    "rows": ["\\log_{10}(1000)"],
+    "op": "evaluate",
+    "expected": "3",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "log_03",
+    "feature": "log",
+    "rows": ["\\log_{3}(81)"],
+    "op": "evaluate",
+    "expected": "4",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "ln_exp_01",
+    "feature": "ln_exp",
+    "rows": ["\\ln(e^{3})"],
+    "op": "evaluate",
+    "expected": "3",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "ln_exp_02",
+    "feature": "ln_exp",
+    "rows": ["\\exp(0)"],
+    "op": "evaluate",
+    "expected": "1",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "trig_01",
+    "feature": "trig",
+    "rows": ["\\sin(\\pi/6)"],
+    "op": "evaluate",
+    "expected": "1/2",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "trig_02",
+    "feature": "trig",
+    "rows": ["\\cos(0)"],
+    "op": "evaluate",
+    "expected": "1",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "trig_inv_01",
+    "feature": "trig_inverse",
+    "rows": ["\\arcsin(1)"],
+    "op": "evaluate",
+    "expected": "pi/2",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "hyper_01",
+    "feature": "hyperbolic",
+    "rows": ["\\sinh(0)"],
+    "op": "evaluate",
+    "expected": "0",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "hyper_inv_01",
+    "feature": "hyperbolic_inverse",
+    "rows": ["\\operatorname{arsinh}(0)"],
+    "op": "evaluate",
+    "expected": "0",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "degrees_01",
+    "feature": "degrees",
+    "rows": ["\\sin(30^\\circ)"],
+    "op": "evaluate",
+    "expected": "1/2",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "dms_01",
+    "feature": "dms",
+    "rows": ["\\sin(30^\\circ0'0'')"],
+    "op": "evaluate",
+    "expected": "1/2",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "function_def_01",
+    "feature": "function_def",
+    "rows": ["f(x)=x^2", "f(3)"],
+    "op": "evaluate",
+    "expected": "9",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "sign_01",
+    "feature": "sign",
+    "rows": ["\\operatorname{sign}(-5)"],
+    "op": "evaluate",
+    "expected": "-1",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "subscript_01",
+    "feature": "subscript",
+    "rows": ["x_1+x_1"],
+    "op": "simplify",
+    "expected": "2*x_1",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "limit_01",
+    "feature": "limit",
+    "rows": ["\\lim_{x\\to0}\\frac{\\sin 3x}{x}"],
+    "op": "limit",
+    "expected": "3",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "limit_02",
+    "feature": "limit_one_sided",
+    "rows": ["\\lim_{x\\to0^{+}}\\frac{1}{x}"],
+    "op": "limit",
+    "expected": "oo",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "limit_03",
+    "feature": "limit_one_sided",
+    "rows": ["\\lim_{x\\to0^{-}}\\frac{1}{x}"],
+    "op": "limit",
+    "expected": "-oo",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "infinity_01",
+    "feature": "infinity",
+    "rows": ["\\lim_{x\\to\\infty}\\frac{1}{x}"],
+    "op": "limit",
+    "expected": "0",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "deriv_01",
+    "feature": "derivative",
+    "rows": ["\\frac{d}{dx}\\left(x^{2}\\sin x\\right)"],
+    "op": "differentiate",
+    "expected": "x**2*cos(x) + 2*x*sin(x)",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "deriv_02",
+    "feature": "derivative_var",
+    "rows": ["\\frac{d}{dt}\\left(t^{3}\\right)"],
+    "op": "differentiate",
+    "expected": "3*t**2",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "deriv_03",
+    "feature": "derivative_nth",
+    "rows": ["\\frac{d^{2}}{dx^{2}}\\left(x^{4}\\right)"],
+    "op": "differentiate",
+    "expected": "12*x**2",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "integral_01",
+    "feature": "integral",
+    "rows": ["\\int x e^{x}\\,dx"],
+    "op": "integrate",
+    "expected": "x*exp(x)",
+    "compare": "antiderivative",
+    "status": "exact"
+  },
+  {
+    "id": "integral_02",
+    "feature": "integral_definite",
+    "rows": ["\\int_{0}^{\\pi}\\sin^{2}x\\,dx"],
+    "op": "integrate",
+    "expected": "pi/2",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "sum_01",
+    "feature": "sum",
+    "rows": ["\\sum_{n=1}^{10} n"],
+    "op": "sum",
+    "expected": "55",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "sum_02",
+    "feature": "sum",
+    "rows": ["\\sum_{k=0}^{4} 2^{k}"],
+    "op": "sum",
+    "expected": "31",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "ode_01",
+    "feature": "ode",
+    "rows": ["\\frac{dy}{dx}=2x"],
+    "op": "ode",
+    "expected": "x**2",
+    "compare": "ode_particular_plus_const",
+    "status": "exact"
+  },
+  {
+    "id": "ode_02",
+    "feature": "ode",
+    "rows": ["y'=y"],
+    "op": "ode",
+    "expected": "exp(x)",
+    "compare": "ode_homogeneous_const_multiple",
+    "status": "exact"
+  },
+  {
+    "id": "comb_01",
+    "feature": "combinatorics",
+    "rows": ["\\binom{5}{2}"],
+    "op": "evaluate",
+    "expected": "10",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "comb_02",
+    "feature": "combinatorics",
+    "rows": ["{}_{5}C_{2}"],
+    "op": "evaluate",
+    "expected": "10",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "comb_03",
+    "feature": "combinatorics",
+    "rows": ["{}_{5}P_{2}"],
+    "op": "evaluate",
+    "expected": "20",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "complex_01",
+    "feature": "complex",
+    "rows": ["(2+i)(3-i)"],
+    "op": "evaluate",
+    "expected": "7 + I",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "complex_02",
+    "feature": "conjugate",
+    "rows": ["\\overline{3+4i}"],
+    "op": "evaluate",
+    "expected": "3 - 4*I",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "complex_03",
+    "feature": "complex",
+    "rows": ["\\left|3+4i\\right|"],
+    "op": "evaluate",
+    "expected": "5",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "matrix_01",
+    "feature": "matrix",
+    "rows": ["\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}\\cdot\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}"],
+    "op": "evaluate",
+    "expected": "[[2, 1], [4, 3]]",
+    "compare": "matrix",
+    "status": "exact"
+  },
+  {
+    "id": "determinant_01",
+    "feature": "determinant",
+    "rows": ["\\det\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}"],
+    "op": "evaluate",
+    "expected": "-2",
+    "compare": "equivalent",
+    "status": "exact"
+  },
+  {
+    "id": "status_undefined_01",
+    "feature": "arith",
+    "rows": ["\\frac{1}{0}"],
+    "op": "evaluate",
+    "expected": "—",
+    "compare": "status_only",
+    "status": "undefined"
+  },
+  {
+    "id": "status_divergent_01",
+    "feature": "integral_definite",
+    "rows": ["\\int_{0}^{\\infty}\\frac{1}{x}\\,dx"],
+    "op": "integrate",
+    "expected": "—",
+    "compare": "status_only",
+    "status": "divergent"
+  }
+]

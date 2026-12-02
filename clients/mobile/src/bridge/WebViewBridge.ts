@@ -1,5 +1,7 @@
+import { adaptRowsToMathJson } from "../adapters/mathjsonAdapter";
 import type { EditorCommandName, KeyAction } from "../keypad/types";
 import type { ThemeMode } from "../theme/tokens";
+import type { MathJsonNode } from "../types/generated/contracts";
 import {
   BRIDGE_PROTOCOL_VERSION,
   serializeBridgeOutboundMessage,
@@ -84,6 +86,21 @@ export class WebViewBridge {
 
   public getLastContent(): EditorContentSnapshot {
     return this.lastContent;
+  }
+
+  public getSubmissionPayload(): { readonly latex: string; readonly math_json: MathJsonNode | null } {
+    const nonEmpty = this.lastContent.rows.filter((row) => row.latex.trim().length > 0);
+    if (nonEmpty.length === 0) {
+      return { latex: "", math_json: null };
+    }
+    const latex =
+      nonEmpty.length === 1
+        ? (nonEmpty[0]?.latex.trim() ?? "")
+        : `\\begin{cases}${nonEmpty.map((r) => r.latex.trim()).join("\\\\")}\\end{cases}`;
+    return {
+      latex,
+      math_json: adaptRowsToMathJson(nonEmpty.map((r) => r.mathjson)),
+    };
   }
 
   public handleRawMessage(rawJson: string): void {

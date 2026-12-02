@@ -6,6 +6,7 @@
     "contracts:generate": "node scripts/generate-contracts.mjs",
     "contracts:check": "node scripts/generate-contracts.mjs --check",
     "build:editor": "node scripts/build-editor-assets.mjs",
+    "mathjson:spike": "node scripts/mathjson-spike.mjs",
     "lint": "eslint src __tests__",
     "typecheck": "tsc --noEmit",
     "test": "jest",

@@ -1,0 +1,5150 @@
+{
+  "generatedAt": "2026-12-02",
+  "platform": "mobile",
+  "computeEngineVersion": "0.58.0",
+  "mathliveVersion": "0.110.0",
+  "summary": {
+    "totalTemplates": 104,
+    "ok": 66,
+    "pureReshaping": 7,
+    "semanticOrEngineIssues": 31,
+    "goldenCases": 54
+  },
+  "distinctRawHeads": {
+    "__unit__": 1,
+    "Abs": 1,
+    "Add": 1,
+    "Arccos": 1,
+    "Arccsc": 1,
+    "Arcosh": 1,
+    "Arcsec": 1,
+    "Arcsin": 1,
+    "Arctan": 1,
+    "Arsinh": 1,
+    "Artanh": 1,
+    "Cos": 1,
+    "Cosh": 1,
+    "Cot": 1,
+    "Coth": 1,
+    "Csc": 1,
+    "D": 2,
+    "Degrees": 3,
+    "Delimiter": 13,
+    "Determinant": 1,
+    "Divide": 7,
+    "Equal": 1,
+    "Error": 1,
+    "Exp": 1,
+    "Factorial": 1,
+    "Function": 3,
+    "Greater": 1,
+    "GreaterEqual": 1,
+    "Integrate": 3,
+    "InvisibleOperator": 23,
+    "LatexString": 1,
+    "Lb": 1,
+    "Less": 1,
+    "LessEqual": 1,
+    "Limit": 3,
+    "List": 3,
+    "Ln": 1,
+    "Log": 2,
+    "Matrix": 3,
+    "Multiply": 2,
+    "OverBar": 1,
+    "Power": 6,
+    "Prime": 2,
+    "PseudoInverse": 1,
+    "Root": 2,
+    "Sec": 1,
+    "Sech": 1,
+    "Sequence": 4,
+    "Sin": 2,
+    "Sinh": 1,
+    "Sqrt": 1,
+    "Subscript": 1,
+    "Subtract": 1,
+    "Sum": 1,
+    "Superminus": 1,
+    "Tan": 1,
+    "Tanh": 1,
+    "Tuple": 2
+  },
+  "templates": [
+    {
+      "keyId": "digit_0",
+      "page": "basic",
+      "featureId": "arith",
+      "isPermanentStub": false,
+      "templateLatex": "0",
+      "sampleLatex": "0",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": 0,
+      "adaptedMathJson": 0,
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "digit_1",
+      "page": "basic",
+      "featureId": "arith",
+      "isPermanentStub": false,
+      "templateLatex": "1",
+      "sampleLatex": "1",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": 1,
+      "adaptedMathJson": 1,
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "digit_2",
+      "page": "basic",
+      "featureId": "arith",
+      "isPermanentStub": false,
+      "templateLatex": "2",
+      "sampleLatex": "2",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": 2,
+      "adaptedMathJson": 2,
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "digit_3",
+      "page": "basic",
+      "featureId": "arith",
+      "isPermanentStub": false,
+      "templateLatex": "3",
+      "sampleLatex": "3",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": 3,
+      "adaptedMathJson": 3,
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "digit_4",
+      "page": "basic",
+      "featureId": "arith",
+      "isPermanentStub": false,
+      "templateLatex": "4",
+      "sampleLatex": "4",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": 4,
+      "adaptedMathJson": 4,
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "digit_5",
+      "page": "basic",
+      "featureId": "arith",
+      "isPermanentStub": false,
+      "templateLatex": "5",
+      "sampleLatex": "5",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": 5,
+      "adaptedMathJson": 5,
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "digit_6",
+      "page": "basic",
+      "featureId": "arith",
+      "isPermanentStub": false,
+      "templateLatex": "6",
+      "sampleLatex": "6",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": 6,
+      "adaptedMathJson": 6,
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "digit_7",
+      "page": "basic",
+      "featureId": "arith",
+      "isPermanentStub": false,
+      "templateLatex": "7",
+      "sampleLatex": "7",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": 7,
+      "adaptedMathJson": 7,
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "digit_8",
+      "page": "basic",
+      "featureId": "arith",
+      "isPermanentStub": false,
+      "templateLatex": "8",
+      "sampleLatex": "8",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": 8,
+      "adaptedMathJson": 8,
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "digit_9",
+      "page": "basic",
+      "featureId": "arith",
+      "isPermanentStub": false,
+      "templateLatex": "9",
+      "sampleLatex": "9",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": 9,
+      "adaptedMathJson": 9,
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "decimal",
+      "page": "basic",
+      "featureId": "arith",
+      "isPermanentStub": false,
+      "templateLatex": ".",
+      "sampleLatex": "1.5",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": 1.5,
+      "adaptedMathJson": 1.5,
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "op_add",
+      "page": "basic",
+      "featureId": "arith",
+      "isPermanentStub": false,
+      "templateLatex": "+",
+      "sampleLatex": "2+3",
+      "rawHeads": [
+        "Add"
+      ],
+      "adaptedHeads": [
+        "Add"
+      ],
+      "rawMathJson": [
+        "Add",
+        2,
+        3
+      ],
+      "adaptedMathJson": [
+        "Add",
+        2,
+        3
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "op_sub",
+      "page": "basic",
+      "featureId": "arith",
+      "isPermanentStub": false,
+      "templateLatex": "-",
+      "sampleLatex": "5-2",
+      "rawHeads": [
+        "Subtract"
+      ],
+      "adaptedHeads": [
+        "Subtract"
+      ],
+      "rawMathJson": [
+        "Subtract",
+        5,
+        2
+      ],
+      "adaptedMathJson": [
+        "Subtract",
+        5,
+        2
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "op_mul",
+      "page": "basic",
+      "featureId": "arith",
+      "isPermanentStub": false,
+      "templateLatex": "\\cdot",
+      "sampleLatex": "7\\cdot3",
+      "rawHeads": [
+        "Multiply"
+      ],
+      "adaptedHeads": [
+        "Multiply"
+      ],
+      "rawMathJson": [
+        "Multiply",
+        7,
+        3
+      ],
+      "adaptedMathJson": [
+        "Multiply",
+        7,
+        3
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "op_div",
+      "page": "basic",
+      "featureId": "arith",
+      "isPermanentStub": false,
+      "templateLatex": "\\div",
+      "sampleLatex": "8\\div2",
+      "rawHeads": [
+        "Divide"
+      ],
+      "adaptedHeads": [
+        "Divide"
+      ],
+      "rawMathJson": [
+        "Divide",
+        8,
+        2
+      ],
+      "adaptedMathJson": [
+        "Divide",
+        8,
+        2
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "paren",
+      "page": "basic",
+      "featureId": null,
+      "isPermanentStub": false,
+      "templateLatex": "\\left(#@\\right)",
+      "sampleLatex": "\\left(x\\right)",
+      "rawHeads": [
+        "Delimiter"
+      ],
+      "adaptedHeads": [
+        "Delimiter"
+      ],
+      "rawMathJson": [
+        "Delimiter",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Delimiter",
+        "x"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "var_x",
+      "page": "basic",
+      "featureId": null,
+      "isPermanentStub": false,
+      "templateLatex": "x",
+      "sampleLatex": "x",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": "x",
+      "adaptedMathJson": "x",
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "var_y",
+      "page": "basic",
+      "featureId": null,
+      "isPermanentStub": false,
+      "templateLatex": "y",
+      "sampleLatex": "y",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": "y",
+      "adaptedMathJson": "y",
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "var_t",
+      "page": "basic",
+      "featureId": null,
+      "isPermanentStub": false,
+      "templateLatex": "t",
+      "sampleLatex": "t",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": "t",
+      "adaptedMathJson": "t",
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "var_n",
+      "page": "basic",
+      "featureId": null,
+      "isPermanentStub": false,
+      "templateLatex": "n",
+      "sampleLatex": "n",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": "n",
+      "adaptedMathJson": "n",
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "fraction",
+      "page": "basic",
+      "featureId": "fraction",
+      "isPermanentStub": false,
+      "templateLatex": "\\frac{#@}{#?}",
+      "sampleLatex": "\\frac{x}{2}",
+      "rawHeads": [
+        "Divide"
+      ],
+      "adaptedHeads": [
+        "Divide"
+      ],
+      "rawMathJson": [
+        "Divide",
+        "x",
+        2
+      ],
+      "adaptedMathJson": [
+        "Divide",
+        "x",
+        2
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "mixed_number",
+      "page": "basic",
+      "featureId": "mixed_number",
+      "isPermanentStub": false,
+      "templateLatex": "#?\\frac{#?}{#?}",
+      "sampleLatex": "2\\frac{2}{2}",
+      "rawHeads": [
+        "InvisibleOperator",
+        "Divide"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator",
+        "Divide"
+      ],
+      "rawMathJson": [
+        "InvisibleOperator",
+        2,
+        [
+          "Divide",
+          2,
+          2
+        ]
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        2,
+        [
+          "Divide",
+          2,
+          2
+        ]
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Semantic: ComputeEngine parses `2\\frac{1}{3}` as InvisibleOperator(2, Divide(1,3)) instead of mixed addition."
+    },
+    {
+      "keyId": "sqrt",
+      "page": "basic",
+      "featureId": "root",
+      "isPermanentStub": false,
+      "templateLatex": "\\sqrt{#@}",
+      "sampleLatex": "\\sqrt{x}",
+      "rawHeads": [
+        "Sqrt"
+      ],
+      "adaptedHeads": [
+        "Sqrt"
+      ],
+      "rawMathJson": [
+        "Sqrt",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Sqrt",
+        "x"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "cbrt",
+      "page": "basic",
+      "featureId": "root",
+      "isPermanentStub": false,
+      "templateLatex": "\\sqrt[3]{#@}",
+      "sampleLatex": "\\sqrt[3]{x}",
+      "rawHeads": [
+        "Root"
+      ],
+      "adaptedHeads": [
+        "Root"
+      ],
+      "rawMathJson": [
+        "Root",
+        "x",
+        3
+      ],
+      "adaptedMathJson": [
+        "Root",
+        "x",
+        3
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "nth_root",
+      "page": "basic",
+      "featureId": "root",
+      "isPermanentStub": false,
+      "templateLatex": "\\sqrt[#?]{#@}",
+      "sampleLatex": "\\sqrt[2]{x}",
+      "rawHeads": [
+        "Root"
+      ],
+      "adaptedHeads": [
+        "Root"
+      ],
+      "rawMathJson": [
+        "Root",
+        "x",
+        2
+      ],
+      "adaptedMathJson": [
+        "Root",
+        "x",
+        2
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "square",
+      "page": "basic",
+      "featureId": "power",
+      "isPermanentStub": false,
+      "templateLatex": "^{2}",
+      "sampleLatex": "x^{2}",
+      "rawHeads": [
+        "Power"
+      ],
+      "adaptedHeads": [
+        "Power"
+      ],
+      "rawMathJson": [
+        "Power",
+        "x",
+        2
+      ],
+      "adaptedMathJson": [
+        "Power",
+        "x",
+        2
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "cube",
+      "page": "basic",
+      "featureId": "power",
+      "isPermanentStub": false,
+      "templateLatex": "^{3}",
+      "sampleLatex": "x^{3}",
+      "rawHeads": [
+        "Power"
+      ],
+      "adaptedHeads": [
+        "Power"
+      ],
+      "rawMathJson": [
+        "Power",
+        "x",
+        3
+      ],
+      "adaptedMathJson": [
+        "Power",
+        "x",
+        3
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "power",
+      "page": "basic",
+      "featureId": "power",
+      "isPermanentStub": false,
+      "templateLatex": "^{#?}",
+      "sampleLatex": "2^{3}",
+      "rawHeads": [
+        "Power"
+      ],
+      "adaptedHeads": [
+        "Power"
+      ],
+      "rawMathJson": [
+        "Power",
+        2,
+        3
+      ],
+      "adaptedMathJson": [
+        "Power",
+        2,
+        3
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "pi",
+      "page": "basic",
+      "featureId": "pi_e",
+      "isPermanentStub": false,
+      "templateLatex": "\\pi",
+      "sampleLatex": "\\pi",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": "Pi",
+      "adaptedMathJson": "Pi",
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "pi_half",
+      "page": "basic",
+      "featureId": "pi_e",
+      "isPermanentStub": false,
+      "templateLatex": "\\frac{\\pi}{2}",
+      "sampleLatex": "\\frac{\\pi}{2}",
+      "rawHeads": [
+        "Divide"
+      ],
+      "adaptedHeads": [
+        "Divide"
+      ],
+      "rawMathJson": [
+        "Divide",
+        "Pi",
+        2
+      ],
+      "adaptedMathJson": [
+        "Divide",
+        "Pi",
+        2
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "pi_third",
+      "page": "basic",
+      "featureId": "pi_e",
+      "isPermanentStub": false,
+      "templateLatex": "\\frac{\\pi}{3}",
+      "sampleLatex": "\\frac{\\pi}{3}",
+      "rawHeads": [
+        "Divide"
+      ],
+      "adaptedHeads": [
+        "Divide"
+      ],
+      "rawMathJson": [
+        "Divide",
+        "Pi",
+        3
+      ],
+      "adaptedMathJson": [
+        "Divide",
+        "Pi",
+        3
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "percent",
+      "page": "basic",
+      "featureId": "percent",
+      "isPermanentStub": false,
+      "templateLatex": "\\%",
+      "sampleLatex": "10\\%\\cdot100",
+      "rawHeads": [
+        "Multiply"
+      ],
+      "adaptedHeads": [
+        "Multiply"
+      ],
+      "rawMathJson": [
+        "Multiply",
+        0.1,
+        100
+      ],
+      "adaptedMathJson": [
+        "Multiply",
+        0.1,
+        100
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Semantic: ComputeEngine evaluates `10%` to float 0.1 rather than preserving exact Percent node."
+    },
+    {
+      "keyId": "equals",
+      "page": "basic",
+      "featureId": "equation",
+      "isPermanentStub": false,
+      "templateLatex": "=",
+      "sampleLatex": "2x=6",
+      "rawHeads": [
+        "Equal",
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "Equal",
+        "InvisibleOperator"
+      ],
+      "rawMathJson": [
+        "Equal",
+        [
+          "InvisibleOperator",
+          2,
+          "x"
+        ],
+        6
+      ],
+      "adaptedMathJson": [
+        "Equal",
+        [
+          "InvisibleOperator",
+          2,
+          "x"
+        ],
+        6
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "gt",
+      "page": "basic",
+      "featureId": "inequality",
+      "isPermanentStub": false,
+      "templateLatex": ">",
+      "sampleLatex": "2x>4",
+      "rawHeads": [
+        "Greater",
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "Greater",
+        "InvisibleOperator"
+      ],
+      "rawMathJson": [
+        "Greater",
+        [
+          "InvisibleOperator",
+          2,
+          "x"
+        ],
+        4
+      ],
+      "adaptedMathJson": [
+        "Greater",
+        [
+          "InvisibleOperator",
+          2,
+          "x"
+        ],
+        4
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "ge",
+      "page": "basic",
+      "featureId": "inequality",
+      "isPermanentStub": false,
+      "templateLatex": "\\ge",
+      "sampleLatex": "2x\\ge4",
+      "rawHeads": [
+        "GreaterEqual",
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "GreaterEqual",
+        "InvisibleOperator"
+      ],
+      "rawMathJson": [
+        "GreaterEqual",
+        [
+          "InvisibleOperator",
+          2,
+          "x"
+        ],
+        4
+      ],
+      "adaptedMathJson": [
+        "GreaterEqual",
+        [
+          "InvisibleOperator",
+          2,
+          "x"
+        ],
+        4
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "lt",
+      "page": "basic",
+      "featureId": "inequality",
+      "isPermanentStub": false,
+      "templateLatex": "<",
+      "sampleLatex": "2x<4",
+      "rawHeads": [
+        "Less",
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "Less",
+        "InvisibleOperator"
+      ],
+      "rawMathJson": [
+        "Less",
+        [
+          "InvisibleOperator",
+          2,
+          "x"
+        ],
+        4
+      ],
+      "adaptedMathJson": [
+        "Less",
+        [
+          "InvisibleOperator",
+          2,
+          "x"
+        ],
+        4
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "le",
+      "page": "basic",
+      "featureId": "inequality",
+      "isPermanentStub": false,
+      "templateLatex": "\\le",
+      "sampleLatex": "2x\\le4",
+      "rawHeads": [
+        "LessEqual",
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "LessEqual",
+        "InvisibleOperator"
+      ],
+      "rawMathJson": [
+        "LessEqual",
+        [
+          "InvisibleOperator",
+          2,
+          "x"
+        ],
+        4
+      ],
+      "adaptedMathJson": [
+        "LessEqual",
+        [
+          "InvisibleOperator",
+          2,
+          "x"
+        ],
+        4
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "abs",
+      "page": "basic",
+      "featureId": "abs",
+      "isPermanentStub": false,
+      "templateLatex": "\\left|#@\\right|",
+      "sampleLatex": "\\left|x\\right|",
+      "rawHeads": [
+        "Abs"
+      ],
+      "adaptedHeads": [
+        "Abs"
+      ],
+      "rawMathJson": [
+        "Abs",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Abs",
+        "x"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "factorial",
+      "page": "basic",
+      "featureId": "factorial",
+      "isPermanentStub": false,
+      "templateLatex": "!",
+      "sampleLatex": "5!",
+      "rawHeads": [
+        "Factorial"
+      ],
+      "adaptedHeads": [
+        "Factorial"
+      ],
+      "rawMathJson": [
+        "Factorial",
+        5
+      ],
+      "adaptedMathJson": [
+        "Factorial",
+        5
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "fn_fx",
+      "page": "functions",
+      "featureId": "function_def",
+      "isPermanentStub": false,
+      "templateLatex": "f(x)",
+      "sampleLatex": "f(x)",
+      "rawHeads": [
+        "InvisibleOperator",
+        "Delimiter"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator",
+        "Delimiter"
+      ],
+      "rawMathJson": [
+        "InvisibleOperator",
+        "f",
+        [
+          "Delimiter",
+          "x"
+        ]
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        "f",
+        [
+          "Delimiter",
+          "x"
+        ]
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "fn_fxy",
+      "page": "functions",
+      "featureId": "function_def",
+      "isPermanentStub": false,
+      "templateLatex": "f(x,y)",
+      "sampleLatex": "f(x,y)",
+      "rawHeads": [
+        "InvisibleOperator",
+        "Delimiter",
+        "Sequence"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator",
+        "List"
+      ],
+      "rawMathJson": [
+        "InvisibleOperator",
+        "f",
+        [
+          "Delimiter",
+          [
+            "Sequence",
+            "x",
+            "y"
+          ],
+          "'(,)'"
+        ]
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        "f",
+        [
+          "List",
+          "x",
+          "y"
+        ]
+      ],
+      "classification": "pure_reshaping",
+      "note": "Normalized structurally in mathjsonAdapter.ts."
+    },
+    {
+      "keyId": "fn_slot1",
+      "page": "functions",
+      "featureId": "function_def",
+      "isPermanentStub": false,
+      "templateLatex": "#?(#?)",
+      "sampleLatex": "g(x)",
+      "rawHeads": [
+        "InvisibleOperator",
+        "Delimiter"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator",
+        "Delimiter"
+      ],
+      "rawMathJson": [
+        "InvisibleOperator",
+        "g",
+        [
+          "Delimiter",
+          "x"
+        ]
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        "g",
+        [
+          "Delimiter",
+          "x"
+        ]
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "fn_slot2",
+      "page": "functions",
+      "featureId": "function_def",
+      "isPermanentStub": false,
+      "templateLatex": "#?(#?,#?)",
+      "sampleLatex": "g(x,y)",
+      "rawHeads": [
+        "InvisibleOperator",
+        "Delimiter",
+        "Sequence"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator",
+        "List"
+      ],
+      "rawMathJson": [
+        "InvisibleOperator",
+        "g",
+        [
+          "Delimiter",
+          [
+            "Sequence",
+            "x",
+            "y"
+          ],
+          "'(,)'"
+        ]
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        "g",
+        [
+          "List",
+          "x",
+          "y"
+        ]
+      ],
+      "classification": "pure_reshaping",
+      "note": "Normalized structurally in mathjsonAdapter.ts."
+    },
+    {
+      "keyId": "log10",
+      "page": "functions",
+      "featureId": "log",
+      "isPermanentStub": false,
+      "templateLatex": "\\log_{10}(#@)",
+      "sampleLatex": "\\log_{10}(x)",
+      "rawHeads": [
+        "Log"
+      ],
+      "adaptedHeads": [
+        "Log"
+      ],
+      "rawMathJson": [
+        "Log",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Log",
+        "x"
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Semantic: ComputeEngine drops subscript 10 and emits unary `[\"Log\", x]`, which StepSolver evaluates in natural base e."
+    },
+    {
+      "keyId": "log2",
+      "page": "functions",
+      "featureId": "log",
+      "isPermanentStub": false,
+      "templateLatex": "\\log_{2}(#@)",
+      "sampleLatex": "\\log_{2}(x)",
+      "rawHeads": [
+        "Lb"
+      ],
+      "adaptedHeads": [
+        "Log"
+      ],
+      "rawMathJson": [
+        "Lb",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Log",
+        "x",
+        2
+      ],
+      "classification": "pure_reshaping",
+      "note": "Normalized structurally in mathjsonAdapter.ts."
+    },
+    {
+      "keyId": "log_base",
+      "page": "functions",
+      "featureId": "log",
+      "isPermanentStub": false,
+      "templateLatex": "\\log_{#?}(#@)",
+      "sampleLatex": "\\log_{3}(x)",
+      "rawHeads": [
+        "Log"
+      ],
+      "adaptedHeads": [
+        "Log"
+      ],
+      "rawMathJson": [
+        "Log",
+        "x",
+        3
+      ],
+      "adaptedMathJson": [
+        "Log",
+        "x",
+        3
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "const_e",
+      "page": "functions",
+      "featureId": "ln_exp",
+      "isPermanentStub": false,
+      "templateLatex": "e",
+      "sampleLatex": "e",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": "e",
+      "adaptedMathJson": "e",
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "exp",
+      "page": "functions",
+      "featureId": "ln_exp",
+      "isPermanentStub": false,
+      "templateLatex": "\\exp(#@)",
+      "sampleLatex": "\\exp(x)",
+      "rawHeads": [
+        "Exp"
+      ],
+      "adaptedHeads": [
+        "Exp"
+      ],
+      "rawMathJson": [
+        "Exp",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Exp",
+        "x"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "ln",
+      "page": "functions",
+      "featureId": "ln_exp",
+      "isPermanentStub": false,
+      "templateLatex": "\\ln(#@)",
+      "sampleLatex": "\\ln(x)",
+      "rawHeads": [
+        "Ln"
+      ],
+      "adaptedHeads": [
+        "Ln"
+      ],
+      "rawMathJson": [
+        "Ln",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Ln",
+        "x"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "imag_i",
+      "page": "functions",
+      "featureId": "complex",
+      "isPermanentStub": false,
+      "templateLatex": "i",
+      "sampleLatex": "i",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": "i",
+      "adaptedMathJson": "i",
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "var_z",
+      "page": "functions",
+      "featureId": "complex",
+      "isPermanentStub": false,
+      "templateLatex": "z",
+      "sampleLatex": "z",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": "z",
+      "adaptedMathJson": "z",
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "conjugate",
+      "page": "functions",
+      "featureId": "conjugate",
+      "isPermanentStub": false,
+      "templateLatex": "\\overline{#@}",
+      "sampleLatex": "\\overline{x}",
+      "rawHeads": [
+        "OverBar"
+      ],
+      "adaptedHeads": [
+        "OverBar"
+      ],
+      "rawMathJson": [
+        "OverBar",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "OverBar",
+        "x"
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Head mismatch: ComputeEngine emits `[\"OverBar\", x]`; engine lacks conjugate function."
+    },
+    {
+      "keyId": "matrix",
+      "page": "functions",
+      "featureId": "matrix",
+      "isPermanentStub": false,
+      "templateLatex": "\\begin{pmatrix}#?&#?\\\\#?&#?\\end{pmatrix}",
+      "sampleLatex": "\\begin{pmatrix}2&2\\\\2&2\\end{pmatrix}",
+      "rawHeads": [
+        "Matrix",
+        "List"
+      ],
+      "adaptedHeads": [
+        "List"
+      ],
+      "rawMathJson": [
+        "Matrix",
+        [
+          "List",
+          [
+            "List",
+            2,
+            2
+          ],
+          [
+            "List",
+            2,
+            2
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "List",
+        [
+          "List",
+          2,
+          2
+        ],
+        [
+          "List",
+          2,
+          2
+        ]
+      ],
+      "classification": "pure_reshaping",
+      "note": "Normalized structurally in mathjsonAdapter.ts."
+    },
+    {
+      "keyId": "matrix_bracket",
+      "page": "functions",
+      "featureId": "matrix",
+      "isPermanentStub": false,
+      "templateLatex": "\\begin{bmatrix}#?&#?\\\\#?&#?\\end{bmatrix}",
+      "sampleLatex": "\\begin{bmatrix}2&2\\\\2&2\\end{bmatrix}",
+      "rawHeads": [
+        "Matrix",
+        "List"
+      ],
+      "adaptedHeads": [
+        "List"
+      ],
+      "rawMathJson": [
+        "Matrix",
+        [
+          "List",
+          [
+            "List",
+            2,
+            2
+          ],
+          [
+            "List",
+            2,
+            2
+          ]
+        ],
+        "'[]'"
+      ],
+      "adaptedMathJson": [
+        "List",
+        [
+          "List",
+          2,
+          2
+        ],
+        [
+          "List",
+          2,
+          2
+        ]
+      ],
+      "classification": "pure_reshaping",
+      "note": "Normalized structurally in mathjsonAdapter.ts."
+    },
+    {
+      "keyId": "det",
+      "page": "functions",
+      "featureId": "determinant",
+      "isPermanentStub": false,
+      "templateLatex": "\\det\\left(\\begin{pmatrix}#?&#?\\\\#?&#?\\end{pmatrix}\\right)",
+      "sampleLatex": "\\det\\left(\\begin{pmatrix}2&2\\\\2&2\\end{pmatrix}\\right)",
+      "rawHeads": [
+        "Determinant",
+        "Matrix",
+        "List"
+      ],
+      "adaptedHeads": [
+        "Determinant",
+        "List"
+      ],
+      "rawMathJson": [
+        "Determinant",
+        [
+          "Matrix",
+          [
+            "List",
+            [
+              "List",
+              2,
+              2
+            ],
+            [
+              "List",
+              2,
+              2
+            ]
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Determinant",
+        [
+          "List",
+          [
+            "List",
+            2,
+            2
+          ],
+          [
+            "List",
+            2,
+            2
+          ]
+        ]
+      ],
+      "classification": "pure_reshaping",
+      "note": "Normalized structurally in mathjsonAdapter.ts."
+    },
+    {
+      "keyId": "comb_c",
+      "page": "functions",
+      "featureId": "combinatorics",
+      "isPermanentStub": false,
+      "templateLatex": "{}_{#?}C_{#?}",
+      "sampleLatex": "{}_{2}C_{2}",
+      "rawHeads": [
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator"
+      ],
+      "rawMathJson": [
+        "InvisibleOperator",
+        "_",
+        2,
+        "C_2"
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        "_",
+        2,
+        "C_2"
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Notation/semantic: `{}_nC_r` splits into `InvisibleOperator(\"_\", n, C_r)`."
+    },
+    {
+      "keyId": "perm_p",
+      "page": "functions",
+      "featureId": "combinatorics",
+      "isPermanentStub": false,
+      "templateLatex": "{}_{#?}P_{#?}",
+      "sampleLatex": "{}_{2}P_{2}",
+      "rawHeads": [
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator"
+      ],
+      "rawMathJson": [
+        "InvisibleOperator",
+        "_",
+        2,
+        "P_2"
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        "_",
+        2,
+        "P_2"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "binomial",
+      "page": "functions",
+      "featureId": "combinatorics",
+      "isPermanentStub": false,
+      "templateLatex": "\\binom{#?}{#?}",
+      "sampleLatex": "\\binom{2}{2}",
+      "rawHeads": [
+        "InvisibleOperator",
+        "Error",
+        "LatexString"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator",
+        "Error",
+        "LatexString"
+      ],
+      "rawMathJson": [
+        "InvisibleOperator",
+        [
+          "Error",
+          "'unexpected-command'",
+          [
+            "LatexString",
+            "'\\binom'"
+          ]
+        ],
+        2,
+        2
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        [
+          "Error",
+          "'unexpected-command'",
+          [
+            "LatexString",
+            "'\\binom'"
+          ]
+        ],
+        2,
+        2
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Parse Error: ComputeEngine 0.58.0 rejects `\\binom{n}{k}` as unexpected-command."
+    },
+    {
+      "keyId": "var_v",
+      "page": "functions",
+      "featureId": "combinatorics",
+      "isPermanentStub": true,
+      "templateLatex": "{}_{#?}V_{#?}",
+      "sampleLatex": "{}_{2}V_{2}",
+      "rawHeads": [
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator"
+      ],
+      "rawMathJson": [
+        "InvisibleOperator",
+        "_",
+        2,
+        "V_2"
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        "_",
+        2,
+        "V_2"
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Permanent stub key: undefined variation symbol V."
+    },
+    {
+      "keyId": "sign",
+      "page": "functions",
+      "featureId": "sign",
+      "isPermanentStub": false,
+      "templateLatex": "\\operatorname{sign}(#@)",
+      "sampleLatex": "\\operatorname{sign}(x)",
+      "rawHeads": [
+        "InvisibleOperator",
+        "Delimiter"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator",
+        "Delimiter"
+      ],
+      "rawMathJson": [
+        "InvisibleOperator",
+        "sign",
+        [
+          "Delimiter",
+          "x"
+        ]
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        "sign",
+        [
+          "Delimiter",
+          "x"
+        ]
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Function lookup: ComputeEngine parses `\\operatorname{sign}(x)` as InvisibleOperator(\"sign\", Delimiter(x))."
+    },
+    {
+      "keyId": "list_3",
+      "page": "functions",
+      "featureId": "list",
+      "isPermanentStub": true,
+      "templateLatex": "#?,#?,#?",
+      "sampleLatex": "2,2,2",
+      "rawHeads": [
+        "Delimiter",
+        "Sequence"
+      ],
+      "adaptedHeads": [
+        "List"
+      ],
+      "rawMathJson": [
+        "Delimiter",
+        [
+          "Sequence",
+          2,
+          2,
+          2
+        ],
+        "','"
+      ],
+      "adaptedMathJson": [
+        "List",
+        2,
+        2,
+        2
+      ],
+      "classification": "pure_reshaping",
+      "note": "Normalized structurally in mathjsonAdapter.ts."
+    },
+    {
+      "keyId": "list_ellipsis",
+      "page": "functions",
+      "featureId": "list",
+      "isPermanentStub": true,
+      "templateLatex": "#?,#?,#?,\\ldots",
+      "sampleLatex": "2,2,2,\\ldots",
+      "rawHeads": [
+        "Delimiter",
+        "Sequence"
+      ],
+      "adaptedHeads": [
+        "List"
+      ],
+      "rawMathJson": [
+        "Delimiter",
+        [
+          "Sequence",
+          2,
+          2,
+          2,
+          "ContinuationPlaceholder"
+        ],
+        "','"
+      ],
+      "adaptedMathJson": [
+        "List",
+        2,
+        2,
+        2,
+        "ContinuationPlaceholder"
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Notation: includes ContinuationPlaceholder atom after ellipsis."
+    },
+    {
+      "keyId": "subscript",
+      "page": "functions",
+      "featureId": "subscript",
+      "isPermanentStub": false,
+      "templateLatex": "#?_{#?}",
+      "sampleLatex": "2_{2}",
+      "rawHeads": [
+        "Subscript"
+      ],
+      "adaptedHeads": [
+        "Subscript"
+      ],
+      "rawMathJson": [
+        "Subscript",
+        2,
+        2
+      ],
+      "adaptedMathJson": [
+        "Subscript",
+        2,
+        2
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "seq_an",
+      "page": "functions",
+      "featureId": "sequence",
+      "isPermanentStub": true,
+      "templateLatex": "a_{n}",
+      "sampleLatex": "a_{n}",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": "a_n",
+      "adaptedMathJson": "a_n",
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "sin",
+      "page": "trig",
+      "featureId": "trig",
+      "isPermanentStub": false,
+      "templateLatex": "\\sin(#@)",
+      "sampleLatex": "\\sin(x)",
+      "rawHeads": [
+        "Sin"
+      ],
+      "adaptedHeads": [
+        "Sin"
+      ],
+      "rawMathJson": [
+        "Sin",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Sin",
+        "x"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "cos",
+      "page": "trig",
+      "featureId": "trig",
+      "isPermanentStub": false,
+      "templateLatex": "\\cos(#@)",
+      "sampleLatex": "\\cos(x)",
+      "rawHeads": [
+        "Cos"
+      ],
+      "adaptedHeads": [
+        "Cos"
+      ],
+      "rawMathJson": [
+        "Cos",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Cos",
+        "x"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "tan",
+      "page": "trig",
+      "featureId": "trig",
+      "isPermanentStub": false,
+      "templateLatex": "\\tan(#@)",
+      "sampleLatex": "\\tan(x)",
+      "rawHeads": [
+        "Tan"
+      ],
+      "adaptedHeads": [
+        "Tan"
+      ],
+      "rawMathJson": [
+        "Tan",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Tan",
+        "x"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "cot",
+      "page": "trig",
+      "featureId": "trig_reciprocal",
+      "isPermanentStub": false,
+      "templateLatex": "\\cot(#@)",
+      "sampleLatex": "\\cot(x)",
+      "rawHeads": [
+        "Cot"
+      ],
+      "adaptedHeads": [
+        "Cot"
+      ],
+      "rawMathJson": [
+        "Cot",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Cot",
+        "x"
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Engine gap: `Cot` not yet in StepSolver _FUNCTIONS table (trig_reciprocal = false)."
+    },
+    {
+      "keyId": "sec",
+      "page": "trig",
+      "featureId": "trig_reciprocal",
+      "isPermanentStub": false,
+      "templateLatex": "\\sec(#@)",
+      "sampleLatex": "\\sec(x)",
+      "rawHeads": [
+        "Sec"
+      ],
+      "adaptedHeads": [
+        "Sec"
+      ],
+      "rawMathJson": [
+        "Sec",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Sec",
+        "x"
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Engine gap: `Sec` not yet in StepSolver _FUNCTIONS table (trig_reciprocal = false)."
+    },
+    {
+      "keyId": "csc",
+      "page": "trig",
+      "featureId": "trig_reciprocal",
+      "isPermanentStub": false,
+      "templateLatex": "\\csc(#@)",
+      "sampleLatex": "\\csc(x)",
+      "rawHeads": [
+        "Csc"
+      ],
+      "adaptedHeads": [
+        "Csc"
+      ],
+      "rawMathJson": [
+        "Csc",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Csc",
+        "x"
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Engine gap: `Csc` not yet in StepSolver _FUNCTIONS table (trig_reciprocal = false)."
+    },
+    {
+      "keyId": "arcsin",
+      "page": "trig",
+      "featureId": "trig_inverse",
+      "isPermanentStub": false,
+      "templateLatex": "\\arcsin(#@)",
+      "sampleLatex": "\\arcsin(x)",
+      "rawHeads": [
+        "Arcsin"
+      ],
+      "adaptedHeads": [
+        "Arcsin"
+      ],
+      "rawMathJson": [
+        "Arcsin",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Arcsin",
+        "x"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "arccos",
+      "page": "trig",
+      "featureId": "trig_inverse",
+      "isPermanentStub": false,
+      "templateLatex": "\\arccos(#@)",
+      "sampleLatex": "\\arccos(x)",
+      "rawHeads": [
+        "Arccos"
+      ],
+      "adaptedHeads": [
+        "Arccos"
+      ],
+      "rawMathJson": [
+        "Arccos",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Arccos",
+        "x"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "arctan",
+      "page": "trig",
+      "featureId": "trig_inverse",
+      "isPermanentStub": false,
+      "templateLatex": "\\arctan(#@)",
+      "sampleLatex": "\\arctan(x)",
+      "rawHeads": [
+        "Arctan"
+      ],
+      "adaptedHeads": [
+        "Arctan"
+      ],
+      "rawMathJson": [
+        "Arctan",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Arctan",
+        "x"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "arccot",
+      "page": "trig",
+      "featureId": "trig_reciprocal",
+      "isPermanentStub": false,
+      "templateLatex": "\\operatorname{arccot}(#@)",
+      "sampleLatex": "\\operatorname{arccot}(x)",
+      "rawHeads": [
+        "InvisibleOperator",
+        "Delimiter"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator",
+        "Delimiter"
+      ],
+      "rawMathJson": [
+        "InvisibleOperator",
+        "arccot",
+        [
+          "Delimiter",
+          "x"
+        ]
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        "arccot",
+        [
+          "Delimiter",
+          "x"
+        ]
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Head mismatch: ComputeEngine parses `\\operatorname{arccot}` as InvisibleOperator(\"arccot\", ...)."
+    },
+    {
+      "keyId": "arcsec",
+      "page": "trig",
+      "featureId": "trig_reciprocal",
+      "isPermanentStub": false,
+      "templateLatex": "\\operatorname{arcsec}(#@)",
+      "sampleLatex": "\\operatorname{arcsec}(x)",
+      "rawHeads": [
+        "Arcsec"
+      ],
+      "adaptedHeads": [
+        "Arcsec"
+      ],
+      "rawMathJson": [
+        "Arcsec",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Arcsec",
+        "x"
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Engine gap: `Arcsec` not yet in StepSolver _FUNCTIONS table (trig_reciprocal = false)."
+    },
+    {
+      "keyId": "arccsc",
+      "page": "trig",
+      "featureId": "trig_reciprocal",
+      "isPermanentStub": false,
+      "templateLatex": "\\operatorname{arccsc}(#@)",
+      "sampleLatex": "\\operatorname{arccsc}(x)",
+      "rawHeads": [
+        "Arccsc"
+      ],
+      "adaptedHeads": [
+        "Arccsc"
+      ],
+      "rawMathJson": [
+        "Arccsc",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Arccsc",
+        "x"
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Engine gap: `Arccsc` not yet in StepSolver _FUNCTIONS table (trig_reciprocal = false)."
+    },
+    {
+      "keyId": "sinh",
+      "page": "trig",
+      "featureId": "hyperbolic",
+      "isPermanentStub": false,
+      "templateLatex": "\\sinh(#@)",
+      "sampleLatex": "\\sinh(x)",
+      "rawHeads": [
+        "Sinh"
+      ],
+      "adaptedHeads": [
+        "Sinh"
+      ],
+      "rawMathJson": [
+        "Sinh",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Sinh",
+        "x"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "cosh",
+      "page": "trig",
+      "featureId": "hyperbolic",
+      "isPermanentStub": false,
+      "templateLatex": "\\cosh(#@)",
+      "sampleLatex": "\\cosh(x)",
+      "rawHeads": [
+        "Cosh"
+      ],
+      "adaptedHeads": [
+        "Cosh"
+      ],
+      "rawMathJson": [
+        "Cosh",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Cosh",
+        "x"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "tanh",
+      "page": "trig",
+      "featureId": "hyperbolic",
+      "isPermanentStub": false,
+      "templateLatex": "\\tanh(#@)",
+      "sampleLatex": "\\tanh(x)",
+      "rawHeads": [
+        "Tanh"
+      ],
+      "adaptedHeads": [
+        "Tanh"
+      ],
+      "rawMathJson": [
+        "Tanh",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Tanh",
+        "x"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "coth",
+      "page": "trig",
+      "featureId": "trig_reciprocal",
+      "isPermanentStub": false,
+      "templateLatex": "\\coth(#@)",
+      "sampleLatex": "\\coth(x)",
+      "rawHeads": [
+        "Coth"
+      ],
+      "adaptedHeads": [
+        "Coth"
+      ],
+      "rawMathJson": [
+        "Coth",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Coth",
+        "x"
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Engine gap: `Coth` not yet in StepSolver _FUNCTIONS table (trig_reciprocal = false)."
+    },
+    {
+      "keyId": "sech",
+      "page": "trig",
+      "featureId": "trig_reciprocal",
+      "isPermanentStub": false,
+      "templateLatex": "\\operatorname{sech}(#@)",
+      "sampleLatex": "\\operatorname{sech}(x)",
+      "rawHeads": [
+        "Sech"
+      ],
+      "adaptedHeads": [
+        "Sech"
+      ],
+      "rawMathJson": [
+        "Sech",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Sech",
+        "x"
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Engine gap: `Sech` not yet in StepSolver _FUNCTIONS table (trig_reciprocal = false)."
+    },
+    {
+      "keyId": "csch",
+      "page": "trig",
+      "featureId": "trig_reciprocal",
+      "isPermanentStub": false,
+      "templateLatex": "\\operatorname{csch}(#@)",
+      "sampleLatex": "\\operatorname{csch}(x)",
+      "rawHeads": [
+        "InvisibleOperator",
+        "Delimiter"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator",
+        "Delimiter"
+      ],
+      "rawMathJson": [
+        "InvisibleOperator",
+        "csch",
+        [
+          "Delimiter",
+          "x"
+        ]
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        "csch",
+        [
+          "Delimiter",
+          "x"
+        ]
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Head mismatch: ComputeEngine parses `\\operatorname{csch}` as InvisibleOperator(\"csch\", ...)."
+    },
+    {
+      "keyId": "arsinh",
+      "page": "trig",
+      "featureId": "hyperbolic_inverse",
+      "isPermanentStub": false,
+      "templateLatex": "\\operatorname{arsinh}(#@)",
+      "sampleLatex": "\\operatorname{arsinh}(x)",
+      "rawHeads": [
+        "Arsinh"
+      ],
+      "adaptedHeads": [
+        "Arsinh"
+      ],
+      "rawMathJson": [
+        "Arsinh",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Arsinh",
+        "x"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "arcosh",
+      "page": "trig",
+      "featureId": "hyperbolic_inverse",
+      "isPermanentStub": false,
+      "templateLatex": "\\operatorname{arcosh}(#@)",
+      "sampleLatex": "\\operatorname{arcosh}(x)",
+      "rawHeads": [
+        "Arcosh"
+      ],
+      "adaptedHeads": [
+        "Arcosh"
+      ],
+      "rawMathJson": [
+        "Arcosh",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Arcosh",
+        "x"
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Engine gap: `Arcosh` not yet in StepSolver _FUNCTIONS table (hyperbolic_inverse = false)."
+    },
+    {
+      "keyId": "artanh",
+      "page": "trig",
+      "featureId": "hyperbolic_inverse",
+      "isPermanentStub": false,
+      "templateLatex": "\\operatorname{artanh}(#@)",
+      "sampleLatex": "\\operatorname{artanh}(x)",
+      "rawHeads": [
+        "Artanh"
+      ],
+      "adaptedHeads": [
+        "Artanh"
+      ],
+      "rawMathJson": [
+        "Artanh",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Artanh",
+        "x"
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Engine gap: `Artanh` not yet in StepSolver _FUNCTIONS table (hyperbolic_inverse = false)."
+    },
+    {
+      "keyId": "deg",
+      "page": "trig",
+      "featureId": "degrees",
+      "isPermanentStub": false,
+      "templateLatex": "#?^\\circ",
+      "sampleLatex": "2^\\circ",
+      "rawHeads": [
+        "Degrees"
+      ],
+      "adaptedHeads": [
+        "Degrees"
+      ],
+      "rawMathJson": [
+        "Degrees",
+        2
+      ],
+      "adaptedMathJson": [
+        "Degrees",
+        2
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Semantic/Engine gap: ComputeEngine emits `[\"Degrees\", val]`; engine deg conversion disabled."
+    },
+    {
+      "keyId": "rad",
+      "page": "trig",
+      "featureId": "degrees",
+      "isPermanentStub": true,
+      "templateLatex": "\\mathrm{rad}",
+      "sampleLatex": "\\sin(2\\,\\mathrm{rad})",
+      "rawHeads": [
+        "Sin",
+        "InvisibleOperator",
+        "__unit__"
+      ],
+      "adaptedHeads": [
+        "Sin",
+        "InvisibleOperator",
+        "__unit__"
+      ],
+      "rawMathJson": [
+        "Sin",
+        [
+          "InvisibleOperator",
+          2,
+          [
+            "__unit__",
+            "rad"
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Sin",
+        [
+          "InvisibleOperator",
+          2,
+          [
+            "__unit__",
+            "rad"
+          ]
+        ]
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Head mismatch: ComputeEngine emits `[\"__unit__\", \"rad\"]`."
+    },
+    {
+      "keyId": "dms_dm",
+      "page": "trig",
+      "featureId": "dms",
+      "isPermanentStub": false,
+      "templateLatex": "#?^\\circ#?'",
+      "sampleLatex": "2^\\circ2'",
+      "rawHeads": [
+        "Degrees"
+      ],
+      "adaptedHeads": [
+        "Degrees"
+      ],
+      "rawMathJson": [
+        "Degrees",
+        2.033333333333333
+      ],
+      "adaptedMathJson": [
+        "Degrees",
+        2.033333333333333
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Lossy decimal fold: ComputeEngine collapses DMS into approximate decimal `Degrees(2.0333...)`."
+    },
+    {
+      "keyId": "dms_full",
+      "page": "trig",
+      "featureId": "dms",
+      "isPermanentStub": false,
+      "templateLatex": "#?^\\circ#?'#?''",
+      "sampleLatex": "2^\\circ2'2''",
+      "rawHeads": [
+        "InvisibleOperator",
+        "Degrees",
+        "Prime"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator",
+        "Degrees",
+        "Prime"
+      ],
+      "rawMathJson": [
+        "InvisibleOperator",
+        [
+          "Degrees",
+          2.033333333333333
+        ],
+        [
+          "Prime",
+          2,
+          2
+        ]
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        [
+          "Degrees",
+          2.033333333333333
+        ],
+        [
+          "Prime",
+          2,
+          2
+        ]
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Mixed `Degrees` + `Prime` head for seconds."
+    },
+    {
+      "keyId": "lim",
+      "page": "calculus",
+      "featureId": "limit",
+      "isPermanentStub": false,
+      "templateLatex": "\\lim_{x\\to #?}#@",
+      "sampleLatex": "\\lim_{x\\to 2}x",
+      "rawHeads": [
+        "Limit",
+        "Function"
+      ],
+      "adaptedHeads": [
+        "Limit",
+        "Function"
+      ],
+      "rawMathJson": [
+        "Limit",
+        [
+          "Function",
+          "x",
+          "x"
+        ],
+        2
+      ],
+      "adaptedMathJson": [
+        "Limit",
+        [
+          "Function",
+          "x",
+          "x"
+        ],
+        2
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "lim_plus",
+      "page": "calculus",
+      "featureId": "limit_one_sided",
+      "isPermanentStub": false,
+      "templateLatex": "\\lim_{x\\to #?^{+}}#@",
+      "sampleLatex": "\\lim_{x\\to 2^{+}}x",
+      "rawHeads": [
+        "Limit",
+        "Function",
+        "PseudoInverse"
+      ],
+      "adaptedHeads": [
+        "Limit",
+        "Function",
+        "PseudoInverse"
+      ],
+      "rawMathJson": [
+        "Limit",
+        [
+          "Function",
+          "x",
+          "x"
+        ],
+        [
+          "PseudoInverse",
+          2
+        ]
+      ],
+      "adaptedMathJson": [
+        "Limit",
+        [
+          "Function",
+          "x",
+          "x"
+        ],
+        [
+          "PseudoInverse",
+          2
+        ]
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Semantic quirk: ComputeEngine emits `[\"PseudoInverse\", a]` for `a^{+}` right-hand limit bound."
+    },
+    {
+      "keyId": "lim_minus",
+      "page": "calculus",
+      "featureId": "limit_one_sided",
+      "isPermanentStub": false,
+      "templateLatex": "\\lim_{x\\to #?^{-}}#@",
+      "sampleLatex": "\\lim_{x\\to 2^{-}}x",
+      "rawHeads": [
+        "Limit",
+        "Function",
+        "Superminus"
+      ],
+      "adaptedHeads": [
+        "Limit",
+        "Function",
+        "Superminus"
+      ],
+      "rawMathJson": [
+        "Limit",
+        [
+          "Function",
+          "x",
+          "x"
+        ],
+        [
+          "Superminus",
+          2
+        ]
+      ],
+      "adaptedMathJson": [
+        "Limit",
+        [
+          "Function",
+          "x",
+          "x"
+        ],
+        [
+          "Superminus",
+          2
+        ]
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Semantic quirk: ComputeEngine emits `[\"Superminus\", a]` for `a^{-}` left-hand limit bound."
+    },
+    {
+      "keyId": "infinity",
+      "page": "calculus",
+      "featureId": "infinity",
+      "isPermanentStub": false,
+      "templateLatex": "\\infty",
+      "sampleLatex": "\\infty",
+      "rawHeads": [],
+      "adaptedHeads": [],
+      "rawMathJson": "PositiveInfinity",
+      "adaptedMathJson": "PositiveInfinity",
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "deriv_dx",
+      "page": "calculus",
+      "featureId": "derivative",
+      "isPermanentStub": false,
+      "templateLatex": "\\frac{d}{dx}\\left(#@\\right)",
+      "sampleLatex": "\\frac{d}{dx}\\left(x\\right)",
+      "rawHeads": [
+        "D",
+        "Delimiter"
+      ],
+      "adaptedHeads": [
+        "D",
+        "Delimiter"
+      ],
+      "rawMathJson": [
+        "D",
+        [
+          "Delimiter",
+          "x"
+        ],
+        "x"
+      ],
+      "adaptedMathJson": [
+        "D",
+        [
+          "Delimiter",
+          "x"
+        ],
+        "x"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "deriv_var",
+      "page": "calculus",
+      "featureId": "derivative_var",
+      "isPermanentStub": false,
+      "templateLatex": "\\frac{d}{d#?}\\left(#@\\right)",
+      "sampleLatex": "\\frac{d}{dt}\\left(t^3\\right)",
+      "rawHeads": [
+        "D",
+        "Delimiter",
+        "Power"
+      ],
+      "adaptedHeads": [
+        "D",
+        "Delimiter",
+        "Power"
+      ],
+      "rawMathJson": [
+        "D",
+        [
+          "Delimiter",
+          [
+            "Power",
+            "t",
+            3
+          ]
+        ],
+        "t"
+      ],
+      "adaptedMathJson": [
+        "D",
+        [
+          "Delimiter",
+          [
+            "Power",
+            "t",
+            3
+          ]
+        ],
+        "t"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "deriv_nth",
+      "page": "calculus",
+      "featureId": "derivative_nth",
+      "isPermanentStub": false,
+      "templateLatex": "\\frac{d^{#?}}{d#?^{#?}}\\left(#@\\right)",
+      "sampleLatex": "\\frac{d^{2}}{dx^{2}}\\left(x^4\\right)",
+      "rawHeads": [
+        "InvisibleOperator",
+        "Divide",
+        "Power",
+        "Delimiter"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator",
+        "Divide",
+        "Power",
+        "Delimiter"
+      ],
+      "rawMathJson": [
+        "InvisibleOperator",
+        [
+          "Divide",
+          [
+            "Power",
+            "d",
+            2
+          ],
+          [
+            "InvisibleOperator",
+            "d",
+            [
+              "Power",
+              "x",
+              2
+            ]
+          ]
+        ],
+        [
+          "Delimiter",
+          [
+            "Power",
+            "x",
+            4
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        [
+          "Divide",
+          [
+            "Power",
+            "d",
+            2
+          ],
+          [
+            "InvisibleOperator",
+            "d",
+            [
+              "Power",
+              "x",
+              2
+            ]
+          ]
+        ],
+        [
+          "Delimiter",
+          [
+            "Power",
+            "x",
+            4
+          ]
+        ]
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Semantic/notation: ComputeEngine splits `\\frac{d^2}{dx^2}(x^4)` into InvisibleOperator instead of `D`/`Derivative`."
+    },
+    {
+      "keyId": "int_dx",
+      "page": "calculus",
+      "featureId": "integral",
+      "isPermanentStub": false,
+      "templateLatex": "\\int #@\\,dx",
+      "sampleLatex": "\\int x\\,dx",
+      "rawHeads": [
+        "Integrate"
+      ],
+      "adaptedHeads": [
+        "Integrate"
+      ],
+      "rawMathJson": [
+        "Integrate",
+        "x",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "Integrate",
+        "x",
+        "x"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "int_dvar",
+      "page": "calculus",
+      "featureId": "integral",
+      "isPermanentStub": false,
+      "templateLatex": "\\int #@\\,d#?",
+      "sampleLatex": "\\int t^{2}\\,dt",
+      "rawHeads": [
+        "Integrate",
+        "Power"
+      ],
+      "adaptedHeads": [
+        "Integrate",
+        "Power"
+      ],
+      "rawMathJson": [
+        "Integrate",
+        [
+          "Power",
+          "t",
+          2
+        ],
+        "t"
+      ],
+      "adaptedMathJson": [
+        "Integrate",
+        [
+          "Power",
+          "t",
+          2
+        ],
+        "t"
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "int_def",
+      "page": "calculus",
+      "featureId": "integral_definite",
+      "isPermanentStub": false,
+      "templateLatex": "\\int_{#?}^{#?}#@\\,dx",
+      "sampleLatex": "\\int_{2}^{2}x\\,dx",
+      "rawHeads": [
+        "Integrate",
+        "Tuple"
+      ],
+      "adaptedHeads": [
+        "Integrate",
+        "Tuple"
+      ],
+      "rawMathJson": [
+        "Integrate",
+        "x",
+        [
+          "Tuple",
+          "x",
+          2,
+          2
+        ]
+      ],
+      "adaptedMathJson": [
+        "Integrate",
+        "x",
+        [
+          "Tuple",
+          "x",
+          2,
+          2
+        ]
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "sum",
+      "page": "calculus",
+      "featureId": "sum",
+      "isPermanentStub": false,
+      "templateLatex": "\\sum_{n=#?}^{#?}#@",
+      "sampleLatex": "\\sum_{n=2}^{2}x",
+      "rawHeads": [
+        "Sum",
+        "Tuple"
+      ],
+      "adaptedHeads": [
+        "Sum",
+        "Tuple"
+      ],
+      "rawMathJson": [
+        "Sum",
+        "x",
+        [
+          "Tuple",
+          "n",
+          2,
+          2
+        ]
+      ],
+      "adaptedMathJson": [
+        "Sum",
+        "x",
+        [
+          "Tuple",
+          "n",
+          2,
+          2
+        ]
+      ],
+      "classification": "ok",
+      "note": "Matches engine MathJSON contract directly."
+    },
+    {
+      "keyId": "ode_dydx",
+      "page": "calculus",
+      "featureId": "ode",
+      "isPermanentStub": false,
+      "templateLatex": "\\frac{dy}{dx}",
+      "sampleLatex": "\\frac{dy}{dx}",
+      "rawHeads": [
+        "Divide",
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "Divide",
+        "InvisibleOperator"
+      ],
+      "rawMathJson": [
+        "Divide",
+        [
+          "InvisibleOperator",
+          "d",
+          "y"
+        ],
+        [
+          "InvisibleOperator",
+          "d",
+          "x"
+        ]
+      ],
+      "adaptedMathJson": [
+        "Divide",
+        [
+          "InvisibleOperator",
+          "d",
+          "y"
+        ],
+        [
+          "InvisibleOperator",
+          "d",
+          "x"
+        ]
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "ODE disabled (`ode = false`); parses fraction of differentials."
+    },
+    {
+      "keyId": "ode_dx",
+      "page": "calculus",
+      "featureId": "ode",
+      "isPermanentStub": false,
+      "templateLatex": "dx",
+      "sampleLatex": "dx",
+      "rawHeads": [
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator"
+      ],
+      "rawMathJson": [
+        "InvisibleOperator",
+        "d",
+        "x"
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        "d",
+        "x"
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Differential symbol alone (`ode = false`)."
+    },
+    {
+      "keyId": "ode_dy",
+      "page": "calculus",
+      "featureId": "ode",
+      "isPermanentStub": false,
+      "templateLatex": "dy",
+      "sampleLatex": "dy",
+      "rawHeads": [
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator"
+      ],
+      "rawMathJson": [
+        "InvisibleOperator",
+        "d",
+        "y"
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        "d",
+        "y"
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Differential symbol alone (`ode = false`)."
+    },
+    {
+      "keyId": "ode_yprime",
+      "page": "calculus",
+      "featureId": "ode",
+      "isPermanentStub": false,
+      "templateLatex": "y'",
+      "sampleLatex": "y'",
+      "rawHeads": [
+        "Prime"
+      ],
+      "adaptedHeads": [
+        "Prime"
+      ],
+      "rawMathJson": [
+        "Prime",
+        "y"
+      ],
+      "adaptedMathJson": [
+        "Prime",
+        "y"
+      ],
+      "classification": "semantic_or_engine_issue",
+      "note": "Prime notation `[\"Prime\", \"y\"]` (`ode = false`)."
+    }
+  ],
+  "goldenCases": [
+    {
+      "id": "arith_01",
+      "feature": "arith",
+      "rows": [
+        "12+7\\cdot3"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Add",
+          12,
+          [
+            "Multiply",
+            7,
+            3
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Add",
+        12,
+        [
+          "Multiply",
+          7,
+          3
+        ]
+      ],
+      "rawHeads": [
+        "Add",
+        "Multiply"
+      ],
+      "adaptedHeads": [
+        "Add",
+        "Multiply"
+      ]
+    },
+    {
+      "id": "percent_01",
+      "feature": "percent",
+      "rows": [
+        "100-(10\\%\\cdot100)"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Subtract",
+          100,
+          [
+            "Delimiter",
+            [
+              "Multiply",
+              0.1,
+              100
+            ]
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Subtract",
+        100,
+        [
+          "Delimiter",
+          [
+            "Multiply",
+            0.1,
+            100
+          ]
+        ]
+      ],
+      "rawHeads": [
+        "Subtract",
+        "Delimiter",
+        "Multiply"
+      ],
+      "adaptedHeads": [
+        "Subtract",
+        "Delimiter",
+        "Multiply"
+      ]
+    },
+    {
+      "id": "fraction_01",
+      "feature": "fraction",
+      "rows": [
+        "\\frac{3}{4}+\\frac{1}{6}"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Add",
+          [
+            "Divide",
+            3,
+            4
+          ],
+          [
+            "Divide",
+            1,
+            6
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Add",
+        [
+          "Divide",
+          3,
+          4
+        ],
+        [
+          "Divide",
+          1,
+          6
+        ]
+      ],
+      "rawHeads": [
+        "Add",
+        "Divide"
+      ],
+      "adaptedHeads": [
+        "Add",
+        "Divide"
+      ]
+    },
+    {
+      "id": "mixed_01",
+      "feature": "mixed_number",
+      "rows": [
+        "2\\frac{1}{3}+1\\frac{1}{2}"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Add",
+          [
+            "InvisibleOperator",
+            2,
+            [
+              "Divide",
+              1,
+              3
+            ]
+          ],
+          [
+            "InvisibleOperator",
+            1,
+            [
+              "Divide",
+              1,
+              2
+            ]
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Add",
+        [
+          "InvisibleOperator",
+          2,
+          [
+            "Divide",
+            1,
+            3
+          ]
+        ],
+        [
+          "InvisibleOperator",
+          1,
+          [
+            "Divide",
+            1,
+            2
+          ]
+        ]
+      ],
+      "rawHeads": [
+        "Add",
+        "InvisibleOperator",
+        "Divide"
+      ],
+      "adaptedHeads": [
+        "Add",
+        "InvisibleOperator",
+        "Divide"
+      ]
+    },
+    {
+      "id": "power_01",
+      "feature": "power",
+      "rows": [
+        "(-3)^2"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Power",
+          [
+            "Delimiter",
+            [
+              "Negate",
+              3
+            ]
+          ],
+          2
+        ]
+      ],
+      "adaptedMathJson": [
+        "Power",
+        [
+          "Delimiter",
+          [
+            "Negate",
+            3
+          ]
+        ],
+        2
+      ],
+      "rawHeads": [
+        "Power",
+        "Delimiter",
+        "Negate"
+      ],
+      "adaptedHeads": [
+        "Power",
+        "Delimiter",
+        "Negate"
+      ]
+    },
+    {
+      "id": "power_02",
+      "feature": "power",
+      "rows": [
+        "-3^2"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Negate",
+          [
+            "Power",
+            3,
+            2
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Negate",
+        [
+          "Power",
+          3,
+          2
+        ]
+      ],
+      "rawHeads": [
+        "Negate",
+        "Power"
+      ],
+      "adaptedHeads": [
+        "Negate",
+        "Power"
+      ]
+    },
+    {
+      "id": "power_03",
+      "feature": "power",
+      "rows": [
+        "2^{10}"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Power",
+          2,
+          10
+        ]
+      ],
+      "adaptedMathJson": [
+        "Power",
+        2,
+        10
+      ],
+      "rawHeads": [
+        "Power"
+      ],
+      "adaptedHeads": [
+        "Power"
+      ]
+    },
+    {
+      "id": "root_01",
+      "feature": "root",
+      "rows": [
+        "\\sqrt{50}"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Sqrt",
+          50
+        ]
+      ],
+      "adaptedMathJson": [
+        "Sqrt",
+        50
+      ],
+      "rawHeads": [
+        "Sqrt"
+      ],
+      "adaptedHeads": [
+        "Sqrt"
+      ]
+    },
+    {
+      "id": "root_02",
+      "feature": "root",
+      "rows": [
+        "\\sqrt[3]{27}"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Root",
+          27,
+          3
+        ]
+      ],
+      "adaptedMathJson": [
+        "Root",
+        27,
+        3
+      ],
+      "rawHeads": [
+        "Root"
+      ],
+      "adaptedHeads": [
+        "Root"
+      ]
+    },
+    {
+      "id": "constants_01",
+      "feature": "pi_e",
+      "rows": [
+        "2\\pi"
+      ],
+      "rawRowsMathJson": [
+        [
+          "InvisibleOperator",
+          2,
+          "Pi"
+        ]
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        2,
+        "Pi"
+      ],
+      "rawHeads": [
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator"
+      ]
+    },
+    {
+      "id": "abs_01",
+      "feature": "abs",
+      "rows": [
+        "\\left|-7\\right|+\\left|3-9\\right|"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Add",
+          [
+            "Abs",
+            [
+              "Negate",
+              7
+            ]
+          ],
+          [
+            "Abs",
+            [
+              "Subtract",
+              3,
+              9
+            ]
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Add",
+        [
+          "Abs",
+          [
+            "Negate",
+            7
+          ]
+        ],
+        [
+          "Abs",
+          [
+            "Subtract",
+            3,
+            9
+          ]
+        ]
+      ],
+      "rawHeads": [
+        "Add",
+        "Abs",
+        "Negate",
+        "Subtract"
+      ],
+      "adaptedHeads": [
+        "Add",
+        "Abs",
+        "Negate",
+        "Subtract"
+      ]
+    },
+    {
+      "id": "factorial_01",
+      "feature": "factorial",
+      "rows": [
+        "5!"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Factorial",
+          5
+        ]
+      ],
+      "adaptedMathJson": [
+        "Factorial",
+        5
+      ],
+      "rawHeads": [
+        "Factorial"
+      ],
+      "adaptedHeads": [
+        "Factorial"
+      ]
+    },
+    {
+      "id": "equation_01",
+      "feature": "equation",
+      "rows": [
+        "2x+3=11"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Equal",
+          [
+            "Add",
+            [
+              "InvisibleOperator",
+              2,
+              "x"
+            ],
+            3
+          ],
+          11
+        ]
+      ],
+      "adaptedMathJson": [
+        "Equal",
+        [
+          "Add",
+          [
+            "InvisibleOperator",
+            2,
+            "x"
+          ],
+          3
+        ],
+        11
+      ],
+      "rawHeads": [
+        "Equal",
+        "Add",
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "Equal",
+        "Add",
+        "InvisibleOperator"
+      ]
+    },
+    {
+      "id": "equation_02",
+      "feature": "equation",
+      "rows": [
+        "x^2-4=0"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Equal",
+          [
+            "Subtract",
+            [
+              "Power",
+              "x",
+              2
+            ],
+            4
+          ],
+          0
+        ]
+      ],
+      "adaptedMathJson": [
+        "Equal",
+        [
+          "Subtract",
+          [
+            "Power",
+            "x",
+            2
+          ],
+          4
+        ],
+        0
+      ],
+      "rawHeads": [
+        "Equal",
+        "Subtract",
+        "Power"
+      ],
+      "adaptedHeads": [
+        "Equal",
+        "Subtract",
+        "Power"
+      ]
+    },
+    {
+      "id": "inequality_01",
+      "feature": "inequality",
+      "rows": [
+        "2x+3>7"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Greater",
+          [
+            "Add",
+            [
+              "InvisibleOperator",
+              2,
+              "x"
+            ],
+            3
+          ],
+          7
+        ]
+      ],
+      "adaptedMathJson": [
+        "Greater",
+        [
+          "Add",
+          [
+            "InvisibleOperator",
+            2,
+            "x"
+          ],
+          3
+        ],
+        7
+      ],
+      "rawHeads": [
+        "Greater",
+        "Add",
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "Greater",
+        "Add",
+        "InvisibleOperator"
+      ]
+    },
+    {
+      "id": "system_01",
+      "feature": "system",
+      "rows": [
+        "x+y=5",
+        "x-y=1"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Equal",
+          [
+            "Add",
+            "x",
+            "y"
+          ],
+          5
+        ],
+        [
+          "Equal",
+          [
+            "Subtract",
+            "x",
+            "y"
+          ],
+          1
+        ]
+      ],
+      "adaptedMathJson": [
+        "List",
+        [
+          "Equal",
+          [
+            "Add",
+            "x",
+            "y"
+          ],
+          5
+        ],
+        [
+          "Equal",
+          [
+            "Subtract",
+            "x",
+            "y"
+          ],
+          1
+        ]
+      ],
+      "rawHeads": [
+        "Equal",
+        "Add",
+        "Subtract"
+      ],
+      "adaptedHeads": [
+        "List",
+        "Equal",
+        "Add",
+        "Subtract"
+      ]
+    },
+    {
+      "id": "log_01",
+      "feature": "log",
+      "rows": [
+        "\\log_{2}(8)"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Lb",
+          8
+        ]
+      ],
+      "adaptedMathJson": [
+        "Log",
+        8,
+        2
+      ],
+      "rawHeads": [
+        "Lb"
+      ],
+      "adaptedHeads": [
+        "Log"
+      ]
+    },
+    {
+      "id": "log_02",
+      "feature": "log",
+      "rows": [
+        "\\log_{10}(1000)"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Log",
+          1000
+        ]
+      ],
+      "adaptedMathJson": [
+        "Log",
+        1000
+      ],
+      "rawHeads": [
+        "Log"
+      ],
+      "adaptedHeads": [
+        "Log"
+      ]
+    },
+    {
+      "id": "log_03",
+      "feature": "log",
+      "rows": [
+        "\\log_{3}(81)"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Log",
+          81,
+          3
+        ]
+      ],
+      "adaptedMathJson": [
+        "Log",
+        81,
+        3
+      ],
+      "rawHeads": [
+        "Log"
+      ],
+      "adaptedHeads": [
+        "Log"
+      ]
+    },
+    {
+      "id": "ln_exp_01",
+      "feature": "ln_exp",
+      "rows": [
+        "\\ln(e^{3})"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Ln",
+          [
+            "Power",
+            "e",
+            3
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Ln",
+        [
+          "Power",
+          "e",
+          3
+        ]
+      ],
+      "rawHeads": [
+        "Ln",
+        "Power"
+      ],
+      "adaptedHeads": [
+        "Ln",
+        "Power"
+      ]
+    },
+    {
+      "id": "ln_exp_02",
+      "feature": "ln_exp",
+      "rows": [
+        "\\exp(0)"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Exp",
+          0
+        ]
+      ],
+      "adaptedMathJson": [
+        "Exp",
+        0
+      ],
+      "rawHeads": [
+        "Exp"
+      ],
+      "adaptedHeads": [
+        "Exp"
+      ]
+    },
+    {
+      "id": "trig_01",
+      "feature": "trig",
+      "rows": [
+        "\\sin(\\pi/6)"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Sin",
+          [
+            "Divide",
+            "Pi",
+            6
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Sin",
+        [
+          "Divide",
+          "Pi",
+          6
+        ]
+      ],
+      "rawHeads": [
+        "Sin",
+        "Divide"
+      ],
+      "adaptedHeads": [
+        "Sin",
+        "Divide"
+      ]
+    },
+    {
+      "id": "trig_02",
+      "feature": "trig",
+      "rows": [
+        "\\cos(0)"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Cos",
+          0
+        ]
+      ],
+      "adaptedMathJson": [
+        "Cos",
+        0
+      ],
+      "rawHeads": [
+        "Cos"
+      ],
+      "adaptedHeads": [
+        "Cos"
+      ]
+    },
+    {
+      "id": "trig_inv_01",
+      "feature": "trig_inverse",
+      "rows": [
+        "\\arcsin(1)"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Arcsin",
+          1
+        ]
+      ],
+      "adaptedMathJson": [
+        "Arcsin",
+        1
+      ],
+      "rawHeads": [
+        "Arcsin"
+      ],
+      "adaptedHeads": [
+        "Arcsin"
+      ]
+    },
+    {
+      "id": "hyper_01",
+      "feature": "hyperbolic",
+      "rows": [
+        "\\sinh(0)"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Sinh",
+          0
+        ]
+      ],
+      "adaptedMathJson": [
+        "Sinh",
+        0
+      ],
+      "rawHeads": [
+        "Sinh"
+      ],
+      "adaptedHeads": [
+        "Sinh"
+      ]
+    },
+    {
+      "id": "hyper_inv_01",
+      "feature": "hyperbolic_inverse",
+      "rows": [
+        "\\operatorname{arsinh}(0)"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Arsinh",
+          0
+        ]
+      ],
+      "adaptedMathJson": [
+        "Arsinh",
+        0
+      ],
+      "rawHeads": [
+        "Arsinh"
+      ],
+      "adaptedHeads": [
+        "Arsinh"
+      ]
+    },
+    {
+      "id": "degrees_01",
+      "feature": "degrees",
+      "rows": [
+        "\\sin(30^\\circ)"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Sin",
+          [
+            "Degrees",
+            30
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Sin",
+        [
+          "Degrees",
+          30
+        ]
+      ],
+      "rawHeads": [
+        "Sin",
+        "Degrees"
+      ],
+      "adaptedHeads": [
+        "Sin",
+        "Degrees"
+      ]
+    },
+    {
+      "id": "dms_01",
+      "feature": "dms",
+      "rows": [
+        "\\sin(30^\\circ0'0'')"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Sin",
+          [
+            "InvisibleOperator",
+            [
+              "Degrees",
+              30
+            ],
+            [
+              "Prime",
+              0,
+              2
+            ]
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Sin",
+        [
+          "InvisibleOperator",
+          [
+            "Degrees",
+            30
+          ],
+          [
+            "Prime",
+            0,
+            2
+          ]
+        ]
+      ],
+      "rawHeads": [
+        "Sin",
+        "InvisibleOperator",
+        "Degrees",
+        "Prime"
+      ],
+      "adaptedHeads": [
+        "Sin",
+        "InvisibleOperator",
+        "Degrees",
+        "Prime"
+      ]
+    },
+    {
+      "id": "function_def_01",
+      "feature": "function_def",
+      "rows": [
+        "f(x)=x^2",
+        "f(3)"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Equal",
+          [
+            "InvisibleOperator",
+            "f",
+            [
+              "Delimiter",
+              "x"
+            ]
+          ],
+          [
+            "Power",
+            "x",
+            2
+          ]
+        ],
+        [
+          "InvisibleOperator",
+          "f",
+          [
+            "Delimiter",
+            3
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "List",
+        [
+          "Equal",
+          [
+            "InvisibleOperator",
+            "f",
+            [
+              "Delimiter",
+              "x"
+            ]
+          ],
+          [
+            "Power",
+            "x",
+            2
+          ]
+        ],
+        [
+          "InvisibleOperator",
+          "f",
+          [
+            "Delimiter",
+            3
+          ]
+        ]
+      ],
+      "rawHeads": [
+        "Equal",
+        "InvisibleOperator",
+        "Delimiter",
+        "Power"
+      ],
+      "adaptedHeads": [
+        "List",
+        "Equal",
+        "InvisibleOperator",
+        "Delimiter",
+        "Power"
+      ]
+    },
+    {
+      "id": "sign_01",
+      "feature": "sign",
+      "rows": [
+        "\\operatorname{sign}(-5)"
+      ],
+      "rawRowsMathJson": [
+        [
+          "InvisibleOperator",
+          "sign",
+          [
+            "Delimiter",
+            [
+              "Negate",
+              5
+            ]
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        "sign",
+        [
+          "Delimiter",
+          [
+            "Negate",
+            5
+          ]
+        ]
+      ],
+      "rawHeads": [
+        "InvisibleOperator",
+        "Delimiter",
+        "Negate"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator",
+        "Delimiter",
+        "Negate"
+      ]
+    },
+    {
+      "id": "subscript_01",
+      "feature": "subscript",
+      "rows": [
+        "x_1+x_1"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Add",
+          "x_1",
+          "x_1"
+        ]
+      ],
+      "adaptedMathJson": [
+        "Add",
+        "x_1",
+        "x_1"
+      ],
+      "rawHeads": [
+        "Add"
+      ],
+      "adaptedHeads": [
+        "Add"
+      ]
+    },
+    {
+      "id": "limit_01",
+      "feature": "limit",
+      "rows": [
+        "\\lim_{x\\to0}\\frac{\\sin 3x}{x}"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Limit",
+          [
+            "Function",
+            [
+              "Divide",
+              [
+                "Sin",
+                [
+                  "InvisibleOperator",
+                  3,
+                  "x"
+                ]
+              ],
+              "x"
+            ],
+            "x"
+          ],
+          0
+        ]
+      ],
+      "adaptedMathJson": [
+        "Limit",
+        [
+          "Function",
+          [
+            "Divide",
+            [
+              "Sin",
+              [
+                "InvisibleOperator",
+                3,
+                "x"
+              ]
+            ],
+            "x"
+          ],
+          "x"
+        ],
+        0
+      ],
+      "rawHeads": [
+        "Limit",
+        "Function",
+        "Divide",
+        "Sin",
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "Limit",
+        "Function",
+        "Divide",
+        "Sin",
+        "InvisibleOperator"
+      ]
+    },
+    {
+      "id": "limit_02",
+      "feature": "limit_one_sided",
+      "rows": [
+        "\\lim_{x\\to0^{+}}\\frac{1}{x}"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Limit",
+          [
+            "Function",
+            [
+              "Divide",
+              1,
+              "x"
+            ],
+            "x"
+          ],
+          [
+            "PseudoInverse",
+            0
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Limit",
+        [
+          "Function",
+          [
+            "Divide",
+            1,
+            "x"
+          ],
+          "x"
+        ],
+        [
+          "PseudoInverse",
+          0
+        ]
+      ],
+      "rawHeads": [
+        "Limit",
+        "Function",
+        "Divide",
+        "PseudoInverse"
+      ],
+      "adaptedHeads": [
+        "Limit",
+        "Function",
+        "Divide",
+        "PseudoInverse"
+      ]
+    },
+    {
+      "id": "limit_03",
+      "feature": "limit_one_sided",
+      "rows": [
+        "\\lim_{x\\to0^{-}}\\frac{1}{x}"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Limit",
+          [
+            "Function",
+            [
+              "Divide",
+              1,
+              "x"
+            ],
+            "x"
+          ],
+          [
+            "Superminus",
+            0
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Limit",
+        [
+          "Function",
+          [
+            "Divide",
+            1,
+            "x"
+          ],
+          "x"
+        ],
+        [
+          "Superminus",
+          0
+        ]
+      ],
+      "rawHeads": [
+        "Limit",
+        "Function",
+        "Divide",
+        "Superminus"
+      ],
+      "adaptedHeads": [
+        "Limit",
+        "Function",
+        "Divide",
+        "Superminus"
+      ]
+    },
+    {
+      "id": "infinity_01",
+      "feature": "infinity",
+      "rows": [
+        "\\lim_{x\\to\\infty}\\frac{1}{x}"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Limit",
+          [
+            "Function",
+            [
+              "Divide",
+              1,
+              "x"
+            ],
+            "x"
+          ],
+          "PositiveInfinity"
+        ]
+      ],
+      "adaptedMathJson": [
+        "Limit",
+        [
+          "Function",
+          [
+            "Divide",
+            1,
+            "x"
+          ],
+          "x"
+        ],
+        "PositiveInfinity"
+      ],
+      "rawHeads": [
+        "Limit",
+        "Function",
+        "Divide"
+      ],
+      "adaptedHeads": [
+        "Limit",
+        "Function",
+        "Divide"
+      ]
+    },
+    {
+      "id": "deriv_01",
+      "feature": "derivative",
+      "rows": [
+        "\\frac{d}{dx}\\left(x^{2}\\sin x\\right)"
+      ],
+      "rawRowsMathJson": [
+        [
+          "D",
+          [
+            "Delimiter",
+            [
+              "InvisibleOperator",
+              [
+                "Power",
+                "x",
+                2
+              ],
+              [
+                "Sin",
+                "x"
+              ]
+            ]
+          ],
+          "x"
+        ]
+      ],
+      "adaptedMathJson": [
+        "D",
+        [
+          "Delimiter",
+          [
+            "InvisibleOperator",
+            [
+              "Power",
+              "x",
+              2
+            ],
+            [
+              "Sin",
+              "x"
+            ]
+          ]
+        ],
+        "x"
+      ],
+      "rawHeads": [
+        "D",
+        "Delimiter",
+        "InvisibleOperator",
+        "Power",
+        "Sin"
+      ],
+      "adaptedHeads": [
+        "D",
+        "Delimiter",
+        "InvisibleOperator",
+        "Power",
+        "Sin"
+      ]
+    },
+    {
+      "id": "deriv_02",
+      "feature": "derivative_var",
+      "rows": [
+        "\\frac{d}{dt}\\left(t^{3}\\right)"
+      ],
+      "rawRowsMathJson": [
+        [
+          "D",
+          [
+            "Delimiter",
+            [
+              "Power",
+              "t",
+              3
+            ]
+          ],
+          "t"
+        ]
+      ],
+      "adaptedMathJson": [
+        "D",
+        [
+          "Delimiter",
+          [
+            "Power",
+            "t",
+            3
+          ]
+        ],
+        "t"
+      ],
+      "rawHeads": [
+        "D",
+        "Delimiter",
+        "Power"
+      ],
+      "adaptedHeads": [
+        "D",
+        "Delimiter",
+        "Power"
+      ]
+    },
+    {
+      "id": "deriv_03",
+      "feature": "derivative_nth",
+      "rows": [
+        "\\frac{d^{2}}{dx^{2}}\\left(x^{4}\\right)"
+      ],
+      "rawRowsMathJson": [
+        [
+          "InvisibleOperator",
+          [
+            "Divide",
+            [
+              "Power",
+              "d",
+              2
+            ],
+            [
+              "InvisibleOperator",
+              "d",
+              [
+                "Power",
+                "x",
+                2
+              ]
+            ]
+          ],
+          [
+            "Delimiter",
+            [
+              "Power",
+              "x",
+              4
+            ]
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        [
+          "Divide",
+          [
+            "Power",
+            "d",
+            2
+          ],
+          [
+            "InvisibleOperator",
+            "d",
+            [
+              "Power",
+              "x",
+              2
+            ]
+          ]
+        ],
+        [
+          "Delimiter",
+          [
+            "Power",
+            "x",
+            4
+          ]
+        ]
+      ],
+      "rawHeads": [
+        "InvisibleOperator",
+        "Divide",
+        "Power",
+        "Delimiter"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator",
+        "Divide",
+        "Power",
+        "Delimiter"
+      ]
+    },
+    {
+      "id": "integral_01",
+      "feature": "integral",
+      "rows": [
+        "\\int x e^{x}\\,dx"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Integrate",
+          [
+            "InvisibleOperator",
+            "x",
+            [
+              "Power",
+              "e",
+              "x"
+            ]
+          ],
+          "x"
+        ]
+      ],
+      "adaptedMathJson": [
+        "Integrate",
+        [
+          "InvisibleOperator",
+          "x",
+          [
+            "Power",
+            "e",
+            "x"
+          ]
+        ],
+        "x"
+      ],
+      "rawHeads": [
+        "Integrate",
+        "InvisibleOperator",
+        "Power"
+      ],
+      "adaptedHeads": [
+        "Integrate",
+        "InvisibleOperator",
+        "Power"
+      ]
+    },
+    {
+      "id": "integral_02",
+      "feature": "integral_definite",
+      "rows": [
+        "\\int_{0}^{\\pi}\\sin^{2}x\\,dx"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Integrate",
+          [
+            "Power",
+            [
+              "Sin",
+              "x"
+            ],
+            2
+          ],
+          [
+            "Tuple",
+            "x",
+            0,
+            "Pi"
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Integrate",
+        [
+          "Power",
+          [
+            "Sin",
+            "x"
+          ],
+          2
+        ],
+        [
+          "Tuple",
+          "x",
+          0,
+          "Pi"
+        ]
+      ],
+      "rawHeads": [
+        "Integrate",
+        "Power",
+        "Sin",
+        "Tuple"
+      ],
+      "adaptedHeads": [
+        "Integrate",
+        "Power",
+        "Sin",
+        "Tuple"
+      ]
+    },
+    {
+      "id": "sum_01",
+      "feature": "sum",
+      "rows": [
+        "\\sum_{n=1}^{10} n"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Sum",
+          "n",
+          [
+            "Tuple",
+            "n",
+            1,
+            10
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Sum",
+        "n",
+        [
+          "Tuple",
+          "n",
+          1,
+          10
+        ]
+      ],
+      "rawHeads": [
+        "Sum",
+        "Tuple"
+      ],
+      "adaptedHeads": [
+        "Sum",
+        "Tuple"
+      ]
+    },
+    {
+      "id": "sum_02",
+      "feature": "sum",
+      "rows": [
+        "\\sum_{k=0}^{4} 2^{k}"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Sum",
+          [
+            "Power",
+            2,
+            "k"
+          ],
+          [
+            "Tuple",
+            "k",
+            0,
+            4
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Sum",
+        [
+          "Power",
+          2,
+          "k"
+        ],
+        [
+          "Tuple",
+          "k",
+          0,
+          4
+        ]
+      ],
+      "rawHeads": [
+        "Sum",
+        "Power",
+        "Tuple"
+      ],
+      "adaptedHeads": [
+        "Sum",
+        "Power",
+        "Tuple"
+      ]
+    },
+    {
+      "id": "ode_01",
+      "feature": "ode",
+      "rows": [
+        "\\frac{dy}{dx}=2x"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Equal",
+          [
+            "Divide",
+            [
+              "InvisibleOperator",
+              "d",
+              "y"
+            ],
+            [
+              "InvisibleOperator",
+              "d",
+              "x"
+            ]
+          ],
+          [
+            "InvisibleOperator",
+            2,
+            "x"
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Equal",
+        [
+          "Divide",
+          [
+            "InvisibleOperator",
+            "d",
+            "y"
+          ],
+          [
+            "InvisibleOperator",
+            "d",
+            "x"
+          ]
+        ],
+        [
+          "InvisibleOperator",
+          2,
+          "x"
+        ]
+      ],
+      "rawHeads": [
+        "Equal",
+        "Divide",
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "Equal",
+        "Divide",
+        "InvisibleOperator"
+      ]
+    },
+    {
+      "id": "ode_02",
+      "feature": "ode",
+      "rows": [
+        "y'=y"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Equal",
+          [
+            "Prime",
+            "y"
+          ],
+          "y"
+        ]
+      ],
+      "adaptedMathJson": [
+        "Equal",
+        [
+          "Prime",
+          "y"
+        ],
+        "y"
+      ],
+      "rawHeads": [
+        "Equal",
+        "Prime"
+      ],
+      "adaptedHeads": [
+        "Equal",
+        "Prime"
+      ]
+    },
+    {
+      "id": "comb_01",
+      "feature": "combinatorics",
+      "rows": [
+        "\\binom{5}{2}"
+      ],
+      "rawRowsMathJson": [
+        [
+          "InvisibleOperator",
+          [
+            "Error",
+            "'unexpected-command'",
+            [
+              "LatexString",
+              "'\\binom'"
+            ]
+          ],
+          5,
+          2
+        ]
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        [
+          "Error",
+          "'unexpected-command'",
+          [
+            "LatexString",
+            "'\\binom'"
+          ]
+        ],
+        5,
+        2
+      ],
+      "rawHeads": [
+        "InvisibleOperator",
+        "Error",
+        "LatexString"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator",
+        "Error",
+        "LatexString"
+      ]
+    },
+    {
+      "id": "comb_02",
+      "feature": "combinatorics",
+      "rows": [
+        "{}_{5}C_{2}"
+      ],
+      "rawRowsMathJson": [
+        [
+          "InvisibleOperator",
+          "_",
+          5,
+          "C_2"
+        ]
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        "_",
+        5,
+        "C_2"
+      ],
+      "rawHeads": [
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator"
+      ]
+    },
+    {
+      "id": "comb_03",
+      "feature": "combinatorics",
+      "rows": [
+        "{}_{5}P_{2}"
+      ],
+      "rawRowsMathJson": [
+        [
+          "InvisibleOperator",
+          "_",
+          5,
+          "P_2"
+        ]
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        "_",
+        5,
+        "P_2"
+      ],
+      "rawHeads": [
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator"
+      ]
+    },
+    {
+      "id": "complex_01",
+      "feature": "complex",
+      "rows": [
+        "(2+i)(3-i)"
+      ],
+      "rawRowsMathJson": [
+        [
+          "InvisibleOperator",
+          [
+            "Delimiter",
+            [
+              "Add",
+              2,
+              "i"
+            ]
+          ],
+          [
+            "Delimiter",
+            [
+              "Subtract",
+              3,
+              "i"
+            ]
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "InvisibleOperator",
+        [
+          "Delimiter",
+          [
+            "Add",
+            2,
+            "i"
+          ]
+        ],
+        [
+          "Delimiter",
+          [
+            "Subtract",
+            3,
+            "i"
+          ]
+        ]
+      ],
+      "rawHeads": [
+        "InvisibleOperator",
+        "Delimiter",
+        "Add",
+        "Subtract"
+      ],
+      "adaptedHeads": [
+        "InvisibleOperator",
+        "Delimiter",
+        "Add",
+        "Subtract"
+      ]
+    },
+    {
+      "id": "complex_02",
+      "feature": "conjugate",
+      "rows": [
+        "\\overline{3+4i}"
+      ],
+      "rawRowsMathJson": [
+        [
+          "OverBar",
+          [
+            "Add",
+            3,
+            [
+              "InvisibleOperator",
+              4,
+              "i"
+            ]
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "OverBar",
+        [
+          "Add",
+          3,
+          [
+            "InvisibleOperator",
+            4,
+            "i"
+          ]
+        ]
+      ],
+      "rawHeads": [
+        "OverBar",
+        "Add",
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "OverBar",
+        "Add",
+        "InvisibleOperator"
+      ]
+    },
+    {
+      "id": "complex_03",
+      "feature": "complex",
+      "rows": [
+        "\\left|3+4i\\right|"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Abs",
+          [
+            "Add",
+            3,
+            [
+              "InvisibleOperator",
+              4,
+              "i"
+            ]
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Abs",
+        [
+          "Add",
+          3,
+          [
+            "InvisibleOperator",
+            4,
+            "i"
+          ]
+        ]
+      ],
+      "rawHeads": [
+        "Abs",
+        "Add",
+        "InvisibleOperator"
+      ],
+      "adaptedHeads": [
+        "Abs",
+        "Add",
+        "InvisibleOperator"
+      ]
+    },
+    {
+      "id": "matrix_01",
+      "feature": "matrix",
+      "rows": [
+        "\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}\\cdot\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Multiply",
+          [
+            "Matrix",
+            [
+              "List",
+              [
+                "List",
+                1,
+                2
+              ],
+              [
+                "List",
+                3,
+                4
+              ]
+            ],
+            "'[]'"
+          ],
+          [
+            "Matrix",
+            [
+              "List",
+              [
+                "List",
+                0,
+                1
+              ],
+              [
+                "List",
+                1,
+                0
+              ]
+            ],
+            "'[]'"
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Multiply",
+        [
+          "List",
+          [
+            "List",
+            1,
+            2
+          ],
+          [
+            "List",
+            3,
+            4
+          ]
+        ],
+        [
+          "List",
+          [
+            "List",
+            0,
+            1
+          ],
+          [
+            "List",
+            1,
+            0
+          ]
+        ]
+      ],
+      "rawHeads": [
+        "Multiply",
+        "Matrix",
+        "List"
+      ],
+      "adaptedHeads": [
+        "Multiply",
+        "List"
+      ]
+    },
+    {
+      "id": "determinant_01",
+      "feature": "determinant",
+      "rows": [
+        "\\det\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Determinant",
+          [
+            "Matrix",
+            [
+              "List",
+              [
+                "List",
+                1,
+                2
+              ],
+              [
+                "List",
+                3,
+                4
+              ]
+            ],
+            "'[]'"
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Determinant",
+        [
+          "List",
+          [
+            "List",
+            1,
+            2
+          ],
+          [
+            "List",
+            3,
+            4
+          ]
+        ]
+      ],
+      "rawHeads": [
+        "Determinant",
+        "Matrix",
+        "List"
+      ],
+      "adaptedHeads": [
+        "Determinant",
+        "List"
+      ]
+    },
+    {
+      "id": "status_undefined_01",
+      "feature": "arith",
+      "rows": [
+        "\\frac{1}{0}"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Divide",
+          1,
+          0
+        ]
+      ],
+      "adaptedMathJson": [
+        "Divide",
+        1,
+        0
+      ],
+      "rawHeads": [
+        "Divide"
+      ],
+      "adaptedHeads": [
+        "Divide"
+      ]
+    },
+    {
+      "id": "status_divergent_01",
+      "feature": "integral_definite",
+      "rows": [
+        "\\int_{0}^{\\infty}\\frac{1}{x}\\,dx"
+      ],
+      "rawRowsMathJson": [
+        [
+          "Integrate",
+          [
+            "Divide",
+            1,
+            "x"
+          ],
+          [
+            "Tuple",
+            "x",
+            0,
+            "PositiveInfinity"
+          ]
+        ]
+      ],
+      "adaptedMathJson": [
+        "Integrate",
+        [
+          "Divide",
+          1,
+          "x"
+        ],
+        [
+          "Tuple",
+          "x",
+          0,
+          "PositiveInfinity"
+        ]
+      ],
+      "rawHeads": [
+        "Integrate",
+        "Divide",
+        "Tuple"
+      ],
+      "adaptedHeads": [
+        "Integrate",
+        "Divide",
+        "Tuple"
+      ]
+    }
+  ]
+}
