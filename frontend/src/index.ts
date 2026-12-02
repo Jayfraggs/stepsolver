@@ -12,3 +12,6 @@ export * from "./ui/keypadController";
 export * from "./editor/rowAnalysis";
 export * from "./editor/multiRowEditor";
 export * from "./adapters/mathjsonAdapter";
+export * from "./services/previewCache";
+export * from "./services/calcClient";
+export * from "./preview/previewStateMachine";

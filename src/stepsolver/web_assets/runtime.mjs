@@ -24,6 +24,19 @@ export function createSolverClient() {
       }
       return response.json();
     },
+    async preview(payload, signal) {
+      const response = await fetch("./api/preview", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.detail ?? "Could not preview this query.");
+      }
+      return result;
+    },
     async solve(payload, onProgress = () => {}) {
       onProgress("Sending the problem to the solver server");
       const response = await fetch("./api/solve", {

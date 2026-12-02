@@ -52,6 +52,7 @@ async function createRuntime() {
 
     runtimeStatus("loading", 6, RUNTIME_STEPS[5]);
     await pyodide.runPythonAsync(`
+from stepsolver.browser import preview_mathjson_json
 from stepsolver.browser import solve_mathjson_json
 from stepsolver.browser import capabilities_json
 `);
@@ -85,6 +86,21 @@ self.addEventListener("message", async ({ data }) => {
         self.postMessage({ id: data.id, type: "result", payload });
       } finally {
         getCapabilities.destroy();
+      }
+      return;
+    }
+    if (data.action === "preview") {
+      const preview = pyodide.globals.get("preview_mathjson_json");
+      try {
+        const result = preview(JSON.stringify(data.mathJson));
+        const payload = JSON.parse(result);
+        if (payload.error) {
+          self.postMessage({ id: data.id, type: "error", message: payload.error });
+        } else {
+          self.postMessage({ id: data.id, type: "result", payload });
+        }
+      } finally {
+        preview.destroy();
       }
       return;
     }

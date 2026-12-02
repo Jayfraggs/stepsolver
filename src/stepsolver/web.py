@@ -127,6 +127,19 @@ class CapabilitiesResponse(BaseModel):
     features: dict[str, bool]
 
 
+class PreviewResponse(BaseModel):
+    """Typed result-only preview payload aligned with preview.schema.json."""
+
+    model_config = ConfigDict(extra="ignore", frozen=True)
+
+    schema_version: int = 1
+    status: Literal["exact", "numeric", "divergent", "undefined", "singular", "unsolved"]
+    result_latex: str | None
+    alternative_latex: str | None = None
+    reason: str | None = None
+    reason_code: str | None = None
+
+
 def homepage() -> HTMLResponse:
     """Serve the StepSolver single-page frontend."""
     return HTMLResponse(_INDEX_FILE.read_text(encoding="utf-8"))
@@ -135,6 +148,15 @@ def homepage() -> HTMLResponse:
 def capabilities_endpoint() -> CapabilitiesResponse:
     """Return engine feature flags and soft limits for keypad gating."""
     return CapabilitiesResponse.model_validate(capabilities().as_dict())
+
+
+def preview_endpoint(payload: SolveRequest) -> PreviewResponse:
+    """Parse and preview one graphical-editor query without constructing steps."""
+    try:
+        result = Solver().preview(query_from_mathjson(payload.math_json))
+    except QueryError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    return PreviewResponse.model_validate(result.as_dict())
 
 
 def solve_endpoint(payload: SolveRequest) -> SolveResponse:
@@ -160,6 +182,12 @@ def create_app() -> FastAPI:
         capabilities_endpoint,
         methods=["GET"],
         response_model=CapabilitiesResponse,
+    )
+    application.add_api_route(
+        "/api/preview",
+        preview_endpoint,
+        methods=["POST"],
+        response_model=PreviewResponse,
     )
     application.add_api_route(
         "/api/solve",

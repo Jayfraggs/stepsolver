@@ -3055,9 +3055,597 @@ function createDomMultiRowEditor(options) {
   syncRowLabels();
   return editor;
 }
+
+// src/services/previewCache.ts
+function buildPreviewCacheKey(rows, options = { angle_mode: "rad" }) {
+  const normalizedOptions = {
+    angle_mode: options.angle_mode ?? "rad",
+    ...options.domain !== void 0 ? { domain: options.domain } : {},
+    ...options.variable !== void 0 ? { variable: options.variable } : {}
+  };
+  return JSON.stringify({ rows, options: normalizedOptions });
+}
+var PreviewLruCache = class {
+  maxEntries;
+  entries = /* @__PURE__ */ new Map();
+  constructor(maxEntries = 100) {
+    this.maxEntries = Math.max(1, maxEntries);
+  }
+  get size() {
+    return this.entries.size;
+  }
+  get(key) {
+    const existing = this.entries.get(key);
+    if (!existing) {
+      return void 0;
+    }
+    this.entries.delete(key);
+    this.entries.set(key, existing);
+    return existing.value;
+  }
+  set(key, value, nowMs = Date.now()) {
+    if (this.entries.has(key)) {
+      this.entries.delete(key);
+    } else if (this.entries.size >= this.maxEntries) {
+      const oldestKey = this.entries.keys().next().value;
+      if (oldestKey !== void 0) {
+        this.entries.delete(oldestKey);
+      }
+    }
+    this.entries.set(key, { value, cachedAtMs: nowMs });
+  }
+  clear() {
+    this.entries.clear();
+  }
+};
+
+// src/services/calcClient.ts
+var CalcServiceError = class extends Error {
+  code;
+  detail;
+  httpStatus;
+  constructor(code, message, detail = null, httpStatus) {
+    super(message);
+    this.name = "CalcServiceError";
+    this.code = code;
+    this.detail = detail;
+    this.httpStatus = httpStatus;
+  }
+};
+var DEFAULT_SOLVE_OPTIONS = {
+  angle_mode: "rad"
+};
+var KNOWN_STATUS_SET = new Set(SOLVER_STATUSES);
+function isKnownSolverStatus(status) {
+  return KNOWN_STATUS_SET.has(status);
+}
+function isRecord(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+function mapErrorCode(rawCode, httpStatus) {
+  switch (rawCode) {
+    case "invalid_input":
+      return "invalid_input";
+    case "limit_exceeded":
+      return "limit_exceeded";
+    case "timeout":
+      return "timeout";
+    default:
+      if (httpStatus === 413) {
+        return "limit_exceeded";
+      }
+      if (httpStatus === 408 || httpStatus === 504) {
+        return "timeout";
+      }
+      if (httpStatus === 400 || httpStatus === 422) {
+        return "invalid_input";
+      }
+      return "http_error";
+  }
+}
+function buildProblemRequest(rows, options = {}) {
+  return {
+    rows,
+    options: {
+      angle_mode: "rad",
+      ...options.domain !== void 0 ? { domain: options.domain } : {},
+      ...options.variable !== void 0 ? { variable: options.variable } : {}
+    }
+  };
+}
+function normalizePreviewResponse(raw) {
+  if (!isRecord(raw)) {
+    throw new CalcServiceError("invalid_response", "Preview response must be an object");
+  }
+  const inner = isRecord(raw["payload"]) ? raw["payload"] : raw;
+  const rawStatusValue = inner["status"];
+  if (typeof rawStatusValue !== "string") {
+    throw new CalcServiceError("invalid_response", "Preview payload missing status string");
+  }
+  const knownStatus = isKnownSolverStatus(rawStatusValue);
+  const status = knownStatus ? rawStatusValue : "unsolved";
+  const schemaVersion = typeof inner["schema_version"] === "number" ? inner["schema_version"] : 1;
+  const resultLatex = typeof inner["result_latex"] === "string" ? inner["result_latex"] : null;
+  const alternativeLatex = typeof inner["alternative_latex"] === "string" ? inner["alternative_latex"] : null;
+  const reason = typeof inner["reason"] === "string" ? inner["reason"] : null;
+  const reasonCode = typeof inner["reason_code"] === "string" ? inner["reason_code"] : null;
+  return {
+    origin: "engine",
+    knownStatus,
+    rawStatus: rawStatusValue,
+    payload: {
+      schema_version: schemaVersion,
+      status,
+      result_latex: resultLatex,
+      alternative_latex: alternativeLatex,
+      reason: knownStatus ? reason : reason ?? `Unsupported solver status: ${rawStatusValue}`,
+      reason_code: reasonCode
+    }
+  };
+}
+function normalizeSolveResponse(raw) {
+  if (!isRecord(raw)) {
+    throw new CalcServiceError("invalid_response", "Solve response must be an object");
+  }
+  const rawOrigin = raw["origin"] === "llm" ? "llm" : "engine";
+  const verified = raw["verified"] === true;
+  const inner = isRecord(raw["payload"]) ? raw["payload"] : raw;
+  const rawStatusValue = inner["status"];
+  if (typeof rawStatusValue !== "string") {
+    throw new CalcServiceError("invalid_response", "Solve payload missing status string");
+  }
+  const knownStatus = isKnownSolverStatus(rawStatusValue);
+  const status = knownStatus ? rawStatusValue : "unsolved";
+  const schemaVersion = typeof inner["schema_version"] === "number" ? inner["schema_version"] : 1;
+  const source = typeof inner["source"] === "string" ? inner["source"] : "";
+  const formattedAscii = typeof inner["formatted_ascii"] === "string" ? inner["formatted_ascii"] : "";
+  const resultLatex = typeof inner["result_latex"] === "string" ? inner["result_latex"] : null;
+  const reason = typeof inner["reason"] === "string" ? inner["reason"] : null;
+  const reasonCode = typeof inner["reason_code"] === "string" ? inner["reason_code"] : null;
+  const completenessRaw = inner["explanation_completeness"];
+  const explanationCompleteness = completenessRaw === "complete" || completenessRaw === "partial" || completenessRaw === "answer_only" || completenessRaw === "not_requested" ? completenessRaw : "not_requested";
+  const rawSteps = Array.isArray(inner["steps"]) ? inner["steps"] : [];
+  const rawScenes = Array.isArray(inner["scenes"]) ? inner["scenes"] : [];
+  const rawMatrix = isRecord(inner["matrix_data"]) ? inner["matrix_data"] : null;
+  return {
+    origin: rawOrigin,
+    verified,
+    knownStatus,
+    rawStatus: rawStatusValue,
+    payload: {
+      schema_version: schemaVersion,
+      status,
+      source,
+      formatted_ascii: formattedAscii,
+      result_latex: resultLatex,
+      reason: knownStatus ? reason : reason ?? `Unsupported solver status: ${rawStatusValue}`,
+      reason_code: reasonCode,
+      explanation_completeness: explanationCompleteness,
+      steps: rawSteps,
+      matrix_data: rawMatrix,
+      scenes: rawScenes
+    }
+  };
+}
+var CalcClient = class {
+  baseUrl;
+  fetchImpl;
+  previewTimeoutMs;
+  solveTimeoutMs;
+  constructor(config = {}) {
+    this.baseUrl = (config.baseUrl ?? "").replace(/\/+$/, "");
+    this.fetchImpl = config.fetchImpl ?? fetch;
+    this.previewTimeoutMs = config.previewTimeoutMs ?? 4e3;
+    this.solveTimeoutMs = config.solveTimeoutMs ?? 12e3;
+  }
+  async capabilities(signal) {
+    const raw = await this.requestJson(
+      `${this.baseUrl}/v1/capabilities`,
+      { method: "GET" },
+      this.previewTimeoutMs,
+      signal
+    );
+    if (!isRecord(raw) || !isRecord(raw["features"]) || !isRecord(raw["limits"])) {
+      throw new CalcServiceError("invalid_response", "Invalid capabilities response");
+    }
+    return raw;
+  }
+  async preview(request, signal) {
+    const body = JSON.stringify(buildProblemRequest(request.rows, request.options));
+    const raw = await this.requestJson(
+      `${this.baseUrl}/v1/preview`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body
+      },
+      this.previewTimeoutMs,
+      signal
+    );
+    return normalizePreviewResponse(raw);
+  }
+  async solve(request, signal) {
+    const body = JSON.stringify(buildProblemRequest(request.rows, request.options));
+    const raw = await this.requestJson(
+      `${this.baseUrl}/v1/solve`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body
+      },
+      this.solveTimeoutMs,
+      signal
+    );
+    return normalizeSolveResponse(raw);
+  }
+  async requestJson(url, init, timeoutMs, externalSignal) {
+    if (externalSignal?.aborted) {
+      throw new CalcServiceError("aborted", "Request aborted");
+    }
+    const controller = new AbortController();
+    const timerState = { timedOut: false };
+    const onExternalAbort = () => {
+      controller.abort();
+    };
+    externalSignal?.addEventListener("abort", onExternalAbort, { once: true });
+    const timeoutHandle = setTimeout(() => {
+      timerState.timedOut = true;
+      controller.abort();
+    }, timeoutMs);
+    try {
+      const response = await this.fetchImpl(url, { ...init, signal: controller.signal });
+      const text = await response.text();
+      let decoded = null;
+      if (text) {
+        try {
+          decoded = JSON.parse(text);
+        } catch {
+          throw new CalcServiceError(
+            "invalid_response",
+            "Server returned non-JSON payload",
+            null,
+            response.status
+          );
+        }
+      }
+      if (isRecord(decoded) && decoded["ok"] === false && isRecord(decoded["error"])) {
+        const errObj = decoded["error"];
+        const rawCode = typeof errObj["code"] === "string" ? errObj["code"] : "http_error";
+        const msg = typeof errObj["message"] === "string" ? errObj["message"] : "Request failed";
+        const detail = typeof errObj["detail"] === "string" ? errObj["detail"] : null;
+        throw new CalcServiceError(mapErrorCode(rawCode, response.status), msg, detail, response.status);
+      }
+      if (!response.ok) {
+        throw new CalcServiceError(
+          mapErrorCode("http_error", response.status),
+          `HTTP ${String(response.status)} from calc proxy`,
+          null,
+          response.status
+        );
+      }
+      return decoded;
+    } catch (error) {
+      if (error instanceof CalcServiceError) {
+        throw error;
+      }
+      if (timerState.timedOut) {
+        throw new CalcServiceError("timeout", "Request timed out");
+      }
+      if (externalSignal?.aborted || error instanceof Error && error.name === "AbortError") {
+        throw new CalcServiceError("aborted", "Request cancelled");
+      }
+      const msg = error instanceof Error ? error.message : "Network request failed";
+      throw new CalcServiceError("offline", msg);
+    } finally {
+      clearTimeout(timeoutHandle);
+      externalSignal?.removeEventListener("abort", onExternalAbort);
+    }
+  }
+};
+
+// src/preview/previewStateMachine.ts
+var DEFAULT_DEBOUNCE_MS2 = 250;
+var DEFAULT_SPINNER_DELAY_MS = 150;
+function canStatusShowSolution(status, preview, solve) {
+  if (solve && solve.steps.length > 0) {
+    return true;
+  }
+  if (!preview) {
+    return false;
+  }
+  if (status === "result") {
+    return preview.status === "exact" || preview.status === "numeric" || preview.status === "divergent" || preview.status === "undefined" || preview.status === "singular";
+  }
+  return false;
+}
+function makeInitialState() {
+  return {
+    status: "idle",
+    showSpinner: false,
+    rows: [],
+    preview: null,
+    solve: null,
+    origin: "engine",
+    verified: false,
+    displayVariant: "exact",
+    message: null,
+    canShowSolution: false,
+    canRetry: false,
+    seq: 0
+  };
+}
+var PreviewController = class {
+  client;
+  cache;
+  debounceMs;
+  spinnerDelayMs;
+  onStateChange;
+  state = makeInitialState();
+  seq = 0;
+  offline = false;
+  debounceTimer = null;
+  spinnerTimer = null;
+  inFlightController = null;
+  lastAdaptedRows = [];
+  lastOptions = { angle_mode: "rad" };
+  constructor(options) {
+    this.client = options.client;
+    this.cache = options.cache ?? new PreviewLruCache(100);
+    this.debounceMs = options.debounceMs ?? DEFAULT_DEBOUNCE_MS2;
+    this.spinnerDelayMs = options.spinnerDelayMs ?? DEFAULT_SPINNER_DELAY_MS;
+    this.onStateChange = options.onStateChange;
+  }
+  getState() {
+    return this.state;
+  }
+  setOffline(nextOffline) {
+    this.offline = nextOffline;
+    if (nextOffline) {
+      this.cancelTimersAndInFlight();
+      this.emitState({
+        ...this.state,
+        status: "offline",
+        showSpinner: false,
+        message: "Offline: live preview paused.",
+        canRetry: this.lastAdaptedRows.length > 0
+      });
+    } else if (this.lastAdaptedRows.length > 0) {
+      this.retry();
+    } else {
+      this.emitState({
+        ...makeInitialState(),
+        seq: this.seq
+      });
+    }
+  }
+  toggleDisplayVariant() {
+    const preview = this.state.preview;
+    if (!preview?.alternative_latex) {
+      return;
+    }
+    this.emitState({
+      ...this.state,
+      displayVariant: this.state.displayVariant === "exact" ? "alternative" : "exact"
+    });
+  }
+  handleEditorSnapshot(snapshot, options = { angle_mode: "rad" }) {
+    this.seq += 1;
+    const currentSeq = this.seq;
+    this.cancelTimersAndInFlight();
+    const nonEmptyRows = snapshot.rows.filter((r) => r.latex.trim().length > 0);
+    if (nonEmptyRows.length === 0) {
+      this.lastAdaptedRows = [];
+      this.emitState({
+        ...makeInitialState(),
+        seq: currentSeq
+      });
+      return;
+    }
+    const hasIncomplete = nonEmptyRows.some(
+      (r) => r.incomplete || r.hasError || r.mathjson === null
+    );
+    if (hasIncomplete) {
+      this.lastAdaptedRows = [];
+      this.emitState({
+        ...makeInitialState(),
+        seq: currentSeq
+      });
+      return;
+    }
+    const adaptedRows = nonEmptyRows.map((r) => adaptMathJson(r.mathjson));
+    this.lastAdaptedRows = adaptedRows;
+    this.lastOptions = {
+      angle_mode: "rad",
+      ...options.domain !== void 0 ? { domain: options.domain } : {},
+      ...options.variable !== void 0 ? { variable: options.variable } : {}
+    };
+    if (this.offline) {
+      this.emitState({
+        ...this.state,
+        status: "offline",
+        showSpinner: false,
+        rows: adaptedRows,
+        message: "Offline: live preview paused.",
+        canRetry: true,
+        seq: currentSeq
+      });
+      return;
+    }
+    const cacheKey = buildPreviewCacheKey(adaptedRows, this.lastOptions);
+    const cached = this.cache.get(cacheKey);
+    if (cached) {
+      this.applyPreviewResult(cached, adaptedRows, currentSeq);
+      return;
+    }
+    this.emitState({
+      ...this.state,
+      status: "typing",
+      showSpinner: false,
+      rows: adaptedRows,
+      canRetry: false,
+      seq: currentSeq
+    });
+    this.debounceTimer = setTimeout(() => {
+      void this.executePreview(adaptedRows, this.lastOptions, cacheKey, currentSeq);
+    }, this.debounceMs);
+  }
+  retry() {
+    if (this.lastAdaptedRows.length === 0) {
+      return;
+    }
+    this.seq += 1;
+    const currentSeq = this.seq;
+    this.cancelTimersAndInFlight();
+    if (this.offline) {
+      this.emitState({
+        ...this.state,
+        status: "offline",
+        showSpinner: false,
+        message: "Offline: live preview paused.",
+        canRetry: true,
+        seq: currentSeq
+      });
+      return;
+    }
+    const cacheKey = buildPreviewCacheKey(this.lastAdaptedRows, this.lastOptions);
+    void this.executePreview(this.lastAdaptedRows, this.lastOptions, cacheKey, currentSeq);
+  }
+  destroy() {
+    this.seq += 1;
+    this.cancelTimersAndInFlight();
+  }
+  async executePreview(rows, options, cacheKey, requestSeq) {
+    const controller = new AbortController();
+    this.inFlightController = controller;
+    this.scheduleSpinner(requestSeq);
+    try {
+      const normalized = await this.client.preview({ rows, options }, controller.signal);
+      if (requestSeq !== this.seq) {
+        return;
+      }
+      this.clearSpinnerTimer();
+      this.cache.set(cacheKey, normalized);
+      this.applyPreviewResult(normalized, rows, requestSeq);
+    } catch (error) {
+      if (requestSeq !== this.seq) {
+        return;
+      }
+      this.clearSpinnerTimer();
+      this.handleCalcError(error, rows, requestSeq);
+    } finally {
+      if (this.inFlightController === controller) {
+        this.inFlightController = null;
+      }
+    }
+  }
+  applyPreviewResult(normalized, rows, requestSeq) {
+    const uiStatus = !normalized.knownStatus ? "unknown_status" : normalized.payload.status === "unsolved" ? "unsolved" : "result";
+    this.emitState({
+      status: uiStatus,
+      showSpinner: false,
+      rows,
+      preview: normalized.payload,
+      solve: null,
+      origin: "engine",
+      verified: false,
+      displayVariant: "exact",
+      message: normalized.payload.reason,
+      canShowSolution: canStatusShowSolution(uiStatus, normalized.payload, null),
+      canRetry: false,
+      seq: requestSeq
+    });
+  }
+  handleCalcError(error, rows, requestSeq) {
+    if (error instanceof CalcServiceError) {
+      if (error.code === "aborted") {
+        return;
+      }
+      const mappedStatus = error.code === "invalid_input" ? "invalid_input" : error.code === "limit_exceeded" ? "limit_exceeded" : error.code === "timeout" ? "timeout" : "offline";
+      const friendlyMessage = mappedStatus === "limit_exceeded" ? "Expression is too large for the solver limit." : mappedStatus === "timeout" ? "Preview timed out. Click Retry to run again." : mappedStatus === "invalid_input" ? error.message : "Network unavailable. Saved history stays accessible.";
+      this.emitState({
+        status: mappedStatus,
+        showSpinner: false,
+        rows,
+        preview: null,
+        solve: null,
+        origin: "engine",
+        verified: false,
+        displayVariant: "exact",
+        message: friendlyMessage,
+        canShowSolution: false,
+        canRetry: mappedStatus === "timeout" || mappedStatus === "offline",
+        seq: requestSeq
+      });
+      return;
+    }
+    if (error instanceof Error && error.name === "AbortError") {
+      return;
+    }
+    this.emitState({
+      status: "invalid_input",
+      showSpinner: false,
+      rows,
+      preview: null,
+      solve: null,
+      origin: "engine",
+      verified: false,
+      displayVariant: "exact",
+      message: error instanceof Error ? error.message : "Could not preview expression",
+      canShowSolution: false,
+      canRetry: false,
+      seq: requestSeq
+    });
+  }
+  scheduleSpinner(requestSeq) {
+    this.clearSpinnerTimer();
+    this.spinnerTimer = setTimeout(() => {
+      if (requestSeq === this.seq) {
+        this.emitState({
+          ...this.state,
+          status: "loading",
+          showSpinner: true
+        });
+      }
+    }, this.spinnerDelayMs);
+  }
+  cancelTimersAndInFlight() {
+    if (this.debounceTimer !== null) {
+      clearTimeout(this.debounceTimer);
+      this.debounceTimer = null;
+    }
+    this.clearSpinnerTimer();
+    if (this.inFlightController !== null) {
+      this.inFlightController.abort();
+      this.inFlightController = null;
+    }
+  }
+  clearSpinnerTimer() {
+    if (this.spinnerTimer !== null) {
+      clearTimeout(this.spinnerTimer);
+      this.spinnerTimer = null;
+    }
+  }
+  emitState(next) {
+    this.state = next;
+    this.onStateChange?.(next);
+  }
+};
+function rowsToLatex(rows) {
+  const clean = rows.map((r) => r.trim()).filter((r) => r.length > 0);
+  if (clean.length === 0) {
+    return "";
+  }
+  if (clean.length === 1) {
+    return clean[0] ?? "";
+  }
+  return `\\begin{cases}${clean.join("\\\\")}\\end{cases}`;
+}
 export {
+  CalcClient,
+  CalcServiceError,
   DEFAULT_EXPRESSION_MAX_CHARS,
   DEFAULT_SOFT_LIMITS,
+  DEFAULT_SOLVE_OPTIONS,
   EXPLANATION_COMPLETENESS_VALUES,
   FEATURE_IDS,
   HOLD_ACCELERATE_AFTER_REPEATS,
@@ -3070,13 +3658,18 @@ export {
   MemoryCapabilitiesStorage,
   MultiRowWebEditor,
   PersistedCapabilitiesStorage,
+  PreviewController,
+  PreviewLruCache,
   SOLVER_STATUSES,
   STUB_ANNOUNCEMENT,
   adaptMathJson,
   adaptRowsToMathJson,
   analyzeEditorRow,
   assertValidKeyRegistry,
+  buildPreviewCacheKey,
+  buildProblemRequest,
   cacheStorageKey,
+  canStatusShowSolution,
   collectMathJsonHeads,
   containsMathJsonError,
   createBrowserCapabilitiesStorage,
@@ -3094,11 +3687,15 @@ export {
   handleKeyPress,
   isKeyEnabled,
   isKeypadPageId,
+  isKnownSolverStatus,
   isLatexIncomplete,
   mapCommandNameToMathLive,
   mountWebKeypad,
+  normalizePreviewResponse,
+  normalizeSolveResponse,
   parseCapabilitiesResponse,
   resetKeypadSessionPage,
+  rowsToLatex,
   sanitizeLatexInput,
   setLastKeypadPage,
   subscribeBrowserOnline,

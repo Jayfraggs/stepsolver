@@ -88,6 +88,9 @@ export function createSolverClient() {
     capabilities() {
       return request({ action: "capabilities" });
     },
+    preview(payload) {
+      return request({ action: "preview", mathJson: payload.math_json });
+    },
     solve(payload, onProgress = () => {}) {
       return request({ action: "solve", mathJson: payload.math_json }, onProgress);
     }

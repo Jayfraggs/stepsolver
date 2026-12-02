@@ -395,6 +395,95 @@ h1,
   min-height: 16px;
 }
 
+.live-preview-card {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--toolbar);
+}
+
+.live-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.live-preview-status {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.live-preview-badges {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.live-preview-badge {
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--field);
+  color: var(--ink);
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.live-preview-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.live-preview-math {
+  min-height: 36px;
+  font-size: 20px;
+  background: transparent;
+}
+
+.live-preview-alt-toggle,
+.live-preview-retry {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--ink);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.live-preview-alt-toggle:hover,
+.live-preview-alt-toggle:focus-visible,
+.live-preview-retry:hover,
+.live-preview-retry:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--accent-hover);
+  outline: none;
+}
+
+.live-preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.live-preview-message {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .field-heading {
   display: flex;
   min-width: 0;

@@ -103,6 +103,28 @@
             <span id="editor-row-status" class="editor-row-status" role="status" aria-live="polite"></span>
           </div>
 
+          <section id="live-preview-card" class="live-preview-card hidden" aria-live="polite"
+            aria-label="Live preview">
+            <div class="live-preview-header">
+              <span id="live-preview-status" class="live-preview-status">Preview</span>
+              <div id="live-preview-badges" class="live-preview-badges"></div>
+            </div>
+            <div class="live-preview-body">
+              <div class="math-viewport live-preview-viewport" tabindex="0" aria-label="Live preview result">
+                <math-field id="live-preview-math" class="live-preview-math" read-only></math-field>
+              </div>
+              <button id="live-preview-alt-toggle" class="live-preview-alt-toggle hidden" type="button">
+                Decimal
+              </button>
+            </div>
+            <div class="live-preview-footer">
+              <p id="live-preview-message" class="live-preview-message hidden"></p>
+              <button id="live-preview-retry" class="live-preview-retry hidden" type="button">
+                Retry
+              </button>
+            </div>
+          </section>
+
           <div id="math-keypad" class="math-toolbar math-keypad" aria-label="Mathematical keypad"></div>
 
           <footer class="problem-actions">

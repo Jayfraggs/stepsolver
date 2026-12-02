@@ -40,3 +40,17 @@ def solve_mathjson_json(source: str) -> str:
     except StepSolverError as error:
         return json.dumps({"error": str(error)}, ensure_ascii=False)
     return json.dumps(solve_payload(result).as_dict(), ensure_ascii=False)
+
+
+def preview_mathjson_json(source: str) -> str:
+    """Preview one serialized MathJSON query without building step objects."""
+    try:
+        decoded: object = json.loads(source)
+    except json.JSONDecodeError as error:
+        message = "input is not valid JSON"
+        raise QueryError(message) from error
+    try:
+        result = Solver().preview(query_from_mathjson(_json_value(decoded)))
+    except StepSolverError as error:
+        return json.dumps({"error": str(error)}, ensure_ascii=False)
+    return json.dumps(result.as_dict(), ensure_ascii=False)

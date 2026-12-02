@@ -3,9 +3,12 @@
 import { createSolverClient } from "./runtime.mjs";
 import { chooseRandomProblem } from "./random-problems.mjs";
 import {
+  PreviewController,
+  adaptRowsToMathJson,
   createCapabilitiesStore,
   createDomMultiRowEditor,
   mountWebKeypad,
+  normalizePreviewResponse,
 } from "./keypad.mjs";
 import { ComputeEngine, MathfieldElement } from "./vendor.mjs";
 
@@ -20,6 +23,13 @@ const keypadToggle = document.querySelector("#keypad-toggle");
 const editorRowsContainer = document.querySelector("#editor-rows");
 const addRowButton = document.querySelector("#add-row-button");
 const editorRowStatus = document.querySelector("#editor-row-status");
+const livePreviewCard = document.querySelector("#live-preview-card");
+const livePreviewStatus = document.querySelector("#live-preview-status");
+const livePreviewBadges = document.querySelector("#live-preview-badges");
+const livePreviewMath = document.querySelector("#live-preview-math");
+const livePreviewAltToggle = document.querySelector("#live-preview-alt-toggle");
+const livePreviewMessage = document.querySelector("#live-preview-message");
+const livePreviewRetry = document.querySelector("#live-preview-retry");
 const expressionField = document.querySelector("#expression-field");
 const mobileKeyboardProxy = document.querySelector("#mobile-keyboard-proxy");
 const mathKeyboardButton = document.querySelector("#math-keyboard-button");
@@ -619,12 +629,101 @@ const capabilitiesStore = createCapabilitiesStore({
   isDev: showDevControls
 });
 
+function renderLivePreview(state) {
+  if (!livePreviewCard || !livePreviewStatus || !livePreviewMath || !livePreviewBadges || !livePreviewAltToggle || !livePreviewMessage || !livePreviewRetry) {
+    return;
+  }
+  const hidden = state.status === "idle" || (state.status === "typing" && !state.preview);
+  livePreviewCard.classList.toggle("hidden", hidden);
+  if (hidden) return;
+
+  const statusLabels = {
+    typing: "Updating preview…",
+    loading: state.showSpinner ? "Calculating preview…" : "Preview",
+    result: state.origin === "llm" ? "AI answer" : "Preview",
+    unsolved: "No preview",
+    unknown_status: "No preview",
+    invalid_input: "Check expression",
+    limit_exceeded: "Expression too large",
+    timeout: "Preview timed out",
+    offline: "Offline"
+  };
+  livePreviewStatus.textContent = statusLabels[state.status] ?? "Preview";
+
+  livePreviewBadges.replaceChildren();
+  if (state.origin === "llm") {
+    const aiBadge = document.createElement("span");
+    aiBadge.className = "live-preview-badge";
+    aiBadge.textContent = "AI";
+    livePreviewBadges.append(aiBadge);
+    if (state.verified === true) {
+      const verifiedBadge = document.createElement("span");
+      verifiedBadge.className = "live-preview-badge";
+      verifiedBadge.textContent = "Verified";
+      livePreviewBadges.append(verifiedBadge);
+    }
+  }
+
+  const preview = state.preview;
+  const activeLatex =
+    state.displayVariant === "alternative" && preview?.alternative_latex
+      ? preview.alternative_latex
+      : preview?.result_latex ?? "";
+  livePreviewMath.value = activeLatex;
+  livePreviewMath.parentElement?.parentElement?.classList.toggle("hidden", !activeLatex);
+
+  const hasAlternative = Boolean(preview?.alternative_latex);
+  livePreviewAltToggle.classList.toggle("hidden", !hasAlternative);
+  if (hasAlternative) {
+    livePreviewAltToggle.textContent =
+      state.displayVariant === "alternative" ? "Exact" : "Decimal";
+  }
+
+  const msg = state.message ?? "";
+  livePreviewMessage.textContent = msg;
+  livePreviewMessage.classList.toggle("hidden", !msg);
+  livePreviewRetry.classList.toggle("hidden", !state.canRetry);
+}
+
+const previewController = new PreviewController({
+  debounceMs: 250,
+  spinnerDelayMs: 150,
+  onStateChange: renderLivePreview,
+  client: {
+    async preview(request, signal) {
+      const submission = multiRowEditor.buildSubmissionPayload();
+      const raw = await solverClient.preview(
+        {
+          latex: submission.latex || "x",
+          math_json: adaptRowsToMathJson(request.rows)
+        },
+        signal
+      );
+      return normalizePreviewResponse(raw);
+    }
+  }
+});
+
+livePreviewAltToggle?.addEventListener("click", () => {
+  previewController.toggleDisplayVariant();
+});
+
+livePreviewRetry?.addEventListener("click", () => {
+  previewController.retry();
+});
+
+window.addEventListener("offline", () => previewController.setOffline(true));
+window.addEventListener("online", () => previewController.setOffline(false));
+
 const multiRowEditor = createDomMultiRowEditor({
   rowsContainer: editorRowsContainer,
   primaryField: expressionField,
   addRowButton,
   statusElement: editorRowStatus,
   hideVirtualKeyboard: hideMathVirtualKeyboard,
+  onContentChange: (snapshot) => {
+    previewController.handleEditorSnapshot(snapshot);
+  },
   parser: {
     parse(latex) {
       const parsed = computeEngine.parse(latex, { form: "raw" });
@@ -714,6 +813,7 @@ function executeKeypadAction(action) {
     for (const stepAction of action.steps) executeKeypadAction(stepAction);
   }
 
+  multiRowEditor.notifyInput(multiRowEditor.getActiveRow());
   const nextActiveField = multiRowEditor.getActiveElement() ?? expressionField;
   if (!useNativeMobileKeyboard) {
     nextActiveField.focus({ preventScroll: true });
