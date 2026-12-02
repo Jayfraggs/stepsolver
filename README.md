@@ -4,14 +4,9 @@
 
 ### A typed symbolic solver with worked steps.
 
-</div>
-
-> [!WARNING]
-> This repository was written entirely by language models under human direction. Treat it as experimental software and review it accordingly.
-
 <div align="center">
 
-[Open the solver](https://davidegalilei.github.io/stepsolver/) · [Run it locally](#run-it) · [Syntax](#syntax)
+[Run it locally](#run-it) · [Syntax](#syntax)
 
 [![Python 3.12–3.14](https://img.shields.io/badge/Python-3.12%E2%80%933.14-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Poetry](https://img.shields.io/badge/Poetry-managed-60A5FA?logo=poetry&logoColor=white)](https://python-poetry.org/)
@@ -37,7 +32,7 @@ branch so the library core stays free of web-framework dependencies.
 For development from a clone:
 
 ```console
-git clone https://github.com/DavideGalilei/stepsolver.git
+git clone https://github.com/Jayfraggs/stepsolver.git
 cd stepsolver
 poetry install
 ```
