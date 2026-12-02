@@ -96,6 +96,22 @@ def test_four_page_keypad_assets_and_styles() -> None:
     assert "@media (prefers-reduced-motion: reduce)" in stylesheet.text
 
 
+def test_multi_row_editor_shell_and_bundle_are_served() -> None:
+    """The multi-row MathLive shell, styles, and bundled controller should be served."""
+    with TestClient(create_app()) as client:
+        homepage = client.get("/")
+        stylesheet = client.get("/static/style.css")
+        script = client.get("/static/app.js")
+        keypad_bundle = client.get("/static/keypad.mjs")
+    assert 'id="editor-rows"' in homepage.text
+    assert 'id="add-row-button"' in homepage.text
+    assert 'id="editor-row-status"' in homepage.text
+    assert "createDomMultiRowEditor" in script.text
+    assert "MultiRowWebEditor" in keypad_bundle.text
+    assert ".math-editor-rows" in stylesheet.text
+    assert ".editor-row-remove" in stylesheet.text
+
+
 def test_desktop_palette_inserts_on_the_first_pointer_press() -> None:
     """Mouse focus transfer should not consume the first keypad key interaction."""
     with TestClient(create_app()) as client:

@@ -77,21 +77,30 @@
               </button>
             </div>
           </div>
-          <div class="math-input-shell">
-            <math-field id="expression-field" class="primary-math-field"
-              math-virtual-keyboard-policy="manual"
-              smart-fence
-              placeholder="\text{Type an equation or expression}">x^2-4=0</math-field>
-            <textarea id="mobile-keyboard-proxy" class="mobile-keyboard-proxy"
-              aria-label="Type into the math problem"
-              aria-controls="expression-field"
-              autocomplete="off"
-              autocapitalize="none"
-              autocorrect="off"
-              enterkeyhint="enter"
-              inputmode="text"
-              rows="1"
-              spellcheck="false"></textarea>
+          <div id="editor-rows" class="math-editor-rows" aria-label="Problem rows">
+            <div class="editor-row is-active" data-row-index="0">
+              <div class="math-input-shell">
+                <math-field id="expression-field" class="primary-math-field"
+                  math-virtual-keyboard-policy="manual"
+                  smart-fence
+                  placeholder="\text{Type an equation or expression}">x^2-4=0</math-field>
+                <textarea id="mobile-keyboard-proxy" class="mobile-keyboard-proxy"
+                  aria-label="Type into the math problem"
+                  aria-controls="expression-field"
+                  autocomplete="off"
+                  autocapitalize="none"
+                  autocorrect="off"
+                  enterkeyhint="enter"
+                  inputmode="text"
+                  rows="1"
+                  spellcheck="false"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="editor-rows-toolbar">
+            <button id="add-row-button" class="add-row-button" type="button"
+              aria-label="Add equation row">+ Add row</button>
+            <span id="editor-row-status" class="editor-row-status" role="status" aria-live="polite"></span>
           </div>
 
           <div id="math-keypad" class="math-toolbar math-keypad" aria-label="Mathematical keypad"></div>

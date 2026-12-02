@@ -2,7 +2,11 @@
 
 import { createSolverClient } from "./runtime.mjs";
 import { chooseRandomProblem } from "./random-problems.mjs";
-import { createCapabilitiesStore, mountWebKeypad } from "./keypad.mjs";
+import {
+  createCapabilitiesStore,
+  createDomMultiRowEditor,
+  mountWebKeypad,
+} from "./keypad.mjs";
 import { ComputeEngine, MathfieldElement } from "./vendor.mjs";
 
 MathfieldElement.fontsDirectory = new URL("./fonts/", import.meta.url).href;
@@ -13,6 +17,9 @@ const solverClient = createSolverClient();
 const form = document.querySelector("#solve-form");
 const mathKeypad = document.querySelector("#math-keypad");
 const keypadToggle = document.querySelector("#keypad-toggle");
+const editorRowsContainer = document.querySelector("#editor-rows");
+const addRowButton = document.querySelector("#add-row-button");
+const editorRowStatus = document.querySelector("#editor-row-status");
 const expressionField = document.querySelector("#expression-field");
 const mobileKeyboardProxy = document.querySelector("#mobile-keyboard-proxy");
 const mathKeyboardButton = document.querySelector("#math-keyboard-button");
@@ -536,9 +543,7 @@ function createStep(step) {
 }
 
 function buildPayload() {
-  const latex = expressionField.value.trim();
-  const parsed = computeEngine.parse(latex, { form: "raw" });
-  return { latex, math_json: parsed.json };
+  return multiRowEditor.buildSubmissionPayload();
 }
 
 async function solve() {
@@ -604,39 +609,80 @@ async function solve() {
   }
 }
 
+const showDevControls =
+  new URLSearchParams(window.location.search).get("devCaps") === "1" ||
+  window.location.hostname === "127.0.0.1" ||
+  window.location.hostname === "localhost";
+
+const capabilitiesStore = createCapabilitiesStore({
+  fetcher: () => solverClient.capabilities(),
+  isDev: showDevControls
+});
+
+const multiRowEditor = createDomMultiRowEditor({
+  rowsContainer: editorRowsContainer,
+  primaryField: expressionField,
+  addRowButton,
+  statusElement: editorRowStatus,
+  hideVirtualKeyboard: hideMathVirtualKeyboard,
+  parser: {
+    parse(latex) {
+      const parsed = computeEngine.parse(latex, { form: "raw" });
+      return parsed.json;
+    }
+  }
+});
+
+capabilitiesStore.subscribe((state) => {
+  const limits = state.effective.limits;
+  multiRowEditor.configure({
+    maxRows: limits.max_rows,
+    expressionMaxChars: limits.expression_characters
+  });
+});
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  if (expressionField.value.trim()) solve();
+  if (multiRowEditor.hasAnyNonEmptyRow()) solve();
 });
 
 function executeKeypadAction(action) {
   const useNativeMobileKeyboard = usesMobileKeyboard();
-  if (!useNativeMobileKeyboard) expressionField.focus({ preventScroll: true });
+  const activeField = multiRowEditor.getActiveElement() ?? expressionField;
+  if (!useNativeMobileKeyboard) activeField.focus({ preventScroll: true });
 
   if (action.kind === "insertTemplate") {
-    expressionField.insert(action.latex, {
-      format: "latex",
-      mode: "math",
-      selectionMode: "placeholder",
-      insertionMode: "replaceSelection",
-      scrollIntoView: false
-    });
+    if (multiRowEditor.getActiveRow() === 0) {
+      expressionField.insert(action.latex, {
+        format: "latex",
+        mode: "math",
+        selectionMode: "placeholder",
+        insertionMode: "replaceSelection",
+        scrollIntoView: false
+      });
+    } else {
+      multiRowEditor.insertTemplate(action.latex);
+    }
   } else if (action.kind === "command") {
     switch (action.name) {
       case "moveLeft":
-        expressionField.executeCommand("moveToPreviousChar");
+        activeField.executeCommand("moveToPreviousChar");
         break;
       case "moveRight":
-        expressionField.executeCommand("moveToNextChar");
+        activeField.executeCommand("moveToNextChar");
         break;
       case "deleteBackward":
-        if (!removeEmptySystemRow()) expressionField.executeCommand("deleteBackward");
+        if (multiRowEditor.getActiveRow() > 0) {
+          multiRowEditor.executeCommand("deleteBackward");
+        } else if (!removeEmptySystemRow()) {
+          expressionField.executeCommand("deleteBackward");
+        }
         break;
       case "clear":
-        expressionField.value = "";
+        multiRowEditor.executeCommand("clear");
         break;
       case "newRow":
-        if (!addSystemRow()) {
+        if (!addSystemRow() && !multiRowEditor.addRow()) {
           const current = expressionField.value.trim();
           const systemTemplate = current
             ? `\\begin{cases}${current}\\\\\\placeholder{}\\end{cases}`
@@ -650,16 +696,16 @@ function executeKeypadAction(action) {
         }
         break;
       case "nextPlaceholder":
-        expressionField.executeCommand("moveToNextPlaceholder");
+        activeField.executeCommand("moveToNextPlaceholder");
         break;
       case "prevPlaceholder":
-        expressionField.executeCommand("moveToPreviousPlaceholder");
+        activeField.executeCommand("moveToPreviousPlaceholder");
         break;
       case "undo":
-        expressionField.executeCommand("undo");
+        activeField.executeCommand("undo");
         break;
       case "redo":
-        expressionField.executeCommand("redo");
+        activeField.executeCommand("redo");
         break;
       default:
         break;
@@ -668,21 +714,12 @@ function executeKeypadAction(action) {
     for (const stepAction of action.steps) executeKeypadAction(stepAction);
   }
 
+  const nextActiveField = multiRowEditor.getActiveElement() ?? expressionField;
   if (!useNativeMobileKeyboard) {
-    expressionField.focus({ preventScroll: true });
-    showNativeCaret(true);
+    nextActiveField.focus({ preventScroll: true });
+    if (nextActiveField === expressionField) showNativeCaret(true);
   }
 }
-
-const showDevControls =
-  new URLSearchParams(window.location.search).get("devCaps") === "1" ||
-  window.location.hostname === "127.0.0.1" ||
-  window.location.hostname === "localhost";
-
-const capabilitiesStore = createCapabilitiesStore({
-  fetcher: () => solverClient.capabilities(),
-  isDev: showDevControls
-});
 
 const keypadController = mountWebKeypad({
   container: mathKeypad,
@@ -700,7 +737,7 @@ keypadToggle?.addEventListener("click", () => {
 });
 
 function showExample(expression) {
-  expressionField.value = expression;
+  multiRowEditor.setSingleExpression(expression);
   if (usesMobileKeyboard()) focusMobileKeyboard();
   else expressionField.focus();
 }

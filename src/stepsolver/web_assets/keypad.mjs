@@ -2418,7 +2418,560 @@ function mountWebKeypad(options) {
     }
   };
 }
+
+// src/editor/rowAnalysis.ts
+var DEFAULT_EXPRESSION_MAX_CHARS = 2048;
+function sanitizeLatexInput(raw, maxChars = DEFAULT_EXPRESSION_MAX_CHARS) {
+  let cleaned = "";
+  for (let i = 0; i < raw.length; i += 1) {
+    const code = raw.charCodeAt(i);
+    if (code >= 32 && code !== 127) {
+      cleaned += raw[i] ?? "";
+    }
+  }
+  const stripped = cleaned.replace(/<[^>]*>/g, "").replace(/javascript:/gi, "").trim();
+  return stripped.length > maxChars ? stripped.slice(0, maxChars) : stripped;
+}
+function containsMathJsonError(node) {
+  if (node === null) {
+    return false;
+  }
+  if (typeof node === "string") {
+    return node === "Error";
+  }
+  if (Array.isArray(node)) {
+    const arr = node;
+    if (arr[0] === "Error") {
+      return true;
+    }
+    return arr.some((item) => containsMathJsonError(item));
+  }
+  if (typeof node === "object") {
+    return Object.values(node).some((val) => containsMathJsonError(val));
+  }
+  return false;
+}
+var TRAILING_OPERATOR_RE = /(?:[+\-*/^_=<>]|\\cdot|\\div|\\le|\\ge|\\to)\s*$/;
+function hasBalancedBraces(latex) {
+  let depth = 0;
+  for (let i = 0; i < latex.length; i += 1) {
+    const ch = latex[i];
+    if (ch === "\\" && i + 1 < latex.length) {
+      i += 1;
+      continue;
+    }
+    if (ch === "{") {
+      depth += 1;
+    } else if (ch === "}") {
+      depth -= 1;
+      if (depth < 0) {
+        return false;
+      }
+    }
+  }
+  return depth === 0;
+}
+function isLatexIncomplete(latex) {
+  const trimmed = latex.trim();
+  if (!trimmed) {
+    return true;
+  }
+  if (trimmed.includes("\\placeholder") || trimmed.includes("#?")) {
+    return true;
+  }
+  if (TRAILING_OPERATOR_RE.test(trimmed)) {
+    return true;
+  }
+  return !hasBalancedBraces(trimmed);
+}
+function analyzeEditorRow(index, latex, parser) {
+  const trimmed = latex.trim();
+  const incomplete = isLatexIncomplete(trimmed);
+  if (!trimmed) {
+    return {
+      index,
+      latex: "",
+      mathjson: null,
+      hasError: false,
+      incomplete: true
+    };
+  }
+  let mathjson = null;
+  let parserThrew = false;
+  try {
+    mathjson = parser.parse(trimmed);
+  } catch {
+    parserThrew = true;
+  }
+  const hasError = parserThrew || mathjson === null || containsMathJsonError(mathjson);
+  return {
+    index,
+    latex: trimmed,
+    mathjson,
+    hasError,
+    incomplete
+  };
+}
+function mapCommandNameToMathLive(name) {
+  switch (name) {
+    case "moveLeft":
+      return "moveToPreviousChar";
+    case "moveRight":
+      return "moveToNextChar";
+    case "deleteBackward":
+      return "deleteBackward";
+    case "nextPlaceholder":
+      return "moveToNextPlaceholder";
+    case "prevPlaceholder":
+      return "moveToPreviousPlaceholder";
+    case "undo":
+      return "undo";
+    case "redo":
+      return "redo";
+    case "clear":
+    case "newRow":
+      return name;
+  }
+}
+
+// src/editor/multiRowEditor.ts
+var DEFAULT_DEBOUNCE_MS = 75;
+var DEFAULT_MAX_ROWS = 8;
+var MultiRowWebEditor = class {
+  parser;
+  createRowAdapter;
+  onContentChange;
+  onActiveRowChange;
+  onLimitReached;
+  onRowRemoved;
+  debounceMs;
+  maxRows;
+  expressionMaxChars;
+  rows = [];
+  activeRow = 0;
+  debounceTimer = null;
+  latestSnapshot = {
+    rows: [],
+    activeRow: 0
+  };
+  constructor(options) {
+    this.parser = options.parser;
+    this.createRowAdapter = options.createRowAdapter;
+    this.onContentChange = options.onContentChange;
+    this.onActiveRowChange = options.onActiveRowChange;
+    this.onLimitReached = options.onLimitReached;
+    this.onRowRemoved = options.onRowRemoved;
+    this.debounceMs = options.debounceMs ?? DEFAULT_DEBOUNCE_MS;
+    this.maxRows = options.maxRows ?? DEFAULT_MAX_ROWS;
+    this.expressionMaxChars = options.expressionMaxChars ?? DEFAULT_EXPRESSION_MAX_CHARS;
+    this.rows.push({
+      adapter: this.spawnAdapter("", 0)
+    });
+  }
+  configure(limits) {
+    if (limits.maxRows !== void 0 && limits.maxRows >= 1) {
+      this.maxRows = limits.maxRows;
+    }
+    if (limits.expressionMaxChars !== void 0 && limits.expressionMaxChars >= 64) {
+      this.expressionMaxChars = limits.expressionMaxChars;
+    }
+  }
+  getRowCount() {
+    return this.rows.length;
+  }
+  getActiveRow() {
+    return this.activeRow;
+  }
+  getMaxRows() {
+    return this.maxRows;
+  }
+  getActiveElement() {
+    return this.rows[this.activeRow]?.adapter.getElement?.() ?? null;
+  }
+  getRowLatex(index) {
+    return this.rows[index]?.adapter.getLatex() ?? "";
+  }
+  hasAnyNonEmptyRow() {
+    return this.rows.some((row) => row.adapter.getLatex().trim().length > 0);
+  }
+  computeContentSnapshot() {
+    const snapshot = {
+      rows: this.rows.map(
+        (row, idx) => analyzeEditorRow(idx, row.adapter.getLatex(), this.parser)
+      ),
+      activeRow: this.activeRow
+    };
+    this.latestSnapshot = snapshot;
+    return snapshot;
+  }
+  getLatestSnapshot() {
+    return this.latestSnapshot;
+  }
+  flushContentNow() {
+    this.clearDebounceTimer();
+    const snapshot = this.computeContentSnapshot();
+    this.onContentChange?.(snapshot);
+    return snapshot;
+  }
+  focusRow(index) {
+    if (index < 0 || index >= this.rows.length) {
+      return false;
+    }
+    this.activeRow = index;
+    const record = this.rows[index];
+    if (!record) {
+      return false;
+    }
+    record.adapter.focus();
+    this.onActiveRowChange?.(index, record.adapter.getElement?.() ?? null);
+    return true;
+  }
+  addRow(initialLatex = "") {
+    if (this.rows.length >= this.maxRows) {
+      this.onLimitReached?.(`Row limit reached (${String(this.maxRows)} max rows)`);
+      return false;
+    }
+    const nextIndex = this.rows.length;
+    const safeLatex = sanitizeLatexInput(initialLatex, this.expressionMaxChars);
+    const adapter = this.spawnAdapter(safeLatex, nextIndex);
+    this.rows.push({ adapter });
+    this.activeRow = nextIndex;
+    adapter.focus();
+    this.onActiveRowChange?.(nextIndex, adapter.getElement?.() ?? null);
+    this.scheduleContentEmit();
+    return true;
+  }
+  removeRow(index) {
+    if (index < 0 || index >= this.rows.length) {
+      return false;
+    }
+    if (this.rows.length === 1) {
+      this.rows[0]?.adapter.setLatex("");
+      this.activeRow = 0;
+      this.scheduleContentEmit();
+      return true;
+    }
+    if (index === 0) {
+      const second = this.rows[1];
+      this.rows[0]?.adapter.setLatex(second?.adapter.getLatex() ?? "");
+      this.rows.splice(1, 1);
+      second?.adapter.destroy?.();
+      this.onRowRemoved?.(1);
+      this.activeRow = 0;
+      this.rows[0]?.adapter.focus();
+      this.onActiveRowChange?.(0, this.rows[0]?.adapter.getElement?.() ?? null);
+      this.scheduleContentEmit();
+      return true;
+    }
+    const [removed] = this.rows.splice(index, 1);
+    removed?.adapter.destroy?.();
+    this.onRowRemoved?.(index);
+    this.activeRow = Math.max(0, Math.min(this.activeRow, this.rows.length - 1));
+    const focused = this.rows[this.activeRow];
+    focused?.adapter.focus();
+    this.onActiveRowChange?.(this.activeRow, focused?.adapter.getElement?.() ?? null);
+    this.scheduleContentEmit();
+    return true;
+  }
+  deleteEmptyActiveSecondaryRow() {
+    const active = this.rows[this.activeRow];
+    if (!active || this.rows.length <= 1 || this.activeRow === 0) {
+      return false;
+    }
+    if (active.adapter.getLatex().trim() !== "") {
+      return false;
+    }
+    return this.removeRow(this.activeRow);
+  }
+  setSingleExpression(latex) {
+    while (this.rows.length > 1) {
+      const idx = this.rows.length - 1;
+      const removed = this.rows.pop();
+      removed?.adapter.destroy?.();
+      this.onRowRemoved?.(idx);
+    }
+    this.activeRow = 0;
+    const sanitized = sanitizeLatexInput(latex, this.expressionMaxChars);
+    this.rows[0]?.adapter.setLatex(sanitized);
+    this.onActiveRowChange?.(0, this.rows[0]?.adapter.getElement?.() ?? null);
+    this.flushContentNow();
+  }
+  insertTemplate(latex) {
+    const current = this.rows[this.activeRow];
+    if (!current) {
+      return;
+    }
+    const sanitized = sanitizeLatexInput(latex, this.expressionMaxChars);
+    current.adapter.insertLatex(sanitized);
+    this.scheduleContentEmit();
+  }
+  executeCommand(name) {
+    const current = this.rows[this.activeRow];
+    if (!current) {
+      return false;
+    }
+    if (name === "newRow") {
+      return this.addRow();
+    }
+    if (name === "clear") {
+      current.adapter.setLatex("");
+      this.scheduleContentEmit();
+      return true;
+    }
+    if (name === "deleteBackward" && this.deleteEmptyActiveSecondaryRow()) {
+      return true;
+    }
+    current.adapter.executeMathLiveCommand(mapCommandNameToMathLive(name));
+    this.scheduleContentEmit();
+    return true;
+  }
+  dispatchKeypadAction(action) {
+    switch (action.kind) {
+      case "insertTemplate":
+        this.insertTemplate(action.latex);
+        return;
+      case "command":
+        this.executeCommand(action.name);
+        return;
+      case "composite":
+        for (const step of action.steps) {
+          this.dispatchKeypadAction(step);
+        }
+        return;
+      case "navigatePage":
+        return;
+    }
+  }
+  buildSubmissionPayload() {
+    const nonEmpty = this.rows.map((row) => row.adapter.getLatex().trim()).filter((latex) => latex.length > 0);
+    if (nonEmpty.length === 0) {
+      return { latex: "", math_json: null };
+    }
+    if (nonEmpty.length === 1) {
+      const single = nonEmpty[0] ?? "";
+      return {
+        latex: single,
+        math_json: this.parser.parse(single)
+      };
+    }
+    const combinedLatex = `\\begin{cases}${nonEmpty.join("\\\\")}\\end{cases}`;
+    const parsedRows = [];
+    for (const item of nonEmpty) {
+      const node = this.parser.parse(item);
+      if (node !== null) {
+        parsedRows.push(node);
+      }
+    }
+    return {
+      latex: combinedLatex,
+      math_json: ["List", ...parsedRows]
+    };
+  }
+  notifyInput(rowIndex) {
+    if (rowIndex >= 0 && rowIndex < this.rows.length) {
+      this.activeRow = rowIndex;
+    }
+    this.scheduleContentEmit();
+  }
+  destroy() {
+    this.clearDebounceTimer();
+  }
+  spawnAdapter(initialLatex, index) {
+    let adapterRef = null;
+    const findIndex = () => {
+      if (!adapterRef) {
+        return index;
+      }
+      const idx = this.rows.findIndex((r) => r.adapter === adapterRef);
+      return idx >= 0 ? idx : index;
+    };
+    adapterRef = this.createRowAdapter(initialLatex, index, {
+      onFocus: () => {
+        const idx = findIndex();
+        this.activeRow = idx;
+        this.onActiveRowChange?.(idx, adapterRef?.getElement?.() ?? null);
+      },
+      onInput: () => {
+        this.notifyInput(findIndex());
+      },
+      onRemove: () => {
+        const idx = findIndex();
+        if (idx > 0) {
+          this.removeRow(idx);
+        }
+      }
+    });
+    return adapterRef;
+  }
+  scheduleContentEmit() {
+    this.clearDebounceTimer();
+    this.debounceTimer = setTimeout(() => {
+      this.flushContentNow();
+    }, this.debounceMs);
+  }
+  clearDebounceTimer() {
+    if (this.debounceTimer !== null) {
+      clearTimeout(this.debounceTimer);
+      this.debounceTimer = null;
+    }
+  }
+};
+function createDomMultiRowEditor(options) {
+  const doc = options.rowsContainer.ownerDocument;
+  const rowWrappers = /* @__PURE__ */ new Map();
+  const syncRowLabels = () => {
+    const children = Array.from(options.rowsContainer.children);
+    children.forEach((child, idx) => {
+      child.setAttribute("data-row-index", String(idx));
+      child.classList.toggle("is-active", idx === editor.getActiveRow());
+      const removeBtn = child.querySelector(".editor-row-remove");
+      if (removeBtn) {
+        removeBtn.setAttribute("aria-label", `Remove equation row ${String(idx + 1)}`);
+      }
+    });
+    if (options.addRowButton) {
+      const atMax = editor.getRowCount() >= editor.getMaxRows();
+      options.addRowButton.disabled = atMax;
+      options.addRowButton.setAttribute("aria-disabled", String(atMax));
+    }
+  };
+  const setStatus = (msg) => {
+    if (options.statusElement) {
+      options.statusElement.textContent = msg;
+    }
+  };
+  const editor = new MultiRowWebEditor({
+    parser: options.parser,
+    ...options.maxRows !== void 0 ? { maxRows: options.maxRows } : {},
+    ...options.expressionMaxChars !== void 0 ? { expressionMaxChars: options.expressionMaxChars } : {},
+    onContentChange: (snapshot) => {
+      options.onContentChange?.(snapshot);
+    },
+    onActiveRowChange: (index, element) => {
+      syncRowLabels();
+      options.onActiveRowChange?.(index, element);
+    },
+    onLimitReached: (message) => {
+      setStatus(message);
+    },
+    onRowRemoved: () => {
+      setStatus("");
+      syncRowLabels();
+    },
+    createRowAdapter: (initialLatex, index, callbacks) => {
+      if (index === 0) {
+        const primary = options.primaryField;
+        const wrap = primary.closest(".editor-row") ?? options.rowsContainer;
+        rowWrappers.set(0, wrap);
+        primary.addEventListener("focus", () => {
+          options.hideVirtualKeyboard?.();
+          callbacks.onFocus();
+        });
+        primary.addEventListener("input", () => {
+          setStatus("");
+          callbacks.onInput();
+        });
+        return {
+          getLatex: () => primary.value,
+          setLatex: (latex) => {
+            primary.value = latex;
+          },
+          insertLatex: (latex) => {
+            primary.insert(latex, {
+              format: "latex",
+              mode: "math",
+              selectionMode: "placeholder",
+              insertionMode: "replaceSelection",
+              scrollIntoView: false
+            });
+          },
+          executeMathLiveCommand: (command) => {
+            primary.executeCommand(command);
+          },
+          focus: () => {
+            primary.focus({ preventScroll: true });
+          },
+          getElement: () => primary
+        };
+      }
+      const rowEl = doc.createElement("div");
+      rowEl.className = "editor-row";
+      rowEl.setAttribute("data-row-index", String(index));
+      const field = doc.createElement("math-field");
+      field.className = "primary-math-field secondary-math-field";
+      field.mathVirtualKeyboardPolicy = "manual";
+      field.smartFence = true;
+      field.setAttribute("math-virtual-keyboard-policy", "manual");
+      field.setAttribute("smart-fence", "");
+      field.setAttribute("aria-label", `Equation row ${String(index + 1)}`);
+      field.value = initialLatex;
+      field.addEventListener("focus", () => {
+        options.hideVirtualKeyboard?.();
+        callbacks.onFocus();
+      });
+      field.addEventListener("input", () => {
+        setStatus("");
+        callbacks.onInput();
+      });
+      field.addEventListener("beforeinput", (ev) => {
+        if (ev.inputType === "deleteContentBackward" && field.value.trim() === "") {
+          ev.preventDefault();
+          callbacks.onRemove();
+        } else if (ev.inputType === "insertLineBreak" || ev.inputType === "insertParagraph") {
+          ev.preventDefault();
+          editor.addRow();
+        }
+      });
+      const removeBtn = doc.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "editor-row-remove";
+      removeBtn.setAttribute("aria-label", `Remove equation row ${String(index + 1)}`);
+      removeBtn.textContent = "\xD7";
+      removeBtn.addEventListener("click", () => {
+        callbacks.onRemove();
+      });
+      rowEl.append(field, removeBtn);
+      options.rowsContainer.append(rowEl);
+      rowWrappers.set(index, rowEl);
+      return {
+        getLatex: () => field.value,
+        setLatex: (latex) => {
+          field.value = latex;
+        },
+        insertLatex: (latex) => {
+          field.insert(latex, {
+            format: "latex",
+            mode: "math",
+            selectionMode: "placeholder",
+            insertionMode: "replaceSelection",
+            scrollIntoView: false
+          });
+        },
+        executeMathLiveCommand: (command) => {
+          field.executeCommand(command);
+        },
+        focus: () => {
+          field.focus({ preventScroll: true });
+        },
+        getElement: () => field,
+        destroy: () => {
+          rowEl.remove();
+        }
+      };
+    }
+  });
+  if (options.addRowButton) {
+    options.addRowButton.addEventListener("click", () => {
+      setStatus("");
+      editor.addRow();
+      syncRowLabels();
+    });
+  }
+  syncRowLabels();
+  return editor;
+}
 export {
+  DEFAULT_EXPRESSION_MAX_CHARS,
   DEFAULT_SOFT_LIMITS,
   EXPLANATION_COMPLETENESS_VALUES,
   FEATURE_IDS,
@@ -2430,14 +2983,18 @@ export {
   KEYPAD_REGISTRY,
   KNOWN_SCHEMA_VERSION,
   MemoryCapabilitiesStorage,
+  MultiRowWebEditor,
   PersistedCapabilitiesStorage,
   SOLVER_STATUSES,
   STUB_ANNOUNCEMENT,
+  analyzeEditorRow,
   assertValidKeyRegistry,
   cacheStorageKey,
+  containsMathJsonError,
   createBrowserCapabilitiesStorage,
   createCapabilitiesStore,
   createDevOverrideController,
+  createDomMultiRowEditor,
   createHoldRepeatController,
   createKeyGlyphElement,
   evaluateKeyState,
@@ -2449,9 +3006,12 @@ export {
   handleKeyPress,
   isKeyEnabled,
   isKeypadPageId,
+  isLatexIncomplete,
+  mapCommandNameToMathLive,
   mountWebKeypad,
   parseCapabilitiesResponse,
   resetKeypadSessionPage,
+  sanitizeLatexInput,
   setLastKeypadPage,
   subscribeBrowserOnline,
   validateKeyRegistry

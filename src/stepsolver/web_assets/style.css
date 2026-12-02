@@ -303,6 +303,96 @@ h1,
 .math-input-shell {
   position: relative;
   contain: inline-size;
+  flex: 1 1 auto;
+}
+
+.math-editor-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.editor-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.editor-row .secondary-math-field {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.editor-row.is-active .primary-math-field {
+  border-color: var(--accent);
+}
+
+.editor-row-remove {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 36px;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.editor-row-remove:hover,
+.editor-row-remove:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--accent-hover);
+  outline: none;
+}
+
+.editor-rows-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.add-row-button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--ink);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.add-row-button:hover:not(:disabled),
+.add-row-button:focus-visible:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--accent-hover);
+  outline: none;
+}
+
+.add-row-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.editor-row-status {
+  color: var(--muted);
+  font-size: 12px;
+  min-height: 16px;
 }
 
 .field-heading {
