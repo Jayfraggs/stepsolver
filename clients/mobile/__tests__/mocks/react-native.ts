@@ -28,6 +28,7 @@ export const Pressable = createHostComponent("Pressable");
 export const Image = createHostComponent("Image");
 export const Switch = createHostComponent("Switch");
 export const Modal = createHostComponent("Modal");
+export const ActivityIndicator = createHostComponent("ActivityIndicator");
 
 export const AccessibilityInfo = {
   announceForAccessibility(): void {},
