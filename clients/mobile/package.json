@@ -6,12 +6,13 @@
     "contracts:generate": "node scripts/generate-contracts.mjs",
     "contracts:check": "node scripts/generate-contracts.mjs --check",
     "rulecopy:check": "node scripts/check-rule-copy.mjs",
+    "perf:check": "node scripts/check-perf-budgets.mjs",
     "build:editor": "node scripts/build-editor-assets.mjs",
     "mathjson:spike": "node scripts/mathjson-spike.mjs",
     "lint": "eslint src __tests__",
     "typecheck": "tsc --noEmit",
     "test": "jest",
-    "check": "npm run contracts:check && npm run rulecopy:check && npm run typecheck && npm run lint && npm test"
+    "check": "npm run contracts:check && npm run rulecopy:check && npm run perf:check && npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {
     "@cortex-js/compute-engine": "^0.58.0",

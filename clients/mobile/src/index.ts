@@ -31,3 +31,6 @@ export * from "./steps/stepsController";
 export * from "./history/historyStore";
 export * from "./components/SolutionStepsScreen";
 export * from "./components/HistorySheet";
+export * from "./perf/perfMonitor";
+export * from "./perf/softLimits";
+export * from "./perf/offlineQueue";
