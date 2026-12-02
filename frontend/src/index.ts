@@ -15,3 +15,6 @@ export * from "./adapters/mathjsonAdapter";
 export * from "./services/previewCache";
 export * from "./services/calcClient";
 export * from "./preview/previewStateMachine";
+export * from "./steps/ruleCopy";
+export * from "./steps/stepsController";
+export * from "./history/historyStore";

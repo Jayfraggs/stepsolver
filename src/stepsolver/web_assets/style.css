@@ -484,6 +484,140 @@ h1,
   font-size: 12px;
 }
 
+.working-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.working-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.working-action-button,
+.steps-next-button,
+.step-collapse-button,
+.history-action-button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--ink);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.working-action-button[aria-pressed="true"],
+.working-action-button:hover,
+.steps-next-button:hover,
+.step-collapse-button:hover,
+.history-action-button:hover {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--accent-hover);
+  outline: none;
+}
+
+.completeness-notice {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--toolbar);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.steps-progressive-controls {
+  margin-top: 12px;
+}
+
+.step-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.step.is-collapsed .step-body-content {
+  display: none;
+}
+
+.history-panel {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.history-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.history-search {
+  min-height: 36px;
+  min-width: 200px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--ink);
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--toolbar);
+}
+
+.history-item-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.history-item-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.history-empty {
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .field-heading {
   display: flex;
   min-width: 0;

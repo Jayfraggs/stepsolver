@@ -5,13 +5,14 @@
   "scripts": {
     "contracts:generate": "node scripts/generate-contracts.mjs",
     "contracts:check": "node scripts/generate-contracts.mjs --check",
+    "rulecopy:check": "node scripts/check-rule-copy.mjs",
     "mathjson:spike": "node scripts/mathjson-spike.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "build": "node build.mjs",
     "build:pages": "node build-pages.mjs",
     "test": "node --test *.test.mjs",
-    "check": "npm run contracts:check && npm run typecheck && npm run lint && npm run build && npm test"
+    "check": "npm run contracts:check && npm run rulecopy:check && npm run typecheck && npm run lint && npm run build && npm test"
   },
   "dependencies": {
     "@cortex-js/compute-engine": "0.58.0",

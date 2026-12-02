@@ -3640,6 +3640,531 @@ function rowsToLatex(rows) {
   }
   return `\\begin{cases}${clean.join("\\\\")}\\end{cases}`;
 }
+
+// src/steps/ruleCopy.ts
+var FALLBACK_RULE_COPY = {
+  title: "Next step",
+  simpleExplanation: "Apply an algebraic or calculus transformation to simplify this step."
+};
+var RULE_COPY = {
+  "Apply L'H\xF4pital's rule": {
+    title: "Apply L'H\xF4pital's rule",
+    simpleExplanation: "Differentiate the numerator and denominator separately for an indeterminate limit."
+  },
+  "Apply algebraic identities": {
+    title: "Apply algebraic identities",
+    simpleExplanation: "Use a standard algebraic identity to simplify or combine terms."
+  },
+  "Apply the Fundamental Theorem of Calculus": {
+    title: "Apply the Fundamental Theorem of Calculus",
+    simpleExplanation: "Find an antiderivative to prepare for evaluating the definite integral at the bounds."
+  },
+  "Apply the finite geometric-series identity": {
+    title: "Apply the finite geometric-series identity",
+    simpleExplanation: "Sum a geometric progression using its closed-form partial sum formula."
+  },
+  "Apply the product rule": {
+    title: "Apply the product rule",
+    simpleExplanation: "Differentiate each factor once and combine f'(x)g(x) + f(x)g'(x)."
+  },
+  "Apply the zero-product property": {
+    title: "Apply the zero-product property",
+    simpleExplanation: "Set each factor of a product equal to zero."
+  },
+  "Cancel the common coefficient": {
+    title: "Cancel the common coefficient",
+    simpleExplanation: "Divide out identical nonzero scalar factors on top and bottom."
+  },
+  "Cancel the common factors": {
+    title: "Cancel the common factors",
+    simpleExplanation: "Cancel matching numerator and denominator factors while noting excluded values."
+  },
+  "Cancel the opposite constants": {
+    title: "Cancel the opposite constants",
+    simpleExplanation: "Remove additive inverse constants that sum to zero."
+  },
+  "Cancel the telescoping terms": {
+    title: "Cancel the telescoping terms",
+    simpleExplanation: "Pair consecutive positive and negative terms that cancel out across the sum."
+  },
+  "Check direct substitution": {
+    title: "Check direct substitution",
+    simpleExplanation: "Substitute the limit point first to check whether the form is determinate or indeterminate."
+  },
+  "Choose integration by parts": {
+    title: "Choose integration by parts",
+    simpleExplanation: "Split the integrand into u and dv using the integration by parts formula."
+  },
+  "Combine the variable terms": {
+    title: "Combine the variable terms",
+    simpleExplanation: "Add coefficients of like variable terms together."
+  },
+  "Compare the leading powers": {
+    title: "Compare the leading powers",
+    simpleExplanation: "Inspect the dominant highest-power terms as the variable grows without bound."
+  },
+  "Conclude the expression is undefined": {
+    title: "Conclude the expression is undefined",
+    simpleExplanation: "Note a zero denominator or domain violation that makes the expression undefined."
+  },
+  "Decompose the summand into partial fractions": {
+    title: "Decompose the summand into partial fractions",
+    simpleExplanation: "Split a rational summand into simpler fractions to expose telescoping cancellations."
+  },
+  "Divide both sides by the coefficient": {
+    title: "Divide both sides by the coefficient",
+    simpleExplanation: "Divide both sides by the nonzero coefficient multiplying the variable."
+  },
+  "Eliminate x": {
+    title: "Eliminate x",
+    simpleExplanation: "Combine the equations to eliminate the variable x."
+  },
+  "Eliminate y": {
+    title: "Eliminate y",
+    simpleExplanation: "Combine the equations to eliminate the variable y."
+  },
+  "Evaluate the arithmetic": {
+    title: "Evaluate the arithmetic",
+    simpleExplanation: "Compute the numeric arithmetic step following order of operations."
+  },
+  "Evaluate the bounds": {
+    title: "Evaluate the bounds",
+    simpleExplanation: "Substitute the upper and lower integration limits and subtract."
+  },
+  "Evaluate the limit": {
+    title: "Evaluate the limit",
+    simpleExplanation: "Compute the final limiting value once indeterminate forms are resolved."
+  },
+  "Evaluate the remaining integral": {
+    title: "Evaluate the remaining integral",
+    simpleExplanation: "Integrate the remaining term produced after applying an integration rule."
+  },
+  "Evaluate the simpler remaining integral": {
+    title: "Evaluate the simpler remaining integral",
+    simpleExplanation: "Compute the remaining elementary integral after simplification."
+  },
+  "Expand and combine like terms": {
+    title: "Expand and combine like terms",
+    simpleExplanation: "Multiply out grouped factors and collect like powers."
+  },
+  "Factor the quadratic": {
+    title: "Factor the quadratic",
+    simpleExplanation: "Rewrite the quadratic expression as a product of linear factors."
+  },
+  "Find the boundary points": {
+    title: "Find the boundary points",
+    simpleExplanation: "Locate zeros and undefined points that partition the domain into sign intervals."
+  },
+  "Finish the arithmetic": {
+    title: "Finish the arithmetic",
+    simpleExplanation: "Simplify the remaining numeric operations."
+  },
+  "Group like terms": {
+    title: "Group like terms",
+    simpleExplanation: "Collect terms with matching variable powers together."
+  },
+  "Move every term to one side": {
+    title: "Move every term to one side",
+    simpleExplanation: "Subtract terms to bring the equation or inequality into standard zero-comparison form."
+  },
+  "Multiply both sides by the denominator": {
+    title: "Multiply both sides by the denominator",
+    simpleExplanation: "Clear fractions by multiplying each side by the nonzero denominator."
+  },
+  "Rewrite the improper integral as a limit": {
+    title: "Rewrite the improper integral as a limit",
+    simpleExplanation: "Replace infinite or singular bounds with a parameter approaching a limit."
+  },
+  "Simplify both sides": {
+    title: "Simplify both sides",
+    simpleExplanation: "Reduce both sides of the relation cleanly."
+  },
+  "Simplify the arithmetic": {
+    title: "Simplify the arithmetic",
+    simpleExplanation: "Combine constants and reduce numeric fractions."
+  },
+  "Simplify the denominator": {
+    title: "Simplify the denominator",
+    simpleExplanation: "Reduce the denominator expression before proceeding."
+  },
+  "Simplify the derivative": {
+    title: "Simplify the derivative",
+    simpleExplanation: "Combine and tidy the differentiated expression."
+  },
+  "Simplify the quotients": {
+    title: "Simplify the quotients",
+    simpleExplanation: "Reduce rational quotients to lowest terms."
+  },
+  "Solve each factor": {
+    title: "Solve each factor",
+    simpleExplanation: "Solve the resulting simpler equations individually."
+  },
+  "Solve for x": {
+    title: "Solve for x",
+    simpleExplanation: "Isolate x to determine its exact value."
+  },
+  "Solve for y": {
+    title: "Solve for y",
+    simpleExplanation: "Isolate y to determine its exact value."
+  },
+  "Substitute back to find x": {
+    title: "Substitute back to find x",
+    simpleExplanation: "Plug the solved variable back into an earlier equation to determine x."
+  },
+  "Substitute back to find y": {
+    title: "Substitute back to find y",
+    simpleExplanation: "Plug the solved variable back into an earlier equation to determine y."
+  },
+  "Substitute into the transformed limit": {
+    title: "Substitute into the transformed limit",
+    simpleExplanation: "Evaluate the limit after applying the transformation."
+  },
+  "Subtract the constant from both sides": {
+    title: "Subtract the constant from both sides",
+    simpleExplanation: "Isolate variable terms by subtracting the same constant from each side."
+  },
+  "Subtract the variable term from both sides": {
+    title: "Subtract the variable term from both sides",
+    simpleExplanation: "Gather variable terms on one side by subtracting evenly from both sides."
+  },
+  "Test one point in each interval": {
+    title: "Test one point in each interval",
+    simpleExplanation: "Check the sign in each partitioned interval to determine where the inequality holds."
+  },
+  "Use a common denominator": {
+    title: "Use a common denominator",
+    simpleExplanation: "Rewrite fractions with a shared denominator so numerators can be combined."
+  },
+  "Use logarithmic differentiation": {
+    title: "Use logarithmic differentiation",
+    simpleExplanation: "Take the natural logarithm of both sides to differentiate variable exponents cleanly."
+  },
+  "Use the power rule": {
+    title: "Use the power rule",
+    simpleExplanation: "Bring down the exponent and decrement the power by 1."
+  },
+  "Use the sum of first integers identity": {
+    title: "Use the sum of first integers identity",
+    simpleExplanation: "Apply the closed form n(n + 1) / 2 for consecutive integers."
+  },
+  "Use the sum of squares identity": {
+    title: "Use the sum of squares identity",
+    simpleExplanation: "Apply n(n + 1)(2n + 1) / 6 to sum consecutive squares."
+  }
+};
+function resolveRuleCopy(ruleId) {
+  const entry = RULE_COPY[ruleId];
+  return entry ?? FALLBACK_RULE_COPY;
+}
+function formatCompletenessNotice(completeness) {
+  switch (completeness) {
+    case "partial":
+      return "Partial steps shown \u2014 some intermediate steps are summarized.";
+    case "answer_only":
+      return "Answer only \u2014 full step-by-step derivation is not available for this result.";
+    default:
+      return null;
+  }
+}
+function formatStepsAsText(steps, resultAscii = null) {
+  const lines = steps.map((step) => {
+    const title = resolveRuleCopy(step.rule).title;
+    return `${String(step.number)}. ${title}
+   ${step.explanation}
+   ${step.before_ascii} -> ${step.after_ascii}`;
+  });
+  if (resultAscii) {
+    lines.push(`Answer: ${resultAscii}`);
+  }
+  return lines.join("\n\n");
+}
+function formatStepsAsLatex(steps, resultLatex = null) {
+  const lines = steps.map((step) => {
+    const title = resolveRuleCopy(step.rule).title;
+    return `% ${String(step.number)}. ${title}: ${step.explanation}
+${step.before_latex} \\implies ${step.after_latex}`;
+  });
+  if (resultLatex) {
+    lines.push(`\\text{Answer: } ${resultLatex}`);
+  }
+  return lines.join("\n\n");
+}
+
+// src/steps/stepsController.ts
+var StepsViewController = class {
+  totalSteps = 0;
+  mode = "all";
+  visibleCount = 0;
+  collapsed = /* @__PURE__ */ new Set();
+  selectedMethod = null;
+  loadSteps(steps, options = {}) {
+    this.totalSteps = steps.length;
+    this.mode = options.mode ?? this.mode;
+    this.visibleCount = this.mode === "progressive" && this.totalSteps > 0 ? 1 : this.totalSteps;
+    this.collapsed = /* @__PURE__ */ new Set();
+    this.selectedMethod = options.method ?? null;
+    return this.getState();
+  }
+  getState() {
+    return {
+      mode: this.mode,
+      visibleCount: this.visibleCount,
+      totalSteps: this.totalSteps,
+      collapsedStepNumbers: new Set(this.collapsed),
+      selectedMethod: this.selectedMethod
+    };
+  }
+  setMode(nextMode) {
+    this.mode = nextMode;
+    if (nextMode === "all") {
+      this.visibleCount = this.totalSteps;
+    } else if (this.visibleCount === 0 && this.totalSteps > 0) {
+      this.visibleCount = 1;
+    }
+    return this.getState();
+  }
+  nextStep() {
+    if (this.mode !== "progressive") {
+      this.mode = "progressive";
+      this.visibleCount = Math.min(this.totalSteps, 1);
+      return this.getState();
+    }
+    this.visibleCount = Math.min(this.totalSteps, this.visibleCount + 1);
+    return this.getState();
+  }
+  showAll() {
+    this.mode = "all";
+    this.visibleCount = this.totalSteps;
+    return this.getState();
+  }
+  toggleCollapsed(stepNumber) {
+    if (this.collapsed.has(stepNumber)) {
+      this.collapsed.delete(stepNumber);
+    } else {
+      this.collapsed.add(stepNumber);
+    }
+    return this.getState();
+  }
+  getVisibleSteps(steps) {
+    if (this.mode === "all") {
+      return steps;
+    }
+    return steps.slice(0, this.visibleCount);
+  }
+};
+
+// src/history/historyStore.ts
+var HISTORY_SCHEMA_VERSION = 2;
+function migrateHistoryRecordV1ToV2(v1) {
+  return {
+    id: v1.id,
+    latex: v1.latex ?? "",
+    rows: v1.rows,
+    options: v1.options ?? { angle_mode: "rad" },
+    steps: v1.steps,
+    result_latex: v1.result_latex ?? null,
+    formatted_ascii: v1.formatted_ascii ?? "",
+    status: v1.status ?? "exact",
+    origin: v1.origin === "llm" ? "llm" : "engine",
+    verified: Boolean(v1.verified),
+    schema_version: v1.schema_version ?? 1,
+    explanation_completeness: "complete",
+    timestampMs: v1.timestampMs,
+    pinned: Boolean(v1.pinned)
+  };
+}
+function buildHistoryEntryFromSolve(params) {
+  const ts = params.timestampMs ?? Date.now();
+  return {
+    id: params.id ?? `hist-${String(ts)}-${Math.random().toString(36).slice(2, 8)}`,
+    latex: params.latex,
+    rows: params.rows,
+    options: params.options ?? { angle_mode: "rad" },
+    steps: params.payload.steps,
+    result_latex: params.payload.result_latex,
+    formatted_ascii: params.payload.formatted_ascii,
+    status: params.payload.status,
+    origin: params.origin ?? "engine",
+    verified: Boolean(params.verified),
+    schema_version: params.payload.schema_version,
+    explanation_completeness: params.payload.explanation_completeness,
+    timestampMs: ts,
+    pinned: Boolean(params.pinned)
+  };
+}
+function sortAndFilterEntries(entries, query) {
+  const needle = (query ?? "").trim().toLowerCase();
+  const filtered = Array.from(entries).filter((item) => {
+    if (!needle) {
+      return true;
+    }
+    return item.latex.toLowerCase().includes(needle) || item.formatted_ascii.toLowerCase().includes(needle) || (item.result_latex ?? "").toLowerCase().includes(needle);
+  });
+  filtered.sort((a, b) => {
+    if (a.pinned !== b.pinned) {
+      return a.pinned ? -1 : 1;
+    }
+    return b.timestampMs - a.timestampMs;
+  });
+  return filtered;
+}
+var MemoryHistoryStore = class {
+  records = /* @__PURE__ */ new Map();
+  constructor(initialRecords = []) {
+    for (const rec of initialRecords) {
+      this.records.set(rec.id, rec);
+    }
+  }
+  save(entry) {
+    this.records.set(entry.id, entry);
+    return Promise.resolve();
+  }
+  getById(id) {
+    return Promise.resolve(this.records.get(id) ?? null);
+  }
+  list(query) {
+    return Promise.resolve(sortAndFilterEntries(this.records.values(), query));
+  }
+  togglePin(id) {
+    const existing = this.records.get(id);
+    if (!existing) {
+      return Promise.resolve(null);
+    }
+    const updated = { ...existing, pinned: !existing.pinned };
+    this.records.set(id, updated);
+    return Promise.resolve(updated);
+  }
+  remove(id) {
+    return Promise.resolve(this.records.delete(id));
+  }
+  clear() {
+    this.records.clear();
+    return Promise.resolve();
+  }
+};
+var IndexedDbHistoryStore = class {
+  dbName;
+  storeName = "history_entries";
+  dbPromise = null;
+  constructor(dbName = "stepsolver-history") {
+    this.dbName = dbName;
+  }
+  async save(entry) {
+    const db = await this.openDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(this.storeName, "readwrite");
+      tx.objectStore(this.storeName).put(entry);
+      tx.oncomplete = () => {
+        resolve();
+      };
+      tx.onerror = () => {
+        reject(tx.error instanceof Error ? tx.error : new Error("IndexedDB write failed"));
+      };
+    });
+  }
+  async getById(id) {
+    const db = await this.openDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(this.storeName, "readonly");
+      const req = tx.objectStore(this.storeName).get(id);
+      req.onsuccess = () => {
+        resolve(req.result ?? null);
+      };
+      req.onerror = () => {
+        reject(req.error instanceof Error ? req.error : new Error("IndexedDB read failed"));
+      };
+    });
+  }
+  async list(query) {
+    const db = await this.openDb();
+    const all = await new Promise((resolve, reject) => {
+      const tx = db.transaction(this.storeName, "readonly");
+      const req = tx.objectStore(this.storeName).getAll();
+      req.onsuccess = () => {
+        resolve(req.result ?? []);
+      };
+      req.onerror = () => {
+        reject(req.error instanceof Error ? req.error : new Error("IndexedDB getAll failed"));
+      };
+    });
+    return sortAndFilterEntries(all, query);
+  }
+  async togglePin(id) {
+    const existing = await this.getById(id);
+    if (!existing) {
+      return null;
+    }
+    const updated = { ...existing, pinned: !existing.pinned };
+    await this.save(updated);
+    return updated;
+  }
+  async remove(id) {
+    const existing = await this.getById(id);
+    if (!existing) {
+      return false;
+    }
+    const db = await this.openDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(this.storeName, "readwrite");
+      tx.objectStore(this.storeName).delete(id);
+      tx.oncomplete = () => {
+        resolve();
+      };
+      tx.onerror = () => {
+        reject(tx.error instanceof Error ? tx.error : new Error("IndexedDB delete failed"));
+      };
+    });
+    return true;
+  }
+  async clear() {
+    const db = await this.openDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(this.storeName, "readwrite");
+      tx.objectStore(this.storeName).clear();
+      tx.oncomplete = () => {
+        resolve();
+      };
+      tx.onerror = () => {
+        reject(tx.error instanceof Error ? tx.error : new Error("IndexedDB clear failed"));
+      };
+    });
+  }
+  openDb() {
+    this.dbPromise ??= new Promise((resolve, reject) => {
+      const req = indexedDB.open(this.dbName, HISTORY_SCHEMA_VERSION);
+      req.onupgradeneeded = (event) => {
+        const db = req.result;
+        const oldVersion = event.oldVersion;
+        if (!db.objectStoreNames.contains(this.storeName)) {
+          const store = db.createObjectStore(this.storeName, { keyPath: "id" });
+          store.createIndex("by_timestamp", "timestampMs");
+          store.createIndex("by_pinned_ts", ["pinned", "timestampMs"]);
+        } else if (oldVersion < 2) {
+          const tx = req.transaction;
+          if (tx) {
+            const store = tx.objectStore(this.storeName);
+            if (!store.indexNames.contains("by_pinned_ts")) {
+              store.createIndex("by_pinned_ts", ["pinned", "timestampMs"]);
+            }
+          }
+        }
+      };
+      req.onsuccess = () => {
+        resolve(req.result);
+      };
+      req.onerror = () => {
+        reject(req.error instanceof Error ? req.error : new Error("Failed to open IndexedDB"));
+      };
+    });
+    return this.dbPromise;
+  }
+};
+function createWebHistoryStore() {
+  if (typeof indexedDB !== "undefined") {
+    return new IndexedDbHistoryStore();
+  }
+  return new MemoryHistoryStore();
+}
 export {
   CalcClient,
   CalcServiceError,
@@ -3647,25 +4172,32 @@ export {
   DEFAULT_SOFT_LIMITS,
   DEFAULT_SOLVE_OPTIONS,
   EXPLANATION_COMPLETENESS_VALUES,
+  FALLBACK_RULE_COPY,
   FEATURE_IDS,
+  HISTORY_SCHEMA_VERSION,
   HOLD_ACCELERATE_AFTER_REPEATS,
   HOLD_FAST_INTERVAL_MS,
   HOLD_INITIAL_DELAY_MS,
   HOLD_SLOW_INTERVAL_MS,
+  IndexedDbHistoryStore,
   KEYPAD_PAGES,
   KEYPAD_REGISTRY,
   KNOWN_SCHEMA_VERSION,
   MemoryCapabilitiesStorage,
+  MemoryHistoryStore,
   MultiRowWebEditor,
   PersistedCapabilitiesStorage,
   PreviewController,
   PreviewLruCache,
+  RULE_COPY,
   SOLVER_STATUSES,
   STUB_ANNOUNCEMENT,
+  StepsViewController,
   adaptMathJson,
   adaptRowsToMathJson,
   analyzeEditorRow,
   assertValidKeyRegistry,
+  buildHistoryEntryFromSolve,
   buildPreviewCacheKey,
   buildProblemRequest,
   cacheStorageKey,
@@ -3678,8 +4210,12 @@ export {
   createDomMultiRowEditor,
   createHoldRepeatController,
   createKeyGlyphElement,
+  createWebHistoryStore,
   evaluateKeyState,
   flattenKeys,
+  formatCompletenessNotice,
+  formatStepsAsLatex,
+  formatStepsAsText,
   getCapabilityLimits,
   getEffectiveFeatures,
   getLastKeypadPage,
@@ -3690,11 +4226,13 @@ export {
   isKnownSolverStatus,
   isLatexIncomplete,
   mapCommandNameToMathLive,
+  migrateHistoryRecordV1ToV2,
   mountWebKeypad,
   normalizePreviewResponse,
   normalizeSolveResponse,
   parseCapabilitiesResponse,
   resetKeypadSessionPage,
+  resolveRuleCopy,
   rowsToLatex,
   sanitizeLatexInput,
   setLastKeypadPage,

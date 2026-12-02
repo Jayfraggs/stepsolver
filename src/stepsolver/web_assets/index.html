@@ -163,8 +163,20 @@
         </div>
 
         <section id="working-block" class="working-block" aria-labelledby="working-heading">
-          <h3 id="working-heading">Working</h3>
+          <div class="working-header">
+            <h3 id="working-heading">Working</h3>
+            <div class="working-actions">
+              <button id="steps-mode-toggle" class="working-action-button" type="button"
+                aria-pressed="false">Step-by-step</button>
+              <button id="copy-steps-text" class="working-action-button" type="button">Copy text</button>
+              <button id="copy-steps-latex" class="working-action-button" type="button">Copy LaTeX</button>
+            </div>
+          </div>
+          <p id="steps-completeness-notice" class="completeness-notice hidden" role="note"></p>
           <div id="steps" class="steps"></div>
+          <div class="steps-progressive-controls">
+            <button id="steps-next-button" class="steps-next-button hidden" type="button">Next step</button>
+          </div>
         </section>
 
         <details id="ascii-panel" class="ascii-panel">
@@ -183,6 +195,16 @@
             aria-label="Python solver loading progress"></progress>
           <ol id="runtime-steps" class="runtime-steps"></ol>
         </section>
+      </section>
+
+      <section id="history-panel" class="history-panel" aria-labelledby="history-heading">
+        <div class="history-header">
+          <h2 id="history-heading">History</h2>
+          <input id="history-search" class="history-search" type="search"
+            aria-label="Search solved problems" placeholder="Search history" />
+        </div>
+        <ol id="history-list" class="history-list"></ol>
+        <p id="history-empty" class="history-empty">Solved problems are saved here for offline viewing.</p>
       </section>
     </main>
   </body>

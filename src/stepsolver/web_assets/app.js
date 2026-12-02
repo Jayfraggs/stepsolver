@@ -4,11 +4,18 @@ import { createSolverClient } from "./runtime.mjs";
 import { chooseRandomProblem } from "./random-problems.mjs";
 import {
   PreviewController,
+  StepsViewController,
   adaptRowsToMathJson,
+  buildHistoryEntryFromSolve,
   createCapabilitiesStore,
   createDomMultiRowEditor,
+  createWebHistoryStore,
+  formatCompletenessNotice,
+  formatStepsAsLatex,
+  formatStepsAsText,
   mountWebKeypad,
   normalizePreviewResponse,
+  resolveRuleCopy,
 } from "./keypad.mjs";
 import { ComputeEngine, MathfieldElement } from "./vendor.mjs";
 
@@ -47,6 +54,14 @@ const answerBlock = document.querySelector("#answer-block");
 const workingBlock = document.querySelector("#working-block");
 const resultLatex = document.querySelector("#result-latex");
 const stepsContainer = document.querySelector("#steps");
+const stepsModeToggle = document.querySelector("#steps-mode-toggle");
+const stepsNextButton = document.querySelector("#steps-next-button");
+const stepsCompletenessNotice = document.querySelector("#steps-completeness-notice");
+const copyStepsTextButton = document.querySelector("#copy-steps-text");
+const copyStepsLatexButton = document.querySelector("#copy-steps-latex");
+const historySearchInput = document.querySelector("#history-search");
+const historyList = document.querySelector("#history-list");
+const historyEmpty = document.querySelector("#history-empty");
 const asciiPanel = document.querySelector("#ascii-panel");
 const asciiOutput = document.querySelector("#ascii-output");
 const errorBox = document.querySelector("#error-box");
@@ -518,15 +533,37 @@ function createStepExplanation(step) {
   return explanation;
 }
 
-function createStep(step) {
+const stepsViewController = new StepsViewController();
+const historyStore = createWebHistoryStore();
+let lastSolvePayload = null;
+
+function createStep(step, collapsed = false) {
   const article = document.createElement("article");
-  article.className = "step";
+  article.className = collapsed ? "step is-collapsed" : "step";
   const number = document.createElement("div");
   number.className = "step-number";
   number.textContent = `${step.number}.`;
   const body = document.createElement("div");
+  const headingRow = document.createElement("div");
+  headingRow.className = "step-heading-row";
   const heading = document.createElement("h3");
-  heading.textContent = step.rule;
+  heading.textContent = resolveRuleCopy(step.rule).title;
+  const collapseBtn = document.createElement("button");
+  collapseBtn.type = "button";
+  collapseBtn.className = "step-collapse-button";
+  collapseBtn.setAttribute("aria-expanded", String(!collapsed));
+  collapseBtn.textContent = collapsed ? "Expand" : "Collapse";
+  collapseBtn.addEventListener("click", () => {
+    const state = stepsViewController.toggleCollapsed(step.number);
+    const nextCollapsed = state.collapsedStepNumbers.has(step.number);
+    article.classList.toggle("is-collapsed", nextCollapsed);
+    collapseBtn.setAttribute("aria-expanded", String(!nextCollapsed));
+    collapseBtn.textContent = nextCollapsed ? "Expand" : "Collapse";
+  });
+  headingRow.append(heading, collapseBtn);
+
+  const bodyContent = document.createElement("div");
+  bodyContent.className = "step-body-content";
   const explanation = createStepExplanation(step);
   const notes = createNotes(step);
   const transformation = document.createElement("div");
@@ -544,13 +581,173 @@ function createStep(step) {
   const verificationDetail = document.createElement("p");
   verificationDetail.textContent = `${step.verification_method}: ${step.verification_detail}`;
   verification.append(verificationSummary, verificationDetail);
-  body.append(heading, explanation);
-  if (step.introduced_constraints.length > 0) body.append(createConstraints(step));
-  if (step.notes.length > 0) body.append(notes);
-  body.append(transformation, verification);
+  bodyContent.append(explanation);
+  if (step.introduced_constraints.length > 0) bodyContent.append(createConstraints(step));
+  if (step.notes.length > 0) bodyContent.append(notes);
+  bodyContent.append(transformation, verification);
+  body.append(headingRow, bodyContent);
   article.append(number, body);
   return article;
 }
+
+function renderVisibleSteps() {
+  if (!lastSolvePayload) return;
+  const state = stepsViewController.getState();
+  const visible = stepsViewController.getVisibleSteps(lastSolvePayload.steps);
+  stepsContainer.replaceChildren();
+  for (const step of visible) {
+    stepsContainer.append(createStep(step, state.collapsedStepNumbers.has(step.number)));
+  }
+  if (stepsModeToggle) {
+    const isProgressive = state.mode === "progressive";
+    stepsModeToggle.setAttribute("aria-pressed", String(isProgressive));
+    stepsModeToggle.textContent = isProgressive ? "Show all steps" : "Step-by-step";
+  }
+  if (stepsNextButton) {
+    const hasMore = state.mode === "progressive" && state.visibleCount < state.totalSteps;
+    stepsNextButton.classList.toggle("hidden", !hasMore);
+  }
+}
+
+function renderSolvedOutput(payload) {
+  lastSolvePayload = payload;
+  const completed =
+    payload.status === "exact" ||
+    payload.status === "numeric" ||
+    payload.status === "divergent" ||
+    payload.status === "undefined" ||
+    payload.status === "singular";
+  if (payload.status === "divergent") statusText.textContent = "Diverges";
+  else if (payload.status === "undefined") statusText.textContent = "Undefined";
+  else if (payload.status === "singular") statusText.textContent = "Singular matrix";
+  else if (payload.status === "numeric") statusText.textContent = "Numerical answer";
+  else if (payload.status === "exact") {
+    statusText.textContent = payload.result_latex?.includes("\\approx")
+      ? "Numerical answer"
+      : "Exact answer";
+  }
+  else statusText.textContent = "No exact answer";
+  asciiOutput.textContent = payload.formatted_ascii;
+  asciiPanel.classList.remove("hidden");
+  if (completed) {
+    answerBlock.classList.remove("hidden");
+    resultLatex.value = payload.result_latex;
+  } else {
+    answerBlock.classList.add("hidden");
+    statusText.classList.add("is-error");
+    errorBox.textContent = payload.reason;
+    errorBox.classList.remove("hidden");
+  }
+
+  const notice = formatCompletenessNotice(payload.explanation_completeness);
+  if (stepsCompletenessNotice) {
+    stepsCompletenessNotice.textContent = notice ?? "";
+    stepsCompletenessNotice.classList.toggle("hidden", !notice);
+  }
+
+  stepsViewController.loadSteps(payload.steps, { mode: "all" });
+  renderVisibleSteps();
+  workingBlock.classList.toggle("hidden", payload.steps.length === 0 && !notice);
+}
+
+async function refreshHistoryList() {
+  if (!historyList || !historyEmpty) return;
+  try {
+    const entries = await historyStore.list(historySearchInput?.value ?? "");
+    historyList.replaceChildren();
+    historyEmpty.classList.toggle("hidden", entries.length > 0);
+    for (const entry of entries) {
+      const item = document.createElement("li");
+      item.className = "history-item";
+      const meta = document.createElement("div");
+      meta.className = "history-item-meta";
+      const expr = document.createElement("code");
+      expr.textContent = entry.latex || entry.formatted_ascii || "(expression)";
+      const detail = document.createElement("span");
+      detail.textContent = entry.result_latex ? `= ${entry.result_latex}` : entry.status;
+      meta.append(expr, detail);
+
+      const actions = document.createElement("div");
+      actions.className = "history-item-actions";
+      const openBtn = document.createElement("button");
+      openBtn.type = "button";
+      openBtn.className = "history-action-button";
+      openBtn.textContent = "Open offline";
+      openBtn.addEventListener("click", () => {
+        multiRowEditor.setSingleExpression(entry.latex);
+        resultSection.classList.remove("hidden");
+        errorBox.classList.add("hidden");
+        statusText.classList.remove("is-error");
+        renderSolvedOutput({
+          schema_version: entry.schema_version,
+          status: entry.status,
+          source: entry.latex,
+          formatted_ascii: entry.formatted_ascii,
+          result_latex: entry.result_latex,
+          reason: null,
+          reason_code: null,
+          explanation_completeness: entry.explanation_completeness,
+          steps: entry.steps,
+          matrix_data: null,
+          scenes: []
+        });
+      });
+
+      const pinBtn = document.createElement("button");
+      pinBtn.type = "button";
+      pinBtn.className = "history-action-button";
+      pinBtn.setAttribute("aria-pressed", String(entry.pinned));
+      pinBtn.textContent = entry.pinned ? "Unpin" : "Pin";
+      pinBtn.addEventListener("click", () => {
+        void historyStore.togglePin(entry.id).then(() => refreshHistoryList());
+      });
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "history-action-button";
+      delBtn.textContent = "Delete";
+      delBtn.addEventListener("click", () => {
+        void historyStore.remove(entry.id).then(() => refreshHistoryList());
+      });
+
+      actions.append(openBtn, pinBtn, delBtn);
+      item.append(meta, actions);
+      historyList.append(item);
+    }
+  } catch (_) {
+    // Graceful no-op when storage is unavailable cleanly.
+  }
+}
+
+stepsModeToggle?.addEventListener("click", () => {
+  const state = stepsViewController.getState();
+  if (state.mode === "progressive") stepsViewController.showAll();
+  else stepsViewController.setMode("progressive");
+  renderVisibleSteps();
+});
+
+stepsNextButton?.addEventListener("click", () => {
+  stepsViewController.nextStep();
+  renderVisibleSteps();
+});
+
+copyStepsTextButton?.addEventListener("click", () => {
+  if (!lastSolvePayload) return;
+  const text = formatStepsAsText(lastSolvePayload.steps, lastSolvePayload.formatted_ascii);
+  void navigator.clipboard?.writeText(text).catch(() => {});
+});
+
+copyStepsLatexButton?.addEventListener("click", () => {
+  if (!lastSolvePayload) return;
+  const tex = formatStepsAsLatex(lastSolvePayload.steps, lastSolvePayload.result_latex);
+  void navigator.clipboard?.writeText(tex).catch(() => {});
+});
+
+historySearchInput?.addEventListener("input", () => {
+  void refreshHistoryList();
+});
+
+void refreshHistoryList();
 
 function buildPayload() {
   return multiRowEditor.buildSubmissionPayload();
@@ -573,37 +770,19 @@ async function solve() {
   else renderSolveActivity("Sending the problem to Python");
   resultSection.scrollIntoView({ block: "start" });
   try {
-    const payload = await solverClient.solve(buildPayload(), (message) => {
+    const requestPayload = buildPayload();
+    const payload = await solverClient.solve(requestPayload, (message) => {
       renderSolveActivity(message);
     });
     hideSolverProgress();
-    const completed =
-      payload.status === "exact" ||
-      payload.status === "divergent" ||
-      payload.status === "undefined" ||
-      payload.status === "singular";
-    if (payload.status === "divergent") statusText.textContent = "Diverges";
-    else if (payload.status === "undefined") statusText.textContent = "Undefined";
-    else if (payload.status === "singular") statusText.textContent = "Singular matrix";
-    else if (payload.status === "exact") {
-      statusText.textContent = payload.result_latex?.includes("\\approx")
-        ? "Numerical answer"
-        : "Exact answer";
-    }
-    else statusText.textContent = "No exact answer";
-    asciiOutput.textContent = payload.formatted_ascii;
-    asciiPanel.classList.remove("hidden");
-    if (completed) {
-      answerBlock.classList.remove("hidden");
-      resultLatex.value = payload.result_latex;
-    } else {
-      answerBlock.classList.add("hidden");
-      statusText.classList.add("is-error");
-      errorBox.textContent = payload.reason;
-      errorBox.classList.remove("hidden");
-    }
-    for (const step of payload.steps) stepsContainer.append(createStep(step));
-    workingBlock.classList.toggle("hidden", payload.steps.length === 0);
+    renderSolvedOutput(payload);
+    const entry = buildHistoryEntryFromSolve({
+      latex: requestPayload.latex,
+      rows: requestPayload.math_json !== null ? [requestPayload.math_json] : [],
+      payload
+    });
+    await historyStore.save(entry).catch(() => {});
+    await refreshHistoryList();
   } catch (error) {
     hideSolverProgress();
     answerBlock.classList.add("hidden");
