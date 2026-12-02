@@ -15,3 +15,7 @@ export * from "./components/KeypadKeyButton";
 export * from "./components/AlternatesPopover";
 export * from "./components/KeypadPageGrid";
 export * from "./components/KeypadSheet";
+export * from "./bridge/protocol";
+export * from "./bridge/WebViewBridge";
+export * from "./editor-webview/rowAnalysis";
+export * from "./components/MathEditorWebView";

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' file: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' file: data:; connect-src 'none';"
+    />
+    <title>StepSolver Math Editor</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        font-family: system-ui, -apple-system, sans-serif;
+        overflow-x: hidden;
+      }
+      #editor-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 12px;
+      }
+      .editor-row {
+        border-bottom: 1.5px solid #d0d5df;
+        padding: 4px 0;
+      }
+      math-field.math-row-field {
+        display: block;
+        width: 100%;
+        font-size: 28px;
+        outline: none;
+        border: 0;
+        background: transparent;
+      }
+      math-field.math-row-field::part(virtual-keyboard-toggle) {
+        display: none;
+      }
+    </style>
+    <script defer src="./vendor.js"></script>
+    <script defer src="./bridge-runtime.js"></script>
+  </head>
+  <body>
+    <main id="editor-rows" aria-label="Mathematics editor rows"></main>
+  </body>
+</html>
