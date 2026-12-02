@@ -12,7 +12,8 @@ export type EditorCommandName =
   | "nextPlaceholder"
   | "prevPlaceholder"
   | "undo"
-  | "redo";
+  | "redo"
+  | "openGraph";
 
 export type KeyAction =
   | { readonly kind: "insertTemplate"; readonly latex: string }

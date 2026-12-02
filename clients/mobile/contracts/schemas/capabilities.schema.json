@@ -85,7 +85,8 @@
         "complex",
         "conjugate",
         "matrix",
-        "determinant"
+        "determinant",
+        "graph"
       ],
       "properties": {
         "arith": { "type": "boolean" },
@@ -128,7 +129,8 @@
         "complex": { "type": "boolean" },
         "conjugate": { "type": "boolean" },
         "matrix": { "type": "boolean" },
-        "determinant": { "type": "boolean" }
+        "determinant": { "type": "boolean" },
+        "graph": { "type": "boolean" }
       },
       "additionalProperties": { "type": "boolean" }
     }

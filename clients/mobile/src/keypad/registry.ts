@@ -735,6 +735,16 @@ const FUNCTIONS_KEYS: readonly KeyDef[] = [
     group: "discrete",
     isPermanentStub: true,
   },
+  {
+    id: "graph_plot",
+    label: { text: "Graph", glyphId: "graph_plot" },
+    a11yLabel: "plot graph",
+    a11yHint: "Opens the interactive graph viewer for the active expression",
+    featureId: "graph",
+    action: cmd("openGraph"),
+    page: "functions",
+    group: "plotting",
+  },
 ];
 
 const TRIG_KEYS: readonly KeyDef[] = [

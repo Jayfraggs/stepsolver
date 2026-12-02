@@ -16,3 +16,6 @@ export const Svg = createSvgElement("Svg");
 export const Path = createSvgElement("Path");
 export const Rect = createSvgElement("Rect");
 export const Line = createSvgElement("Line");
+export const Polyline = createSvgElement("Polyline");
+export const Circle = createSvgElement("Circle");
+export const G = createSvgElement("G");

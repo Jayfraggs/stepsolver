@@ -107,6 +107,7 @@ describe("capability gating matrix", () => {
   });
 
   it("exposes all canonical FeatureIds in DEFAULT_SOFT_LIMITS / FEATURE_IDS", () => {
-    expect(FEATURE_IDS.length).toBe(41);
+    expect(FEATURE_IDS.length).toBe(42);
+    expect(FEATURE_IDS).toContain("graph");
   });
 });

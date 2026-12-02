@@ -5110,6 +5110,68 @@ exports[`KeypadSheet native keypad UI matches visual snapshots across all 4 page
           aₙ
         </Text>
       </Pressable>
+      <Pressable
+        accessibilityHint="plot graph: not available yet"
+        accessibilityLabel="plot graph"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "disabled": true,
+          }
+        }
+        accessible={true}
+        delayLongPress={420}
+        focusable={false}
+        onPress={[Function]}
+        onPressIn={[Function]}
+        onPressOut={[Function]}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 10,
+              "borderWidth": 1,
+              "justifyContent": "center",
+              "paddingHorizontal": 4,
+              "position": "relative",
+            },
+            {
+              "backgroundColor": "#202228",
+              "borderColor": "#353844",
+              "height": 48,
+              "width": 85,
+            },
+            {
+              "borderStyle": "dashed",
+            },
+          ]
+        }
+        testID="keypad-key-graph_plot"
+      >
+        <Text
+          maxFontSizeMultiplier={1.25}
+          numberOfLines={1}
+          style={
+            [
+              {
+                "fontSize": 18,
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
+                "textAlign": "center",
+              },
+              {
+                "fontSize": 13.5,
+                "fontWeight": "600",
+              },
+              {
+                "color": "#9499A6",
+              },
+            ]
+          }
+        >
+          Graph
+        </Text>
+      </Pressable>
     </View>
   </ScrollView>
 </AnimatedView>
@@ -11990,6 +12052,68 @@ exports[`KeypadSheet native keypad UI matches visual snapshots across all 4 page
           }
         >
           aₙ
+        </Text>
+      </Pressable>
+      <Pressable
+        accessibilityHint="plot graph: not available yet"
+        accessibilityLabel="plot graph"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "disabled": true,
+          }
+        }
+        accessible={true}
+        delayLongPress={420}
+        focusable={false}
+        onPress={[Function]}
+        onPressIn={[Function]}
+        onPressOut={[Function]}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 10,
+              "borderWidth": 1,
+              "justifyContent": "center",
+              "paddingHorizontal": 4,
+              "position": "relative",
+            },
+            {
+              "backgroundColor": "#ECEDF0",
+              "borderColor": "#C5C9D3",
+              "height": 48,
+              "width": 85,
+            },
+            {
+              "borderStyle": "dashed",
+            },
+          ]
+        }
+        testID="keypad-key-graph_plot"
+      >
+        <Text
+          maxFontSizeMultiplier={1.25}
+          numberOfLines={1}
+          style={
+            [
+              {
+                "fontSize": 18,
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
+                "textAlign": "center",
+              },
+              {
+                "fontSize": 13.5,
+                "fontWeight": "600",
+              },
+              {
+                "color": "#555963",
+              },
+            ]
+          }
+        >
+          Graph
         </Text>
       </Pressable>
     </View>

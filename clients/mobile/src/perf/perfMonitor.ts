@@ -5,6 +5,7 @@ export const PERFORMANCE_BUDGETS = {
   previewDebounceMs: 250,
   warmOpenMs: 500,
   stepList64RenderMs: 500,
+  graphFirstDrawMs: 300,
   vendorJsMaxBytes: 2_200_000,
   bridgeRuntimeJsMaxBytes: 25_000,
   mobileBundleMaxBytes: 500_000,

@@ -40,3 +40,6 @@ export * from "./a11y/contrast";
 export * from "./a11y/preferences";
 export * from "./perf/crashReporter";
 export * from "./components/CalculatorErrorBoundary";
+export * from "./graph/types";
+export * from "./graph/graphController";
+export * from "./components/NativeGraphViewer";
