@@ -1,5 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
+import {
+  formatKeyAccessibilityLabel,
+  getLocalizedKeyDisplayText,
+  type SupportedLocale,
+} from "../a11y/locale";
 import type { KeyEvaluation } from "../capabilities/gating";
 import { createHoldRepeatController } from "../keypad/holdRepeat";
 import type { KeyDef } from "../keypad/types";
@@ -15,6 +20,7 @@ export interface KeypadKeyButtonProps {
   readonly height: number;
   readonly theme: KeypadThemeTokens;
   readonly hapticsEnabled: boolean;
+  readonly locale?: SupportedLocale;
   readonly onTriggerKey: (keyDef: KeyDef) => void;
   readonly onOpenAlternates?: (keyDef: KeyDef) => void;
   readonly onHaptic?: (kind: HapticKind) => void;
@@ -27,6 +33,7 @@ export const KeypadKeyButton = React.memo(function KeypadKeyButton({
   height,
   theme,
   hapticsEnabled,
+  locale = "en",
   onTriggerKey,
   onOpenAlternates,
   onHaptic,
@@ -109,14 +116,23 @@ export const KeypadKeyButton = React.memo(function KeypadKeyButton({
     onOpenAlternates?.(keyDef);
   };
 
+  const resolvedA11yLabel =
+    locale === "en" ? keyDef.a11yLabel : formatKeyAccessibilityLabel(keyDef, evaluation, locale);
+  const resolvedA11yHint =
+    locale === "en" ? evaluation.a11yHint : resolvedA11yLabel;
+  const displayLabel =
+    locale === "en"
+      ? keyDef.label
+      : { ...keyDef.label, text: getLocalizedKeyDisplayText(keyDef, locale) };
+
   return (
     <Pressable
       testID={`keypad-key-${keyDef.id}`}
       accessible
       focusable={false}
       accessibilityRole="button"
-      accessibilityLabel={keyDef.a11yLabel}
-      accessibilityHint={evaluation.a11yHint}
+      accessibilityLabel={resolvedA11yLabel}
+      accessibilityHint={resolvedA11yHint}
       accessibilityState={{ disabled: evaluation.a11yStateDisabled }}
       delayLongPress={420}
       onPressIn={handlePressIn}
@@ -134,7 +150,7 @@ export const KeypadKeyButton = React.memo(function KeypadKeyButton({
         evaluation.isStub ? styles.stubBorderStyle : null,
       ]}
     >
-      <MathKeyGlyph label={keyDef.label} color={glyphColor} mutedColor={theme.stubText} />
+      <MathKeyGlyph label={displayLabel} color={glyphColor} mutedColor={theme.stubText} />
       {hasAlternates ? (
         <View
           accessibilityElementsHidden

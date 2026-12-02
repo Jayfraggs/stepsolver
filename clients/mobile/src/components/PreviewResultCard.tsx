@@ -1,11 +1,14 @@
 import React, { useMemo } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
+import { formatLocalizedNumberDisplay, type SupportedLocale } from "../a11y/locale";
+import { latexToSpokenText } from "../a11y/spokenMath";
 import type { PreviewState } from "../preview/previewStateMachine";
 import { getKeypadTheme, SPACING, type ThemeMode } from "../theme/tokens";
 
 export interface PreviewResultCardProps {
   readonly state: PreviewState;
   readonly themeMode?: ThemeMode;
+  readonly locale?: SupportedLocale;
   readonly onToggleAlternative?: () => void;
   readonly onRetry?: () => void;
   readonly onShowSolution?: () => void;
@@ -14,6 +17,7 @@ export interface PreviewResultCardProps {
 export const PreviewResultCard = React.memo(function PreviewResultCard({
   state,
   themeMode = "light",
+  locale = "en",
   onToggleAlternative,
   onRetry,
   onShowSolution,
@@ -35,6 +39,8 @@ export const PreviewResultCard = React.memo(function PreviewResultCard({
   const showVerifiedBadge = isLlmOrigin && state.verified;
   const isErrorNotice =
     state.status === "limit_exceeded" || state.status === "timeout" || state.status === "offline";
+  const spokenResult = activeLatex ? latexToSpokenText(activeLatex, locale) : "";
+  const displayedLatex = activeLatex ? formatLocalizedNumberDisplay(activeLatex, locale) : null;
 
   return (
     <View
@@ -96,14 +102,14 @@ export const PreviewResultCard = React.memo(function PreviewResultCard({
         </View>
       ) : null}
 
-      {activeLatex ? (
+      {displayedLatex ? (
         <Pressable
           testID="preview-value-toggle"
           accessibilityRole={hasAlternative ? "button" : "text"}
           accessibilityLabel={
             hasAlternative
-              ? `Result ${activeLatex}. Tap to switch between exact and decimal form`
-              : `Result ${activeLatex}`
+              ? `Result ${spokenResult}. Tap to switch between exact and decimal form`
+              : `Result ${spokenResult}`
           }
           disabled={!hasAlternative}
           onPress={hasAlternative ? onToggleAlternative : undefined}
@@ -113,7 +119,7 @@ export const PreviewResultCard = React.memo(function PreviewResultCard({
           ]}
         >
           <Text testID="preview-result-text" style={[styles.resultText, { color: theme.keyText }]}>
-            {activeLatex}
+            {displayedLatex}
           </Text>
           {hasAlternative ? (
             <Text style={[styles.altHint, { color: theme.stubText }]}>

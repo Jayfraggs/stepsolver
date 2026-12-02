@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
+import { isRtlLocale, type SupportedLocale } from "../a11y/locale";
 import { evaluateKeyState } from "../capabilities/gating";
 import { splitKeysIntoTwoColumns, type KeypadLayoutMetrics } from "../keypad/layout";
 import type { KeyDef, KeypadPageId } from "../keypad/types";
@@ -15,6 +16,7 @@ export interface KeypadPageGridProps {
   readonly devOverrides?: FeatureMap;
   readonly theme: KeypadThemeTokens;
   readonly hapticsEnabled: boolean;
+  readonly locale?: SupportedLocale;
   readonly onTriggerKey: (keyDef: KeyDef) => void;
   readonly onOpenAlternates: (keyDef: KeyDef) => void;
   readonly onHaptic?: (kind: HapticKind) => void;
@@ -28,6 +30,7 @@ export const KeypadPageGrid = React.memo(function KeypadPageGrid({
   devOverrides,
   theme,
   hapticsEnabled,
+  locale = "en",
   onTriggerKey,
   onOpenAlternates,
   onHaptic,
@@ -49,8 +52,10 @@ export const KeypadPageGrid = React.memo(function KeypadPageGrid({
     return layout.keyMinWidth * clampedSpan + layout.gap * (clampedSpan - 1);
   };
 
+  const ltrOverride = isRtlLocale(locale) ? ({ direction: "ltr" } as const) : null;
+
   const renderKeys = (subset: readonly KeyDef[]): React.ReactElement => (
-    <View style={[styles.grid, { gap: layout.gap }]}>
+    <View style={[styles.grid, { gap: layout.gap }, ...(ltrOverride ? [ltrOverride] : [])]}>
       {subset.map((keyDef) => {
         const evaluation = evaluateKeyState(keyDef, capabilities, devOverrides);
         return (
@@ -62,6 +67,7 @@ export const KeypadPageGrid = React.memo(function KeypadPageGrid({
             height={layout.keyHeight}
             theme={theme}
             hapticsEnabled={hapticsEnabled}
+            {...(locale !== "en" ? { locale } : {})}
             onTriggerKey={onTriggerKey}
             onOpenAlternates={onOpenAlternates}
             {...(onHaptic ? { onHaptic } : {})}

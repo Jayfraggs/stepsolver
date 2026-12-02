@@ -70,6 +70,7 @@ export function bootstrapMobileEditorWebView(): void {
   if (!vendor || !container) {
     return;
   }
+  container.setAttribute("dir", "ltr");
 
   vendor.MathfieldElement.fontsDirectory = "./fonts/";
   vendor.MathfieldElement.soundsDirectory = null;

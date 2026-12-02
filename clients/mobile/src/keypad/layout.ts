@@ -1,3 +1,4 @@
+import type { HandednessMode } from "../a11y/preferences";
 import type { KeyDef, KeypadPageId } from "./types";
 
 export const MIN_TOUCH_TARGET_DP = 48;
@@ -46,11 +47,13 @@ export function computeKeypadLayout(
   viewport: ViewportMetrics,
   page: KeypadPageId,
   keysCount: number,
+  handedness: HandednessMode = "default",
 ): KeypadLayoutMetrics {
   const safe = viewport.safeArea ?? { top: 0, bottom: 0, left: 0, right: 0 };
   const formFactor = classifyFormFactor(viewport.width, viewport.height);
   const horizontalPadding = Math.max(8, safe.left, safe.right);
   const bottomPadding = Math.max(8, safe.bottom);
+  const oneHandedScale = handedness === "left" || handedness === "right" ? 0.88 : 1;
 
   if (formFactor === "phone-portrait") {
     // M03 target: phone portrait keypad occupies ~40-45% of screen height.
@@ -67,7 +70,12 @@ export function computeKeypadLayout(
       MIN_TOUCH_TARGET_DP,
       Math.min(58, Math.floor((availableHeight - (rows - 1) * gap) / rows)),
     );
-    const trayWidth = viewport.width;
+    const minTrayWidth =
+      horizontalPadding * 2 + columns * MIN_TOUCH_TARGET_DP + (columns - 1) * gap;
+    const trayWidth = Math.min(
+      viewport.width,
+      Math.max(minTrayWidth, Math.round(viewport.width * oneHandedScale)),
+    );
     const usableWidth = trayWidth - horizontalPadding * 2 - (columns - 1) * gap;
     const keyMinWidth = Math.max(MIN_TOUCH_TARGET_DP, Math.floor(usableWidth / columns));
     const trayHeight = Math.min(

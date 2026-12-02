@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import type { SupportedLocale } from "../a11y/locale";
+import { latexToSpokenText } from "../a11y/spokenMath";
 import {
   formatCompletenessNotice,
   formatStepsAsLatex,
@@ -13,6 +15,7 @@ import type { SolvePayload, StepPayload } from "../types/generated/contracts";
 export interface SolutionStepsScreenProps {
   readonly solvePayload: SolvePayload;
   readonly themeMode?: ThemeMode;
+  readonly locale?: SupportedLocale;
   readonly initialMode?: StepsRevealMode;
   readonly alternativeMethods?: readonly string[];
   readonly selectedMethod?: string | null;
@@ -25,6 +28,7 @@ export interface SolutionStepsScreenProps {
 export const SolutionStepsScreen = React.memo(function SolutionStepsScreen({
   solvePayload,
   themeMode = "light",
+  locale = "en",
   initialMode = "all",
   alternativeMethods = [],
   selectedMethod = null,
@@ -86,6 +90,7 @@ export const SolutionStepsScreen = React.memo(function SolutionStepsScreen({
     ({ item }: { item: StepPayload }): React.ReactElement => {
       const ruleInfo = resolveRuleCopy(item.rule);
       const isCollapsed = viewState.collapsedStepNumbers.has(item.number);
+      const spokenTransform = `From ${latexToSpokenText(item.before_latex, locale)} to ${latexToSpokenText(item.after_latex, locale)}`;
       return (
         <View
           testID={`step-card-${String(item.number)}`}
@@ -130,6 +135,8 @@ export const SolutionStepsScreen = React.memo(function SolutionStepsScreen({
               </View>
 
               <View
+                accessible
+                accessibilityLabel={spokenTransform}
                 style={[styles.transformBox, { backgroundColor: theme.trayBg, borderColor: theme.trayBorder }]}
               >
                 <Text style={[styles.mathText, { color: theme.keyText }]}>{item.before_latex}</Text>
@@ -169,7 +176,7 @@ export const SolutionStepsScreen = React.memo(function SolutionStepsScreen({
         </View>
       );
     },
-    [handleToggleCollapse, theme, viewState.collapsedStepNumbers],
+    [handleToggleCollapse, locale, theme, viewState.collapsedStepNumbers],
   );
 
   const headerElement = (
@@ -177,7 +184,11 @@ export const SolutionStepsScreen = React.memo(function SolutionStepsScreen({
       {solvePayload.result_latex ? (
         <View style={[styles.answerBanner, { backgroundColor: theme.trayBg, borderColor: theme.trayBorder }]}>
           <Text style={[styles.answerLabel, { color: theme.stubText }]}>Answer</Text>
-          <Text testID="steps-answer-latex" style={[styles.answerLatex, { color: theme.keyText }]}>
+          <Text
+            testID="steps-answer-latex"
+            accessibilityLabel={latexToSpokenText(solvePayload.result_latex, locale)}
+            style={[styles.answerLatex, { color: theme.keyText }]}
+          >
             {solvePayload.result_latex}
           </Text>
         </View>

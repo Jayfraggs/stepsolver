@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { BackHandler, Pressable, StyleSheet, Text, View } from "react-native";
+import type { SupportedLocale } from "../a11y/locale";
 import { evaluateKeyState } from "../capabilities/gating";
 import type { KeyDef } from "../keypad/types";
 import type { KeypadThemeTokens } from "../theme/tokens";
@@ -12,6 +13,7 @@ export interface AlternatesPopoverProps {
   readonly devOverrides?: FeatureMap;
   readonly theme: KeypadThemeTokens;
   readonly hapticsEnabled: boolean;
+  readonly locale?: SupportedLocale;
   readonly onSelectAlternate: (altKey: KeyDef) => void;
   readonly onClose: () => void;
   readonly onHaptic?: (kind: HapticKind) => void;
@@ -23,6 +25,7 @@ export function AlternatesPopover({
   devOverrides,
   theme,
   hapticsEnabled,
+  locale = "en",
   onSelectAlternate,
   onClose,
   onHaptic,
@@ -80,6 +83,7 @@ export function AlternatesPopover({
                 height={48}
                 theme={theme}
                 hapticsEnabled={hapticsEnabled}
+                {...(locale !== "en" ? { locale } : {})}
                 onTriggerKey={(chosen) => {
                   onSelectAlternate(chosen);
                   onClose();

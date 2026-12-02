@@ -13,6 +13,13 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from "react-native-reanimated";
+import {
+  formatKeyAccessibilityLabel,
+  getLocaleCopy,
+  isRtlLocale,
+  type SupportedLocale,
+} from "../a11y/locale";
+import type { HandednessMode } from "../a11y/preferences";
 import { handleKeyPress } from "../capabilities/gating";
 import { computeKeypadLayout, type ViewportMetrics } from "../keypad/layout";
 import { KEYPAD_REGISTRY } from "../keypad/registry";
@@ -24,13 +31,6 @@ import { AlternatesPopover } from "./AlternatesPopover";
 import type { HapticKind } from "./KeypadKeyButton";
 import { KeypadPageGrid } from "./KeypadPageGrid";
 
-const PAGE_LABELS: Readonly<Record<KeypadPageId, { readonly short: string; readonly spoken: string }>> = {
-  basic: { short: "123", spoken: "Basic keypad page" },
-  functions: { short: "f(x)", spoken: "Functions keypad page" },
-  trig: { short: "sin", spoken: "Trigonometry keypad page" },
-  calculus: { short: "∫ dx", spoken: "Calculus keypad page" },
-};
-
 export interface KeypadSheetProps {
   readonly visible: boolean;
   readonly viewport: ViewportMetrics;
@@ -38,6 +38,9 @@ export interface KeypadSheetProps {
   readonly devOverrides?: FeatureMap;
   readonly themeMode?: ThemeMode;
   readonly leftHanded?: boolean;
+  readonly handedness?: HandednessMode;
+  readonly locale?: SupportedLocale;
+  readonly reducedMotionOverride?: boolean;
   readonly hapticsEnabled?: boolean;
   readonly initialPage?: KeypadPageId;
   readonly onExecuteAction: (action: KeyAction, keyDef: KeyDef) => void;
@@ -52,6 +55,9 @@ export function KeypadSheet({
   devOverrides,
   themeMode = "light",
   leftHanded = false,
+  handedness,
+  locale = "en",
+  reducedMotionOverride,
   hapticsEnabled = false,
   initialPage,
   onExecuteAction,
@@ -63,13 +69,17 @@ export function KeypadSheet({
   const [stubToast, setStubToast] = useState<string | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const effectiveHandedness: HandednessMode = handedness ?? (leftHanded ? "left" : "default");
+  const isLeftHanded = effectiveHandedness === "left";
+  const localeCopy = useMemo(() => getLocaleCopy(locale), [locale]);
   const theme = useMemo(() => getKeypadTheme(themeMode), [themeMode]);
-  const reducedMotion = useReducedMotion();
+  const osReducedMotion = useReducedMotion();
+  const reducedMotion = reducedMotionOverride ?? osReducedMotion;
 
   const keys = KEYPAD_REGISTRY[activePage];
   const layout = useMemo(
-    () => computeKeypadLayout(viewport, activePage, keys.length),
-    [viewport, activePage, keys.length],
+    () => computeKeypadLayout(viewport, activePage, keys.length, effectiveHandedness),
+    [viewport, activePage, keys.length, effectiveHandedness],
   );
 
   const translateY = useSharedValue(visible ? 0 : layout.trayHeight);
@@ -100,9 +110,14 @@ export function KeypadSheet({
       setLastKeypadPage(nextPage);
       setAlternatesKey(null);
       onPageChange?.(nextPage);
-      AccessibilityInfo.announceForAccessibility(PAGE_LABELS[nextPage].spoken);
+      const pageCopy = localeCopy.pages[nextPage];
+      const msg =
+        locale === "en"
+          ? pageCopy.spoken
+          : `${pageCopy.spoken} ${localeCopy.pageSelectedAnnouncement}`;
+      AccessibilityInfo.announceForAccessibility(msg);
     },
-    [onPageChange],
+    [locale, localeCopy, onPageChange],
   );
 
   const stepPage = useCallback(
@@ -144,9 +159,17 @@ export function KeypadSheet({
         capabilities,
         {
           onExecute: onExecuteAction,
-          onStubPress: (_key, hint) => {
-            setStubToast(hint);
-            AccessibilityInfo.announceForAccessibility(hint);
+          onStubPress: (stubKey, hint) => {
+            const localizedHint =
+              locale === "en"
+                ? hint
+                : formatKeyAccessibilityLabel(
+                    stubKey,
+                    { enabled: false, isStub: true, a11yHint: hint, a11yStateDisabled: true },
+                    locale,
+                  );
+            setStubToast(localizedHint);
+            AccessibilityInfo.announceForAccessibility(localizedHint);
             if (toastTimerRef.current !== null) {
               clearTimeout(toastTimerRef.current);
             }
@@ -158,7 +181,7 @@ export function KeypadSheet({
         devOverrides,
       );
     },
-    [capabilities, devOverrides, onExecuteAction, selectPage],
+    [capabilities, devOverrides, locale, onExecuteAction, selectPage],
   );
 
   const handleOpenAlternates = useCallback((keyDef: KeyDef): void => {
@@ -168,6 +191,14 @@ export function KeypadSheet({
   if (!visible && reducedMotion) {
     return null;
   }
+
+  const handedAlign =
+    effectiveHandedness === "left"
+      ? ({ alignSelf: "flex-start" } as const)
+      : effectiveHandedness === "right"
+        ? ({ alignSelf: "flex-end" } as const)
+        : null;
+  const ltrOverride = isRtlLocale(locale) ? ({ direction: "ltr" } as const) : null;
 
   return (
     <Animated.View
@@ -183,6 +214,8 @@ export function KeypadSheet({
           backgroundColor: theme.trayBg,
           borderTopColor: theme.trayBorder,
         },
+        ...(handedAlign ? [handedAlign] : []),
+        ...(ltrOverride ? [ltrOverride] : []),
       ]}
       {...panResponder.panHandlers}
     >
@@ -193,12 +226,13 @@ export function KeypadSheet({
           {
             height: layout.tabBarHeight,
             borderBottomColor: theme.trayBorder,
-            flexDirection: leftHanded ? "row-reverse" : "row",
+            flexDirection: isLeftHanded ? "row-reverse" : "row",
           },
         ]}
       >
         {KEYPAD_PAGES.map((pageId) => {
           const selected = pageId === activePage;
+          const pageLabel = localeCopy.pages[pageId];
           return (
             <Pressable
               key={pageId}
@@ -206,7 +240,7 @@ export function KeypadSheet({
               accessible
               focusable={false}
               accessibilityRole="tab"
-              accessibilityLabel={PAGE_LABELS[pageId].spoken}
+              accessibilityLabel={pageLabel.spoken}
               accessibilityState={{ selected }}
               onPress={() => {
                 selectPage(pageId);
@@ -226,7 +260,7 @@ export function KeypadSheet({
                   { color: selected ? theme.tabActiveText : theme.tabText },
                 ]}
               >
-                {PAGE_LABELS[pageId].short}
+                {pageLabel.short}
               </Text>
             </Pressable>
           );
@@ -251,6 +285,7 @@ export function KeypadSheet({
         {...(devOverrides ? { devOverrides } : {})}
         theme={theme}
         hapticsEnabled={hapticsEnabled}
+        {...(locale !== "en" ? { locale } : {})}
         onTriggerKey={triggerKey}
         onOpenAlternates={handleOpenAlternates}
         {...(onHaptic ? { onHaptic } : {})}
@@ -262,6 +297,7 @@ export function KeypadSheet({
         {...(devOverrides ? { devOverrides } : {})}
         theme={theme}
         hapticsEnabled={hapticsEnabled}
+        {...(locale !== "en" ? { locale } : {})}
         onSelectAlternate={triggerKey}
         onClose={() => {
           setAlternatesKey(null);
