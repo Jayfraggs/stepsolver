@@ -4,6 +4,10 @@
 
 ### A typed symbolic solver with worked steps.
 
+<img src="docs/assets/stepsolver-banner.jpg" width="760" alt="StepSolver illustration showing a robot solving 3x + 5 = 20 step by step up three stairs to x = 5">
+
+</div>
+
 <div align="center">
 
 [Run it locally](#run-it) · [Syntax](#syntax)
