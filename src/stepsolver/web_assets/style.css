@@ -8,6 +8,7 @@
   --line: #d8dbe2;
   --line-strong: #bfc5d2;
   --accent: #c91f32;
+  --accent-button: #c91f32;
   --accent-hover: #a71828;
   --accent-wash: #fff0f2;
   --success: #18794e;
@@ -37,8 +38,9 @@
     --muted: #a4a8b3;
     --line: #343741;
     --line-strong: #4b5060;
-    --accent: #e03e4e;
-    --accent-hover: #ff6b78;
+    --accent: #ff6b78;
+    --accent-button: #c91f32;
+    --accent-hover: #a71828;
     --accent-wash: #381f24;
     --success: #6ed6a4;
     --error: #ff7b88;
@@ -64,8 +66,9 @@
   --muted: #a4a8b3;
   --line: #343741;
   --line-strong: #4b5060;
-  --accent: #e03e4e;
-  --accent-hover: #ff6b78;
+  --accent: #ff6b78;
+  --accent-button: #c91f32;
+  --accent-hover: #a71828;
   --accent-wash: #381f24;
   --success: #6ed6a4;
   --error: #ff7b88;
@@ -795,8 +798,8 @@ math-field {
 }
 
 .keypad-tab.is-active {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: var(--accent-button);
+  background: var(--accent-button);
   color: var(--button-on-accent);
 }
 
@@ -841,8 +844,8 @@ math-field {
 }
 
 .keypad-key.is-accent {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: var(--accent-button);
+  background: var(--accent-button);
   color: var(--button-on-accent);
 }
 
@@ -1026,9 +1029,63 @@ math-field {
   .math-keypad,
   .keypad-tab,
   .keypad-key,
-  .primary-math-field {
-    transition: none;
+  .primary-math-field,
+  .solve-button {
+    transition: none !important;
+    animation: none !important;
   }
+}
+
+:root[data-reduced-motion="true"] *,
+:root[data-reduced-motion="true"] *::before,
+:root[data-reduced-motion="true"] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+.math-ltr,
+.math-viewport[dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.a11y-controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.a11y-select,
+.a11y-toggle-button {
+  min-height: 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--ink);
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.a11y-toggle-button[aria-pressed="true"] {
+  border-color: var(--accent-button);
+  background: var(--accent-wash);
+  color: var(--ink);
+}
+
+.math-keypad[data-handedness="left"] {
+  max-width: min(88%, 540px);
+  margin-right: auto;
+  margin-left: 0;
+}
+
+.math-keypad[data-handedness="right"] {
+  max-width: min(88%, 540px);
+  margin-right: 0;
+  margin-left: auto;
 }
 
 .problem-actions {
@@ -1091,7 +1148,7 @@ math-field {
   min-height: 58px;
   border: 0;
   border-radius: 3px;
-  background: var(--accent);
+  background: var(--accent-button);
   color: var(--button-on-accent);
   padding: 17px 36px;
   font-size: 17px;

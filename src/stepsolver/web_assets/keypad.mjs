@@ -2014,13 +2014,140 @@ function createKeyGlyphElement(doc, label) {
   }
 }
 
+// src/a11y/locale.ts
+var SUPPORTED_LOCALES = ["en", "es", "fr", "de", "ar"];
+var COMMA_LOCALES = /* @__PURE__ */ new Set(["es", "fr", "de"]);
+var P_SHORT = { basic: "123", functions: "f(x)", trig: "sin", calculus: "\u222B dx" };
+var PACKS = [
+  [
+    "en",
+    "ltr",
+    ".",
+    "not available yet",
+    "Hold for alternate keys",
+    "selected",
+    ["Basic keypad page", "Functions keypad page", "Trigonometry keypad page", "Calculus keypad page"],
+    "Keypad pages|Keypad|Solve|Answer|Preview|Step-by-step|Show all steps|Next step|Retry|Search solved problems|Language|Layout|Standard|Left|Right",
+    {}
+  ],
+  [
+    "es",
+    "ltr",
+    ",",
+    "no disponible todav\xEDa",
+    "Mant\xE9n pulsado para alternativos",
+    "seleccionada",
+    ["P\xE1gina teclado b\xE1sico", "P\xE1gina de funciones", "P\xE1gina de trigonometr\xEDa", "P\xE1gina de c\xE1lculo"],
+    "P\xE1ginas del teclado|Teclado|Resolver|Respuesta|Vista previa|Paso a paso|Mostrar todos|Siguiente paso|Reintentar|Buscar historial|Idioma|Dise\xF1o|Est\xE1ndar|Zurdo|Diestro",
+    { decimal: "coma decimal", fraction: "fracci\xF3n", sqrt: "ra\xEDz cuadrada", backspace: "borrar" }
+  ],
+  [
+    "fr",
+    "ltr",
+    ",",
+    "pas encore disponible",
+    "Maintenir pour variantes",
+    "s\xE9lectionn\xE9e",
+    ["Clavier de base", "Clavier fonctions", "Clavier trigonom\xE9trie", "Clavier calcul"],
+    "Pages du clavier|Clavier|R\xE9soudre|R\xE9ponse|Aper\xE7u|\xC9tape par \xE9tape|Tout afficher|\xC9tape suivante|R\xE9essayer|Rechercher l'historique|Langue|Disposition|Standard|Gaucher|Droitier",
+    { decimal: "virgule d\xE9cimale", fraction: "fraction", sqrt: "racine carr\xE9e", backspace: "effacer" }
+  ],
+  [
+    "de",
+    "ltr",
+    ",",
+    "noch nicht verf\xFCgbar",
+    "Gedr\xFCckt halten",
+    "ausgew\xE4hlt",
+    ["Basis-Tastatur", "Funktions-Tastatur", "Trigonometrie-Tastatur", "Analysis-Tastatur"],
+    "Tastaturseiten|Tastatur|L\xF6sen|Antwort|Vorschau|Schritt f\xFCr Schritt|Alle zeigen|N\xE4chster Schritt|Erneut|Verlauf durchsuchen|Sprache|Layout|Standard|Links|Rechts",
+    { decimal: "Dezimalkomma", fraction: "Bruch", sqrt: "Quadratwurzel", backspace: "L\xF6schen" }
+  ],
+  [
+    "ar",
+    "rtl",
+    ".",
+    "\u063A\u064A\u0631 \u0645\u062A\u0627\u062D \u0628\u0639\u062F",
+    "\u0627\u0636\u063A\u0637 \u0645\u0637\u0648\u0644\u0627 \u0644\u0644\u0628\u062F\u0627\u0626\u0644",
+    "\u0645\u062D\u062F\u062F",
+    ["\u0627\u0644\u0645\u0641\u0627\u062A\u064A\u062D \u0627\u0644\u0623\u0633\u0627\u0633\u064A\u0629", "\u0627\u0644\u062F\u0648\u0627\u0644", "\u062D\u0633\u0627\u0628 \u0627\u0644\u0645\u062B\u0644\u062B\u0627\u062A", "\u0627\u0644\u062A\u0641\u0627\u0636\u0644 \u0648\u0627\u0644\u062A\u0643\u0627\u0645\u0644"],
+    "\u0635\u0641\u062D\u0627\u062A \u0644\u0648\u062D\u0629 \u0627\u0644\u0645\u0641\u0627\u062A\u064A\u062D|\u0644\u0648\u062D\u0629 \u0627\u0644\u0645\u0641\u0627\u062A\u064A\u062D|\u062D\u0644|\u0627\u0644\u0625\u062C\u0627\u0628\u0629|\u0645\u0639\u0627\u064A\u0646\u0629|\u062E\u0637\u0648\u0629 \u0628\u062E\u0637\u0648\u0629|\u0639\u0631\u0636 \u0627\u0644\u0643\u0644|\u0627\u0644\u062A\u0627\u0644\u064A|\u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629|\u0628\u062D\u062B \u0627\u0644\u0633\u062C\u0644|\u0627\u0644\u0644\u063A\u0629|\u0627\u0644\u062A\u062E\u0637\u064A\u0637|\u0627\u0641\u062A\u0631\u0627\u0636\u064A|\u064A\u0633\u0627\u0631|\u064A\u0645\u064A\u0646",
+    { decimal: "\u0641\u0627\u0635\u0644\u0629 \u0639\u0634\u0631\u064A\u0629", fraction: "\u0643\u0633\u0631", sqrt: "\u062C\u0630\u0631 \u062A\u0631\u0628\u064A\u0639\u064A", backspace: "\u062D\u0630\u0641" }
+  ]
+];
+var LOCALE_TABLE = Object.fromEntries(
+  PACKS.map(([loc, dir, sep, stub, alt, sel, pg, uStr, keys]) => {
+    const u = uStr.split("|");
+    return [
+      loc,
+      {
+        locale: loc,
+        dir,
+        decimalSeparator: sep,
+        stubUnavailable: stub,
+        alternatesSuffix: alt,
+        pageSelectedAnnouncement: sel,
+        pages: {
+          basic: { short: P_SHORT.basic, spoken: pg[0] },
+          functions: { short: P_SHORT.functions, spoken: pg[1] },
+          trig: { short: P_SHORT.trig, spoken: pg[2] },
+          calculus: { short: P_SHORT.calculus, spoken: pg[3] }
+        },
+        ui: {
+          keypadPagesLabel: u[0] ?? "",
+          keypadToggle: u[1] ?? "",
+          solve: u[2] ?? "",
+          answer: u[3] ?? "",
+          preview: u[4] ?? "",
+          stepByStep: u[5] ?? "",
+          showAllSteps: u[6] ?? "",
+          nextStep: u[7] ?? "",
+          retry: u[8] ?? "",
+          searchHistory: u[9] ?? "",
+          localeLabel: u[10] ?? "",
+          handednessLabel: u[11] ?? "",
+          handednessDefault: u[12] ?? "",
+          handednessLeft: u[13] ?? "",
+          handednessRight: u[14] ?? ""
+        },
+        keySpeechLabels: keys
+      }
+    ];
+  })
+);
+function normalizeLocale(input) {
+  if (!input) return "en";
+  const base = input.toLowerCase().split(/[-_]/)[0] ?? "en";
+  return SUPPORTED_LOCALES.includes(base) ? base : "en";
+}
+function isRtlLocale(locale) {
+  return locale === "ar";
+}
+function getDecimalSeparator(locale) {
+  return COMMA_LOCALES.has(locale) ? "," : ".";
+}
+function getLocaleCopy(locale) {
+  return LOCALE_TABLE[locale];
+}
+function formatLocalizedNumberDisplay(text, locale) {
+  const sep = getDecimalSeparator(locale);
+  return sep === "." ? text : text.replace(/(^|[^\d])(\d+)\.(\d+)/g, `$1$2${sep}$3`);
+}
+function getLocalizedKeyDisplayText(keyDef, locale) {
+  return keyDef.id === "decimal" ? getDecimalSeparator(locale) : keyDef.label.text;
+}
+function getKeySpeechLabel(keyDef, locale = "en") {
+  return getLocaleCopy(locale).keySpeechLabels[keyDef.id] ?? keyDef.a11yLabel;
+}
+function formatKeyAccessibilityLabel(keyDef, evaluation, locale = "en") {
+  const copy = getLocaleCopy(locale);
+  const base = getKeySpeechLabel(keyDef, locale);
+  if (evaluation.isStub) return `${base}, ${copy.stubUnavailable}`;
+  if ((keyDef.longPress?.length ?? 0) > 0) return `${base}, ${copy.alternatesSuffix}`;
+  return base;
+}
+
 // src/ui/keypadController.ts
-var PAGE_LABELS = {
-  basic: { short: "123", spoken: "Basic keypad page" },
-  functions: { short: "f(x)", spoken: "Functions keypad page" },
-  trig: { short: "sin", spoken: "Trigonometry keypad page" },
-  calculus: { short: "\u222B dx", spoken: "Calculus keypad page" }
-};
 var LONG_PRESS_DELAY_MS = 420;
 var TOAST_DURATION_MS = 2200;
 function mountWebKeypad(options) {
@@ -2028,6 +2155,10 @@ function mountWebKeypad(options) {
   const root = options.container;
   let activePage = options.initialPage ?? getLastKeypadPage();
   let visible = true;
+  let activeLocale = options.locale ?? "en";
+  let activeHandedness = options.handedness ?? "default";
+  let activeReducedMotion = options.reducedMotion ?? false;
+  let activeHapticsEnabled = options.hapticsEnabled ?? false;
   let popoverKey = null;
   let toastText = null;
   let toastTimer = null;
@@ -2037,6 +2168,11 @@ function mountWebKeypad(options) {
   const activeHoldController = createHoldRepeatController();
   let activeLongPressTimer = null;
   let lastPointerInsertion = null;
+  const fireHaptic = (kind) => {
+    if (activeHapticsEnabled) {
+      options.onHaptic?.(kind);
+    }
+  };
   const clearLongPressTimer = () => {
     if (activeLongPressTimer !== null) {
       clearTimeout(activeLongPressTimer);
@@ -2058,19 +2194,23 @@ function mountWebKeypad(options) {
       renderToast();
     }, TOAST_DURATION_MS);
   };
+  const localeCopy = () => getLocaleCopy(activeLocale);
   const tabBar = doc.createElement("div");
   tabBar.className = "keypad-tabs";
   tabBar.setAttribute("role", "tablist");
-  tabBar.setAttribute("aria-label", "Keypad pages");
+  tabBar.setAttribute("aria-label", localeCopy().ui.keypadPagesLabel);
+  tabBar.setAttribute("dir", "ltr");
   const statusLive = doc.createElement("div");
   statusLive.className = "keypad-toast hidden";
   statusLive.setAttribute("role", "status");
   statusLive.setAttribute("aria-live", "polite");
   const gridEl = doc.createElement("div");
   gridEl.className = "keypad-grid";
+  gridEl.setAttribute("dir", "ltr");
   const popoverEl = doc.createElement("div");
   popoverEl.className = "keypad-popover hidden";
   popoverEl.setAttribute("role", "menu");
+  popoverEl.setAttribute("dir", "ltr");
   const devDrawerEl = doc.createElement("div");
   devDrawerEl.className = "keypad-dev-drawer hidden";
   const announceEl = doc.createElement("span");
@@ -2078,8 +2218,11 @@ function mountWebKeypad(options) {
   announceEl.setAttribute("aria-live", "polite");
   root.replaceChildren(tabBar, statusLive, gridEl, popoverEl, devDrawerEl, announceEl);
   root.dataset["page"] = activePage;
+  root.dataset["handedness"] = activeHandedness;
+  root.dataset["reducedMotion"] = String(activeReducedMotion);
   const triggerKey = (keyDef) => {
     if (keyDef.action.kind === "navigatePage") {
+      fireHaptic("tap");
       setActivePage(keyDef.action.page);
       return;
     }
@@ -2087,10 +2230,19 @@ function mountWebKeypad(options) {
       keyDef,
       snapshot.capabilities,
       {
-        onExecute: options.onExecuteAction,
+        onExecute: (action, executedKey) => {
+          fireHaptic("tap");
+          options.onExecuteAction(action, executedKey);
+        },
         onStubPress: (stubKey, hint) => {
-          showToast(hint);
-          options.onStubPress?.(stubKey, hint);
+          fireHaptic("stub");
+          const localizedHint = activeLocale === "en" ? hint : formatKeyAccessibilityLabel(
+            stubKey,
+            { enabled: false, isStub: true, a11yHint: hint, a11yStateDisabled: true },
+            activeLocale
+          );
+          showToast(localizedHint);
+          options.onStubPress?.(stubKey, localizedHint);
         }
       },
       snapshot.overrides
@@ -2107,6 +2259,7 @@ function mountWebKeypad(options) {
     if (!keyDef.longPress?.length) {
       return;
     }
+    fireHaptic("longPress");
     popoverKey = keyDef;
     renderPopover();
   };
@@ -2132,12 +2285,17 @@ function mountWebKeypad(options) {
     } else {
       btn.setAttribute("aria-disabled", "false");
     }
-    btn.setAttribute("aria-label", keyDef.a11yLabel);
-    btn.title = evaluation.a11yHint;
+    const speechLabel = formatKeyAccessibilityLabel(keyDef, evaluation, activeLocale);
+    btn.setAttribute("aria-label", speechLabel);
+    btn.title = evaluation.isStub ? speechLabel : evaluation.a11yHint;
     if (inPopover) {
       btn.setAttribute("role", "menuitem");
     }
-    btn.append(createKeyGlyphElement(doc, keyDef.label));
+    const localizedLabel = {
+      ...keyDef.label,
+      text: getLocalizedKeyDisplayText(keyDef, activeLocale)
+    };
+    btn.append(createKeyGlyphElement(doc, localizedLabel));
     const hasAlternates = !inPopover && (keyDef.longPress?.length ?? 0) > 0;
     if (hasAlternates) {
       const indicator = doc.createElement("span");
@@ -2215,6 +2373,8 @@ function mountWebKeypad(options) {
     return btn;
   };
   function renderTabs() {
+    const copy = localeCopy();
+    tabBar.setAttribute("aria-label", copy.ui.keypadPagesLabel);
     const nodes = [];
     for (const pageId of KEYPAD_PAGES) {
       const selected = pageId === activePage;
@@ -2223,10 +2383,10 @@ function mountWebKeypad(options) {
       tab.className = selected ? "keypad-tab is-active" : "keypad-tab";
       tab.setAttribute("role", "tab");
       tab.setAttribute("aria-selected", String(selected));
-      tab.setAttribute("aria-label", PAGE_LABELS[pageId].spoken);
+      tab.setAttribute("aria-label", copy.pages[pageId].spoken);
       tab.dataset["page"] = pageId;
       tab.tabIndex = selected ? 0 : -1;
-      tab.textContent = PAGE_LABELS[pageId].short;
+      tab.textContent = copy.pages[pageId].short;
       tab.addEventListener("pointerdown", (event) => {
         event.preventDefault();
       });
@@ -2267,10 +2427,12 @@ function mountWebKeypad(options) {
     tabBar.replaceChildren(...nodes);
   }
   function renderGrid() {
+    const copy = localeCopy();
     const keys = KEYPAD_REGISTRY[activePage];
     gridEl.dataset["page"] = activePage;
     gridEl.setAttribute("role", "tabpanel");
-    gridEl.setAttribute("aria-label", PAGE_LABELS[activePage].spoken);
+    gridEl.setAttribute("aria-label", copy.pages[activePage].spoken);
+    gridEl.setAttribute("dir", "ltr");
     gridEl.replaceChildren(...keys.map((keyDef) => buildKeyButton(keyDef, false)));
   }
   function renderToast() {
@@ -2380,7 +2542,8 @@ function mountWebKeypad(options) {
     closePopover();
     renderTabs();
     renderGrid();
-    announceEl.textContent = PAGE_LABELS[page].spoken;
+    const copy = localeCopy();
+    announceEl.textContent = `${copy.pages[page].spoken} ${copy.pageSelectedAnnouncement}`;
     options.onPageChange?.(page);
   }
   function setVisible(nextVisible) {
@@ -2392,6 +2555,23 @@ function mountWebKeypad(options) {
       activeHoldController.stop();
       clearLongPressTimer();
     }
+  }
+  function setLocale(nextLocale) {
+    activeLocale = nextLocale;
+    renderTabs();
+    renderGrid();
+    renderPopover();
+  }
+  function setHandedness(nextHandedness) {
+    activeHandedness = nextHandedness;
+    root.dataset["handedness"] = nextHandedness;
+  }
+  function setReducedMotion(nextReduced) {
+    activeReducedMotion = nextReduced;
+    root.dataset["reducedMotion"] = String(nextReduced);
+  }
+  function setHapticsEnabled(nextEnabled) {
+    activeHapticsEnabled = nextEnabled;
   }
   renderTabs();
   renderGrid();
@@ -2407,6 +2587,10 @@ function mountWebKeypad(options) {
       return visible;
     },
     setVisible,
+    setLocale,
+    setHandedness,
+    setReducedMotion,
+    setHapticsEnabled,
     destroy() {
       destroyed = true;
       activeHoldController.stop();
@@ -4458,15 +4642,192 @@ var OfflineSolveQueue = class {
     return results;
   }
 };
+
+// src/a11y/spokenMath.ts
+function readGroup(text, startIdx) {
+  let idx = startIdx;
+  while (idx < text.length && text[idx] === " ") idx += 1;
+  if (idx >= text.length) return null;
+  if (text[idx] !== "{") return { content: text[idx] ?? "", nextIndex: idx + 1 };
+  let depth = 0;
+  const start = idx + 1;
+  for (let i = idx; i < text.length; i += 1) {
+    if (text[i] === "{") depth += 1;
+    else if (text[i] === "}" && --depth === 0) return { content: text.slice(start, i), nextIndex: i + 1 };
+  }
+  return { content: text.slice(start), nextIndex: text.length };
+}
+function replaceStructured(input, locale) {
+  let out = "";
+  let idx = 0;
+  while (idx < input.length) {
+    if (input.startsWith("\\frac", idx)) {
+      const n = readGroup(input, idx + 5);
+      const d = n ? readGroup(input, n.nextIndex) : null;
+      if (n && d) {
+        out += ` fraction ${latexToSpokenText(n.content, locale)} over ${latexToSpokenText(d.content, locale)} `;
+        idx = d.nextIndex;
+        continue;
+      }
+    }
+    if (input.startsWith("\\sqrt", idx)) {
+      let c = idx + 5;
+      while (c < input.length && input[c] === " ") c += 1;
+      if (input[c] === "[") {
+        const end = input.indexOf("]", c + 1);
+        if (end !== -1) {
+          const r2 = readGroup(input, end + 1);
+          if (r2) {
+            out += ` ${latexToSpokenText(input.slice(c + 1, end), locale)} root of ${latexToSpokenText(r2.content, locale)} `;
+            idx = r2.nextIndex;
+            continue;
+          }
+        }
+      }
+      const r = readGroup(input, c);
+      if (r) {
+        out += ` square root of ${latexToSpokenText(r.content, locale)} `;
+        idx = r.nextIndex;
+        continue;
+      }
+    }
+    const ch = input[idx] ?? "";
+    if (ch === "^") {
+      const exp = readGroup(input, idx + 1);
+      if (exp) {
+        const t = exp.content.trim();
+        out += t === "2" ? " squared " : t === "3" ? " cubed " : ` to the power of ${latexToSpokenText(t, locale)} `;
+        idx = exp.nextIndex;
+        continue;
+      }
+    }
+    if (ch === "_") {
+      const sub = readGroup(input, idx + 1);
+      if (sub) {
+        out += ` subscript ${latexToSpokenText(sub.content, locale)} `;
+        idx = sub.nextIndex;
+        continue;
+      }
+    }
+    out += ch;
+    idx += 1;
+  }
+  return out;
+}
+var SPEECH_TOKENS = [
+  [/\\int/g, " integral "],
+  [/\\lim/g, " limit "],
+  [/\\sum/g, " sum "],
+  [/\\to/g, " approaches "],
+  [/\\infty/g, " infinity "],
+  [/\\arcsin/g, " arc sine "],
+  [/\\arccos/g, " arc cosine "],
+  [/\\arctan/g, " arc tangent "],
+  [/\\sin/g, " sine "],
+  [/\\cos/g, " cosine "],
+  [/\\tan/g, " tangent "],
+  [/\\ln/g, " natural log "],
+  [/\\log/g, " log "],
+  [/\\pi/g, " pi "],
+  [/\\theta/g, " theta "],
+  [/\\approx/g, " approximately equals "],
+  [/\\pm/g, " plus or minus "],
+  [/\\leq|\\le/g, " less than or equal to "],
+  [/\\geq|\\ge/g, " greater than or equal to "],
+  [/\\neq|\\ne/g, " does not equal "],
+  [/\\times|\\cdot|\*/g, " times "],
+  [/\\div/g, " divided by "],
+  [/[=]/g, " equals "],
+  [/[+]/g, " plus "],
+  [/-/g, " minus "],
+  [/\//g, " over "],
+  [/\(/g, " open parenthesis "],
+  [/\)/g, " close parenthesis "],
+  [/[{}\\]/g, " "]
+];
+function latexToSpokenText(latex, locale = "en") {
+  if (!latex || !latex.trim()) return "";
+  let s = latex.trim().replace(/\\left|\\right/g, "").replace(/\\placeholder\{\}/g, " blank ").replace(/\\mathrm\{([^}]+)\}/g, "$1").replace(/\\text\{([^}]+)\}/g, " $1 ");
+  s = replaceStructured(s, locale);
+  for (const [pattern, repl] of SPEECH_TOKENS) s = s.replace(pattern, repl);
+  return formatLocalizedNumberDisplay(s.replace(/\s+/g, " ").trim(), locale);
+}
+function getMathFieldSpokenText(field, fallbackLatex, locale = "en") {
+  const nativeSpeech = field && typeof field.spoken === "string" ? field.spoken.trim() : "";
+  return nativeSpeech.length > 0 && locale === "en" ? nativeSpeech : latexToSpokenText(fallbackLatex, locale);
+}
+
+// src/a11y/contrast.ts
+function parseHexChannel(hex, offset) {
+  const value = Number.parseInt(hex.slice(offset, offset + 2), 16);
+  if (Number.isNaN(value)) throw new Error(`Invalid hex color: ${hex}`);
+  return value / 255;
+}
+function linearizeChannel(srgb) {
+  return srgb <= 0.03928 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4;
+}
+function relativeLuminance(hexColor) {
+  const hex = hexColor.trim().replace(/^#/, "");
+  if (hex.length !== 6) throw new Error(`Expected 6-digit hex color, received: ${hexColor}`);
+  return 0.2126 * linearizeChannel(parseHexChannel(hex, 0)) + 0.7152 * linearizeChannel(parseHexChannel(hex, 2)) + 0.0722 * linearizeChannel(parseHexChannel(hex, 4));
+}
+function contrastRatio(hexA, hexB) {
+  const l1 = relativeLuminance(hexA);
+  const l2 = relativeLuminance(hexB);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+function meetsWcagAA(foregroundHex, backgroundHex, isLargeText = false) {
+  return contrastRatio(foregroundHex, backgroundHex) >= (isLargeText ? 3 : 4.5);
+}
+
+// src/a11y/preferences.ts
+var HANDEDNESS_MODES = ["default", "left", "right"];
+var DEFAULT_A11Y_PREFERENCES = {
+  locale: "en",
+  handedness: "default",
+  reducedMotion: false,
+  hapticsEnabled: false
+};
+var A11Y_KEY = "stepsolver-a11y-prefs-v1";
+function normalizeHandedness(v) {
+  return v === "left" || v === "right" ? v : "default";
+}
+function normalizeA11yPreferences(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return DEFAULT_A11Y_PREFERENCES;
+  const r = raw;
+  return {
+    locale: normalizeLocale(typeof r["locale"] === "string" ? r["locale"] : "en"),
+    handedness: normalizeHandedness(typeof r["handedness"] === "string" ? r["handedness"] : "default"),
+    reducedMotion: r["reducedMotion"] === true,
+    hapticsEnabled: r["hapticsEnabled"] === true
+  };
+}
+function loadA11yPreferences() {
+  try {
+    if (typeof window === "undefined") return DEFAULT_A11Y_PREFERENCES;
+    const raw = window.localStorage.getItem(A11Y_KEY);
+    return raw ? normalizeA11yPreferences(JSON.parse(raw)) : DEFAULT_A11Y_PREFERENCES;
+  } catch {
+    return DEFAULT_A11Y_PREFERENCES;
+  }
+}
+function saveA11yPreferences(prefs) {
+  try {
+    if (typeof window !== "undefined") window.localStorage.setItem(A11Y_KEY, JSON.stringify(prefs));
+  } catch {
+  }
+}
 export {
   CalcClient,
   CalcServiceError,
+  DEFAULT_A11Y_PREFERENCES,
   DEFAULT_EXPRESSION_MAX_CHARS,
   DEFAULT_SOFT_LIMITS,
   DEFAULT_SOLVE_OPTIONS,
   EXPLANATION_COMPLETENESS_VALUES,
   FALLBACK_RULE_COPY,
   FEATURE_IDS,
+  HANDEDNESS_MODES,
   HISTORY_SCHEMA_VERSION,
   HOLD_ACCELERATE_AFTER_REPEATS,
   HOLD_FAST_INTERVAL_MS,
@@ -4488,6 +4849,7 @@ export {
   RULE_COPY,
   SOLVER_STATUSES,
   STUB_ANNOUNCEMENT,
+  SUPPORTED_LOCALES,
   StepsViewController,
   adaptMathJson,
   adaptRowsToMathJson,
@@ -4501,6 +4863,7 @@ export {
   checkSoftLimits,
   collectMathJsonHeads,
   containsMathJsonError,
+  contrastRatio,
   createBrowserCapabilitiesStorage,
   createCapabilitiesStore,
   createDevOverrideController,
@@ -4511,27 +4874,43 @@ export {
   evaluateKeyState,
   flattenKeys,
   formatCompletenessNotice,
+  formatKeyAccessibilityLabel,
+  formatLocalizedNumberDisplay,
   formatStepsAsLatex,
   formatStepsAsText,
   getCapabilityLimits,
+  getDecimalSeparator,
   getEffectiveFeatures,
+  getKeySpeechLabel,
   getLastKeypadPage,
+  getLocaleCopy,
+  getLocalizedKeyDisplayText,
+  getMathFieldSpokenText,
   getReferencedFeatureIds,
   handleKeyPress,
   isKeyEnabled,
   isKeypadPageId,
   isKnownSolverStatus,
   isLatexIncomplete,
+  isRtlLocale,
+  latexToSpokenText,
+  loadA11yPreferences,
   mapCommandNameToMathLive,
+  meetsWcagAA,
   migrateHistoryRecordV1ToV2,
   mountWebKeypad,
+  normalizeA11yPreferences,
+  normalizeHandedness,
+  normalizeLocale,
   normalizePreviewResponse,
   normalizeSolveResponse,
   parseCapabilitiesResponse,
+  relativeLuminance,
   resetKeypadSessionPage,
   resolveRuleCopy,
   rowsToLatex,
   sanitizeLatexInput,
+  saveA11yPreferences,
   setLastKeypadPage,
   subscribeBrowserOnline,
   validateKeyRegistry,

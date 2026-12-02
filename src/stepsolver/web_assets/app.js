@@ -15,11 +15,19 @@ import {
   createDomMultiRowEditor,
   createWebHistoryStore,
   formatCompletenessNotice,
+  formatLocalizedNumberDisplay,
   formatStepsAsLatex,
   formatStepsAsText,
+  getLocaleCopy,
+  getMathFieldSpokenText,
+  latexToSpokenText,
+  loadA11yPreferences,
   mountWebKeypad,
+  normalizeHandedness,
+  normalizeLocale,
   normalizePreviewResponse,
   resolveRuleCopy,
+  saveA11yPreferences,
   withRetryBackoff,
 } from "./keypad.mjs";
 import { ComputeEngine, MathfieldElement } from "./vendor.mjs";
@@ -71,8 +79,17 @@ const asciiPanel = document.querySelector("#ascii-panel");
 const asciiOutput = document.querySelector("#ascii-output");
 const errorBox = document.querySelector("#error-box");
 const themeToggle = document.querySelector("#theme-toggle");
+const localeSelect = document.querySelector("#locale-select");
+const handednessSelect = document.querySelector("#handedness-select");
+const reducedMotionToggle = document.querySelector("#reduced-motion-toggle");
+const hapticsToggle = document.querySelector("#haptics-toggle");
 const themePreference = window.matchMedia("(prefers-color-scheme: dark)");
+const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
 const themeStorageKey = "stepsolver-theme";
+let a11yPrefs = loadA11yPreferences();
+if (motionPreference?.matches && !a11yPrefs.reducedMotion) {
+  a11yPrefs = { ...a11yPrefs, reducedMotion: true };
+}
 let latestRuntimeStatus;
 let solveInProgress = false;
 
@@ -572,7 +589,13 @@ function createStep(step, collapsed = false) {
   const explanation = createStepExplanation(step);
   const notes = createNotes(step);
   const transformation = document.createElement("div");
-  transformation.className = "step-transformation";
+  transformation.className = "step-transformation math-ltr";
+  transformation.setAttribute("dir", "ltr");
+  transformation.setAttribute("role", "group");
+  const locale = typeof a11yPrefs !== "undefined" ? a11yPrefs.locale : "en";
+  const beforeSpoken = latexToSpokenText(step.before_latex, locale);
+  const afterSpoken = latexToSpokenText(step.after_latex, locale);
+  transformation.setAttribute("aria-label", `From ${beforeSpoken} to ${afterSpoken}`);
   const before = createReadonlyMath(step.before_latex, "step-math");
   const beforeViewport = createMathViewport(before, "step-math-viewport");
   const arrow = createStepArrow();
@@ -603,10 +626,12 @@ function renderVisibleSteps() {
   for (const step of visible) {
     stepsContainer.append(createStep(step, state.collapsedStepNumbers.has(step.number)));
   }
+  const locale = typeof a11yPrefs !== "undefined" ? a11yPrefs.locale : "en";
+  const copy = getLocaleCopy(locale);
   if (stepsModeToggle) {
     const isProgressive = state.mode === "progressive";
     stepsModeToggle.setAttribute("aria-pressed", String(isProgressive));
-    stepsModeToggle.textContent = isProgressive ? "Show all steps" : "Step-by-step";
+    stepsModeToggle.textContent = isProgressive ? copy.ui.showAllSteps : copy.ui.stepByStep;
   }
   if (stepsNextButton) {
     const hasMore = state.mode === "progressive" && state.visibleCount < state.totalSteps;
@@ -632,11 +657,20 @@ function renderSolvedOutput(payload) {
       : "Exact answer";
   }
   else statusText.textContent = "No exact answer";
-  asciiOutput.textContent = payload.formatted_ascii;
+  const locale = typeof a11yPrefs !== "undefined" ? a11yPrefs.locale : "en";
+  asciiOutput.textContent = formatLocalizedNumberDisplay(payload.formatted_ascii, locale);
   asciiPanel.classList.remove("hidden");
   if (completed) {
     answerBlock.classList.remove("hidden");
     resultLatex.value = payload.result_latex;
+    const spokenAnswer = getMathFieldSpokenText(resultLatex, payload.result_latex, locale);
+    const resultViewport = resultLatex.closest(".result-viewport");
+    if (resultViewport) {
+      resultViewport.setAttribute(
+        "aria-label",
+        `${getLocaleCopy(locale).ui.answer}: ${spokenAnswer}`,
+      );
+    }
   } else {
     answerBlock.classList.add("hidden");
     statusText.classList.add("is-error");
@@ -892,6 +926,14 @@ function renderLivePreview(state) {
       : preview?.result_latex ?? "";
   livePreviewMath.value = activeLatex;
   livePreviewMath.parentElement?.parentElement?.classList.toggle("hidden", !activeLatex);
+  const previewViewport = livePreviewMath.closest(".live-preview-viewport");
+  if (previewViewport && activeLatex) {
+    const spoken = getMathFieldSpokenText(livePreviewMath, activeLatex, a11yPrefs.locale);
+    previewViewport.setAttribute(
+      "aria-label",
+      `${getLocaleCopy(a11yPrefs.locale).ui.preview}: ${spoken}`,
+    );
+  }
 
   const hasAlternative = Boolean(preview?.alternative_latex);
   livePreviewAltToggle.classList.toggle("hidden", !hasAlternative);
@@ -1062,9 +1104,95 @@ const keypadController = mountWebKeypad({
   container: mathKeypad,
   store: capabilitiesStore,
   showDevControls,
-  onExecuteAction: executeKeypadAction
+  locale: a11yPrefs.locale,
+  handedness: a11yPrefs.handedness,
+  reducedMotion: a11yPrefs.reducedMotion,
+  hapticsEnabled: a11yPrefs.hapticsEnabled,
+  onExecuteAction: executeKeypadAction,
+  onHaptic: (kind) => {
+    if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+      navigator.vibrate(kind === "longPress" ? 18 : kind === "stub" ? 6 : 10);
+    }
+  },
 });
 
+const LOCALE_CYCLE = ["en", "es", "fr", "de", "ar"];
+const HANDEDNESS_CYCLE = ["default", "left", "right"];
+
+function applyA11yPreferences(nextPrefs) {
+  a11yPrefs = nextPrefs;
+  saveA11yPreferences(nextPrefs);
+  const copy = getLocaleCopy(nextPrefs.locale);
+  document.documentElement.lang = nextPrefs.locale;
+  document.documentElement.dir = copy.dir;
+  document.documentElement.dataset.reducedMotion = String(nextPrefs.reducedMotion);
+
+  keypadController.setLocale(nextPrefs.locale);
+  keypadController.setHandedness(nextPrefs.handedness);
+  keypadController.setReducedMotion(nextPrefs.reducedMotion);
+  keypadController.setHapticsEnabled(nextPrefs.hapticsEnabled);
+
+  if (localeSelect) {
+    const upper = nextPrefs.locale.toUpperCase();
+    localeSelect.dataset.locale = nextPrefs.locale;
+    localeSelect.textContent = upper;
+    localeSelect.setAttribute("aria-label", `${copy.ui.localeLabel}: ${upper}`);
+  }
+  if (handednessSelect) {
+    const labelText =
+      nextPrefs.handedness === "left"
+        ? copy.ui.handednessLeft
+        : nextPrefs.handedness === "right"
+          ? copy.ui.handednessRight
+          : copy.ui.handednessDefault;
+    handednessSelect.dataset.handedness = nextPrefs.handedness;
+    handednessSelect.textContent = labelText;
+    handednessSelect.setAttribute("aria-label", `${copy.ui.handednessLabel}: ${labelText}`);
+  }
+  if (reducedMotionToggle) reducedMotionToggle.setAttribute("aria-pressed", String(nextPrefs.reducedMotion));
+  if (hapticsToggle) hapticsToggle.setAttribute("aria-pressed", String(nextPrefs.hapticsEnabled));
+  if (solveButton) solveButton.textContent = copy.ui.solve;
+  if (historySearchInput) historySearchInput.placeholder = copy.ui.searchHistory;
+  const keypadLabel = keypadToggle?.querySelector("span");
+  if (keypadLabel) keypadLabel.textContent = copy.ui.keypadToggle;
+  if (livePreviewRetry) livePreviewRetry.textContent = copy.ui.retry;
+  if (stepsNextButton) stepsNextButton.textContent = copy.ui.nextStep;
+  if (lastSolvePayload) renderSolvedOutput(lastSolvePayload);
+}
+
+localeSelect?.addEventListener("click", () => {
+  const idx = LOCALE_CYCLE.indexOf(a11yPrefs.locale);
+  const next = LOCALE_CYCLE[(idx + 1) % LOCALE_CYCLE.length] ?? "en";
+  applyA11yPreferences({
+    ...a11yPrefs,
+    locale: normalizeLocale(next),
+  });
+});
+
+handednessSelect?.addEventListener("click", () => {
+  const idx = HANDEDNESS_CYCLE.indexOf(a11yPrefs.handedness);
+  const next = HANDEDNESS_CYCLE[(idx + 1) % HANDEDNESS_CYCLE.length] ?? "default";
+  applyA11yPreferences({
+    ...a11yPrefs,
+    handedness: normalizeHandedness(next),
+  });
+});
+
+reducedMotionToggle?.addEventListener("click", () => {
+  applyA11yPreferences({
+    ...a11yPrefs,
+    reducedMotion: !a11yPrefs.reducedMotion,
+  });
+});
+
+hapticsToggle?.addEventListener("click", () => {
+  applyA11yPreferences({
+    ...a11yPrefs,
+    hapticsEnabled: !a11yPrefs.hapticsEnabled,
+  });
+});
+
+applyA11yPreferences(a11yPrefs);
 void capabilitiesStore.refresh();
 
 keypadToggle?.addEventListener("click", () => {

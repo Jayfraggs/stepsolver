@@ -1,3 +1,10 @@
+import {
+  formatKeyAccessibilityLabel,
+  getLocaleCopy,
+  getLocalizedKeyDisplayText,
+  type SupportedLocale,
+} from "../a11y/locale";
+import type { HandednessMode } from "../a11y/preferences";
 import { evaluateKeyState, handleKeyPress } from "../capabilities/gating";
 import type { CapabilitiesSnapshot, CapabilitiesStore } from "../capabilities/store";
 import { createHoldRepeatController } from "../keypad/holdRepeat";
@@ -7,15 +14,10 @@ import { KEYPAD_PAGES, type KeyAction, type KeyDef, type KeypadPageId } from "..
 import { FEATURE_IDS, type FeatureId } from "../types/generated/contracts";
 import { createKeyGlyphElement } from "./glyphs";
 
-const PAGE_LABELS: Readonly<Record<KeypadPageId, { readonly short: string; readonly spoken: string }>> = {
-  basic: { short: "123", spoken: "Basic keypad page" },
-  functions: { short: "f(x)", spoken: "Functions keypad page" },
-  trig: { short: "sin", spoken: "Trigonometry keypad page" },
-  calculus: { short: "∫ dx", spoken: "Calculus keypad page" },
-};
-
 const LONG_PRESS_DELAY_MS = 420;
 const TOAST_DURATION_MS = 2200;
+
+export type KeypadHapticKind = "tap" | "longPress" | "stub";
 
 export interface MountWebKeypadOptions {
   readonly container: HTMLElement;
@@ -23,9 +25,14 @@ export interface MountWebKeypadOptions {
   readonly doc?: Document;
   readonly initialPage?: KeypadPageId;
   readonly showDevControls?: boolean;
+  readonly locale?: SupportedLocale;
+  readonly handedness?: HandednessMode;
+  readonly reducedMotion?: boolean;
+  readonly hapticsEnabled?: boolean;
   readonly onExecuteAction: (action: KeyAction, keyDef: KeyDef) => void;
   readonly onPageChange?: (page: KeypadPageId) => void;
   readonly onStubPress?: (keyDef: KeyDef, message: string) => void;
+  readonly onHaptic?: (kind: KeypadHapticKind) => void;
 }
 
 export interface WebKeypadController {
@@ -33,6 +40,10 @@ export interface WebKeypadController {
   setActivePage(page: KeypadPageId): void;
   isVisible(): boolean;
   setVisible(visible: boolean): void;
+  setLocale(locale: SupportedLocale): void;
+  setHandedness(handedness: HandednessMode): void;
+  setReducedMotion(reduced: boolean): void;
+  setHapticsEnabled(enabled: boolean): void;
   destroy(): void;
 }
 
@@ -42,6 +53,10 @@ export function mountWebKeypad(options: MountWebKeypadOptions): WebKeypadControl
 
   let activePage: KeypadPageId = options.initialPage ?? getLastKeypadPage();
   let visible = true;
+  let activeLocale: SupportedLocale = options.locale ?? "en";
+  let activeHandedness: HandednessMode = options.handedness ?? "default";
+  let activeReducedMotion = options.reducedMotion ?? false;
+  let activeHapticsEnabled = options.hapticsEnabled ?? false;
   let popoverKey: KeyDef | null = null;
   let toastText: string | null = null;
   let toastTimer: ReturnType<typeof setTimeout> | null = null;
@@ -52,6 +67,12 @@ export function mountWebKeypad(options: MountWebKeypadOptions): WebKeypadControl
   const activeHoldController = createHoldRepeatController();
   let activeLongPressTimer: ReturnType<typeof setTimeout> | null = null;
   let lastPointerInsertion: { readonly keyId: string; readonly at: number } | null = null;
+
+  const fireHaptic = (kind: KeypadHapticKind): void => {
+    if (activeHapticsEnabled) {
+      options.onHaptic?.(kind);
+    }
+  };
 
   const clearLongPressTimer = (): void => {
     if (activeLongPressTimer !== null) {
@@ -77,10 +98,14 @@ export function mountWebKeypad(options: MountWebKeypadOptions): WebKeypadControl
     }, TOAST_DURATION_MS);
   };
 
+  const localeCopy = () => getLocaleCopy(activeLocale);
+
   const tabBar = doc.createElement("div");
   tabBar.className = "keypad-tabs";
   tabBar.setAttribute("role", "tablist");
-  tabBar.setAttribute("aria-label", "Keypad pages");
+  tabBar.setAttribute("aria-label", localeCopy().ui.keypadPagesLabel);
+  // Keep math keypad tab order & numeric layout left-to-right even in RTL UIs.
+  tabBar.setAttribute("dir", "ltr");
 
   const statusLive = doc.createElement("div");
   statusLive.className = "keypad-toast hidden";
@@ -89,10 +114,12 @@ export function mountWebKeypad(options: MountWebKeypadOptions): WebKeypadControl
 
   const gridEl = doc.createElement("div");
   gridEl.className = "keypad-grid";
+  gridEl.setAttribute("dir", "ltr");
 
   const popoverEl = doc.createElement("div");
   popoverEl.className = "keypad-popover hidden";
   popoverEl.setAttribute("role", "menu");
+  popoverEl.setAttribute("dir", "ltr");
 
   const devDrawerEl = doc.createElement("div");
   devDrawerEl.className = "keypad-dev-drawer hidden";
@@ -103,9 +130,12 @@ export function mountWebKeypad(options: MountWebKeypadOptions): WebKeypadControl
 
   root.replaceChildren(tabBar, statusLive, gridEl, popoverEl, devDrawerEl, announceEl);
   root.dataset["page"] = activePage;
+  root.dataset["handedness"] = activeHandedness;
+  root.dataset["reducedMotion"] = String(activeReducedMotion);
 
   const triggerKey = (keyDef: KeyDef): void => {
     if (keyDef.action.kind === "navigatePage") {
+      fireHaptic("tap");
       setActivePage(keyDef.action.page);
       return;
     }
@@ -113,10 +143,22 @@ export function mountWebKeypad(options: MountWebKeypadOptions): WebKeypadControl
       keyDef,
       snapshot.capabilities,
       {
-        onExecute: options.onExecuteAction,
+        onExecute: (action, executedKey) => {
+          fireHaptic("tap");
+          options.onExecuteAction(action, executedKey);
+        },
         onStubPress: (stubKey, hint) => {
-          showToast(hint);
-          options.onStubPress?.(stubKey, hint);
+          fireHaptic("stub");
+          const localizedHint =
+            activeLocale === "en"
+              ? hint
+              : formatKeyAccessibilityLabel(
+                  stubKey,
+                  { enabled: false, isStub: true, a11yHint: hint, a11yStateDisabled: true },
+                  activeLocale,
+                );
+          showToast(localizedHint);
+          options.onStubPress?.(stubKey, localizedHint);
         },
       },
       snapshot.overrides,
@@ -135,6 +177,7 @@ export function mountWebKeypad(options: MountWebKeypadOptions): WebKeypadControl
     if (!keyDef.longPress?.length) {
       return;
     }
+    fireHaptic("longPress");
     popoverKey = keyDef;
     renderPopover();
   };
@@ -167,13 +210,18 @@ export function mountWebKeypad(options: MountWebKeypadOptions): WebKeypadControl
       btn.setAttribute("aria-disabled", "false");
     }
 
-    btn.setAttribute("aria-label", keyDef.a11yLabel);
-    btn.title = evaluation.a11yHint;
+    const speechLabel = formatKeyAccessibilityLabel(keyDef, evaluation, activeLocale);
+    btn.setAttribute("aria-label", speechLabel);
+    btn.title = evaluation.isStub ? speechLabel : evaluation.a11yHint;
     if (inPopover) {
       btn.setAttribute("role", "menuitem");
     }
 
-    btn.append(createKeyGlyphElement(doc, keyDef.label));
+    const localizedLabel = {
+      ...keyDef.label,
+      text: getLocalizedKeyDisplayText(keyDef, activeLocale),
+    };
+    btn.append(createKeyGlyphElement(doc, localizedLabel));
 
     const hasAlternates = !inPopover && (keyDef.longPress?.length ?? 0) > 0;
     if (hasAlternates) {
@@ -268,6 +316,8 @@ export function mountWebKeypad(options: MountWebKeypadOptions): WebKeypadControl
   };
 
   function renderTabs(): void {
+    const copy = localeCopy();
+    tabBar.setAttribute("aria-label", copy.ui.keypadPagesLabel);
     const nodes: HTMLElement[] = [];
     for (const pageId of KEYPAD_PAGES) {
       const selected = pageId === activePage;
@@ -276,10 +326,10 @@ export function mountWebKeypad(options: MountWebKeypadOptions): WebKeypadControl
       tab.className = selected ? "keypad-tab is-active" : "keypad-tab";
       tab.setAttribute("role", "tab");
       tab.setAttribute("aria-selected", String(selected));
-      tab.setAttribute("aria-label", PAGE_LABELS[pageId].spoken);
+      tab.setAttribute("aria-label", copy.pages[pageId].spoken);
       tab.dataset["page"] = pageId;
       tab.tabIndex = selected ? 0 : -1;
-      tab.textContent = PAGE_LABELS[pageId].short;
+      tab.textContent = copy.pages[pageId].short;
 
       tab.addEventListener("pointerdown", (event) => {
         event.preventDefault();
@@ -325,10 +375,12 @@ export function mountWebKeypad(options: MountWebKeypadOptions): WebKeypadControl
   }
 
   function renderGrid(): void {
+    const copy = localeCopy();
     const keys = KEYPAD_REGISTRY[activePage];
     gridEl.dataset["page"] = activePage;
     gridEl.setAttribute("role", "tabpanel");
-    gridEl.setAttribute("aria-label", PAGE_LABELS[activePage].spoken);
+    gridEl.setAttribute("aria-label", copy.pages[activePage].spoken);
+    gridEl.setAttribute("dir", "ltr");
     gridEl.replaceChildren(...keys.map((keyDef) => buildKeyButton(keyDef, false)));
   }
 
@@ -453,7 +505,8 @@ export function mountWebKeypad(options: MountWebKeypadOptions): WebKeypadControl
     closePopover();
     renderTabs();
     renderGrid();
-    announceEl.textContent = PAGE_LABELS[page].spoken;
+    const copy = localeCopy();
+    announceEl.textContent = `${copy.pages[page].spoken} ${copy.pageSelectedAnnouncement}`;
     options.onPageChange?.(page);
   }
 
@@ -466,6 +519,27 @@ export function mountWebKeypad(options: MountWebKeypadOptions): WebKeypadControl
       activeHoldController.stop();
       clearLongPressTimer();
     }
+  }
+
+  function setLocale(nextLocale: SupportedLocale): void {
+    activeLocale = nextLocale;
+    renderTabs();
+    renderGrid();
+    renderPopover();
+  }
+
+  function setHandedness(nextHandedness: HandednessMode): void {
+    activeHandedness = nextHandedness;
+    root.dataset["handedness"] = nextHandedness;
+  }
+
+  function setReducedMotion(nextReduced: boolean): void {
+    activeReducedMotion = nextReduced;
+    root.dataset["reducedMotion"] = String(nextReduced);
+  }
+
+  function setHapticsEnabled(nextEnabled: boolean): void {
+    activeHapticsEnabled = nextEnabled;
   }
 
   renderTabs();
@@ -483,6 +557,10 @@ export function mountWebKeypad(options: MountWebKeypadOptions): WebKeypadControl
       return visible;
     },
     setVisible,
+    setLocale,
+    setHandedness,
+    setReducedMotion,
+    setHapticsEnabled,
     destroy(): void {
       destroyed = true;
       activeHoldController.stop();
