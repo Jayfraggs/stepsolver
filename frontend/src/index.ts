@@ -18,3 +18,6 @@ export * from "./preview/previewStateMachine";
 export * from "./steps/ruleCopy";
 export * from "./steps/stepsController";
 export * from "./history/historyStore";
+export * from "./perf/perfMonitor";
+export * from "./perf/softLimits";
+export * from "./perf/offlineQueue";

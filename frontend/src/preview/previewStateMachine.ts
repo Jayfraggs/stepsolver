@@ -1,5 +1,7 @@
 import { adaptMathJson, adaptRowsToMathJson } from "../adapters/mathjsonAdapter";
 import type { EditorContentSnapshot } from "../editor/rowAnalysis";
+import type { PerfMonitor } from "../perf/perfMonitor";
+import { checkSoftLimits } from "../perf/softLimits";
 import {
   CalcServiceError,
   type NormalizedPreviewResult,
@@ -8,6 +10,7 @@ import {
 import { buildPreviewCacheKey, PreviewLruCache } from "../services/previewCache";
 import type {
   AppOrigin,
+  CapabilityLimits,
   MathJsonNode,
   PreviewPayload,
   ProblemRequest,
@@ -54,6 +57,8 @@ export interface PreviewControllerOptions {
   readonly cache?: PreviewLruCache<NormalizedPreviewResult>;
   readonly debounceMs?: number;
   readonly spinnerDelayMs?: number;
+  readonly limits?: CapabilityLimits;
+  readonly perfMonitor?: PerfMonitor;
   readonly onStateChange?: (state: PreviewState) => void;
 }
 
@@ -106,7 +111,10 @@ export class PreviewController {
   private readonly debounceMs: number;
   private readonly spinnerDelayMs: number;
   private readonly onStateChange: ((state: PreviewState) => void) | undefined;
+  private readonly perfMonitor: PerfMonitor | undefined;
 
+  private limits: CapabilityLimits | undefined;
+  private backgrounded = false;
   private state: PreviewState = makeInitialState();
   private seq = 0;
   private offline = false;
@@ -121,11 +129,32 @@ export class PreviewController {
     this.cache = options.cache ?? new PreviewLruCache<NormalizedPreviewResult>(100);
     this.debounceMs = options.debounceMs ?? DEFAULT_DEBOUNCE_MS;
     this.spinnerDelayMs = options.spinnerDelayMs ?? DEFAULT_SPINNER_DELAY_MS;
+    this.limits = options.limits;
+    this.perfMonitor = options.perfMonitor;
     this.onStateChange = options.onStateChange;
   }
 
   public getState(): PreviewState {
     return this.state;
+  }
+
+  public setLimits(limits: CapabilityLimits | undefined): void {
+    this.limits = limits;
+  }
+
+  public setAppBackgrounded(nextBackgrounded: boolean): void {
+    this.backgrounded = nextBackgrounded;
+    if (nextBackgrounded) {
+      this.seq += 1;
+      this.cancelTimersAndInFlight();
+      if (this.state.status === "loading" || this.state.status === "typing") {
+        this.emitState({
+          ...this.state,
+          status: this.lastAdaptedRows.length > 0 ? "idle" : this.state.status,
+          showSpinner: false,
+        });
+      }
+    }
   }
 
   public setOffline(nextOffline: boolean): void {
@@ -198,6 +227,29 @@ export class PreviewController {
       ...(options.variable !== undefined ? { variable: options.variable } : {}),
     };
 
+    const softCheck = checkSoftLimits(
+      nonEmptyRows.map((r) => r.latex),
+      adaptedRows,
+      this.limits,
+    );
+    if (!softCheck.ok) {
+      this.emitState({
+        status: "limit_exceeded",
+        showSpinner: false,
+        rows: adaptedRows,
+        preview: null,
+        solve: null,
+        origin: "engine",
+        verified: false,
+        displayVariant: "exact",
+        message: softCheck.reason ?? "Expression exceeds solver limits.",
+        canShowSolution: false,
+        canRetry: false,
+        seq: currentSeq,
+      });
+      return;
+    }
+
     if (this.offline) {
       this.emitState({
         ...this.state,
@@ -211,9 +263,14 @@ export class PreviewController {
       return;
     }
 
+    if (this.backgrounded) {
+      return;
+    }
+
     const cacheKey = buildPreviewCacheKey(adaptedRows, this.lastOptions);
     const cached = this.cache.get(cacheKey);
     if (cached) {
+      this.perfMonitor?.record("preview_cache_hit", 0, 50);
       this.applyPreviewResult(cached, adaptedRows, currentSeq);
       return;
     }

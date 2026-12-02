@@ -3,10 +3,14 @@
 import { createSolverClient } from "./runtime.mjs";
 import { chooseRandomProblem } from "./random-problems.mjs";
 import {
+  OfflineSolveQueue,
+  PERFORMANCE_BUDGETS,
+  PerfMonitor,
   PreviewController,
   StepsViewController,
   adaptRowsToMathJson,
   buildHistoryEntryFromSolve,
+  checkSoftLimits,
   createCapabilitiesStore,
   createDomMultiRowEditor,
   createWebHistoryStore,
@@ -16,6 +20,7 @@ import {
   mountWebKeypad,
   normalizePreviewResponse,
   resolveRuleCopy,
+  withRetryBackoff,
 } from "./keypad.mjs";
 import { ComputeEngine, MathfieldElement } from "./vendor.mjs";
 
@@ -753,9 +758,43 @@ function buildPayload() {
   return multiRowEditor.buildSubmissionPayload();
 }
 
+const perfMonitor = new PerfMonitor();
+const offlineSolveQueue = new OfflineSolveQueue(20);
+let activeLimits = null;
+
 async function solve() {
   if (usesMobileKeyboard()) mobileKeyboardProxy.blur();
   hideMathVirtualKeyboard();
+  const requestPayload = buildPayload();
+  const rowLatexList = [requestPayload.latex];
+  const rowMathJsonList = requestPayload.math_json !== null ? [requestPayload.math_json] : [];
+  const limitCheck = checkSoftLimits(rowLatexList, rowMathJsonList, activeLimits ?? undefined);
+  if (!limitCheck.ok) {
+    resultSection.classList.remove("hidden");
+    answerBlock.classList.add("hidden");
+    workingBlock.classList.add("hidden");
+    statusText.textContent = "Expression limit exceeded";
+    statusText.classList.add("is-error");
+    errorBox.textContent = limitCheck.reason;
+    errorBox.classList.remove("hidden");
+    return;
+  }
+
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    offlineSolveQueue.enqueue({
+      latex: requestPayload.latex,
+      rows: rowMathJsonList,
+    });
+    resultSection.classList.remove("hidden");
+    answerBlock.classList.add("hidden");
+    workingBlock.classList.add("hidden");
+    statusText.textContent = "Offline";
+    statusText.classList.add("is-error");
+    errorBox.textContent = "Offline — queued to solve automatically when back online.";
+    errorBox.classList.remove("hidden");
+    return;
+  }
+
   solveInProgress = true;
   solveButton.disabled = true;
   resultSection.classList.remove("hidden");
@@ -770,15 +809,18 @@ async function solve() {
   else renderSolveActivity("Sending the problem to Python");
   resultSection.scrollIntoView({ block: "start" });
   try {
-    const requestPayload = buildPayload();
-    const payload = await solverClient.solve(requestPayload, (message) => {
-      renderSolveActivity(message);
-    });
+    const payload = await withRetryBackoff(
+      () =>
+        solverClient.solve(requestPayload, (message) => {
+          renderSolveActivity(message);
+        }),
+      { maxRetries: 1, baseDelayMs: 250 },
+    );
     hideSolverProgress();
     renderSolvedOutput(payload);
     const entry = buildHistoryEntryFromSolve({
       latex: requestPayload.latex,
-      rows: requestPayload.math_json !== null ? [requestPayload.math_json] : [],
+      rows: rowMathJsonList,
       payload
     });
     await historyStore.save(entry).catch(() => {});
@@ -867,6 +909,7 @@ function renderLivePreview(state) {
 const previewController = new PreviewController({
   debounceMs: 250,
   spinnerDelayMs: 150,
+  perfMonitor,
   onStateChange: renderLivePreview,
   client: {
     async preview(request, signal) {
@@ -892,7 +935,18 @@ livePreviewRetry?.addEventListener("click", () => {
 });
 
 window.addEventListener("offline", () => previewController.setOffline(true));
-window.addEventListener("online", () => previewController.setOffline(false));
+window.addEventListener("online", () => {
+  previewController.setOffline(false);
+  void offlineSolveQueue.flush(async (req) => {
+    const solved = await solverClient.solve({ latex: "", math_json: adaptRowsToMathJson(req.rows) });
+    renderSolvedOutput(solved);
+    return { origin: "engine", verified: false, knownStatus: true, rawStatus: solved.status, payload: solved };
+  });
+});
+
+document.addEventListener("visibilitychange", () => {
+  previewController.setAppBackgrounded(document.hidden);
+});
 
 const multiRowEditor = createDomMultiRowEditor({
   rowsContainer: editorRowsContainer,
@@ -901,7 +955,9 @@ const multiRowEditor = createDomMultiRowEditor({
   statusElement: editorRowStatus,
   hideVirtualKeyboard: hideMathVirtualKeyboard,
   onContentChange: (snapshot) => {
+    perfMonitor.markStart("preview_schedule");
     previewController.handleEditorSnapshot(snapshot);
+    perfMonitor.measureEnd("preview_schedule", PERFORMANCE_BUDGETS.keypressToEditorMs);
   },
   parser: {
     parse(latex) {
@@ -913,6 +969,8 @@ const multiRowEditor = createDomMultiRowEditor({
 
 capabilitiesStore.subscribe((state) => {
   const limits = state.effective.limits;
+  activeLimits = limits;
+  previewController.setLimits(limits);
   multiRowEditor.configure({
     maxRows: limits.max_rows,
     expressionMaxChars: limits.expression_characters

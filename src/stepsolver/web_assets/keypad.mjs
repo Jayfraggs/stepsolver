@@ -3083,7 +3083,7 @@ var PreviewLruCache = class {
     this.entries.set(key, existing);
     return existing.value;
   }
-  set(key, value, nowMs = Date.now()) {
+  set(key, value, nowMs2 = Date.now()) {
     if (this.entries.has(key)) {
       this.entries.delete(key);
     } else if (this.entries.size >= this.maxEntries) {
@@ -3092,7 +3092,7 @@ var PreviewLruCache = class {
         this.entries.delete(oldestKey);
       }
     }
-    this.entries.set(key, { value, cachedAtMs: nowMs });
+    this.entries.set(key, { value, cachedAtMs: nowMs2 });
   }
   clear() {
     this.entries.clear();
@@ -3343,6 +3343,90 @@ var CalcClient = class {
   }
 };
 
+// src/perf/softLimits.ts
+function measureAstStats(node) {
+  if (node === null || typeof node !== "object") {
+    return { nodes: 1, depth: 1 };
+  }
+  if (Array.isArray(node)) {
+    const arr = node;
+    let totalNodes2 = 1;
+    let maxChildDepth2 = 0;
+    for (const child of arr) {
+      const childStats = measureAstStats(child);
+      totalNodes2 += childStats.nodes;
+      if (childStats.depth > maxChildDepth2) {
+        maxChildDepth2 = childStats.depth;
+      }
+    }
+    return { nodes: totalNodes2, depth: 1 + maxChildDepth2 };
+  }
+  const obj = node;
+  let totalNodes = 1;
+  let maxChildDepth = 0;
+  for (const val of Object.values(obj)) {
+    const valStats = measureAstStats(val);
+    totalNodes += valStats.nodes;
+    if (valStats.depth > maxChildDepth) {
+      maxChildDepth = valStats.depth;
+    }
+  }
+  return { nodes: totalNodes, depth: 1 + maxChildDepth };
+}
+function utf8ByteLength(text) {
+  if (typeof TextEncoder !== "undefined") {
+    return new TextEncoder().encode(text).length;
+  }
+  return text.length * 2;
+}
+function checkSoftLimits(latexRows, mathjsonRows, limits) {
+  if (!limits) {
+    return { ok: true, reason: null };
+  }
+  if (mathjsonRows.length > limits.max_rows || latexRows.length > limits.max_rows) {
+    return {
+      ok: false,
+      reason: `Too many expression rows (maximum ${String(limits.max_rows)}).`
+    };
+  }
+  const totalChars = latexRows.reduce((acc, row) => acc + row.length, 0);
+  if (totalChars > limits.expression_characters) {
+    return {
+      ok: false,
+      reason: `Expression exceeds soft character limit (${String(limits.expression_characters)}).`
+    };
+  }
+  let totalAstNodes = 0;
+  let maxAstDepth = 0;
+  for (const node of mathjsonRows) {
+    const stats = measureAstStats(node);
+    totalAstNodes += stats.nodes;
+    if (stats.depth > maxAstDepth) {
+      maxAstDepth = stats.depth;
+    }
+  }
+  if (totalAstNodes > limits.ast_nodes) {
+    return {
+      ok: false,
+      reason: `Expression structure is too complex (${String(totalAstNodes)}/${String(limits.ast_nodes)} AST nodes).`
+    };
+  }
+  if (maxAstDepth > limits.ast_depth) {
+    return {
+      ok: false,
+      reason: `Expression nesting is too deep (depth ${String(maxAstDepth)}/${String(limits.ast_depth)}).`
+    };
+  }
+  const requestBytes = utf8ByteLength(JSON.stringify({ rows: mathjsonRows }));
+  if (requestBytes > limits.request_bytes) {
+    return {
+      ok: false,
+      reason: `Request size (${String(requestBytes)} B) exceeds limit (${String(limits.request_bytes)} B).`
+    };
+  }
+  return { ok: true, reason: null };
+}
+
 // src/preview/previewStateMachine.ts
 var DEFAULT_DEBOUNCE_MS2 = 250;
 var DEFAULT_SPINNER_DELAY_MS = 150;
@@ -3380,6 +3464,9 @@ var PreviewController = class {
   debounceMs;
   spinnerDelayMs;
   onStateChange;
+  perfMonitor;
+  limits;
+  backgrounded = false;
   state = makeInitialState();
   seq = 0;
   offline = false;
@@ -3393,10 +3480,29 @@ var PreviewController = class {
     this.cache = options.cache ?? new PreviewLruCache(100);
     this.debounceMs = options.debounceMs ?? DEFAULT_DEBOUNCE_MS2;
     this.spinnerDelayMs = options.spinnerDelayMs ?? DEFAULT_SPINNER_DELAY_MS;
+    this.limits = options.limits;
+    this.perfMonitor = options.perfMonitor;
     this.onStateChange = options.onStateChange;
   }
   getState() {
     return this.state;
+  }
+  setLimits(limits) {
+    this.limits = limits;
+  }
+  setAppBackgrounded(nextBackgrounded) {
+    this.backgrounded = nextBackgrounded;
+    if (nextBackgrounded) {
+      this.seq += 1;
+      this.cancelTimersAndInFlight();
+      if (this.state.status === "loading" || this.state.status === "typing") {
+        this.emitState({
+          ...this.state,
+          status: this.lastAdaptedRows.length > 0 ? "idle" : this.state.status,
+          showSpinner: false
+        });
+      }
+    }
   }
   setOffline(nextOffline) {
     this.offline = nextOffline;
@@ -3459,6 +3565,28 @@ var PreviewController = class {
       ...options.domain !== void 0 ? { domain: options.domain } : {},
       ...options.variable !== void 0 ? { variable: options.variable } : {}
     };
+    const softCheck = checkSoftLimits(
+      nonEmptyRows.map((r) => r.latex),
+      adaptedRows,
+      this.limits
+    );
+    if (!softCheck.ok) {
+      this.emitState({
+        status: "limit_exceeded",
+        showSpinner: false,
+        rows: adaptedRows,
+        preview: null,
+        solve: null,
+        origin: "engine",
+        verified: false,
+        displayVariant: "exact",
+        message: softCheck.reason ?? "Expression exceeds solver limits.",
+        canShowSolution: false,
+        canRetry: false,
+        seq: currentSeq
+      });
+      return;
+    }
     if (this.offline) {
       this.emitState({
         ...this.state,
@@ -3471,9 +3599,13 @@ var PreviewController = class {
       });
       return;
     }
+    if (this.backgrounded) {
+      return;
+    }
     const cacheKey = buildPreviewCacheKey(adaptedRows, this.lastOptions);
     const cached = this.cache.get(cacheKey);
     if (cached) {
+      this.perfMonitor?.record("preview_cache_hit", 0, 50);
       this.applyPreviewResult(cached, adaptedRows, currentSeq);
       return;
     }
@@ -4165,6 +4297,167 @@ function createWebHistoryStore() {
   }
   return new MemoryHistoryStore();
 }
+
+// src/perf/perfMonitor.ts
+var PERFORMANCE_BUDGETS = {
+  keypressFeedbackMs: 50,
+  pageSwitchMs: 100,
+  keypressToEditorMs: 100,
+  previewDebounceMs: 250,
+  warmOpenMs: 500,
+  stepList64RenderMs: 500,
+  vendorJsMaxBytes: 22e5,
+  bridgeRuntimeJsMaxBytes: 25e3,
+  mobileBundleMaxBytes: 5e5
+};
+function nowMs() {
+  if (typeof performance !== "undefined" && typeof performance.now === "function") {
+    return performance.now();
+  }
+  return Date.now();
+}
+var PerfMonitor = class {
+  marks = /* @__PURE__ */ new Map();
+  entries = [];
+  maxEntries;
+  constructor(maxEntries = 200) {
+    this.maxEntries = Math.max(10, maxEntries);
+  }
+  markStart(label) {
+    this.marks.set(label, nowMs());
+  }
+  measureEnd(label, budgetMs) {
+    const start = this.marks.get(label);
+    const end = nowMs();
+    this.marks.delete(label);
+    const durationMs = start !== void 0 ? Math.max(0, end - start) : 0;
+    return this.record(label, durationMs, budgetMs);
+  }
+  record(name, durationMs, budgetMs) {
+    const withinBudget = budgetMs === void 0 || durationMs <= budgetMs;
+    const entry = {
+      name,
+      durationMs,
+      budgetMs,
+      withinBudget,
+      recordedAtMs: Date.now()
+    };
+    if (this.entries.length >= this.maxEntries) {
+      this.entries.shift();
+    }
+    this.entries.push(entry);
+    return entry;
+  }
+  getEntries() {
+    return [...this.entries];
+  }
+  getViolations() {
+    return this.entries.filter((e) => !e.withinBudget);
+  }
+  clear() {
+    this.marks.clear();
+    this.entries.length = 0;
+  }
+};
+
+// src/perf/offlineQueue.ts
+function isRetryableError(error) {
+  if (!(error instanceof CalcServiceError)) {
+    return false;
+  }
+  return error.code === "timeout" || error.code === "http_error" || error.code === "offline";
+}
+function waitAbortable(ms, signal) {
+  if (signal?.aborted) {
+    return Promise.reject(new CalcServiceError("aborted", "Retry cancelled"));
+  }
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new CalcServiceError("aborted", "Retry cancelled"));
+    };
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
+}
+async function withRetryBackoff(operation, options = {}) {
+  const maxRetries = Math.max(0, options.maxRetries ?? 2);
+  const baseDelayMs = Math.max(10, options.baseDelayMs ?? 200);
+  const maxDelayMs = Math.max(baseDelayMs, options.maxDelayMs ?? 3e3);
+  let attempt = 0;
+  for (; ; ) {
+    try {
+      return await operation();
+    } catch (error) {
+      if (attempt >= maxRetries || !isRetryableError(error) || options.signal?.aborted) {
+        throw error;
+      }
+      const backoff = Math.min(maxDelayMs, baseDelayMs * 2 ** attempt);
+      attempt += 1;
+      await waitAbortable(backoff, options.signal);
+    }
+  }
+}
+var OfflineSolveQueue = class {
+  items = [];
+  maxItems;
+  constructor(maxItems = 25) {
+    this.maxItems = Math.max(1, maxItems);
+  }
+  enqueue(params) {
+    const now = params.nowMs ?? Date.now();
+    const item = {
+      id: params.id ?? `q-${String(now)}-${String(this.items.length)}`,
+      latex: params.latex,
+      rows: params.rows,
+      options: params.options ?? { angle_mode: "rad" },
+      queuedAtMs: now
+    };
+    if (this.items.length >= this.maxItems) {
+      this.items.shift();
+    }
+    this.items.push(item);
+    return item;
+  }
+  list() {
+    return [...this.items];
+  }
+  get size() {
+    return this.items.length;
+  }
+  remove(id) {
+    const idx = this.items.findIndex((i) => i.id === id);
+    if (idx < 0) {
+      return false;
+    }
+    this.items.splice(idx, 1);
+    return true;
+  }
+  clear() {
+    this.items.length = 0;
+  }
+  async flush(solveFn) {
+    const pending = [...this.items];
+    const results = [];
+    for (const item of pending) {
+      try {
+        const res = await solveFn({ rows: item.rows, options: item.options });
+        this.remove(item.id);
+        results.push({ id: item.id, ok: true, result: res });
+      } catch (error) {
+        results.push({
+          id: item.id,
+          ok: false,
+          error: error instanceof Error ? error : new Error("Failed to replay queued solve")
+        });
+      }
+    }
+    return results;
+  }
+};
 export {
   CalcClient,
   CalcServiceError,
@@ -4186,6 +4479,9 @@ export {
   MemoryCapabilitiesStorage,
   MemoryHistoryStore,
   MultiRowWebEditor,
+  OfflineSolveQueue,
+  PERFORMANCE_BUDGETS,
+  PerfMonitor,
   PersistedCapabilitiesStorage,
   PreviewController,
   PreviewLruCache,
@@ -4202,6 +4498,7 @@ export {
   buildProblemRequest,
   cacheStorageKey,
   canStatusShowSolution,
+  checkSoftLimits,
   collectMathJsonHeads,
   containsMathJsonError,
   createBrowserCapabilitiesStorage,
@@ -4237,5 +4534,6 @@ export {
   sanitizeLatexInput,
   setLastKeypadPage,
   subscribeBrowserOnline,
-  validateKeyRegistry
+  validateKeyRegistry,
+  withRetryBackoff
 };
