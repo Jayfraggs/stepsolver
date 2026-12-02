@@ -28,7 +28,7 @@
   "stepsolver": {
     "installed": true,
     "install_seconds": 0.0,
-    "commit": "907936f",
+    "commit": "6c4f84d",
     "url": "/home/antigravity/Jayfraggs/stepsolver",
     "ref": "main",
     "source": "local main (/home/antigravity/Jayfraggs/stepsolver)",

@@ -4,27 +4,30 @@ Baseline: **V3 capability-suite baseline: StepSolver 0.1.0 (Jayfraggs/stepsolver
 
 | Engine | Baseline version | This run | Baseline overall | This overall | Delta |
 |---|---|---|---|---|---|
-| SymPy (direct) | 1.14.0  | 1.14.0  | n/a | 73.2 | n/a |
-| StepSolver | 0.1.0 890302b6 | 0.1.0 907936f | n/a | 87.8 | n/a |
+| SymPy (direct) | 1.14.0  | 1.14.0  | n/a | 73.1 | n/a |
+| StepSolver | 0.1.0 890302b6 | 0.1.0 6c4f84d | n/a | 88.6 | n/a |
 
 | Component | SymPy (direct) (base -> now) | StepSolver (base -> now) |
 |---|---|---|
-| correctness | n/a -> 89.1 | n/a -> 86.8 |
-| derivations | n/a -> 44.8 | n/a -> 87.3 |
+| correctness | n/a -> 89.1 | n/a -> 87.7 |
+| derivations | n/a -> 44.4 | n/a -> 89.3 |
 | coverage | n/a -> 92.7 | n/a -> 89.0 |
 | honesty | n/a -> 60.5 | n/a -> 86.0 |
 | reliability | n/a -> 69.2 | n/a -> 99.3 |
 | integration | n/a -> 78.6 | n/a -> 92.9 |
-| performance | n/a -> 79.8 | n/a -> 61.7 |
+| performance | n/a -> 79.7 | n/a -> 61.6 |
 
-## Regressions (strictly correct before, not now): 0
+## Regressions (strictly correct before, not now): 1
 
-None.
+| Engine | Case | Before | Now | Detail |
+|---|---|---|---|---|
+| SymPy (direct) | IN03 | valid | invalid_answer | domain_error |
 
-## Improvements (not strictly correct before, correct now): 137
+## Improvements (not strictly correct before, correct now): 141
 
 | Engine | Case | Before | Now |
 |---|---|---|---|
+| SymPy (direct) | IN12 | invalid_answer | valid |
 | StepSolver | TR01 | runtime_error | valid |
 | StepSolver | TR02 | runtime_error | valid |
 | StepSolver | TR03 | runtime_error | valid |
@@ -144,9 +147,12 @@ None.
 | StepSolver | LM22 | runtime_error | valid |
 | StepSolver | LM23 | runtime_error | valid |
 | StepSolver | LM24 | runtime_error | valid |
+| StepSolver | IN03 | invalid_answer | valid |
+| StepSolver | IN08 | invalid_answer | valid |
 | StepSolver | IN13 | runtime_error | valid |
 | StepSolver | IN14 | runtime_error | valid |
 | StepSolver | IN15 | runtime_error | valid |
+| StepSolver | IN17 | invalid_answer | valid |
 | StepSolver | IN27 | runtime_error | valid |
 | StepSolver | DM15 | runtime_error | valid |
 | StepSolver | DM16 | runtime_error | valid |

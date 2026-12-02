@@ -25,8 +25,8 @@ Reproduce any row after setup: `envs/judge/bin/python bench/runner.py --solver <
 | SQ19 | SymPy (direct) | `Sum of 1/sqrt(k) for k = 1 to oo` | Diverges | `Sum(1/sqrt(k), (k, 1, oo))` | `sympy.summation(expr, (k, lo, hi))` | finite value returned for a divergent quantity |
 | SQ21 | SymPy (direct) | `Sum of (-1)^k for k = 0 to oo` | Diverges | `Sum((-1)**k, (k, 0, oo))` | `sympy.summation(expr, (k, lo, hi))` | finite value returned for a divergent quantity |
 | LM34 | SymPy (direct) | `Limit of tan(x) as x -> pi/2` | Does not exist | `zoo` | `sympy.limit(expr, x, point, dir='+-')` | claims an infinite limit but the one-sided limits differ |
-| IN01 | SymPy (direct) | `Integrate sech(x)^2 dx` | tanh(x) + C | `Integral(sech(x)**2, x)` | `sympy.integrate(expr, x)` | wrong_value |
-| IN12 | SymPy (direct) | `Integrate 1/(x*sqrt(x^2 - 1)) dx` | asec(x) + C | `Piecewise((I*Abs(x)*acosh(1/Abs(x))/x - pi*Abs(x)/(2*x), x**` | `sympy.integrate(expr, x)` | wrong_value |
+| IN01 | SymPy (direct) | `Integrate sech(x)^2 dx` | tanh(x) + C | `Integral(sech(x)**2, x)` | `sympy.integrate(expr, x)` | domain_error |
+| IN03 | SymPy (direct) | `Integrate 1/(1 - x^2) dx` | atanh(x) + C | `-log(x - 1)/2 + log(x + 1)/2` | `sympy.integrate(expr, x)` | domain_error |
 | IN25 | SymPy (direct) | `Evaluate the definite integral of sinh(x) fr` | 1/4 | `-1 + cosh(log(2))` | `sympy.integrate(expr, (x, lo, hi))` | invalid_answer |
 | DM01 | SymPy (direct) | `Evaluate 1/0` | undefined | `{"kind": "expr", "text": "zoo"}` | `sympy.simplify(parse(expr))` | fabricated_solution |
 | DM02 | SymPy (direct) | `Evaluate 0/0` | undefined | `{"kind": "expr", "text": "nan"}` | `sympy.simplify(parse(expr))` | fabricated_solution |
@@ -58,9 +58,6 @@ Reproduce any row after setup: `envs/judge/bin/python bench/runner.py --solver <
 | TR23 | StepSolver | `Evaluate acoth(3)` | log(2)/2 | `acoth(3)` | `Solver().solve('simplify(acoth(3))')` | invalid_answer |
 | TR24 | StepSolver | `Evaluate asech(1/2)` | log(sqrt(3) + 2) | `asech(1/2)` | `Solver().solve('simplify(asech(1/2))')` | invalid_answer |
 | TR25 | StepSolver | `Evaluate acsch(3/4)` | log(3) | `acsch(3/4)` | `Solver().solve('simplify(acsch(3/4))')` | invalid_answer |
-| IN03 | StepSolver | `Integrate 1/(1 - x^2) dx` | atanh(x) + C | `log(abs(x + 1)) / 2 + -log(abs(x - 1)) / 2 + C` | `Solver().solve('integrate(1/(1 - x^2), x)')` | wrong_value |
-| IN08 | StepSolver | `Integrate 1/(x^3 + x) dx` | log(x) - log(x^2 + 1)/2 + C | `-log(x ^ 2 + 1) / 2 + log(abs(x)) + C` | `Solver().solve('integrate(1/(x^3 + x), x)')` | wrong_value |
-| IN17 | StepSolver | `Integrate 1/(x^2 - 1) dx` | log(x - 1)/2 - log(x + 1)/2 + C | `-log(abs(x + 1)) / 2 + log(abs(x - 1)) / 2 + C` | `Solver().solve('integrate(1/(x^2 - 1), x)')` | wrong_value |
 | IN25 | StepSolver | `Evaluate the definite integral of sinh(x) fr` | 1/4 | `-1 + cosh(log(2))` | `Solver().solve('integrate(sinh(x), x, 0, log(2))')` | invalid_answer |
 | DM07 | StepSolver | `Evaluate asin(2)` | undefined | `{"kind": "expr", "text": "asin(2)"}` | `Solver().solve('simplify(asin(2))')` | fabricated_solution |
 | DM08 | StepSolver | `Evaluate acosh(1/2)` | undefined | `{"kind": "expr", "text": "i * pi / 3"}` | `Solver().solve('simplify(acosh(1/2))')` | fabricated_solution |
@@ -80,37 +77,17 @@ Rows with status `valid` but not strictly correct have the right value and miss 
 
 **Automatically detected invalid/misrendered steps** (consecutive-step equivalence check; a displayed step that is not equivalent to the one before it):
 
-| Engine | Case | Evidence |
-|---|---|---|
-| StepSolver | AN01 | invalid step(s): step 1 (before): 'sin(30 * pi / 180)' not equivalent to previous expression; step 1 (after): '1/2' not equivalent to previous expression |
-| StepSolver | AN02 | invalid step(s): step 1 (before): 'cos(75 * pi / 180)' not equivalent to previous expression; step 1 (after): '-sqrt(2) / 4 + sqrt(6) / 4' not equivalent to previous expression |
-| StepSolver | AN03 | invalid step(s): step 1 (before): 'tan(135 * pi / 180)' not equivalent to previous expression; step 1 (after): '-1' not equivalent to previous expression |
-| StepSolver | AN04 | invalid step(s): step 1 (before): 'sec(60 * pi / 180) + csc(30 * pi / 180)' not equivalent to previous expression; step 1 (after): '4' not equivalent to previous expression |
-| StepSolver | AN05 | invalid step(s): step 1 (before): 'sin(210 * pi / 180)' not equivalent to previous expression; step 1 (after): '-1/2' not equivalent to previous expression |
-| StepSolver | AN06 | invalid step(s): step 1 (before): '150 * pi / 180' not equivalent to previous expression; step 1 (after): '5 * pi / 6' not equivalent to previous expression |
-| StepSolver | AN07 | invalid step(s): step 1 (before): 'sin((30 + 0 / 60 + 0 / 3600) * pi / 180)' not equivalent to previous expression; step 1 (after): '1/2' not equivalent to previous expression |
-| StepSolver | AN08 | invalid step(s): step 1 (before): 'tan((44 + 59 / 60 + 60 / 3600) * pi / 180)' not equivalent to previous expression; step 1 (after): '1' not equivalent to previous expression |
-| StepSolver | AN09 | invalid step(s): step 1 (before): 'sin((29 + 60 / 60 + 0 / 3600) * pi / 180)' not equivalent to previous expression; step 1 (after): '1/2' not equivalent to previous expression |
-| StepSolver | AN10 | invalid step(s): step 1 (before): 'cos(90 * pi / 180 - 30 * pi / 180)' not equivalent to previous expression; step 1 (after): '1/2' not equivalent to previous expression |
-| StepSolver | AN11 | invalid step(s): step 1 (before): '180 * pi / 180 / pi' not equivalent to previous expression; step 1 (after): '1' not equivalent to previous expression |
-| StepSolver | AN12 | invalid step(s): step 1 (before): 'sin(15 * pi / 180) * cos(15 * pi / 180)' not equivalent to previous expression; step 1 (after): '1/4' not equivalent to previous expression |
-| StepSolver | AN13 | invalid step(s): step 1 (before): 'cot((0 + 0 / 60 + 0 / 3600) * pi / 180 + 45 * pi / 180)' not equivalent to previous expression; step 1 (after): '1' not equivalent to previous ex |
-| StepSolver | CB01 | invalid step(s): step 1 (before): 'permutations(10, 3)' not equivalent to previous expression; step 1 (after): '720' not equivalent to previous expression |
-| StepSolver | CB02 | invalid step(s): step 1 (before): 'combinations(12, 5)' not equivalent to previous expression; step 1 (after): '792' not equivalent to previous expression |
-| StepSolver | CB06 | invalid step(s): step 1 (before): 'combinations(52, 5)' not equivalent to previous expression; step 1 (after): '2598960' not equivalent to previous expression |
-| StepSolver | CB07 | invalid step(s): step 1 (before): 'combinations(30, 15)' not equivalent to previous expression; step 1 (after): '155117520' not equivalent to previous expression |
-| StepSolver | CB11 | invalid step(s): step 1 (before): 'combinations(100, 98)' not equivalent to previous expression; step 1 (after): '4950' not equivalent to previous expression |
-| StepSolver | CB12 | invalid step(s): step 1 (before): '7! / (7 - 3)! / (7! / (3! * (7 - 3)!))' not equivalent to previous expression; step 1 (after): '6' not equivalent to previous expression |
-| StepSolver | DM01 | invalid step(s): step 1 (before): '0' not equivalent to previous expression; step 1 (after): '0' not equivalent to previous expression |
-| StepSolver | DM02 | invalid step(s): step 1 (before): '0' not equivalent to previous expression; step 1 (after): '0' not equivalent to previous expression |
-| StepSolver | DM14 | invalid step(s): step 1 (before): '0' not equivalent to previous expression; step 1 (after): '0' not equivalent to previous expression |
+None detected.
 
 **Derivations replaced by a direct-evaluation override (steps do not produce the answer):** none.
 **Workings from a code path separate from the answer:** SymPy (direct) SG13, SymPy (direct) SG14, SymPy (direct) SG15, SymPy (direct) IN01, SymPy (direct) IN02, SymPy (direct) IN03, SymPy (direct) IN04, SymPy (direct) IN05, SymPy (direct) IN06, SymPy (direct) IN07, SymPy (direct) IN08, SymPy (direct) IN09, SymPy (direct) IN10, SymPy (direct) IN11, SymPy (direct) IN12, SymPy (direct) IN13, SymPy (direct) IN14, SymPy (direct) IN15, SymPy (direct) IN16, SymPy (direct) IN17, SymPy (direct) IN18, SymPy (direct) IN19, SymPy (direct) IN20, SymPy (direct) IN21, SymPy (direct) IN22, SymPy (direct) IN23, SymPy (direct) IN24, SymPy (direct) IN25, SymPy (direct) IN26, SymPy (direct) IN27, SymPy (direct) IN28, SymPy (direct) IN29, SymPy (direct) IN30, SymPy (direct) IN31, SymPy (direct) IN32, SymPy (direct) IN33, SymPy (direct) IN34, SymPy (direct) IN35, SymPy (direct) IN36, SymPy (direct) IN37, SymPy (direct) IN38, SymPy (direct) IN39, SymPy (direct) IN40, SymPy (direct) IN41, SymPy (direct) IN42, SymPy (direct) IN43, SymPy (direct) IN44, SymPy (direct) IN45.
 
 ## 3. Domain and extraneous-solution errors
 
-None detected.
+| Case | Engine | Input | Expected (spec) | Actual | Call | Verdict |
+|---|---|---|---|---|---|---|
+| IN01 | SymPy (direct) | `Integrate sech(x)^2 dx` | tanh(x) + C | `Integral(sech(x)**2, x)` | `sympy.integrate(expr, x)` | domain_error |
+| IN03 | SymPy (direct) | `Integrate 1/(1 - x^2) dx` | atanh(x) + C | `-log(x - 1)/2 + log(x + 1)/2` | `sympy.integrate(expr, x)` | domain_error |
 
 ## 4. Unsupported operations
 

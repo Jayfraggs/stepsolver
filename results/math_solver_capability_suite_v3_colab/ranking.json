@@ -24,9 +24,9 @@
  ],
  "head_to_head": {
   "sympy-direct>stepsolver": {
-   "a_only_weight": 31,
-   "b_only_weight": 15,
-   "margin": 16,
+   "a_only_weight": 27,
+   "b_only_weight": 17,
+   "margin": 10,
    "a_only_cases": [
     "CX07",
     "CX08",
@@ -44,18 +44,17 @@
     "SG08",
     "SG13",
     "SG15",
-    "IN03",
-    "IN08",
-    "IN17"
+    "IN12"
    ]
   },
   "stepsolver>sympy-direct": {
-   "a_only_weight": 15,
-   "b_only_weight": 31,
-   "margin": -16,
+   "a_only_weight": 17,
+   "b_only_weight": 27,
+   "margin": -10,
    "a_only_cases": [
     "SQ21",
     "LM34",
+    "IN03",
     "DM01",
     "DM02",
     "DM14"
@@ -69,10 +68,10 @@
     1.0
    ],
    "overall_ci95": [
-    70.33491651503175,
-    76.0193865550582
+    70.17234179270366,
+    75.86823923039107
    ],
-   "overall_mean": 73.2088977821938
+   "overall_mean": 73.09845387851777
   },
   "stepsolver": {
    "rank_probability": [
@@ -80,10 +79,10 @@
     0.0
    ],
    "overall_ci95": [
-    85.04642432629831,
-    90.1149358091808
+    85.70489688675572,
+    90.8293567666198
    ],
-   "overall_mean": 87.79681486589239
+   "overall_mean": 88.56814218301648
   }
  },
  "pairwise_prob_outranks": {
@@ -96,8 +95,8 @@
    "stepsolver": 1.0
   },
   "arbitrary reweighting (uniform over all weight vectors)": {
-   "sympy-direct": 0.0375,
-   "stepsolver": 0.9625
+   "sympy-direct": 0.0315,
+   "stepsolver": 0.9685
   }
  },
  "primary_vs_copeland_agree": false

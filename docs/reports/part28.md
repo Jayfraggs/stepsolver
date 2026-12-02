@@ -20,7 +20,7 @@ All 5 notebooks in `Benchmarking tests/` were executed offline against `main` (`
 
 - [`results/math_solver_benchmark_colab/`](../../results/math_solver_benchmark_colab/summary.md): StepSolver **71/72** strictly correct (`98.6%`, `100.0%` coverage) vs SymPy direct `66/72`.
 - [`results/math_solver_benchmark_v2/`](../../results/math_solver_benchmark_v2/summary.md): StepSolver **141/141** strictly correct (`100.0%`, `0` invalid, `0` runtime/parse errors) vs SymPy direct `128/141`.
-- [`results/math_solver_capability_suite_v3_colab/`](../../results/math_solver_capability_suite_v3_colab/summary.md) (427 cases): StepSolver **87.8 / 100** (`90%` Tier 1, `90%` Tier 2, `72%` Tier 3, honesty `86`, `0` input-incompatible, mean derivation `8.7/10`) vs SymPy direct `73.2 / 100`.
+- [`results/math_solver_capability_suite_v3_colab/`](../../results/math_solver_capability_suite_v3_colab/summary.md) (427 cases, Revision 2): StepSolver **88.6 / 100** (`90%` Tier 1, `92%` Tier 2, `72%` Tier 3, honesty `86`, `0` invalid steps, `0` input-incompatible, mean derivation `8.9/10`) vs SymPy direct `73.1 / 100`.
 - [`results/math_solver_hard_suite_(claude)_colab/`](../../results/math_solver_hard_suite_(claude)_colab/summary.md) (89 cases): StepSolver **96.8 / 100** (`100%` Tier 1/2/3, `100` honesty, mean derivation `9.3/10`, `Eligible as-is: YES`) vs SymPy direct `77.9 / 100`.
 - [`results/open_source_math_solver_benchmark_colab/`](../../results/open_source_math_solver_benchmark_colab/summary.md) (72 cases): StepSolver **72/72** completed (`0` errors, `0` unsolved) vs standalone SymPy `56/72`.
 
