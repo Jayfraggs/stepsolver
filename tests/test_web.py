@@ -42,7 +42,7 @@ def test_homepage_and_assets_are_served() -> None:
     assert "<title>∬ StepSolver</title>" in homepage.text
     assert '<span class="wordmark-symbol" aria-hidden="true">∬</span>' in homepage.text
     assert "math-field" in homepage.text
-    assert "Mathematical symbol palette" in homepage.text
+    assert "Mathematical keypad" in homepage.text
     assert "<select" not in homepage.text
     assert 'class="site-header"' in homepage.text
     assert 'href="./static/favicon.svg"' in homepage.text
@@ -65,13 +65,7 @@ def test_homepage_and_assets_are_served() -> None:
     assert 'fetch("./api/solve"' in runtime.text
     assert "firstElementChild" not in script.text
     assert "expressionField.insert" in script.text
-    assert 'key.addEventListener("pointerdown"' not in script.text
-    assert "insertSymbolTemplate(key)" in script.text
     assert 'behavior: "smooth"' not in script.text
-    assert (
-        stylesheet.text.count("grid-template-columns: repeat(3, minmax(0, 1fr))")
-        >= _MINIMUM_THREE_COLUMN_GRID_COUNT
-    )
     assert ".math-toolbar" in stylesheet.text
     assert "overflow: hidden" in stylesheet.text
     assert "touch-action: manipulation" in stylesheet.text
@@ -81,18 +75,36 @@ def test_homepage_and_assets_are_served() -> None:
     assert "Differentiate each factor once" in script.text
 
 
-def test_desktop_palette_inserts_on_the_first_pointer_press() -> None:
-    """Mouse focus transfer should not consume the first symbol-palette interaction."""
+def test_four_page_keypad_assets_and_styles() -> None:
+    """The 4-page capability-gated keypad shell, bundle, and CSS rules should be served."""
     with TestClient(create_app()) as client:
+        homepage = client.get("/")
+        stylesheet = client.get("/static/style.css")
         script = client.get("/static/app.js")
-    assert 'mathToolbar.addEventListener(\n  "pointerdown"' in script.text
-    assert 'event.pointerType !== "mouse"' in script.text
-    assert "event.button !== 0" in script.text
-    assert "function symbolKeyFromEvent(event)" in script.text
-    assert 'target.closest(".symbol-key")' in script.text
-    assert "lastMouseInsertion?.key === key" in script.text
-    assert "event.stopPropagation()" in script.text
-    assert "{ capture: true }" in script.text
+        runtime = client.get("/static/runtime.mjs")
+        keypad_bundle = client.get("/static/keypad.mjs")
+    assert 'id="math-keypad"' in homepage.text
+    assert 'id="keypad-toggle"' in homepage.text
+    assert 'from "./keypad.mjs"' in script.text
+    assert "mountWebKeypad" in script.text
+    assert "createCapabilitiesStore" in script.text
+    assert 'fetch("./api/capabilities"' in runtime.text
+    assert keypad_bundle.status_code == _HTTP_OK
+    assert ".keypad-grid" in stylesheet.text
+    assert ".math-keypad" in stylesheet.text
+    assert ".keypad-key.is-stub" in stylesheet.text
+    assert "@media (prefers-reduced-motion: reduce)" in stylesheet.text
+
+
+def test_desktop_palette_inserts_on_the_first_pointer_press() -> None:
+    """Mouse focus transfer should not consume the first keypad key interaction."""
+    with TestClient(create_app()) as client:
+        keypad_bundle = client.get("/static/keypad.mjs")
+    assert keypad_bundle.status_code == _HTTP_OK
+    assert 'addEventListener("pointerdown"' in keypad_bundle.text
+    assert 'event.pointerType === "mouse" && event.button !== 0' in keypad_bundle.text
+    assert "event.preventDefault()" in keypad_bundle.text
+    assert "event.stopPropagation()" in keypad_bundle.text
 
 
 def test_header_has_a_github_star_link() -> None:
@@ -351,13 +363,13 @@ def test_frontend_renders_domain_constraints_and_accepts_systems() -> None:
         homepage = client.get("/")
         stylesheet = client.get("/static/style.css")
         script = client.get("/static/app.js")
-    assert 'title="System of equations"' in homepage.text
-    assert 'data-structure="system"' in homepage.text
-    assert r'data-insert="\begin{cases}\placeholder{}\\\placeholder{}\end{cases}"' in homepage.text
+        keypad_bundle = client.get("/static/keypad.mjs")
+    assert 'id="math-keypad"' in homepage.text
+    assert "enter_row" in keypad_bundle.text
     assert 'format: "latex"' in script.text
     assert 'mode: "math"' in script.text
-    assert 'key.dataset.structure === "system"' in script.text
-    assert "expressionField.setValue(template" in script.text
+    assert 'case "newRow":' in script.text
+    assert r"\\begin{cases}" in script.text
     assert 'insertionMode: "replaceAll"' in script.text
     assert "createConstraints(step)" in script.text
     assert "Domain restrictions introduced here" in script.text

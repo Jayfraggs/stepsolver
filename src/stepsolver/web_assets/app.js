@@ -2,6 +2,7 @@
 
 import { createSolverClient } from "./runtime.mjs";
 import { chooseRandomProblem } from "./random-problems.mjs";
+import { createCapabilitiesStore, mountWebKeypad } from "./keypad.mjs";
 import { ComputeEngine, MathfieldElement } from "./vendor.mjs";
 
 MathfieldElement.fontsDirectory = new URL("./fonts/", import.meta.url).href;
@@ -10,7 +11,8 @@ MathfieldElement.soundsDirectory = null;
 const computeEngine = new ComputeEngine();
 const solverClient = createSolverClient();
 const form = document.querySelector("#solve-form");
-const mathToolbar = document.querySelector(".math-toolbar");
+const mathKeypad = document.querySelector("#math-keypad");
+const keypadToggle = document.querySelector("#keypad-toggle");
 const expressionField = document.querySelector("#expression-field");
 const mobileKeyboardProxy = document.querySelector("#mobile-keyboard-proxy");
 const mathKeyboardButton = document.querySelector("#math-keyboard-button");
@@ -607,84 +609,95 @@ form.addEventListener("submit", (event) => {
   if (expressionField.value.trim()) solve();
 });
 
-function insertSymbolTemplate(key) {
-  const template = key.dataset.insert;
-  if (!template) return;
+function executeKeypadAction(action) {
   const useNativeMobileKeyboard = usesMobileKeyboard();
   if (!useNativeMobileKeyboard) expressionField.focus({ preventScroll: true });
-  const insertionOptions = {
-    format: "latex",
-    mode: "math",
-    selectionMode: "placeholder"
-  };
-  if (key.dataset.structure === "system") {
-    expressionField.setValue(template, {
-      ...insertionOptions,
-      insertionMode: "replaceAll"
-    });
-  } else {
-    expressionField.insert(template, {
-      ...insertionOptions,
+
+  if (action.kind === "insertTemplate") {
+    expressionField.insert(action.latex, {
+      format: "latex",
+      mode: "math",
+      selectionMode: "placeholder",
       insertionMode: "replaceSelection",
       scrollIntoView: false
     });
+  } else if (action.kind === "command") {
+    switch (action.name) {
+      case "moveLeft":
+        expressionField.executeCommand("moveToPreviousChar");
+        break;
+      case "moveRight":
+        expressionField.executeCommand("moveToNextChar");
+        break;
+      case "deleteBackward":
+        if (!removeEmptySystemRow()) expressionField.executeCommand("deleteBackward");
+        break;
+      case "clear":
+        expressionField.value = "";
+        break;
+      case "newRow":
+        if (!addSystemRow()) {
+          const current = expressionField.value.trim();
+          const systemTemplate = current
+            ? `\\begin{cases}${current}\\\\\\placeholder{}\\end{cases}`
+            : "\\begin{cases}\\placeholder{}\\\\\\placeholder{}\\end{cases}";
+          expressionField.setValue(systemTemplate, {
+            format: "latex",
+            mode: "math",
+            selectionMode: "placeholder",
+            insertionMode: "replaceAll"
+          });
+        }
+        break;
+      case "nextPlaceholder":
+        expressionField.executeCommand("moveToNextPlaceholder");
+        break;
+      case "prevPlaceholder":
+        expressionField.executeCommand("moveToPreviousPlaceholder");
+        break;
+      case "undo":
+        expressionField.executeCommand("undo");
+        break;
+      case "redo":
+        expressionField.executeCommand("redo");
+        break;
+      default:
+        break;
+    }
+  } else if (action.kind === "composite") {
+    for (const stepAction of action.steps) executeKeypadAction(stepAction);
   }
-  if (useNativeMobileKeyboard) focusMobileKeyboard();
-  else {
+
+  if (!useNativeMobileKeyboard) {
     expressionField.focus({ preventScroll: true });
     showNativeCaret(true);
   }
 }
 
-function symbolKeyFromEvent(event) {
-  const target = event.target;
-  if (!(target instanceof Element)) return null;
-  const key = target.closest(".symbol-key");
-  return key instanceof HTMLButtonElement && mathToolbar.contains(key) ? key : null;
-}
+const showDevControls =
+  new URLSearchParams(window.location.search).get("devCaps") === "1" ||
+  window.location.hostname === "127.0.0.1" ||
+  window.location.hostname === "localhost";
 
-for (const key of document.querySelectorAll(".symbol-key")) {
-  const label = key.querySelector("math-field");
-  if (label) {
-    label.tabIndex = -1;
-    label.setAttribute("aria-hidden", "true");
-  }
-}
+const capabilitiesStore = createCapabilitiesStore({
+  fetcher: () => solverClient.capabilities(),
+  isDev: showDevControls
+});
 
-let lastMouseInsertion = null;
-mathToolbar.addEventListener(
-  "pointerdown",
-  (event) => {
-    if (event.pointerType !== "mouse" || event.button !== 0) return;
-    const key = symbolKeyFromEvent(event);
-    if (!key) return;
-    event.preventDefault();
-    event.stopPropagation();
-    lastMouseInsertion = { key, at: window.performance.now() };
-    insertSymbolTemplate(key);
-  },
-  { capture: true }
-);
+const keypadController = mountWebKeypad({
+  container: mathKeypad,
+  store: capabilitiesStore,
+  showDevControls,
+  onExecuteAction: executeKeypadAction
+});
 
-mathToolbar.addEventListener(
-  "click",
-  (event) => {
-    const key = symbolKeyFromEvent(event);
-    if (!key) return;
-    event.preventDefault();
-    event.stopPropagation();
-    if (
-      lastMouseInsertion?.key === key &&
-      window.performance.now() - lastMouseInsertion.at < 1000
-    ) {
-      lastMouseInsertion = null;
-      return;
-    }
-    lastMouseInsertion = null;
-    insertSymbolTemplate(key);
-  },
-  { capture: true }
-);
+void capabilitiesStore.refresh();
+
+keypadToggle?.addEventListener("click", () => {
+  const nextVisible = !keypadController.isVisible();
+  keypadController.setVisible(nextVisible);
+  keypadToggle.setAttribute("aria-expanded", String(nextVisible));
+});
 
 function showExample(expression) {
   expressionField.value = expression;
