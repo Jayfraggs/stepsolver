@@ -150,10 +150,20 @@
               </button>
             </div>
             <div class="solve-action">
+              <button id="graph-toggle" class="working-action-button hidden" type="button"
+                aria-controls="graph-panel" aria-expanded="false">Graph</button>
               <button id="solve-button" class="solve-button" type="submit">Solve</button>
             </div>
           </footer>
         </form>
+      </section>
+
+      <section id="graph-panel" class="graph-panel hidden" aria-labelledby="graph-heading">
+        <div class="graph-panel-header">
+          <h2 id="graph-heading">Graph</h2>
+          <button id="graph-close" class="working-action-button" type="button">Close</button>
+        </div>
+        <div id="graph-viewer-root" class="graph-viewer-root" dir="ltr"></div>
       </section>
 
       <section id="result-section" class="solution-panel hidden" aria-live="polite">

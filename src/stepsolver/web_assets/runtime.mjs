@@ -49,6 +49,19 @@ export function createSolverClient() {
         throw new Error(result.detail ?? "The server could not solve this query.");
       }
       return result;
+    },
+    async graph(expressions, viewport, signal) {
+      const response = await fetch("./api/graph", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ expressions, viewport }),
+        signal
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.detail ?? "Could not graph expression.");
+      }
+      return result;
     }
   };
 }

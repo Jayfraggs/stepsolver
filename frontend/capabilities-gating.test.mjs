@@ -38,7 +38,8 @@ test("web gating matrix: null always enabled, gated requires explicit === true",
   assert.equal(isKeyEnabled("arith", ready), true);
   assert.equal(isKeyEnabled("fraction", ready), false);
   assert.equal(isKeyEnabled("integral", ready), false);
-  assert.equal(FEATURE_IDS.length, 41);
+  assert.equal(FEATURE_IDS.length, 42);
+  assert.ok(FEATURE_IDS.includes("graph"));
 });
 
 test("web parseCapabilitiesResponse ignores unknown flags and warns on higher schema_version", () => {

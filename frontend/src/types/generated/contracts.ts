@@ -45,6 +45,7 @@ export const FEATURE_IDS = [
   "conjugate",
   "matrix",
   "determinant",
+  "graph",
 ] as const;
 
 export type FeatureId = (typeof FEATURE_IDS)[number];

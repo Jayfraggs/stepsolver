@@ -9,6 +9,7 @@ const assetsDir = resolve(frontendDir, "../src/stepsolver/web_assets");
 const BUDGETS = {
   vendorMjsMaxBytes: 2_200_000,
   keypadMjsMaxBytes: 150_000,
+  graphMjsMaxBytes: 50_000,
   appJsMaxBytes: 60_000,
   styleCssMaxBytes: 40_000,
 };
@@ -16,6 +17,7 @@ const BUDGETS = {
 const checks = [
   { name: "vendor.mjs bytes", path: resolve(assetsDir, "vendor.mjs"), max: BUDGETS.vendorMjsMaxBytes },
   { name: "keypad.mjs bytes", path: resolve(assetsDir, "keypad.mjs"), max: BUDGETS.keypadMjsMaxBytes },
+  { name: "graph.mjs bytes", path: resolve(assetsDir, "graph.mjs"), max: BUDGETS.graphMjsMaxBytes },
   { name: "app.js bytes", path: resolve(assetsDir, "app.js"), max: BUDGETS.appJsMaxBytes },
   { name: "style.css bytes", path: resolve(assetsDir, "style.css"), max: BUDGETS.styleCssMaxBytes },
 ];

@@ -12,15 +12,18 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from stepsolver.capabilities import capabilities
 from stepsolver.errors import QueryError
+from stepsolver.graph_model import Viewport
 from stepsolver.mathjson import JsonValue, query_from_mathjson
 from stepsolver.presentation import solve_payload
 from stepsolver.solver import Solver
+from stepsolver.web_graph import build_graph_payload
 
 _ASSET_DIRECTORY = Path(__file__).with_name("web_assets")
 _INDEX_FILE = _ASSET_DIRECTORY / "index.html"
 _MAX_QUERY_LENGTH = 10_000
 _DEFAULT_PORT = 8000
 _MAX_PORT = 65_535
+_MAX_GRAPH_EXPRESSIONS = 8
 
 
 class SolveRequest(BaseModel):
@@ -30,6 +33,35 @@ class SolveRequest(BaseModel):
 
     latex: str = Field(min_length=1, max_length=_MAX_QUERY_LENGTH)
     math_json: JsonValue
+
+
+class GraphViewportRequest(BaseModel):
+    """Viewport bounds for graphing and resample(viewport) requests."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    x_min: float = -10.0
+    x_max: float = 10.0
+    y_min: float = -10.0
+    y_max: float = 10.0
+
+
+class GraphRequest(BaseModel):
+    """Validated graph viewer request supporting multi-function overlays."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    expressions: list[str] = Field(min_length=1, max_length=_MAX_GRAPH_EXPRESSIONS)
+    viewport: GraphViewportRequest = Field(default_factory=GraphViewportRequest)
+
+
+class GraphResponse(BaseModel):
+    """Engine GraphScene JSON data plus deterministic fallback SVG."""
+
+    model_config = ConfigDict(extra="ignore", frozen=True)
+
+    scene: dict[str, object]
+    fallback_svg: str
 
 
 class StepNoteResponse(BaseModel):
@@ -168,6 +200,21 @@ def solve_endpoint(payload: SolveRequest) -> SolveResponse:
     return SolveResponse.model_validate(solve_payload(result).as_dict())
 
 
+def graph_endpoint(payload: GraphRequest) -> GraphResponse:
+    """Build or resample a GraphScene payload with reference fallback SVG."""
+    try:
+        viewport = Viewport(
+            x_min=payload.viewport.x_min,
+            x_max=payload.viewport.x_max,
+            y_min=payload.viewport.y_min,
+            y_max=payload.viewport.y_max,
+        )
+        scene_dict, fallback_svg = build_graph_payload(payload.expressions, viewport)
+    except (QueryError, ValueError, TypeError) as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    return GraphResponse(scene=scene_dict, fallback_svg=fallback_svg)
+
+
 def create_app() -> FastAPI:
     """Construct the web application without global mutable solver state."""
     application = FastAPI(
@@ -194,6 +241,12 @@ def create_app() -> FastAPI:
         solve_endpoint,
         methods=["POST"],
         response_model=SolveResponse,
+    )
+    application.add_api_route(
+        "/api/graph",
+        graph_endpoint,
+        methods=["POST"],
+        response_model=GraphResponse,
     )
     return application
 

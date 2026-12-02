@@ -64,6 +64,7 @@ SUPPORTED_FEATURES: dict[str, bool] = {
     "conjugate": False,
     "matrix": True,
     "determinant": False,
+    "graph": True,
 }
 
 

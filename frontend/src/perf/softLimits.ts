@@ -9,30 +9,19 @@ function measureAstStats(node: MathJsonNode): { readonly nodes: number; readonly
   if (node === null || typeof node !== "object") {
     return { nodes: 1, depth: 1 };
   }
-  if (Array.isArray(node)) {
-    const arr: readonly MathJsonNode[] = node;
-    let totalNodes = 1;
-    let maxChildDepth = 0;
-    for (const child of arr) {
-      const childStats = measureAstStats(child);
-      totalNodes += childStats.nodes;
-      if (childStats.depth > maxChildDepth) {
-        maxChildDepth = childStats.depth;
-      }
-    }
-    return { nodes: totalNodes, depth: 1 + maxChildDepth };
-  }
-  const obj = node as { readonly [key: string]: MathJsonNode };
-  let totalNodes = 1;
-  let maxChildDepth = 0;
-  for (const val of Object.values(obj)) {
-    const valStats = measureAstStats(val);
-    totalNodes += valStats.nodes;
-    if (valStats.depth > maxChildDepth) {
-      maxChildDepth = valStats.depth;
+  const children: readonly MathJsonNode[] = Array.isArray(node)
+    ? node
+    : Object.values(node as { readonly [key: string]: MathJsonNode });
+  let nodes = 1;
+  let maxDepth = 0;
+  for (const child of children) {
+    const s = measureAstStats(child);
+    nodes += s.nodes;
+    if (s.depth > maxDepth) {
+      maxDepth = s.depth;
     }
   }
-  return { nodes: totalNodes, depth: 1 + maxChildDepth };
+  return { nodes, depth: 1 + maxDepth };
 }
 
 function utf8ByteLength(text: string): number {
@@ -42,11 +31,6 @@ function utf8ByteLength(text: string): number {
   return text.length * 2;
 }
 
-/**
- * Advisory client-side limit pre-check derived from capabilities().limits.
- * Prevents hopeless requests from wasting battery/bandwidth while keeping
- * server validation authoritative.
- */
 export function checkSoftLimits(
   latexRows: readonly string[],
   mathjsonRows: readonly MathJsonNode[],

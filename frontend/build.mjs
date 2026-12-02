@@ -10,6 +10,7 @@ const fontDirectory = resolve(assetDirectory, "fonts");
 const vendorPath = resolve(assetDirectory, "vendor.mjs");
 const vendorLegalPath = resolve(assetDirectory, "vendor.mjs.LEGAL.txt");
 const keypadBundlePath = resolve(assetDirectory, "keypad.mjs");
+const graphBundlePath = resolve(assetDirectory, "graph.mjs");
 
 await mkdir(assetDirectory, { recursive: true });
 await rm(fontDirectory, { force: true, recursive: true });
@@ -36,10 +37,21 @@ await build({
   target: "es2022"
 });
 
+await build({
+  bundle: true,
+  entryPoints: [resolve(frontendDirectory, "src/graph/entry.ts")],
+  format: "esm",
+  minifyWhitespace: true,
+  outfile: graphBundlePath,
+  target: "es2022"
+});
+
 const vendorSource = await readFile(vendorPath, "utf8");
 await writeFile(vendorPath, vendorSource.replace(/[\t ]+$/gm, ""), "utf8");
 const keypadSource = await readFile(keypadBundlePath, "utf8");
 await writeFile(keypadBundlePath, `${keypadSource.replace(/[\t ]+$/gm, "").trimEnd()}\n`, "utf8");
+const graphSource = await readFile(graphBundlePath, "utf8");
+await writeFile(graphBundlePath, `${graphSource.replace(/[\t ]+$/gm, "").trimEnd()}\n`, "utf8");
 const vendorLegalSource = await readFile(vendorLegalPath, "utf8");
 await writeFile(vendorLegalPath, vendorLegalSource.replace(/[\t ]+$/gm, ""), "utf8");
 

@@ -84,6 +84,10 @@ const localeSelect = document.querySelector("#locale-select");
 const handednessSelect = document.querySelector("#handedness-select");
 const reducedMotionToggle = document.querySelector("#reduced-motion-toggle");
 const hapticsToggle = document.querySelector("#haptics-toggle");
+const graphToggle = document.querySelector("#graph-toggle");
+const graphPanel = document.querySelector("#graph-panel");
+const graphCloseButton = document.querySelector("#graph-close");
+const graphViewerRoot = document.querySelector("#graph-viewer-root");
 const themePreference = window.matchMedia("(prefers-color-scheme: dark)");
 const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
 const themeStorageKey = "stepsolver-theme";
@@ -1018,6 +1022,78 @@ const multiRowEditor = createDomMultiRowEditor({
   }
 });
 
+let graphCapabilityEnabled = false;
+let graphViewerInstance = null;
+let graphModulePromise = null;
+
+function latexToGraphExpression(latex) {
+  let out = String(latex ?? "").trim();
+  if (!out) return "";
+  out = out.replace(/\\cdot|\\times/g, "*").replace(/\\left|\\right/g, "").replace(/\\,/g, "");
+  let prev = "";
+  while (out !== prev) {
+    prev = out;
+    out = out.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)");
+    out = out.replace(/\\sqrt\{([^{}]+)\}/g, "sqrt($1)");
+  }
+  out = out.replace(/\\(sin|cos|tan|sec|csc|cot|ln|log|exp|abs)\b/g, "$1");
+  out = out.replace(/[{}]/g, (m) => (m === "{" ? "(" : ")"));
+  const eqIdx = out.indexOf("=");
+  if (eqIdx !== -1) {
+    const lhs = out.slice(0, eqIdx).trim();
+    const rhs = out.slice(eqIdx + 1).trim();
+    if (lhs !== "y" && rhs !== "y" && rhs === "0") return lhs;
+  }
+  return out;
+}
+
+function collectGraphExpressions() {
+  const snapshot = multiRowEditor.getSnapshot();
+  const exprs = [];
+  for (const row of snapshot.rows) {
+    const normalized = latexToGraphExpression(row.latex);
+    if (normalized) exprs.push(normalized);
+  }
+  return exprs.length > 0 ? exprs : ["y=x^2-4"];
+}
+
+function closeGraphViewer() {
+  if (graphPanel) graphPanel.classList.add("hidden");
+  if (graphToggle) graphToggle.setAttribute("aria-expanded", "false");
+}
+
+async function openGraphViewer() {
+  if (!graphCapabilityEnabled || !graphPanel || !graphViewerRoot) return;
+  graphPanel.classList.remove("hidden");
+  if (graphToggle) graphToggle.setAttribute("aria-expanded", "true");
+  const expressions = collectGraphExpressions();
+  if (!graphViewerInstance) {
+    graphModulePromise ??= import("./graph.mjs");
+    const mod = await graphModulePromise;
+    graphViewerInstance = mod.mountWebGraphViewer({
+      container: graphViewerRoot,
+      doc: document,
+      initialExpressions: expressions,
+      fetchGraph: (exprs, viewport, signal) => solverClient.graph(exprs, viewport, signal),
+      perfMonitor,
+    });
+    return;
+  }
+  graphViewerInstance.plotExpressions(expressions);
+}
+
+graphToggle?.addEventListener("click", () => {
+  if (!graphPanel || graphPanel.classList.contains("hidden")) {
+    void openGraphViewer();
+  } else {
+    closeGraphViewer();
+  }
+});
+
+graphCloseButton?.addEventListener("click", () => {
+  closeGraphViewer();
+});
+
 capabilitiesStore.subscribe((state) => {
   const limits = state.effective.limits;
   activeLimits = limits;
@@ -1026,6 +1102,13 @@ capabilitiesStore.subscribe((state) => {
     maxRows: limits.max_rows,
     expressionMaxChars: limits.expression_characters
   });
+  graphCapabilityEnabled = Boolean(state.effective.features?.graph);
+  if (graphToggle) {
+    graphToggle.classList.toggle("hidden", !graphCapabilityEnabled);
+  }
+  if (!graphCapabilityEnabled) {
+    closeGraphViewer();
+  }
 });
 
 form.addEventListener("submit", (event) => {
@@ -1093,6 +1176,9 @@ function executeKeypadAction(action) {
         break;
       case "redo":
         activeField.executeCommand("redo");
+        break;
+      case "openGraph":
+        void openGraphViewer();
         break;
       default:
         break;

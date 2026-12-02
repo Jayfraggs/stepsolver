@@ -145,6 +145,7 @@ export function mapCommandNameToMathLive(name: EditorCommandName): string {
       return "redo";
     case "clear":
     case "newRow":
+    case "openGraph":
       return name;
   }
 }

@@ -41,7 +41,8 @@ var FEATURE_IDS = [
   "complex",
   "conjugate",
   "matrix",
-  "determinant"
+  "determinant",
+  "graph"
 ];
 var SOLVER_STATUSES = [
   "exact",
@@ -791,6 +792,16 @@ var FUNCTIONS_KEYS = [
     page: "functions",
     group: "discrete",
     isPermanentStub: true
+  },
+  {
+    id: "graph_plot",
+    label: { text: "Graph", glyphId: "graph_plot" },
+    a11yLabel: "plot graph",
+    a11yHint: "Opens interactive graph viewer",
+    featureId: "graph",
+    action: cmd("openGraph"),
+    page: "functions",
+    group: "plotting"
   }
 ];
 var TRIG_KEYS = [
@@ -2714,6 +2725,7 @@ function mapCommandNameToMathLive(name) {
       return "redo";
     case "clear":
     case "newRow":
+    case "openGraph":
       return name;
   }
 }
@@ -3532,30 +3544,17 @@ function measureAstStats(node) {
   if (node === null || typeof node !== "object") {
     return { nodes: 1, depth: 1 };
   }
-  if (Array.isArray(node)) {
-    const arr = node;
-    let totalNodes2 = 1;
-    let maxChildDepth2 = 0;
-    for (const child of arr) {
-      const childStats = measureAstStats(child);
-      totalNodes2 += childStats.nodes;
-      if (childStats.depth > maxChildDepth2) {
-        maxChildDepth2 = childStats.depth;
-      }
-    }
-    return { nodes: totalNodes2, depth: 1 + maxChildDepth2 };
-  }
-  const obj = node;
-  let totalNodes = 1;
-  let maxChildDepth = 0;
-  for (const val of Object.values(obj)) {
-    const valStats = measureAstStats(val);
-    totalNodes += valStats.nodes;
-    if (valStats.depth > maxChildDepth) {
-      maxChildDepth = valStats.depth;
+  const children = Array.isArray(node) ? node : Object.values(node);
+  let nodes = 1;
+  let maxDepth = 0;
+  for (const child of children) {
+    const s = measureAstStats(child);
+    nodes += s.nodes;
+    if (s.depth > maxDepth) {
+      maxDepth = s.depth;
     }
   }
-  return { nodes: totalNodes, depth: 1 + maxChildDepth };
+  return { nodes, depth: 1 + maxDepth };
 }
 function utf8ByteLength(text) {
   if (typeof TextEncoder !== "undefined") {
