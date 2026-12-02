@@ -14,6 +14,16 @@ export function createSolverClient() {
       return () => {};
     },
     async warmup() {},
+    async capabilities() {
+      const response = await fetch("./api/capabilities", {
+        method: "GET",
+        headers: { Accept: "application/json" }
+      });
+      if (!response.ok) {
+        throw new Error("Could not load solver capabilities.");
+      }
+      return response.json();
+    },
     async solve(payload, onProgress = () => {}) {
       onProgress("Sending the problem to the solver server");
       const response = await fetch("./api/solve", {

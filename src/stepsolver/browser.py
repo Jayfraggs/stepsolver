@@ -3,6 +3,7 @@
 import json
 from typing import cast
 
+from stepsolver.capabilities import capabilities
 from stepsolver.errors import QueryError, StepSolverError
 from stepsolver.mathjson import JsonValue, query_from_mathjson
 from stepsolver.presentation import solve_payload
@@ -20,6 +21,11 @@ def _json_value(value: object) -> JsonValue:
             return {str(key): _json_value(item) for key, item in items.items()}
     message = "input must contain only JSON values"
     raise QueryError(message)
+
+
+def capabilities_json() -> str:
+    """Return serialized engine capabilities for browser keypad gating."""
+    return json.dumps(capabilities().as_dict(), ensure_ascii=False)
 
 
 def solve_mathjson_json(source: str) -> str:

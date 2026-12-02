@@ -3,15 +3,24 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "contracts:generate": "node scripts/generate-contracts.mjs",
+    "contracts:check": "node scripts/generate-contracts.mjs --check",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
     "build": "node build.mjs",
     "build:pages": "node build-pages.mjs",
-    "test": "node --test *.test.mjs"
+    "test": "node --test *.test.mjs",
+    "check": "npm run contracts:check && npm run typecheck && npm run lint && npm run build && npm test"
   },
   "dependencies": {
     "@cortex-js/compute-engine": "0.58.0",
     "mathlive": "0.110.0"
   },
   "devDependencies": {
-    "esbuild": "0.25.9"
+    "@types/node": "22.10.0",
+    "esbuild": "0.25.9",
+    "eslint": "9.18.0",
+    "typescript": "5.7.3",
+    "typescript-eslint": "8.21.0"
   }
 }

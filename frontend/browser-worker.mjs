@@ -53,6 +53,7 @@ async function createRuntime() {
     runtimeStatus("loading", 6, RUNTIME_STEPS[5]);
     await pyodide.runPythonAsync(`
 from stepsolver.browser import solve_mathjson_json
+from stepsolver.browser import capabilities_json
 `);
     runtimeStatus("ready", RUNTIME_STAGE_COUNT, "Python solver ready");
     return pyodide;
@@ -75,6 +76,16 @@ self.addEventListener("message", async ({ data }) => {
     const pyodide = await runtime();
     if (data.action === "warmup") {
       self.postMessage({ id: data.id, type: "result", payload: null });
+      return;
+    }
+    if (data.action === "capabilities") {
+      const getCapabilities = pyodide.globals.get("capabilities_json");
+      try {
+        const payload = JSON.parse(getCapabilities());
+        self.postMessage({ id: data.id, type: "result", payload });
+      } finally {
+        getCapabilities.destroy();
+      }
       return;
     }
     progress(data.id, "Running StepSolver's symbolic engine");

@@ -5,7 +5,7 @@
 /.hypothesis/
 /dist/
 /_site/
-/frontend/node_modules/
+node_modules/
 /htmlcov/
 /.coverage
 __pycache__/

@@ -85,6 +85,9 @@ export function createSolverClient() {
       });
       return warmupPromise;
     },
+    capabilities() {
+      return request({ action: "capabilities" });
+    },
     solve(payload, onProgress = () => {}) {
       return request({ action: "solve", mathJson: payload.math_json }, onProgress);
     }

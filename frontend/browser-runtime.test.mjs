@@ -87,6 +87,13 @@ test("warmup exposes shared Python runtime stages before solve", async () => {
   });
   worker.emit("message", { id: 1, type: "result", payload: { status: "exact" } });
   assert.deepEqual(await solving, { status: "exact" });
+  const capsPromise = secondClient.capabilities();
+  assert.deepEqual(worker.messages.at(-1), {
+    id: 2,
+    action: "capabilities"
+  });
+  worker.emit("message", { id: 2, type: "result", payload: { schema_version: 1 } });
+  assert.deepEqual(await capsPromise, { schema_version: 1 });
   assert.equal(statuses.filter((status) => status.state === "loading").length, 1);
   unsubscribe();
 });

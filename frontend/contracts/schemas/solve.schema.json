@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StepSolver SolvePayload",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "source",
+    "formatted_ascii",
+    "steps",
+    "explanation_completeness"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "exact",
+        "numeric",
+        "divergent",
+        "undefined",
+        "singular",
+        "unsolved"
+      ]
+    },
+    "source": {
+      "type": "string"
+    },
+    "formatted_ascii": {
+      "type": "string"
+    },
+    "result_latex": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reason_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "explanation_completeness": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "partial",
+        "answer_only",
+        "not_requested"
+      ]
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "matrix_data": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

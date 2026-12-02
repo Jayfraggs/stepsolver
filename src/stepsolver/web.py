@@ -10,6 +10,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
+from stepsolver.capabilities import capabilities
 from stepsolver.errors import QueryError
 from stepsolver.mathjson import JsonValue, query_from_mathjson
 from stepsolver.presentation import solve_payload
@@ -82,19 +83,58 @@ class StepResponse(BaseModel):
 class SolveResponse(BaseModel):
     """Typed browser response for an exact, numeric, divergent, or unsolved query."""
 
-    model_config = ConfigDict(extra="forbid", frozen=True)
+    model_config = ConfigDict(extra="ignore", frozen=True)
 
+    schema_version: int = 1
     status: Literal["exact", "numeric", "divergent", "undefined", "singular", "unsolved"]
     source: str
     formatted_ascii: str
     result_latex: str | None
     reason: str | None
+    reason_code: str | None = None
+    explanation_completeness: Literal[
+        "complete", "partial", "answer_only", "not_requested"
+    ] = "partial"
     steps: tuple[StepResponse, ...]
+    matrix_data: dict[str, object] | None = None
+    scenes: tuple[dict[str, object], ...] = ()
+
+
+class CapabilityLimitsResponse(BaseModel):
+    """Soft limits exposed to the browser keypad and editor."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    max_rows: int
+    request_bytes: int
+    expression_characters: int
+    ast_nodes: int
+    ast_depth: int
+    symbols: int
+    matrix_rows: int
+    matrix_columns: int
+    steps: int
+
+
+class CapabilitiesResponse(BaseModel):
+    """Typed capability payload for the browser keypad."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    schema_version: int
+    engine_version: str
+    limits: CapabilityLimitsResponse
+    features: dict[str, bool]
 
 
 def homepage() -> HTMLResponse:
     """Serve the StepSolver single-page frontend."""
     return HTMLResponse(_INDEX_FILE.read_text(encoding="utf-8"))
+
+
+def capabilities_endpoint() -> CapabilitiesResponse:
+    """Return engine feature flags and soft limits for keypad gating."""
+    return CapabilitiesResponse.model_validate(capabilities().as_dict())
 
 
 def solve_endpoint(payload: SolveRequest) -> SolveResponse:
@@ -115,6 +155,12 @@ def create_app() -> FastAPI:
     )
     application.mount("/static", StaticFiles(directory=_ASSET_DIRECTORY), name="static")
     application.add_api_route("/", homepage, methods=["GET"], response_class=HTMLResponse)
+    application.add_api_route(
+        "/api/capabilities",
+        capabilities_endpoint,
+        methods=["GET"],
+        response_model=CapabilitiesResponse,
+    )
     application.add_api_route(
         "/api/solve",
         solve_endpoint,
