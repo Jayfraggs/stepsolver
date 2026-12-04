@@ -44,3 +44,5 @@ When the `domain` parameter is omitted (`domain=None`):
 - `solve(<equation>, x)` defaults to **`complex`** (e.g., `solve(x^2 + 4 = 0, x)` returns `[-2*i, 2*i]`).
 - `solve_inequality(...)` and `solve(<inequality | != | chain>, x)` solve over **`real`**.
 - Scalar algebraic evaluation (`simplify(...)`, etc.) allows principal complex values unless `domain="real"` is requested, while genuine poles (`tan(pi/2)`, `cot(0)`, `sec(pi/2)`, `csc(pi)`, `factorial(-3)`, `log(0)`, `1/0`, `0^0`) remain `UndefinedResult` regardless of domain.
+- `sign` / `sgn` uses certified multi-precision interval arithmetic (`signed` nonzero constants and real symbolic case-splits, raising `UnsolvedResult(reason_code="sign_undecidable")` if a constant zero test remains undecidable at maximum precision).
+- `conjugate` (`conj`), `re` (`real`), `im` (`imag`), and principal `arg` (`(-pi, pi]`, undefined at `0`) normalize across real and complex domains; non-holomorphic complex differentiation of `conjugate(z)`, `re(z)`, `im(z)`, or `arg(z)` returns `UnsolvedResult(reason_code="non_holomorphic")`.

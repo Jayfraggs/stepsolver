@@ -12,7 +12,6 @@ from stepsolver.derivation.model import (
     BackendIdentity,
     BackendMathNote,
     BackendNotEqual,
-    BackendProduct,
     BackendQuotient,
     BackendSigma,
     BackendStepConstraint,
@@ -20,11 +19,13 @@ from stepsolver.derivation.model import (
 )
 from stepsolver.derivation.sums_convergence import CONVERGENCE_SUM_STRATEGIES
 from stepsolver.derivation.sums_factorial import FACTORIAL_SUM_STRATEGIES
-from stepsolver.derivation.sums_series import CLOSED_FORM_SUM_STRATEGIES
+from stepsolver.derivation.sums_series import (
+    CLOSED_FORM_SUM_STRATEGIES,
+    display_power_sum_formula,
+    power_sum_formula,
+)
 from stepsolver.results import VerificationMethod
 from stepsolver.sympy_support import is_object_sequence
-
-_SQUARE_POWER = 2
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -150,25 +151,49 @@ def find_undefined_summation(
     )
 
 
-def _power_sum_formula(power: int, upper: sp.Basic) -> sp.Basic:
-    if power == 1:
-        return upper * (upper + 1) / 2
-    if power == _SQUARE_POWER:
-        return upper * (upper + 1) * (2 * upper + 1) / 6
-    return (upper * (upper + 1) / 2) ** 2
-
-
-def _display_power_sum_formula(power: int, upper: sp.Basic) -> BackendProduct | BackendQuotient:
-    consecutive = BackendProduct(factors=(upper, upper + 1))
-    half = BackendQuotient(numerator=consecutive, denominator=sp.Integer(2))
-    if power == 1:
-        return half
-    if power == _SQUARE_POWER:
-        return BackendQuotient(
-            numerator=BackendProduct(factors=(upper, upper + 1, 2 * upper + 1)),
-            denominator=sp.Integer(6),
-        )
-    return BackendProduct(factors=(half, half))
+def _derive_polynomial_linear_sum(
+    poly: sp.Poly,
+    sigma: BackendSigma,
+    lower: sp.Basic,
+    upper: sp.Basic,
+    result: sp.Basic,
+) -> tuple[BackendDerivationStep, ...]:
+    coeffs = poly.all_coeffs()
+    deg = poly.degree()
+    parts: list[sp.Basic] = []
+    for idx, coeff in enumerate(coeffs):
+        p = deg - idx
+        if coeff == sp.Integer(0):
+            continue
+        if p == 0:
+            term_count = upper if lower == sp.Integer(1) else (upper + 1)
+            parts.append(coeff * term_count)
+        else:
+            parts.append(coeff * power_sum_formula(p, upper))
+    if not parts:
+        return ()
+    combined = sp.Add(*parts)
+    return (
+        BackendDerivationStep(
+            rule="Split the polynomial sum by linearity and apply Faulhaber's formulas",
+            before=sigma,
+            after=combined,
+            explanation=(
+                "Separate the polynomial summand term by term and substitute the closed-form "
+                "power-sum formulas for each degree."
+            ),
+            verification_method=VerificationMethod.SYMBOLIC_EQUIVALENCE,
+            verification_detail="Linearity and finite Faulhaber formulas match the sum.",
+        ),
+        BackendDerivationStep(
+            rule="Combine and simplify the resulting expression",
+            before=combined,
+            after=result,
+            explanation="Factor and reduce the polynomial terms in the upper bound.",
+            verification_method=VerificationMethod.SYMBOLIC_EQUIVALENCE,
+            verification_detail="Verified algebraic equivalence with the exact sum.",
+        ),
+    )
 
 
 def _derive_power_sum(
@@ -178,20 +203,28 @@ def _derive_power_sum(
     upper: sp.Basic,
     result: sp.Basic,
 ) -> tuple[BackendDerivationStep, ...]:
-    if lower not in {sp.Integer(0), sp.Integer(1)} or upper.is_integer is not True:
+    if (
+        lower not in {sp.Integer(0), sp.Integer(1)}
+        or upper in {sp.oo, -sp.oo}
+        or (upper.is_number and upper.is_integer is not True)
+    ):
         return ()
-    power = next(
-        (
-            candidate
-            for candidate in (1, 2, 3)
-            if sp.simplify(expression - variable**candidate) == sp.Integer(0)
-        ),
-        None,
+    if not upper.is_number and (not isinstance(upper, sp.Symbol) or result.has(sp.Sum)):
+        return ()
+    poly = expression.as_poly(variable)
+    if poly is None or poly.degree() not in {1, 2, 3, 4, 5, 6}:
+        return ()
+    sigma = BackendSigma(
+        expression=expression,
+        variable=variable,
+        lower=lower,
+        upper=upper,
     )
-    if power is None:
-        return ()
+    power = poly.degree()
+    if poly.as_expr() != variable**power:
+        return _derive_polynomial_linear_sum(poly, sigma, lower, upper, result)
     generic_upper = sp.Symbol("N", integer=True, positive=True)
-    formula = _display_power_sum_formula(power, upper)
+    formula = display_power_sum_formula(power, upper)
     generic_identity = BackendIdentity(
         left=BackendSigma(
             expression=variable**power,
@@ -199,20 +232,35 @@ def _derive_power_sum(
             lower=sp.Integer(1),
             upper=generic_upper,
         ),
-        right=_power_sum_formula(power, generic_upper),
+        right=power_sum_formula(power, generic_upper),
     )
-    labels = {1: "first integers", 2: "squares", 3: "cubes"}
+    labels = {
+        1: "first integers",
+        2: "squares",
+        3: "cubes",
+        4: "fourth powers",
+        5: "fifth powers",
+        6: "sixth powers",
+    }
+    identity_explanation = f"Substitute N = {upper} into the standard Faulhaber power-sum identity."
+    if formula == result:
+        return (
+            BackendDerivationStep(
+                rule=f"Use the sum of {labels[power]} identity",
+                before=sigma,
+                after=result,
+                explanation=identity_explanation,
+                verification_method=VerificationMethod.BACKEND_IDENTITY,
+                verification_detail="The finite power-sum identity was applied exactly.",
+                notes=(BackendMathNote(label="Identity", expression=generic_identity),),
+            ),
+        )
     return (
         BackendDerivationStep(
             rule=f"Use the sum of {labels[power]} identity",
-            before=BackendSigma(
-                expression=expression,
-                variable=variable,
-                lower=lower,
-                upper=upper,
-            ),
+            before=sigma,
             after=formula,
-            explanation=f"Substitute N = {upper} into the standard power-sum identity.",
+            explanation=identity_explanation,
             verification_method=VerificationMethod.BACKEND_IDENTITY,
             verification_detail="The finite power-sum identity was applied exactly.",
             notes=(BackendMathNote(label="Identity", expression=generic_identity),),
@@ -221,7 +269,7 @@ def _derive_power_sum(
             rule="Simplify the arithmetic",
             before=formula,
             after=result,
-            explanation="Evaluate the products and division.",
+            explanation="Evaluate the products and simplify.",
             verification_method=VerificationMethod.EXACT_ARITHMETIC,
             verification_detail="The displayed arithmetic equals the exact result.",
         ),

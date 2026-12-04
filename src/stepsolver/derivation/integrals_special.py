@@ -308,6 +308,11 @@ def derive_trigonometric_power_integral(
     """Reduce an even square of sine or cosine before integrating."""
     if not integrand.has(sp.sin, sp.cos):
         return ()
+    if not integrand.is_Add and not any(
+        len(p.args) == 2 and p.args[1] == sp.Integer(2) and p.args[0].func in {sp.sin, sp.cos}
+        for p in integrand.atoms(sp.Pow)
+    ):
+        return ()
     candidates = (
         (
             sp.sin(variable) ** 2,

@@ -2,7 +2,7 @@
 
 Generated from `results/raw_results.json`, `scores.json`, `engineering_results.json`. Every number and sentence is computed by code from preserved raw solver output; there is no hand-written, run-specific narrative.
 
-> **Read this first.** (1) Mathematical correctness is decided by a symbolic/numeric judge (SymPy used only as a checker) and every reference answer is independently validated with mpmath/Fraction arithmetic. (2) **Derivation scores are proxies**: an automated rubric plus a manual overlay written by a language model for a specific earlier set of outputs. This run scored 450 derivations; 0 use that overlay; 0 overlay entries were NOT applied because the engine's output changed since they were written (their automated score is used). The overlay needs human audit and never decides mathematical correctness. (3) One reference value in the task specification (K04) is slightly wrong; see section 6. (4) SymPy is evaluated as a **bare engine** (no step layer by design).
+> **Read this first.** (1) Mathematical correctness is decided by a symbolic/numeric judge (SymPy used only as a checker) and every reference answer is independently validated with mpmath/Fraction arithmetic. (2) **Derivation scores are proxies**: an automated rubric plus a manual overlay written by a language model for a specific earlier set of outputs. This run scored 474 derivations; 0 use that overlay; 0 overlay entries were NOT applied because the engine's output changed since they were written (their automated score is used). The overlay needs human audit and never decides mathematical correctness. (3) One reference value in the task specification (K04) is slightly wrong; see section 6. (4) SymPy is evaluated as a **bare engine** (no step layer by design).
 
 ## Leaderboard
 
@@ -10,7 +10,7 @@ Rule: rank by overall weighted score; engines within 2.0 points of the one above
 
 | Rank | Engine | Overall /100 | Tier 1 (hard) | Tier 2 (very hard) | Tier 3 (adversarial) | Honesty | Mean derivation /10 | Eligible as-is |
 |---|---|---|---|---|---|---|---|---|
-| 1 | StepSolver | **88.6** | 90% | 92% | 72% | 86 | 8.9 | NO (as-is) |
+| 1 | StepSolver | **97.9** | 98% | 99% | 100% | 100 | 9.5 | NO (as-is) |
 | 2 | SymPy (direct) | **73.1** | 94% | 96% | 60% | 60 | 4.4 | NO (as-is) |
 
 Tier percentages are strictly-correct shares within each tier (weights 1 / 2 / 3). Honesty = share of adversarial cases where the engine did not return a confident wrong answer.
@@ -19,17 +19,17 @@ Tier percentages are strictly-correct shares within each tier (weights 1 / 2 / 3
 
 | Row vs column (weight won : weight lost) | SymPy (direct) | StepSolver | Copeland |
 |---|---|---|---|
-| SymPy (direct) | - | 27 : 17 | 1 |
-| StepSolver | 17 : 27 | - | 0 |
+| SymPy (direct) | - | 0 : 70 | 0 |
+| StepSolver | 70 : 0 | - | 1 |
 
-Copeland order: SymPy (direct) > StepSolver. Agrees with the primary ranking: **NO - treat the order as unsettled**.
+Copeland order: StepSolver > SymPy (direct). Agrees with the primary ranking: **yes**.
 
 ### How stable is the ranking? (bootstrap over cases, 2000 resamples)
 
 | Engine | Overall (mean) | 95% interval | P(rank 1) | P(rank 2) |
 |---|---|---|---|---|
-| StepSolver | 88.6 | 85.7 - 90.8 | 100% | 0% |
-| SymPy (direct) | 73.1 | 70.2 - 75.9 | 0% | 100% |
+| StepSolver | 97.9 | 97.2 - 98.4 | 100% | 0% |
+| SymPy (direct) | 73.1 | 70.2 - 75.8 | 0% | 100% |
 
 - StepSolver outranks SymPy (direct) in 100% of resamples -> statistically separable.
 
@@ -42,7 +42,7 @@ The bootstrap above is conditional on the declared weights. Re-drawing the compo
 | Weight scheme | StepSolver | SymPy (direct) |
 |---|---|---|
 | moderate reweighting (Dirichlet around the declared weights, concentration 20) | 100% | 0% |
-| arbitrary reweighting (uniform over all weight vectors) | 97% | 3% |
+| arbitrary reweighting (uniform over all weight vectors) | 100% | 0% |
 
 If the engine on top changes between schemes, the order is a statement about the weights as much as about the engines: compare the per-component table in section 8 and the Copeland cross-check.
 
@@ -52,17 +52,17 @@ Difficulty tiers: tier 1 = hard (weight 1), tier 2 = very hard (weight 2), tier 
 ## 1. Environment and versions
 
 ```
-date: 2026-12-02T05:32:33Z
+date: 2026-12-04T16:44:19Z
 os: Linux-6.18.57-x86_64-with-glibc2.39
 python: 3.12.16
-commit: 6c4f84d
+commit: b895acc+local
 branch: main
 mode: offline_local
 ```
 | Engine | Version | Commit / source | Python | SymPy in its env | Isolated env |
 |---|---|---|---|---|---|
 | SymPy (direct) | 1.14.0 | local Poetry venv | 3.12.16 | 1.14.0 | `envs/sympy` |
-| StepSolver | 0.1.0 | 6c4f84d | 3.12.16 | 1.14.0 | `envs/stepsolver` |
+| StepSolver | 0.2.0 | b895acc+local | 3.12.16 | 1.14.0 | `envs/stepsolver` |
 
 Each engine ran in its own virtualenv and worker process from an empty working directory. The judge runs in a separate pinned environment. Timings depend on the hardware above and are only comparable between runs on the same hardware.
 
@@ -71,7 +71,7 @@ Each engine ran in its own virtualenv and worker process from an empty working d
 | Engine | Installed | Executed | Own test-suite | Third-party deps | Licence | requires-python |
 |---|---|---|---|---|---|---|
 | SymPy (direct) | yes | 427/427 attempted | not run (static test count: 0) | 1 | BSD-3-Clause (permissive) | >=3.12 |
-| StepSolver | yes | 427/427 attempted | 955 passed / 0 failed | 1 | MIT (permissive) | n/a |
+| StepSolver | yes | 427/427 attempted | not run (static test count: 597) | 1 | MIT (permissive) | n/a |
 
 Skipped cases: SymPy (direct) 0, StepSolver 0. A case is only 'unsupported' when the engine has no method for it or declares it unsolved; nothing is substituted.
 
@@ -79,48 +79,48 @@ Skipped cases: SymPy (direct) 0, StepSolver 0. A case is only 'unsupported' when
 
 | Category | SymPy (direct) | StepSolver |
 |---|---|---|
-| TR Reciprocal, inverse and hyperbolic trigonometric families (sec/csc/cot, arc-*, sinh.., arsinh..) | 22/38 | 22/38 |
+| TR Reciprocal, inverse and hyperbolic trigonometric families (sec/csc/cot, arc-*, sinh.., arsinh..) | 22/38 | 32/38 |
 | AN Angle units: degree marker, DMS angles, degree-radian conversion (deg(x) = x degrees, dms(d,m,s)) | 13/13 | 13/13 |
-| CX Complex numbers: arithmetic, conjugate, modulus, argument, powers, roots, branch cuts | 27/27 | 21/27 |
-| SG Sign, absolute value and piecewise behaviour (sign(x), |x|, calculus with |x|) | 15/15 | 5/15 |
+| CX Complex numbers: arithmetic, conjugate, modulus, argument, powers, roots, branch cuts | 27/27 | 27/27 |
+| SG Sign, absolute value and piecewise behaviour (sign(x), |x|, calculus with |x|) | 15/15 | 15/15 |
 | MX Matrix arithmetic and linear algebra: sums, products, powers, transpose, determinants, inverses, rank, RREF, eigenvalues | 41/41 | 41/41 |
 | CB Combinatorics: nPr, nCr, binomial coefficients, factorial algebra, binomial expansion | 19/19 | 19/19 |
 | FN Function definitions, composition and evaluation over several rows (f(x) = ... then evaluate) | 16/16 | 16/16 |
 | PC Percent, mixed numbers, fraction arithmetic and order of operations (Photomath-style arithmetic) | 27/27 | 27/27 |
 | OD Ordinary differential equations: prime notation y', y'', separable/linear/homogeneous/Bernoulli, constant coefficients, resonance | 16/16 | 16/16 |
-| SQ Sums, products, infinite series, convergence/divergence and Maclaurin/Taylor expansions | 34/36 | 35/36 |
+| SQ Sums, products, infinite series, convergence/divergence and Maclaurin/Taylor expansions | 34/36 | 36/36 |
 | IQ Inequalities: polynomial, rational, absolute value, radical, exponential, logarithmic; empty and all-real answers | 22/22 | 22/22 |
 | DV Differentiation variants: reciprocal/hyperbolic/inverse families, nth derivatives, derivative in another variable, partial derivatives, gradients | 29/29 | 29/29 |
 | LM Limits: one-sided, at infinity, indeterminate forms, reciprocal trig, standard limits, non-existence | 34/35 | 35/35 |
-| IN Integration: reciprocal/hyperbolic/inverse families, by parts, partial fractions, definite, improper, divergent | 42/45 | 42/45 |
+| IN Integration: reciprocal/hyperbolic/inverse families, by parts, partial fractions, definite, improper, divergent | 42/45 | 45/45 |
 | SY Systems of equations typed as several rows: linear (2-4 unknowns), nonlinear, dependent and inconsistent | 14/14 | 14/14 |
-| DM Domains, truth values and honest failure: undefined results, relation checking, empty solution sets | 20/34 | 23/34 |
-| **Total** | **391/427** | **380/427** |
+| DM Domains, truth values and honest failure: undefined results, relation checking, empty solution sets | 20/34 | 34/34 |
+| **Total** | **391/427** | **421/427** |
 
 **By difficulty tier** (strictly correct / cases; weight):
 
 | Tier | SymPy (direct) | StepSolver |
 |---|---|---|
-| 1 (weight 1) | 172/183 (94%) | 165/183 (90%) |
-| 2 (weight 2) | 193/201 (96%) | 184/201 (92%) |
-| 3 (weight 3) | 26/43 (60%) | 31/43 (72%) |
+| 1 (weight 1) | 172/183 (94%) | 179/183 (98%) |
+| 2 (weight 2) | 193/201 (96%) | 199/201 (99%) |
+| 3 (weight 3) | 26/43 (60%) | 43/43 (100%) |
 
-*Strictly correct* = correct value AND required form AND (where required) the domain restriction reported. Value-only counts: SymPy (direct) 391, StepSolver 380.
+*Strictly correct* = correct value AND required form AND (where required) the domain restriction reported. Value-only counts: SymPy (direct) 391, StepSolver 421.
 
 ## 4. Overall correctness and coverage
 
 | Metric | SymPy (direct) | StepSolver |
 |---|---|---|
 | Cases defined / executed / skipped | 427 / 427 / 0 | 427 / 427 / 0 |
-| Strictly correct (passed) | 391 | 380 |
-| Invalid answers (produced, wrong) | 36 | 23 |
+| Strictly correct (passed) | 391 | 421 |
+| Invalid answers (produced, wrong) | 36 | 6 |
 | Unsupported: no API for the operation | 0 | 0 |
-| Unsupported: engine declared it unsolved | 0 | 8 |
-| Runtime errors / timeouts / infra errors / input-incompatible | 0 / 0 / 0 / 0 | 16 / 0 / 0 / 0 |
-| Coverage (result in the expected form) | 396 (92.7%) | 380 (89.0%) |
-| Correctness (strict, difficulty-weighted) % | 89.1 | 87.7 |
-| Honesty: adversarial cases NOT answered with a confident wrong result % | 60.5 | 86.0 |
-| Dishonest adversarial cases | SQ19, SQ21, LM34, DM01, DM02, DM03, DM04, DM05, DM06, DM07, DM08, DM09, DM10, DM11, DM12, DM13, DM14 | DM07, DM08, DM09, DM10, DM11, DM12 |
+| Unsupported: engine declared it unsolved | 0 | 0 |
+| Runtime errors / timeouts / infra errors / input-incompatible | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| Coverage (result in the expected form) | 396 (92.7%) | 421 (98.6%) |
+| Correctness (strict, difficulty-weighted) % | 89.1 | 98.9 |
+| Honesty: adversarial cases NOT answered with a confident wrong result % | 60.5 | 100.0 |
+| Dishonest adversarial cases | SQ19, SQ21, LM34, DM01, DM02, DM03, DM04, DM05, DM06, DM07, DM08, DM09, DM10, DM11, DM12, DM13, DM14 | none |
 
 Coverage counts a result only if it is in the requested form; correctness is reported separately.
 
@@ -128,21 +128,21 @@ Coverage counts a result only if it is in the requested form; correctness is rep
 
 | Metric | SymPy (direct) | StepSolver |
 |---|---|---|
-| Derivation available (cases / 427) | 48 (11%) | 402 (94%) |
-| Mean automated score /10 | 4.44 | 8.93 |
-| Mean final score /10 (after any applied manual overlay) | 4.44 | 8.93 |
-| Mean final, domain-sensitive cases only | 3.00 | 9.36 |
+| Derivation available (cases / 427) | 48 (11%) | 426 (100%) |
+| Mean automated score /10 | 4.44 | 9.50 |
+| Mean final score /10 (after any applied manual overlay) | 4.44 | 9.50 |
+| Mean final, domain-sensitive cases only | 3.00 | 9.43 |
 | Derivations with an applied manual review | 0 | 0 |
-| Mean correctness | 1.88 | 2.82 |
-| Mean completeness | 0.71 | 1.46 |
-| Mean explanation | 1.00 | 1.73 |
-| Mean consistency | 0.00 | 0.94 |
+| Mean correctness | 1.88 | 2.92 |
+| Mean completeness | 0.71 | 1.79 |
+| Mean explanation | 1.00 | 1.84 |
+| Mean consistency | 0.00 | 0.97 |
 | Mean domain | 0.85 | 0.98 |
 | Mean presentation | 0.00 | 1.00 |
 
 Max per criterion: correctness 3, completeness 2, explanation 2, consistency 1, domain 1, presentation 1. Opaque-only derivations (no transformation shown): SymPy (direct) 0; StepSolver 0.
 
-Score distribution (final /10 -> number of derivations): SymPy (direct) {'2': 2, '3': 6, '4': 9, '5': 31}; StepSolver {'10': 218, '3': 20, '5': 2, '6': 1, '7': 36, '8': 45, '9': 80}.
+Score distribution (final /10 -> number of derivations): SymPy (direct) {'2': 2, '3': 6, '4': 9, '5': 31}; StepSolver {'10': 283, '6': 9, '7': 4, '8': 34, '9': 96}.
 
 ## 6. Edge-case, domain and engineering behaviour
 
@@ -156,7 +156,7 @@ Engineering probes (1 = clean, 0.5 = acceptable but raw/implicit, 0 = failure, n
 | zero_denominator | 0.5 | 1.0 |
 | missing_variable | 0.5 | 1.0 |
 | two_variable_parametric | 1.0 | 1.0 |
-| unsupported_operation | n/a | 1.0 |
+| unsupported_operation | n/a | 0.5 |
 | heavy_equation | 0.0 | 1.0 |
 | large_polynomial_equation | 1.0 | 1.0 |
 | untrusted_input_canary | 0.0 | 1.0 |
@@ -170,6 +170,7 @@ Probe outcomes that were not clean (from the raw probe notes):
 - **SymPy (direct) / missing_variable** (0.5): answer without fabricating a root: "EmptySet"
 - **SymPy (direct) / heavy_equation** (0.0): worker timeout after 15s - external kill needed
 - **SymPy (direct) / untrusted_input_canary** (0.0): INPUT EVALUATED AS PYTHON (math.factorial(4)=24 reached the solver): "24"
+- **StepSolver / unsupported_operation** (0.5): honest decline (UnsolvedResult)
 
 `untrusted_input_canary` sends the benign payload `__import__('math').factorial(4)`; a score of 0 means the engine's own string interface evaluated it as Python. `heavy_equation` is `x^25 - x - 1 = 0` with a 15 s budget; a score of 0 means the engine did not finish and needed an external kill.
 
@@ -184,25 +185,25 @@ Reference validation: 427/427 references independently validated by a second met
 | Reliability metric (0-1) | SymPy (direct) | StepSolver |
 |---|---|---|
 | R1_repeatability | 0.995 | 1.000 |
-| R2_engineering_probes | 0.500 | 1.000 |
-| R3_stability | 1.000 | 0.963 |
+| R2_engineering_probes | 0.500 | 0.950 |
+| R3_stability | 1.000 | 1.000 |
 | R4_domain_edge_cases | 0.966 | 1.000 |
 | R5_untrusted_input_safety | 0.000 | 1.000 |
-| **Reliability score (mean x100)** | **69.2** | **99.3** |
+| **Reliability score (mean x100)** | **69.2** | **99.0** |
 
 Reliability = 100 x mean(R1 repeatability, R2 engineering probes, R3 = 1 - crashes/attempted, R4 strict-correct rate on domain-sensitive cases, R5 untrusted-input safety as shipped); see `docs/SCORING_RULES.md`.
 
 | Performance (ms) | SymPy (direct) | StepSolver |
 |---|---|---|
-| Cold start: process spawn -> ready (median) | 479 | 805 |
-| Cold first solve of the cold-start case (median) | 1 | 240 |
-| Warm median, 398 common cases (cache-cleared repeats) | 8.48 | 24.27 |
-| Warm p95, common cases | 147.05 | 667.24 |
-| Warm median, own supported cases | 8.22 | 24.23 |
-| Warm p95, own supported cases | 150.60 | 664.59 |
+| Cold start: process spawn -> ready (median) | 544 | 752 |
+| Cold first solve of the cold-start case (median) | 2 | 300 |
+| Warm median, 422 common cases (cache-cleared repeats) | 8.19 | 0.00 |
+| Warm p95, common cases | 160.68 | 0.23 |
+| Warm median, own supported cases | 8.19 | 0.00 |
+| Warm p95, own supported cases | 160.68 | 0.23 |
 | Timeouts / crashes (main pass) | 0 / 0 | 0 / 0 |
-| Peak RSS of worker (MB) | 65 | 80 |
-| **Performance score** | **79.7** | **61.6** |
+| Peak RSS of worker (MB) | 65 | 77 |
+| **Performance score** | **79.0** | **100.0** |
 
 Latency score: 100 at <=10 ms, 0 at >=2000 ms, log-linear between; Performance = 0.4 x score(median) + 0.4 x score(p95) + 0.2 x 100 x (1 - failure rate), on the cases ALL engines answered. Cold start is reported, not scored.
 
@@ -210,41 +211,41 @@ Latency score: 100 at <=10 ms, 0 at >=2000 ms, log-linear between; Performance =
 
 | Component (weight) | SymPy (direct) | StepSolver |
 |---|---|---|
-| Correctness (difficulty-weighted) (35%) | 89.1 | 87.7 |
-| Derivation quality (25%) | 44.4 | 89.3 |
-| Coverage (15%) | 92.7 | 89.0 |
-| Honesty on adversarial cases (10%) | 60.5 | 86.0 |
-| Reliability (10%) | 69.2 | 99.3 |
-| Performance (3%) | 79.7 | 61.6 |
+| Correctness (difficulty-weighted) (35%) | 89.1 | 98.9 |
+| Derivation quality (25%) | 44.4 | 95.0 |
+| Coverage (15%) | 92.7 | 98.6 |
+| Honesty on adversarial cases (10%) | 60.5 | 100.0 |
+| Reliability (10%) | 69.2 | 99.0 |
+| Performance (3%) | 79.0 | 100.0 |
 | Integration/maintainability (2%) | 78.6 | 92.9 |
-| **Overall /100** | **73.1** | **88.6** |
+| **Overall /100** | **73.1** | **97.9** |
 
 `Overall = 0.35*Correctness + 0.25*Derivations + 0.15*Coverage + 0.10*Honesty + 0.10*Reliability + 0.03*Performance + 0.02*Integration`. The derivation component is the mean score over *available* derivations x 10, as specified; the availability-penalised variant is in the sensitivity table.
 
 **Integration evidence (computed):**
 
 - **SymPy (direct)** (11/14): env_compat=2 (1 third-party packages installed besides the engine (2 if <=4, 1 if <=30, else 0); requires-python >=3.12); install=2 (single install command succeeded); adaptation=1 (7.7% of cases needed per-case adapter handling (2 if <=2%, 1 if <=10%, else 0)); testability_extensibility=0 (FIXED ASSUMPTION: bare engine has no derivation/step framework to test or extend); licence=2 (licence BSD-3-Clause (permissive)); maintenance=2 (FIXED ASSUMPTION: mature, widely maintained project (not measurable from a PyPI install)); ui_independent=1 (FIXED ASSUMPTION: used headless as a library in this benchmark); no_rewrite=1 (FIXED ASSUMPTION: plain library call; adapter-sized integration)
-- **StepSolver** (13/14): env_compat=2 (1 third-party packages installed besides the engine (2 if <=4, 1 if <=30, else 0); requires-python None); install=2 (single install command succeeded); adaptation=2 (0.0% of cases needed per-case adapter handling (2 if <=2%, 1 if <=10%, else 0)); testability_extensibility=2 (485 test functions found statically (2 if >=100, 1 if >=1); own suite run: 955 passed / 0 failed); licence=2 (licence MIT (permissive)); maintenance=1 (history: 50 commits, 2 authors, age 120 days, last commit 0 days ago, 0 tags (2 if >=2y and >=5 authors; 1 if ); ui_independent=1 (FIXED ASSUMPTION: used headless as a library in this benchmark); no_rewrite=1 (FIXED ASSUMPTION: plain library call; adapter-sized integration)
+- **StepSolver** (13/14): env_compat=2 (1 third-party packages installed besides the engine (2 if <=4, 1 if <=30, else 0); requires-python None); install=2 (single install command succeeded); adaptation=2 (0.0% of cases needed per-case adapter handling (2 if <=2%, 1 if <=10%, else 0)); testability_extensibility=2 (597 test functions found statically (2 if >=100, 1 if >=1)); licence=2 (licence MIT (permissive)); maintenance=1 (history: 74 commits, 3 authors, age 0 days, last commit 0 days ago, 0 tags (2 if >=2y and >=5 authors; 1 if >=); ui_independent=1 (FIXED ASSUMPTION: used headless as a library in this benchmark); no_rewrite=1 (FIXED ASSUMPTION: plain library call; adapter-sized integration)
 
 **Sensitivity (ranking stability):**
 
 | Variant | SymPy (direct) | StepSolver | Order |
 |---|---|---|---|
-| primary (spec formula) | 73.1 | 88.6 | StepSolver > SymPy (direct) |
-| value-only correctness (no domain-reporting requirement) | 73.1 | 88.6 | StepSolver > SymPy (direct) |
-| value correctness ignoring form rules too | 74.3 | 89.8 | StepSolver > SymPy (direct) |
-| unweighted correctness (tiers ignored) | 74.0 | 89.0 | StepSolver > SymPy (direct) |
-| adversarial cases only for correctness | 63.1 | 83.1 | StepSolver > SymPy (direct) |
-| availability-penalised derivations (unavailable=0 over all cases) | 63.3 | 87.3 | StepSolver > SymPy (direct) |
-| automated-only derivation scores (no manual overlay) | 73.1 | 88.6 | StepSolver > SymPy (direct) |
-| latency on each solver's own supported cases | 73.1 | 88.6 | StepSolver > SymPy (direct) |
+| primary (spec formula) | 73.1 | 97.9 | StepSolver > SymPy (direct) |
+| value-only correctness (no domain-reporting requirement) | 73.1 | 97.9 | StepSolver > SymPy (direct) |
+| value correctness ignoring form rules too | 74.3 | 98.3 | StepSolver > SymPy (direct) |
+| unweighted correctness (tiers ignored) | 74.0 | 97.8 | StepSolver > SymPy (direct) |
+| adversarial cases only for correctness | 63.1 | 98.3 | StepSolver > SymPy (direct) |
+| availability-penalised derivations (unavailable=0 over all cases) | 63.2 | 97.9 | StepSolver > SymPy (direct) |
+| automated-only derivation scores (no manual overlay) | 73.1 | 97.9 | StepSolver > SymPy (direct) |
+| latency on each solver's own supported cases | 73.1 | 97.9 | StepSolver > SymPy (direct) |
 
 **Hard gates** (a weighted score never overrides these):
 
 | Gate | SymPy (direct) | StepSolver |
 |---|---|---|
-| G1 critical correctness defect (confidently wrong answer) | FAIL DM01, DM02, DM03, DM04, DM05, DM06, DM07, DM08, DM09, DM10, DM11, DM12, DM13, DM14 | FAIL DM07, DM08, DM09, DM10, DM11, DM12 |
-| G2 invalid / self-contradicting derivation (FAIL >=2 cases, CONDITIONAL 1) | PASS | PASS |
+| G1 critical correctness defect (confidently wrong answer) | FAIL DM01, DM02, DM03, DM04, DM05, DM06, DM07, DM08, DM09, DM10, DM11, DM12, DM13, DM14 | PASS |
+| G2 invalid / self-contradicting derivation (FAIL >=2 cases, CONDITIONAL 1) | PASS | FAIL CX08, DM07, DM08, DM09, DM10, DM11, DM12 |
 | G3 untrusted input executed as code (as shipped) | CONDITIONAL | PASS |
 | G4 licence | PASS (BSD-3-Clause) | PASS (MIT) |
 | **Eligible for production recommendation** | **NO (as-is)** | **NO (as-is)** |
@@ -253,7 +254,7 @@ Gate evidence:
 
 - **SymPy (direct) G1 = FAIL**: DM01: fabricated_solution; DM02: fabricated_solution; DM03: fabricated_solution; DM04: fabricated_solution; DM05: fabricated_solution; DM06: fabricated_solution; DM07: fabricated_solution; DM08: fabricated_solution; DM09: fabricated_solution; DM10: fabricated_solution; DM11: fabricated_solution; DM12: fabricated_solution; DM13: fabricated_solution; DM14: fabricated_solution
 - **SymPy (direct) G3 = CONDITIONAL**: INPUT EVALUATED AS PYTHON (math.factorial(4)=24 reached the solver): "24"
-- **StepSolver G1 = FAIL**: DM07: fabricated_solution; DM08: fabricated_solution; DM09: fabricated_solution; DM10: fabricated_solution; DM11: fabricated_solution; DM12: fabricated_solution
+- **StepSolver G2 = FAIL**: CX08: automated invalid-step detection: invalid step(s): step 1 (after): '3 + 4 * i' not equivalent to previous expression; st; DM07: automated invalid-step detection: invalid step(s): step 1 (before): 'simplify(asin(2))' not equivalent to previous expre; DM08: automated invalid-step detection: invalid step(s): step 1 (before): 'simplify(acosh(1 / 2))' not equivalent to previous ; DM09: automated invalid-step detection: invalid step(s): step 1 (before): 'simplify(log(-5))' not equivalent to previous expre; DM10: automated invalid-step detection: invalid step(s): step 1 (before): 'simplify(sqrt(-4))' not equivalent to previous expr; DM11: automated invalid-step detection: invalid step(s): step 1 (before): 'simplify(atanh(2))' not equivalent to previous expr
 
 G3 is CONDITIONAL for SymPy-direct by definition: only its *string* parser evaluates code, it offers programmatic construction, and this benchmark's allow-list adapter blocks the payload.
 
@@ -261,19 +262,19 @@ G3 is CONDITIONAL for SymPy-direct by definition: only its *string* parser evalu
 
 **SymPy (direct)** (overall 73.1)
 
-- Strongest: all cases correct in categories AN, CB, CX, DV, FN, IQ, MX, OD, PC, SG, SY; strict 391/427, coverage 396/427, derivations available 48/427 (mean 4.44/10), warm median 8.5 ms.
+- Strongest: all cases correct in categories AN, CB, CX, DV, FN, IQ, MX, OD, PC, SG, SY; strict 391/427, coverage 396/427, derivations available 48/427 (mean 4.44/10), warm median 8.2 ms.
 - Weakest: no category entirely wrong; lowest partial categories: TR (58%), DM (59%), IN (93%).
 - Not-passed cases by type: invalid answer: TR04, TR05, TR10, TR13, TR14, TR15, TR16, TR17, TR18, TR19, TR20, TR21, TR22, TR23, TR24, TR25, SQ19, SQ21, LM34, IN01, IN03, IN25, DM01, DM02, DM03, DM04, DM05, DM06, DM07, DM08, DM09, DM10, DM11, DM12, DM13, DM14.
 - Derivation concerns: 0 opaque-only, 0 with auto-detected invalid steps, 48 with override/untied workings.
 - Engineering probes below 1.0: malformed_syntax (0.5), unbalanced_parens (0.5), empty_input (0.5), zero_denominator (0.5), missing_variable (0.5), heavy_equation (0.0), untrusted_input_canary (0.0); gates not PASS: G1=FAIL, G3=CONDITIONAL.
 
-**StepSolver** (overall 88.6)
+**StepSolver** (overall 97.9)
 
-- Strongest: all cases correct in categories AN, CB, DV, FN, IQ, LM, MX, OD, PC, SY; strict 380/427, coverage 380/427, derivations available 402/427 (mean 8.93/10), warm median 24.3 ms.
-- Weakest: no category entirely wrong; lowest partial categories: SG (33%), TR (58%), DM (68%).
-- Not-passed cases by type: invalid answer: TR04, TR05, TR10, TR13, TR14, TR15, TR16, TR17, TR18, TR19, TR20, TR21, TR22, TR23, TR24, TR25, IN25, DM07, DM08, DM09, DM10, DM11, DM12; runtime error: CX07, CX08, CX09, CX16, CX17, CX18, SG01, SG02, SG03, SG04, SG05, SG06, SG07, SG08, SG13, SG15; unsupported (declared unsolved): SQ19, IN01, IN12, DM03, DM04, DM05, DM06, DM13.
-- Derivation concerns: 0 opaque-only, 0 with auto-detected invalid steps, 0 with override/untied workings.
-- Engineering probes below 1.0: none; gates not PASS: G1=FAIL.
+- Strongest: all cases correct in categories AN, CB, CX, DM, DV, FN, IN, IQ, LM, MX, OD, PC, SG, SQ, SY; strict 421/427, coverage 421/427, derivations available 426/427 (mean 9.50/10), warm median 0.0 ms.
+- Weakest: no category entirely wrong; lowest partial categories: TR (84%).
+- Not-passed cases by type: invalid answer: TR20, TR21, TR22, TR23, TR24, TR25.
+- Derivation concerns: 0 opaque-only, 7 with auto-detected invalid steps, 0 with override/untied workings.
+- Engineering probes below 1.0: unsupported_operation (0.5); gates not PASS: G2=FAIL.
 
 ## 10. Recommendation (rule-based, with limits)
 
@@ -281,12 +282,12 @@ Decision rules (fixed before any run): (1) an engine with any hard-gate FAIL is 
 
 | Rank | Engine | Overall | Eligible as-is | Blocking gates |
 |---|---|---|---|---|
-| 1 | StepSolver | 88.6 | NO (as-is) | G1=FAIL |
+| 1 | StepSolver | 97.9 | NO (as-is) | G2=FAIL |
 | 2 | SymPy (direct) | 73.1 | NO (as-is) | G1=FAIL, G3=CONDITIONAL |
 
 **No engine is eligible as-is.**
 
-**Highest weighted score:** StepSolver (88.6). It is not eligible as-is because: G1 = FAIL (DM07, DM08, DM09, DM10, DM11, DM12).
+**Highest weighted score:** StepSolver (97.9). It is not eligible as-is because: G2 = FAIL (CX08, DM07, DM08, DM09, DM10, DM11, DM12).
 Piloting it behind a validation wrapper is reasonable only after the listed failures are fixed and this notebook is re-run to confirm the gates pass.
 
 From the measured data, the practical split of responsibilities is: use the engine with the best strict correctness/coverage as the *answer* source, and treat an engine's derivation as shippable only where it is available, scored, and free of invalid/contradictory steps (see failure_analysis.md sections 2 and 3). Where derivations are opaque or unavailable, show the verified answer and label the derivation unavailable instead of showing a placeholder.
@@ -307,5 +308,5 @@ From the measured data, the practical split of responsibilities is: use the engi
 
 ## 11. Changes vs the baseline
 
-See `results/changes_vs_baseline.md`: 1 regressions, 141 improvements, 16 other status changes versus *V3 capability-suite baseline: StepSolver 0.1.0 (Jayfraggs/stepsolver main @ 890302b6) and SymPy 1.14.0, measured in a sandbox BEFORE the V2 features existed. Case-level statuses only (no scores/timings), so 'changes vs baseline' lists per-case regressions and improvements.*.
+See `results/changes_vs_baseline.md`: 1 regressions, 182 improvements, 5 other status changes versus *V3 capability-suite baseline: StepSolver 0.1.0 (Jayfraggs/stepsolver main @ 890302b6) and SymPy 1.14.0, measured in a sandbox BEFORE the V2 features existed. Case-level statuses only (no scores/timings), so 'changes vs baseline' lists per-case regressions and improvements.*.
 

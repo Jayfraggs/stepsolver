@@ -152,28 +152,29 @@ def _solve_raw_ode(
                 reason_code="unsupported",
                 steps=(),
             )
+    from stepsolver.ode_classifier import cached_checkodesol, solve_ode_fast
+
     try:
-        hints = sp.classify_ode(eq, y_fn)
-    except Exception:
-        return UnsolvedResult(
-            query=query,
-            reason="Could not classify ODE.",
-            reason_code="unsupported",
-            steps=(),
-        )
-    method_label = _classify_ode_method(hints, order)
-    if method_label is None or order not in {1, 2}:
-        return UnsolvedResult(
-            query=query,
-            reason=f"Unsupported ODE family (order={order}, hints={hints[:2]}).",
-            reason_code="unsupported",
-            steps=(),
-        )
-    try:
-        sol_raw = sp.dsolve(eq, y_fn)
+        sol_raw, classified = solve_ode_fast(eq, y_fn)
     except Exception:
         return UnsolvedResult(
             query=query, reason="Symbolic ODE solver failed.", reason_code="unsupported", steps=()
+        )
+    method_label: str | None
+    if classified is not None:
+        method_label = _classify_ode_method((classified.hint,), order) or classified.method_label
+    else:
+        try:
+            hints = sp.classify_ode(eq, y_fn)
+        except Exception:
+            hints = ()
+        method_label = _classify_ode_method(hints, order)
+    if not method_label or order not in {1, 2}:
+        return UnsolvedResult(
+            query=query,
+            reason=f"Unsupported ODE family (order={order}).",
+            reason_code="unsupported",
+            steps=(),
         )
     if not isinstance(sol_raw, sp.Equality):
         return UnsolvedResult(
@@ -182,8 +183,8 @@ def _solve_raw_ode(
             reason_code="unsupported",
             steps=(),
         )
-    verified, residual = sp.checkodesol(eq, sol_raw, y_fn)
-    if verified is not True or not _is_zero(residual):
+    verified, residual = cached_checkodesol(eq, sol_raw, y_fn)
+    if not verified or not isinstance(residual, sp.Basic) or not _is_zero(residual):
         return UnsolvedResult(
             query=query,
             reason="Candidate ODE solution failed substitution residual check.",
@@ -301,7 +302,8 @@ def solve_ode_ivp_steps(
     particular = sp.simplify(y_gen.xreplace(const_map))
     part_eq = sp.Eq(y_fn, particular)
     ok_ode, res_ode = sp.checkodesol(eq, part_eq, y_fn)
-    if ok_ode is not True or not _is_zero(res_ode):
+    res_basic = sp.Integer(res_ode) if isinstance(res_ode, int) else res_ode
+    if ok_ode is not True or not _is_zero(res_basic):
         return UnsolvedResult(
             query=query,
             reason="Particular solution failed ODE residual check.",

@@ -5,6 +5,10 @@ from __future__ import annotations
 import sympy as sp
 
 from stepsolver.derivation.limits_bounded import derive_bounded_oscillation_limit
+from stepsolver.derivation.limits_infinite import (
+    derive_infinite_radical_conjugate,
+    derive_infinite_limit,
+)
 from stepsolver.derivation.limits_lhopital import derive_lhopital_limit
 from stepsolver.derivation.limits_two_sided import derive_two_sided_nonexistence
 from stepsolver.derivation.model import (
@@ -76,78 +80,6 @@ def _derive_factorial_recurrence_limit(
     )
 
 
-def _derive_infinite_radical_conjugate(
-    expression: sp.Basic,
-    variable: sp.Symbol,
-    point: sp.Basic,
-    direction: str | None,
-    result: sp.Basic,
-) -> tuple[BackendDerivationStep, ...]:
-    """Rationalize ``x*(sqrt(x**2+c)-x)`` at positive infinity."""
-    if point != sp.oo:
-        return ()
-    difference = sp.simplify(expression / variable)
-    radicand = sp.simplify((difference + variable) ** 2)
-    constant = sp.simplify(radicand - variable**2)
-    if constant.has(variable) or constant.is_positive is not True:
-        return ()
-    root = sp.sqrt(variable**2 + constant)
-    if sp.simplify(difference - (root - variable)) != sp.Integer(0):
-        return ()
-    rationalized = constant * variable / (root + variable)
-    normalized = constant / (sp.sqrt(1 + constant / variable**2) + 1)
-    if sp.simplify(result - constant / 2) != sp.Integer(0):
-        return ()
-    displayed = BackendLimit(
-        expression=expression,
-        variable=variable,
-        point=point,
-        direction=direction,
-    )
-    rationalized_limit = BackendLimit(
-        expression=rationalized,
-        variable=variable,
-        point=point,
-        direction=direction,
-    )
-    normalized_limit = BackendLimit(
-        expression=normalized,
-        variable=variable,
-        point=point,
-        direction=direction,
-    )
-    return (
-        BackendDerivationStep(
-            rule="Multiply by the conjugate",
-            before=displayed,
-            after=rationalized_limit,
-            explanation="Use the conjugate so the difference of squares removes the subtraction.",
-            verification_method=VerificationMethod.SYMBOLIC_EQUIVALENCE,
-            verification_detail="Multiplying by the conjugate quotient preserves the expression.",
-            notes=(BackendMathNote(label="Conjugate", expression=root + variable),),
-        ),
-        BackendDerivationStep(
-            rule="Divide by the leading variable",
-            before=rationalized_limit,
-            after=normalized_limit,
-            explanation=(
-                "Divide numerator and denominator by the positive variable to expose terms "
-                "that vanish at infinity."
-            ),
-            verification_method=VerificationMethod.SYMBOLIC_EQUIVALENCE,
-            verification_detail="The normalized quotient is equal for sufficiently large values.",
-        ),
-        BackendDerivationStep(
-            rule="Evaluate the normalized limit",
-            before=normalized_limit,
-            after=result,
-            explanation="The reciprocal-square term tends to zero, so substitute its limit.",
-            verification_method=VerificationMethod.EXACT_ARITHMETIC,
-            verification_detail="Continuity of the square root gives the exact value.",
-        ),
-    )
-
-
 def _square_root_terms(expression: sp.Basic) -> tuple[sp.Basic, ...]:
     current = (
         (expression,)
@@ -158,91 +90,6 @@ def _square_root_terms(expression: sp.Basic) -> tuple[sp.Basic, ...]:
     )
     nested = tuple(item for argument in expression.args for item in _square_root_terms(argument))
     return (*current, *nested)
-
-
-def _derive_infinite_limit(
-    expression: sp.Basic,
-    variable: sp.Symbol,
-    point: sp.Basic,
-    direction: str | None,
-    result: sp.Basic,
-) -> tuple[BackendDerivationStep, ...]:
-    displayed_limit = BackendLimit(
-        expression=expression,
-        variable=variable,
-        point=point,
-        direction=direction,
-    )
-    numerator, denominator = sp.fraction(sp.together(expression))
-    try:
-        numerator_polynomial = sp.Poly(numerator, variable)
-        denominator_polynomial = sp.Poly(denominator, variable)
-    except sp.PolynomialError:
-        numerator_polynomial = None
-        denominator_polynomial = None
-    if numerator_polynomial is not None and denominator_polynomial is not None:
-        numerator_degree = numerator_polynomial.degree()
-        denominator_degree = denominator_polynomial.degree()
-        if numerator_degree <= denominator_degree:
-            numerator_leading = (
-                numerator_polynomial.coeff_monomial(variable**numerator_degree)
-                * variable**numerator_degree
-            )
-            denominator_leading = (
-                denominator_polynomial.coeff_monomial(variable**denominator_degree)
-                * variable**denominator_degree
-            )
-            return (
-                BackendDerivationStep(
-                    rule="Compare the leading powers",
-                    before=displayed_limit,
-                    after=result,
-                    explanation=(
-                        "At infinity, the highest-degree terms determine the ratio's limiting "
-                        "behavior."
-                    ),
-                    verification_method=VerificationMethod.SYMBOLIC_EQUIVALENCE,
-                    verification_detail=(
-                        "Lower-degree terms vanish relative to the leading powers."
-                    ),
-                    notes=(
-                        BackendMathNote(
-                            label="Leading-term ratio",
-                            expression=BackendLimit(
-                                expression=numerator_leading / denominator_leading,
-                                variable=variable,
-                                point=point,
-                            ),
-                        ),
-                    ),
-                ),
-            )
-    if expression.has(sp.exp(variable)) and result in {sp.oo, -sp.oo}:
-        generic_exponent = sp.Symbol("n", positive=True)
-        return (
-            BackendDerivationStep(
-                rule="Use exponential growth",
-                before=displayed_limit,
-                after=result,
-                explanation="An exponential grows faster than every fixed power of the variable.",
-                verification_method=VerificationMethod.SYMBOLIC_EQUIVALENCE,
-                verification_detail="The standard exponential-over-power growth rule applies.",
-                notes=(
-                    BackendMathNote(
-                        label="Growth rule",
-                        expression=BackendIdentity(
-                            left=BackendLimit(
-                                expression=sp.exp(variable) / variable**generic_exponent,
-                                variable=variable,
-                                point=sp.oo,
-                            ),
-                            right=sp.oo,
-                        ),
-                    ),
-                ),
-            ),
-        )
-    return ()
 
 
 def _derive_radical_rationalization(
@@ -518,7 +365,14 @@ def _derive_algebraic_limit(
             )
 
     if point in {sp.oo, -sp.oo}:
-        return _derive_infinite_limit(expression, variable, point, direction, result)
+        return derive_infinite_limit(
+            expression,
+            variable,
+            point,
+            direction,
+            result,
+            derive_limit_fn=derive_limit,
+        )
     return ()
 
 
@@ -536,7 +390,7 @@ def derive_limit(
         _derive_variable_power_limit,
         derive_bounded_oscillation_limit,
         _derive_radical_rationalization,
-        _derive_infinite_radical_conjugate,
+        derive_infinite_radical_conjugate,
         _derive_algebraic_limit,
         derive_two_sided_nonexistence,
     )

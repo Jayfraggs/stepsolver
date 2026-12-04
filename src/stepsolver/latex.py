@@ -18,10 +18,13 @@ from stepsolver.ast import (
     UnaryExpression,
     UnaryOperator,
 )
+from stepsolver.functions import LATEX_FUNCTION_TEMPLATES
 from stepsolver.results import (
     BooleanValue,
     ComplexNumber,
     ComplexRootsValue,
+    EmptySolutionSet,
+    IntervalSolutionSet,
     MappingValue,
     MathValue,
     NoSolutionValue,
@@ -29,6 +32,8 @@ from stepsolver.results import (
     PolarComplexNumber,
     ScalarValue,
     SequenceValue,
+    SolutionSet,
+    UniversalSolutionSet,
     UniversalSolutionValue,
 )
 
@@ -67,24 +72,41 @@ _NAMED_FUNCTIONS: dict[str, str] = {
     "sin": r"\sin",
     "cos": r"\cos",
     "tan": r"\tan",
+    "cot": r"\cot",
+    "sec": r"\sec",
+    "csc": r"\csc",
     "asin": r"\arcsin",
     "acos": r"\arccos",
     "atan": r"\arctan",
+    "arcsin": r"\arcsin",
+    "arccos": r"\arccos",
+    "arctan": r"\arctan",
     "sinh": r"\sinh",
     "cosh": r"\cosh",
     "tanh": r"\tanh",
+    "coth": r"\coth",
+    "sech": r"\operatorname{sech}",
+    "csch": r"\operatorname{csch}",
     "log": r"\log",
     "gamma": r"\Gamma",
     "zeta": r"\zeta",
     "erf": r"\operatorname{erf}",
     "asinh": r"\operatorname{arsinh}",
+    "acosh": r"\operatorname{arcosh}",
+    "atanh": r"\operatorname{artanh}",
+    "acoth": r"\operatorname{arcoth}",
+    "asech": r"\operatorname{arsech}",
+    "acsch": r"\operatorname{arcsch}",
     "sign": r"\operatorname{sgn}",
+    "sgn": r"\operatorname{sgn}",
 }
 
 
 def _format_fraction(value: Fraction) -> str:
     if value.denominator == 1:
         return str(value.numerator)
+    if value.numerator < 0:
+        return rf"-\frac{{{-value.numerator}}}{{{value.denominator}}}"
     return rf"\frac{{{value.numerator}}}{{{value.denominator}}}"
 
 
@@ -281,6 +303,10 @@ def _format_function(expression: FunctionCall) -> str:
         return rf"\psi\left({format_latex_expression(arguments[1])}\right)"
     if name in {"abs", "Abs"} and len(arguments) == 1:
         return rf"\left|{format_latex_expression(arguments[0])}\right|"
+    if name == "log" and len(arguments) == 2:
+        arg_val = format_latex_expression(arguments[0])
+        base_val = format_latex_expression(arguments[1])
+        return rf"\log_{{{base_val}}}\left({arg_val}\right)"
     if name == "all_real" and len(arguments) == 1:
         variable = format_latex_expression(arguments[0])
         return rf"{variable} \in \mathbb{{R}}"
@@ -321,7 +347,21 @@ def _format_function(expression: FunctionCall) -> str:
         return _format_system(arguments)
     if name == "row_operation" and len(arguments) == 3:
         return _format_row_operation(arguments)
-    rendered_arguments = ", ".join(format_latex_expression(item) for item in arguments)
+    return _format_template_or_named_function(name, arguments)
+
+
+def _format_template_or_named_function(
+    name: str,
+    arguments: tuple[Expression, ...],
+) -> str:
+    rendered_args = [format_latex_expression(item) for item in arguments]
+    template = LATEX_FUNCTION_TEMPLATES.get(name)
+    if template is not None and len(rendered_args) in {1, 2} and name not in _NAMED_FUNCTIONS:
+        if len(rendered_args) == 1 and "$0" in template and "$1" not in template:
+            return template.replace("$0", rendered_args[0])
+        if len(rendered_args) == 2 and "$1" in template:
+            return template.replace("$0", rendered_args[0]).replace("$1", rendered_args[1])
+    rendered_arguments = ", ".join(rendered_args)
     function = _NAMED_FUNCTIONS.get(name)
     if function is None:
         function = (
@@ -332,8 +372,76 @@ def _format_function(expression: FunctionCall) -> str:
     return rf"{function}\left({rendered_arguments}\right)"
 
 
+def _extract_negated(expression: Expression) -> Expression | None:
+    """Return the positive magnitude if ``expression`` has a leading unary negative sign."""
+    if isinstance(expression, UnaryExpression) and expression.operator is UnaryOperator.NEGATIVE:
+        return expression.operand
+    if isinstance(expression, Number) and expression.value < 0:
+        return Number(value=-expression.value)
+    if isinstance(expression, BinaryExpression):
+        if expression.operator is BinaryOperator.MULTIPLY:
+            pos_left = _extract_negated(expression.left)
+            if pos_left is not None:
+                if isinstance(pos_left, Number) and pos_left.value == 1:
+                    return expression.right
+                return BinaryExpression(
+                    operator=BinaryOperator.MULTIPLY,
+                    left=pos_left,
+                    right=expression.right,
+                )
+        if expression.operator is BinaryOperator.DIVIDE:
+            pos_left = _extract_negated(expression.left)
+            if pos_left is not None:
+                return BinaryExpression(
+                    operator=BinaryOperator.DIVIDE,
+                    left=pos_left,
+                    right=expression.right,
+                )
+        if expression.operator is BinaryOperator.SUBTRACT:
+            pos_left = _extract_negated(expression.left)
+            if pos_left is not None and _extract_negated(expression.right) is None:
+                return BinaryExpression(
+                    operator=BinaryOperator.ADD,
+                    left=pos_left,
+                    right=expression.right,
+                )
+        if expression.operator is BinaryOperator.ADD:
+            pos_left = _extract_negated(expression.left)
+            pos_right = _extract_negated(expression.right)
+            if pos_left is not None and pos_right is not None:
+                return BinaryExpression(
+                    operator=BinaryOperator.ADD,
+                    left=pos_left,
+                    right=pos_right,
+                )
+    return None
+
+
 def _format_binary(expression: BinaryExpression, *, parent_precedence: int) -> str:
     operator = expression.operator
+    if operator is BinaryOperator.MULTIPLY:
+        if isinstance(expression.left, Number):
+            if expression.left.value == 1:
+                return format_latex_expression(expression.right, parent_precedence=parent_precedence)
+            if expression.left.value == -1:
+                return _format_unary(
+                    UnaryExpression(operator=UnaryOperator.NEGATIVE, operand=expression.right),
+                    parent_precedence=parent_precedence,
+                )
+        if isinstance(expression.right, Number):
+            if expression.right.value == 1:
+                return format_latex_expression(expression.left, parent_precedence=parent_precedence)
+            if expression.right.value == -1:
+                return _format_unary(
+                    UnaryExpression(operator=UnaryOperator.NEGATIVE, operand=expression.left),
+                    parent_precedence=parent_precedence,
+                )
+    if (
+        operator is BinaryOperator.POWER
+        and isinstance(expression.right, Number)
+        and expression.right.value == 1
+    ):
+        return format_latex_expression(expression.left, parent_precedence=parent_precedence)
     if (
         operator is BinaryOperator.ADD
         and isinstance(expression.left, Symbol)
@@ -344,21 +452,51 @@ def _format_binary(expression: BinaryExpression, *, parent_precedence: int) -> s
             left=expression.right,
             right=expression.left,
         )
+    if operator is BinaryOperator.ADD:
+        pos_right = _extract_negated(expression.right)
+        if pos_right is not None:
+            expression = BinaryExpression(
+                operator=BinaryOperator.SUBTRACT,
+                left=expression.left,
+                right=pos_right,
+            )
+            operator = BinaryOperator.SUBTRACT
+    elif operator is BinaryOperator.SUBTRACT and not isinstance(expression.right, Number):
+        pos_right = _extract_negated(expression.right)
+        if pos_right is not None:
+            expression = BinaryExpression(
+                operator=BinaryOperator.ADD,
+                left=expression.left,
+                right=pos_right,
+            )
+            operator = BinaryOperator.ADD
+
     precedence = _PRECEDENCE[operator]
-    left_precedence = precedence + 1 if operator is BinaryOperator.POWER else precedence
-    left = format_latex_expression(expression.left, parent_precedence=left_precedence)
-    right_precedence = precedence if operator is BinaryOperator.POWER else precedence + 1
-    right = format_latex_expression(expression.right, parent_precedence=right_precedence)
     if operator is BinaryOperator.DIVIDE:
+        pos_num = _extract_negated(expression.left)
+        if pos_num is not None:
+            rendered = (
+                rf"-\frac{{{format_latex_expression(pos_num)}}}"
+                rf"{{{format_latex_expression(expression.right)}}}"
+            )
+            if parent_precedence > _UNARY_PRECEDENCE:
+                return rf"\left({rendered}\right)"
+            return rendered
         rendered = (
             rf"\frac{{{format_latex_expression(expression.left)}}}"
             rf"{{{format_latex_expression(expression.right)}}}"
         )
     elif operator is BinaryOperator.POWER:
+        left = format_latex_expression(expression.left, parent_precedence=precedence + 1)
+        right = format_latex_expression(expression.right, parent_precedence=precedence)
         rendered = rf"{left}^{{{right}}}"
     elif operator is BinaryOperator.MULTIPLY:
+        left = format_latex_expression(expression.left, parent_precedence=precedence)
+        right = format_latex_expression(expression.right, parent_precedence=precedence + 1)
         rendered = rf"{left} \cdot {right}"
     else:
+        left = format_latex_expression(expression.left, parent_precedence=precedence)
+        right = format_latex_expression(expression.right, parent_precedence=precedence + 1)
         if operator is BinaryOperator.SUBTRACT and right.startswith("-"):
             right = rf"\left({right}\right)"
         rendered = f"{left} {operator.value} {right}"
@@ -377,6 +515,38 @@ def _format_number(expression: Number, *, parent_precedence: int) -> str:
 
 def _format_unary(expression: UnaryExpression, *, parent_precedence: int) -> str:
     """Render a unary expression with precedence-aware grouping."""
+    if (
+        expression.operator is UnaryOperator.NEGATIVE
+        and isinstance(expression.operand, UnaryExpression)
+        and expression.operand.operator is UnaryOperator.NEGATIVE
+    ):
+        return format_latex_expression(
+            expression.operand.operand, parent_precedence=parent_precedence
+        )
+    if (
+        expression.operator is UnaryOperator.NEGATIVE
+        and isinstance(expression.operand, Number)
+        and expression.operand.value < 0
+    ):
+        return format_latex_expression(
+            Number(value=-expression.operand.value),
+            parent_precedence=parent_precedence,
+        )
+    if (
+        expression.operator is UnaryOperator.NEGATIVE
+        and isinstance(expression.operand, BinaryExpression)
+        and expression.operand.operator is BinaryOperator.DIVIDE
+    ):
+        num = expression.operand.left
+        den = expression.operand.right
+        pos_num = _extract_negated(num)
+        if pos_num is not None:
+            rendered = rf"\frac{{{format_latex_expression(pos_num)}}}{{{format_latex_expression(den)}}}"
+        else:
+            rendered = rf"-\frac{{{format_latex_expression(num)}}}{{{format_latex_expression(den)}}}"
+        if parent_precedence > _UNARY_PRECEDENCE:
+            return rf"\left({rendered}\right)"
+        return rendered
     operand = format_latex_expression(expression.operand, parent_precedence=40)
     if expression.operator is UnaryOperator.FACTORIAL:
         rendered = f"{operand}!"
@@ -385,6 +555,76 @@ def _format_unary(expression: UnaryExpression, *, parent_precedence: int) -> str
     if parent_precedence > _UNARY_PRECEDENCE:
         return rf"\left({rendered}\right)"
     return rendered
+
+
+def _try_format_boolean_relation_latex(text: str) -> str | None:
+    """Render boolean combinations of inequalities without falling back to ``\\mathtt``."""
+    stripped = text.strip()
+    if not stripped or not any(op in stripped for op in ("<", ">")):
+        return None
+    if not any(op in stripped for op in ("&", "|")) and "(" not in stripped:
+        return None
+    from stepsolver.errors import ParseError
+    from stepsolver.parser import parse_expression
+
+    def _split_top_level(s: str, sep: str) -> list[str]:
+        parts: list[str] = []
+        depth = 0
+        start = 0
+        for idx, ch in enumerate(s):
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+            elif depth == 0 and ch == sep:
+                parts.append(s[start:idx].strip())
+                start = idx + 1
+        parts.append(s[start:].strip())
+        return parts
+
+    def _strip_outer_parens(s: str) -> str:
+        s = s.strip()
+        while len(s) >= 2 and s.startswith("(") and s.endswith(")"):
+            depth = 0
+            matched = True
+            for idx, ch in enumerate(s):
+                if ch == "(":
+                    depth += 1
+                elif ch == ")":
+                    depth -= 1
+                    if depth == 0 and idx < len(s) - 1:
+                        matched = False
+                        break
+            if not matched:
+                break
+            s = s[1:-1].strip()
+        return s
+
+    def _render_node(s: str) -> str | None:
+        inner = _strip_outer_parens(s)
+        or_parts = _split_top_level(inner, "|")
+        if len(or_parts) > 1:
+            rendered = [_render_node(part) for part in or_parts]
+            if any(item is None for item in rendered):
+                return None
+            return r" \lor ".join(
+                rf"\left({item}\right)" if r"\land" in item else item
+                for item in rendered
+                if item is not None
+            )
+        and_parts = _split_top_level(inner, "&")
+        if len(and_parts) > 1:
+            rendered = [_render_node(part) for part in and_parts]
+            if any(item is None for item in rendered):
+                return None
+            return r" \land ".join(item for item in rendered if item is not None)
+        try:
+            ast = parse_expression(inner)
+        except ParseError:
+            return None
+        return format_latex_expression(ast)
+
+    return _render_node(stripped)
 
 
 def format_latex_expression(expression: Expression, *, parent_precedence: int = 0) -> str:
@@ -401,6 +641,14 @@ def format_latex_expression(expression: Expression, *, parent_precedence: int = 
         constants = {"pi": r"\pi", "e": "e", "i": "i", "oo": r"\infty"}
         return constants[expression.name.value]
     if isinstance(expression, OpaqueExpression):
+        stripped_opaque = expression.text.strip()
+        if stripped_opaque == "undefined":
+            return r"\text{undefined}"
+        if stripped_opaque == "No solution":
+            return r"\text{No solution}"
+        bool_latex = _try_format_boolean_relation_latex(stripped_opaque)
+        if bool_latex is not None:
+            return bool_latex
         escaped = expression.text.replace("_", r"\_").replace("{", r"\{").replace("}", r"\}")
         return rf"\mathtt{{{escaped}}}"
     if isinstance(expression, SequenceExpression):
@@ -427,6 +675,52 @@ def format_latex_expression(expression: Expression, *, parent_precedence: int = 
     if isinstance(expression, UnaryExpression):
         return _format_unary(expression, parent_precedence=parent_precedence)
     return _format_binary(expression, parent_precedence=parent_precedence)
+
+
+def format_solution_set_latex(solution_set: SolutionSet) -> str:
+    """Render a typed solution set in canonical LaTeX notation."""
+    if isinstance(solution_set, IntervalSolutionSet):
+        if not solution_set.intervals:
+            return r"\varnothing"
+        from stepsolver.errors import ParseError
+        from stepsolver.parser import parse_expression
+
+        def _endpoint_latex(token: str) -> str:
+            t = token.strip()
+            if t == "oo":
+                return r"\infty"
+            if t == "-oo":
+                return r"-\infty"
+            try:
+                return format_latex_expression(parse_expression(t))
+            except ParseError:
+                return t
+
+        rendered_intervals: list[str] = []
+        for iv in solution_set.intervals:
+            iv_s = iv.strip()
+            if len(iv_s) >= 2 and iv_s[0] in "([{" and iv_s[-1] in ")]}" and "," in iv_s:
+                l_brk = r"\left(" if iv_s[0] == "(" else (r"\left[" if iv_s[0] == "[" else r"\left\{")
+                r_brk = r"\right)" if iv_s[-1] == ")" else (r"\right]" if iv_s[-1] == "]" else r"\right\}")
+                inner = iv_s[1:-1]
+                lo_str, hi_str = inner.split(",", 1)
+                rendered_intervals.append(f"{l_brk}{_endpoint_latex(lo_str)}, {_endpoint_latex(hi_str)}{r_brk}")
+            elif iv_s.startswith("{") and iv_s.endswith("}"):
+                items = [_endpoint_latex(p) for p in iv_s[1:-1].split(",") if p.strip()]
+                rendered_intervals.append(rf"\left\{{{', '.join(items)}\right\}}")
+            else:
+                rendered_intervals.append(_endpoint_latex(iv_s))
+        return r" \cup ".join(rendered_intervals)
+    if isinstance(solution_set, EmptySolutionSet):
+        return r"\varnothing"
+    if isinstance(solution_set, UniversalSolutionSet):
+        domain = r"\mathbb{R}" if solution_set.domain is SolutionDomain.REAL else r"\mathbb{C}"
+        base = rf"\text{{all values in }}{domain}"
+        if solution_set.exclusions:
+            excluded = ", ".join(format_latex_expression(item) for item in solution_set.exclusions)
+            return rf"{base}\text{{ except }}{excluded}"
+        return base
+    return r"\text{Solution set}"
 
 
 def format_latex_value(value: MathValue) -> str:

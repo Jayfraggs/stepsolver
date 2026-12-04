@@ -47,7 +47,7 @@ def _linear_tangent_square(
     variable: sp.Symbol,
     result: sp.Basic,
 ) -> tuple[BackendDerivationStep, ...]:
-    if not integrand.has(sp.tan):
+    if not integrand.has(sp.tan) or not integrand.has(variable * sp.tan(variable) ** 2):
         return ()
     if not _matches(integrand, variable * sp.tan(variable) ** 2):
         return ()

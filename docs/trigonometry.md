@@ -12,7 +12,7 @@ Special angles use exact rational multiples of `pi`. Inverse trig functions use 
 
 ## Identity rules
 
-The supported identity family includes reciprocal, quotient, Pythagorean, double-angle, half-angle, sum/difference, and product-to-sum transformations. Identity proving is deterministic and depth-bounded. A failed proof returns `unsupported` rather than inventing a derivation.
+The supported identity family includes reciprocal, quotient, Pythagorean, double-angle, half-angle, sum/difference, and product-to-sum transformations, together with exact constant normalization for rationalized reciprocal trig values (`sec`/`csc`), trig-of-inverse-trig reductions, arctangent linear combinations, hyperbolic functions of rational logarithms, and real logarithmic forms for inverse hyperbolic constants. Identity proving is deterministic and depth-bounded. A failed proof returns `unsupported` rather than inventing a derivation.
 
 ## Triangles
 

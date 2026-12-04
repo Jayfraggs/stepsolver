@@ -64,7 +64,7 @@ def solver() -> Solver:
             "Result: 2 * x + 2",
         ),
         ("simplify(-x+x)", "Combine like terms", "Result: 0"),
-        ("simplify(x^1)", "Apply algebraic identities", "Result: x"),
+        ("simplify(x^1)", "Apply exponent laws", "Result: x"),
     ],
 )
 def test_adapted_simplification_cases_use_recognizable_human_rules(
@@ -150,7 +150,7 @@ def test_adapted_equation_cases_keep_complete_classroom_derivations(
         ),
         (
             "simplify(sin(x)^2+cos(x)^2)",
-            "Apply algebraic identities",
+            "Apply fundamental Pythagorean or hyperbolic identity",
             "Result: 1",
         ),
     ],

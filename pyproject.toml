@@ -775,6 +775,9 @@ error-on-warning = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q --strict-markers --strict-config"
+markers = [
+    "perf_wallclock: wall-clock performance threshold assertions (exclude on slow CI with -m 'not perf_wallclock')",
+]
 
 [tool.coverage.run]
 branch = true

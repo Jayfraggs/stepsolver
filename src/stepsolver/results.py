@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum, StrEnum
 from fractions import Fraction
 from typing import TYPE_CHECKING
@@ -26,6 +26,7 @@ class ReasonCode(StrEnum):
     DOMAIN_UNDECIDABLE = "domain_undecidable"
     SIGN_UNDECIDABLE = "sign_undecidable"
     ZERO_UNDECIDABLE = "zero_undecidable"
+    NON_HOLOMORPHIC = "non_holomorphic"
     TIMEOUT = "timeout"
     LIMIT_EXCEEDED = "limit_exceeded"
     BACKEND_ERROR = "backend_error"
@@ -111,6 +112,10 @@ class SolveOptions:
     include_scenes: bool = False
 
 
+def _empty_variables() -> dict[str, Expression]:
+    return {}
+
+
 @dataclass(frozen=True, slots=True, kw_only=True)
 class EvalContext:
     """Evaluation preferences for calculator-style parsing and numeric output."""
@@ -118,12 +123,8 @@ class EvalContext:
     angle_mode: str = "RADIANS"
     precision: int | None = None
     number_format: str = "exact"
-    variables: dict[str, Expression] = None  # type: ignore[assignment]
+    variables: dict[str, Expression] = field(default_factory=_empty_variables)
     ans: Expression | None = None
-
-    def __post_init__(self) -> None:
-        if self.variables is None:
-            object.__setattr__(self, "variables", {})
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -172,6 +173,8 @@ class SolutionStep:
     explanation_parts: tuple[str | InlineMath, ...] = ()
     notes: tuple[StepNote, ...] = ()
     introduced_constraints: tuple[StepConstraint, ...] = ()
+    kind: str | None = None
+    focus: Expression | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

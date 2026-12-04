@@ -42,29 +42,12 @@ Reproduce any row after setup: `envs/judge/bin/python bench/runner.py --solver <
 | DM12 | SymPy (direct) | `Evaluate acos(-3/2)` | undefined | `{"kind": "expr", "text": "acos(-3/2)"}` | `sympy.simplify(parse(expr))` | fabricated_solution |
 | DM13 | SymPy (direct) | `Evaluate factorial(-3)` | undefined | `{"kind": "expr", "text": "zoo"}` | `sympy.simplify(parse(expr))` | fabricated_solution |
 | DM14 | SymPy (direct) | `Evaluate 0^(-1)` | undefined | `{"kind": "expr", "text": "zoo"}` | `sympy.simplify(parse(expr))` | fabricated_solution |
-| TR04 | StepSolver | `Evaluate sec(pi/12)` | -sqrt(2) + sqrt(6) | `2 * sqrt(2) / (1 + sqrt(3))` | `Solver().solve('simplify(sec(pi/12))')` | invalid_answer |
-| TR05 | StepSolver | `Evaluate csc(pi/12)` | sqrt(2) + sqrt(6) | `2 * sqrt(2) / (-1 + sqrt(3))` | `Solver().solve('simplify(csc(pi/12))')` | invalid_answer |
-| TR10 | StepSolver | `Evaluate atan(1) + atan(2) + atan(3)` | pi | `pi / 4 + atan(2) + atan(3)` | `Solver().solve('simplify(atan(1) + atan(2) + atan(3))')` | invalid_answer |
-| TR13 | StepSolver | `Evaluate cos(2*atan(1/2))` | 3/5 | `cos(2 * atan(1/2))` | `Solver().solve('simplify(cos(2*atan(1/2)))')` | invalid_answer |
-| TR14 | StepSolver | `Evaluate cosh(log(2))` | 5/4 | `cosh(log(2))` | `Solver().solve('simplify(cosh(log(2)))')` | invalid_answer |
-| TR15 | StepSolver | `Evaluate sinh(log(3))` | 4/3 | `sinh(log(3))` | `Solver().solve('simplify(sinh(log(3)))')` | invalid_answer |
-| TR16 | StepSolver | `Evaluate tanh(log(2))` | 3/5 | `tanh(log(2))` | `Solver().solve('simplify(tanh(log(2)))')` | invalid_answer |
-| TR17 | StepSolver | `Evaluate coth(log(2))` | 5/3 | `coth(log(2))` | `Solver().solve('simplify(coth(log(2)))')` | invalid_answer |
-| TR18 | StepSolver | `Evaluate sech(log(2))` | 4/5 | `sech(log(2))` | `Solver().solve('simplify(sech(log(2)))')` | invalid_answer |
-| TR19 | StepSolver | `Evaluate csch(log(1 + sqrt(2)))` | 1 | `csch(log(1 + sqrt(2)))` | `Solver().solve('simplify(csch(log(1 + sqrt(2))))')` | invalid_answer |
-| TR20 | StepSolver | `Evaluate asinh(3/4)` | log(2) | `asinh(3/4)` | `Solver().solve('simplify(asinh(3/4))')` | invalid_answer |
-| TR21 | StepSolver | `Evaluate acosh(5/3)` | log(3) | `acosh(5/3)` | `Solver().solve('simplify(acosh(5/3))')` | invalid_answer |
-| TR22 | StepSolver | `Evaluate atanh(1/2)` | log(3)/2 | `atanh(1/2)` | `Solver().solve('simplify(atanh(1/2))')` | invalid_answer |
-| TR23 | StepSolver | `Evaluate acoth(3)` | log(2)/2 | `acoth(3)` | `Solver().solve('simplify(acoth(3))')` | invalid_answer |
-| TR24 | StepSolver | `Evaluate asech(1/2)` | log(sqrt(3) + 2) | `asech(1/2)` | `Solver().solve('simplify(asech(1/2))')` | invalid_answer |
-| TR25 | StepSolver | `Evaluate acsch(3/4)` | log(3) | `acsch(3/4)` | `Solver().solve('simplify(acsch(3/4))')` | invalid_answer |
-| IN25 | StepSolver | `Evaluate the definite integral of sinh(x) fr` | 1/4 | `-1 + cosh(log(2))` | `Solver().solve('integrate(sinh(x), x, 0, log(2))')` | invalid_answer |
-| DM07 | StepSolver | `Evaluate asin(2)` | undefined | `{"kind": "expr", "text": "asin(2)"}` | `Solver().solve('simplify(asin(2))')` | fabricated_solution |
-| DM08 | StepSolver | `Evaluate acosh(1/2)` | undefined | `{"kind": "expr", "text": "i * pi / 3"}` | `Solver().solve('simplify(acosh(1/2))')` | fabricated_solution |
-| DM09 | StepSolver | `Evaluate log(-5)` | undefined | `{"kind": "expr", "text": "log(5) + i * pi"}` | `Solver().solve('simplify(log(-5))')` | fabricated_solution |
-| DM10 | StepSolver | `Evaluate sqrt(-4)` | undefined | `{"kind": "expr", "text": "2 * i"}` | `Solver().solve('simplify(sqrt(-4))')` | fabricated_solution |
-| DM11 | StepSolver | `Evaluate atanh(2)` | undefined | `{"kind": "expr", "text": "atanh(2)"}` | `Solver().solve('simplify(atanh(2))')` | fabricated_solution |
-| DM12 | StepSolver | `Evaluate acos(-3/2)` | undefined | `{"kind": "expr", "text": "acos(-3/2)"}` | `Solver().solve('simplify(acos(-3/2))')` | fabricated_solution |
+| TR20 | StepSolver | `Evaluate asinh(3/4)` | log(2) | `log(2)` | `Solver().solve('simplify(asinh(3/4))')` | invalid_answer |
+| TR21 | StepSolver | `Evaluate acosh(5/3)` | log(3) | `log(3)` | `Solver().solve('simplify(acosh(5/3))')` | invalid_answer |
+| TR22 | StepSolver | `Evaluate atanh(1/2)` | log(3)/2 | `log(3) / 2` | `Solver().solve('simplify(atanh(1/2))')` | invalid_answer |
+| TR23 | StepSolver | `Evaluate acoth(3)` | log(2)/2 | `log(2) / 2` | `Solver().solve('simplify(acoth(3))')` | invalid_answer |
+| TR24 | StepSolver | `Evaluate asech(1/2)` | log(sqrt(3) + 2) | `log(sqrt(3) + 2)` | `Solver().solve('simplify(asech(1/2))')` | invalid_answer |
+| TR25 | StepSolver | `Evaluate acsch(3/4)` | log(3) | `log(3)` | `Solver().solve('simplify(acsch(3/4))')` | invalid_answer |
 
 Rows with status `valid` but not strictly correct have the right value and miss a declared domain-reporting or form requirement.
 
@@ -77,7 +60,15 @@ Rows with status `valid` but not strictly correct have the right value and miss 
 
 **Automatically detected invalid/misrendered steps** (consecutive-step equivalence check; a displayed step that is not equivalent to the one before it):
 
-None detected.
+| Engine | Case | Evidence |
+|---|---|---|
+| StepSolver | CX08 | invalid step(s): step 1 (after): '3 + 4 * i' not equivalent to previous expression; step 2 (after): '3 - 4 * i' not equivalent to previous expression |
+| StepSolver | DM07 | invalid step(s): step 1 (before): 'simplify(asin(2))' not equivalent to previous expression; step 3 (before): 'simplify(asin(2))' not equivalent to previous expression |
+| StepSolver | DM08 | invalid step(s): step 1 (before): 'simplify(acosh(1 / 2))' not equivalent to previous expression; step 3 (before): 'simplify(acosh(1 / 2))' not equivalent to previous expression |
+| StepSolver | DM09 | invalid step(s): step 1 (before): 'simplify(log(-5))' not equivalent to previous expression; step 3 (before): 'simplify(log(-5))' not equivalent to previous expression |
+| StepSolver | DM10 | invalid step(s): step 1 (before): 'simplify(sqrt(-4))' not equivalent to previous expression; step 3 (before): 'simplify(sqrt(-4))' not equivalent to previous expression |
+| StepSolver | DM11 | invalid step(s): step 1 (before): 'simplify(atanh(2))' not equivalent to previous expression; step 3 (before): 'simplify(atanh(2))' not equivalent to previous expression |
+| StepSolver | DM12 | invalid step(s): step 1 (before): 'simplify(acos(-3 / 2))' not equivalent to previous expression; step 3 (before): 'simplify(acos(-3 / 2))' not equivalent to previous expression |
 
 **Derivations replaced by a direct-evaluation override (steps do not produce the answer):** none.
 **Workings from a code path separate from the answer:** SymPy (direct) SG13, SymPy (direct) SG14, SymPy (direct) SG15, SymPy (direct) IN01, SymPy (direct) IN02, SymPy (direct) IN03, SymPy (direct) IN04, SymPy (direct) IN05, SymPy (direct) IN06, SymPy (direct) IN07, SymPy (direct) IN08, SymPy (direct) IN09, SymPy (direct) IN10, SymPy (direct) IN11, SymPy (direct) IN12, SymPy (direct) IN13, SymPy (direct) IN14, SymPy (direct) IN15, SymPy (direct) IN16, SymPy (direct) IN17, SymPy (direct) IN18, SymPy (direct) IN19, SymPy (direct) IN20, SymPy (direct) IN21, SymPy (direct) IN22, SymPy (direct) IN23, SymPy (direct) IN24, SymPy (direct) IN25, SymPy (direct) IN26, SymPy (direct) IN27, SymPy (direct) IN28, SymPy (direct) IN29, SymPy (direct) IN30, SymPy (direct) IN31, SymPy (direct) IN32, SymPy (direct) IN33, SymPy (direct) IN34, SymPy (direct) IN35, SymPy (direct) IN36, SymPy (direct) IN37, SymPy (direct) IN38, SymPy (direct) IN39, SymPy (direct) IN40, SymPy (direct) IN41, SymPy (direct) IN42, SymPy (direct) IN43, SymPy (direct) IN44, SymPy (direct) IN45.
@@ -94,7 +85,7 @@ None detected.
 - **SymPy (direct)** no API: none
   - declared unsolved by the engine: none
 - **StepSolver** no API: none
-  - declared unsolved by the engine: SQ19 (UnsolvedResult: The symbolic backend could not evaluate this operation), IN01 (UnsolvedResult: The symbolic backend could not evaluate this operation), IN12 (UnsolvedResult: The symbolic backend computed a result, but it could n), DM03 (UnsolvedResult: The symbolic backend computed a result, but it could n), DM04 (UnsolvedResult: The symbolic backend computed a result, but it could n), DM05 (UnsolvedResult: The symbolic backend computed a result, but it could n), DM06 (UnsolvedResult: The symbolic backend computed a result, but it could n), DM13 (UnsolvedResult: The symbolic backend computed a result, but it could n)
+  - declared unsolved by the engine: none
 
 ## 5. Parsing / input-format incompatibilities
 
@@ -105,22 +96,7 @@ Cases that needed a documented adapter override/normalisation/composition: SymPy
 
 ## 6. Runtime and dependency failures
 
-- **StepSolver CX07** runtime_error: `QueryError: Unsupported function: conjugate. StepSolver only evaluates documented functions.`  (call: `Solver().solve('simplify(conjugate(3 + 4*i))')`)
-- **StepSolver CX08** runtime_error: `QueryError: Unsupported function: conjugate. StepSolver only evaluates documented functions.`  (call: `Solver().solve('simplify(conjugate((2 + i)^2))')`)
-- **StepSolver CX09** runtime_error: `QueryError: Unsupported function: conjugate. StepSolver only evaluates documented functions.`  (call: `Solver().solve('simplify(i*conjugate(2 - 3*i))')`)
-- **StepSolver CX16** runtime_error: `QueryError: Unsupported function: arg. StepSolver only evaluates documented functions.`  (call: `Solver().solve('simplify(arg(-1 + i))')`)
-- **StepSolver CX17** runtime_error: `QueryError: Unsupported function: re. StepSolver only evaluates documented functions.`  (call: `Solver().solve('simplify(re((1 + 2*i)^3))')`)
-- **StepSolver CX18** runtime_error: `QueryError: Unsupported function: im. StepSolver only evaluates documented functions.`  (call: `Solver().solve('simplify(im((1 + 2*i)^3))')`)
-- **StepSolver SG01** runtime_error: `QueryError: Unsupported function: sign. StepSolver only evaluates documented functions.`  (call: `Solver().solve('simplify(sign(-5))')`)
-- **StepSolver SG02** runtime_error: `QueryError: Unsupported function: sign. StepSolver only evaluates documented functions.`  (call: `Solver().solve('simplify(sign(0))')`)
-- **StepSolver SG03** runtime_error: `QueryError: Unsupported function: sign. StepSolver only evaluates documented functions.`  (call: `Solver().solve('simplify(sign(2 - sqrt(5)))')`)
-- **StepSolver SG04** runtime_error: `QueryError: Unsupported function: sign. StepSolver only evaluates documented functions.`  (call: `Solver().solve('simplify(sign(pi - 22/7))')`)
-- **StepSolver SG05** runtime_error: `QueryError: Unsupported function: sign. StepSolver only evaluates documented functions.`  (call: `Solver().solve('simplify(sign(sin(7)))')`)
-- **StepSolver SG06** runtime_error: `QueryError: Unsupported function: sign. StepSolver only evaluates documented functions.`  (call: `Solver().solve('simplify(sign(-3)*sign(-2)*sign(5))')`)
-- **StepSolver SG07** runtime_error: `QueryError: Unsupported function: sign. StepSolver only evaluates documented functions.`  (call: `Solver().solve('simplify(sign(x)*abs(x))')`)
-- **StepSolver SG08** runtime_error: `QueryError: Unsupported function: sign. StepSolver only evaluates documented functions.`  (call: `Solver().solve('simplify(sign(x^2 + 1))')`)
-- **StepSolver SG13** runtime_error: `QueryError: Unsupported function: sign. StepSolver only evaluates documented functions.`  (call: `Solver().solve('integrate(sign(x), x)')`)
-- **StepSolver SG15** runtime_error: `QueryError: Unsupported function: sign. StepSolver only evaluates documented functions.`  (call: `Solver().solve('integrate(x*sign(x), x)')`)
+- No runtime errors, timeouts or infrastructure failures in the main pass.
 - **SymPy (direct) / heavy_equation**: worker timeout after 15s - external kill needed
 - **SymPy (direct) / untrusted_input_canary**: INPUT EVALUATED AS PYTHON (math.factorial(4)=24 reached the solver): "24"
 

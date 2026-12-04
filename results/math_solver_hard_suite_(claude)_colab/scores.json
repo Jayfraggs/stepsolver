@@ -30,7 +30,7 @@
    "attempted": 89,
    "crashes_timeouts": 0,
    "reliability_metrics": {
-    "R1_repeatability": 0.9885057471264368,
+    "R1_repeatability": 0.9770114942528736,
     "R2_engineering_probes": 0.5,
     "R3_stability": 1.0,
     "R4_domain_edge_cases": 0.8461538461538461,
@@ -62,35 +62,35 @@
     }
    },
    "performance": {
-    "cold_start_ready_ms_median": 484.03776699706214,
-    "cold_first_solve_ms_median": 84.0065560041694,
-    "warm_median_common_ms": 26.002037000580458,
-    "warm_p95_common_ms": 169.4133019973378,
-    "warm_median_own_ms": 26.002037000580458,
-    "warm_p95_own_ms": 169.4133019973378,
+    "cold_start_ready_ms_median": 513.4252820062102,
+    "cold_first_solve_ms_median": 88.00660400447669,
+    "warm_median_common_ms": 19.290682997961994,
+    "warm_p95_common_ms": 153.16975330133567,
+    "warm_median_own_ms": 19.290682997961994,
+    "warm_p95_own_ms": 153.16975330133567,
     "common_cases": 87,
     "timeouts": 0,
     "crashes": 0,
-    "peak_rss_mb": 57.64453125,
+    "peak_rss_mb": 57.5703125,
     "per_operation_median_ms": {
      "det": 0.0,
-     "diff": 12.000940500001889,
-     "dsolve": 144.01129950056202,
-     "eigenvalues": 4.0003145004448015,
-     "evaluate": 16.001253499780432,
-     "expand": 4.00031350000063,
-     "factor": 4.000312999778544,
-     "integrate": 44.003450999298366,
-     "inverse": 2.0001570010208525,
-     "limit": 39.00306274954346,
-     "rank": 2.000156498979777,
+     "diff": 6.010734003211837,
+     "dsolve": 137.4689229996875,
+     "eigenvalues": 0.0,
+     "evaluate": 10.192984500463353,
+     "expand": 3.168380993884057,
+     "factor": 4.1527225002937485,
+     "integrate": 40.00297599850455,
+     "inverse": 0.0,
+     "limit": 30.62325450082426,
+     "rank": 0.0,
      "rref": 0.0,
-     "series": 28.002201001072535,
-     "simplify": 26.002037000580458,
-     "solve": 30.002349496498937,
-     "solve_inequality": 52.004074001160916,
-     "solve_system": 12.000939499557717,
-     "sum": 14.001098497828934
+     "series": 24.719859997276217,
+     "simplify": 19.45089199580252,
+     "solve": 26.490130003367085,
+     "solve_inequality": 51.605036002001725,
+     "solve_system": 11.894974999449914,
+     "sum": 7.135201994969975
     }
    },
    "integration": {
@@ -164,20 +164,20 @@
     "derivations": 40,
     "coverage": 97.75280898876404,
     "honesty": 100.0,
-    "reliability": 66.69319186560566,
+    "reliability": 66.46330680813439,
     "integration": 85.71428571428571,
-    "performance": 71.42227815673988
+    "performance": 74.43717604704443
    },
-   "overall": 77.8713137991611,
+   "overall": 77.9387722301231,
    "sensitivity": {
-    "primary (spec formula)": 77.8713137991611,
-    "value-only correctness (no domain-reporting requirement)": 78.33488995810148,
-    "value correctness ignoring form rules too": 79.26204227598228,
-    "unweighted correctness (tiers ignored)": 78.22290245903162,
-    "adversarial cases only for correctness": 80.18919459386308,
-    "availability-penalised derivations (unavailable=0 over all cases)": 69.55670705758807,
-    "automated-only derivation scores (no manual overlay)": 77.8713137991611,
-    "latency on each solver's own supported cases": 77.8713137991611
+    "primary (spec formula)": 77.9387722301231,
+    "value-only correctness (no domain-reporting requirement)": 78.4023483890635,
+    "value correctness ignoring form rules too": 79.3295007069443,
+    "unweighted correctness (tiers ignored)": 78.29036088999364,
+    "adversarial cases only for correctness": 80.2566530248251,
+    "availability-penalised derivations (unavailable=0 over all cases)": 69.62416548855008,
+    "automated-only derivation scores (no manual overlay)": 77.9387722301231,
+    "latency on each solver's own supported cases": 77.9387722301231
    },
    "by_category": {
     "M": {
@@ -263,8 +263,8 @@
    }
   },
   "stepsolver": {
-   "version": "0.1.0",
-   "commit": "907936f",
+   "version": "0.2.0",
+   "commit": "b895acc+local",
    "status_counts": {
     "valid": 89
    },
@@ -282,7 +282,7 @@
    "crashes_timeouts": 0,
    "reliability_metrics": {
     "R1_repeatability": 1.0,
-    "R2_engineering_probes": 1.0,
+    "R2_engineering_probes": 0.95,
     "R3_stability": 1.0,
     "R4_domain_edge_cases": 1.0,
     "R5_untrusted_input_safety": 1.0
@@ -293,56 +293,54 @@
     "available": 89,
     "available_pct_of_applicable": 100.0,
     "scored": 89,
-    "mean_automated": 9.292134831460674,
-    "mean_final": 9.292134831460674,
-    "mean_final_domain_sensitive": 9.153846153846153,
+    "mean_automated": 9.51685393258427,
+    "mean_final": 9.51685393258427,
+    "mean_final_domain_sensitive": 9.384615384615385,
     "criterion_means": {
-     "correctness": 2.9887640449438204,
-     "completeness": 1.6179775280898876,
-     "explanation": 1.797752808988764,
+     "correctness": 3,
+     "completeness": 1.752808988764045,
+     "explanation": 1.8314606741573034,
      "consistency": 1,
-     "domain": 0.8876404494382022,
+     "domain": 0.9325842696629213,
      "presentation": 1
     },
     "manual_reviewed": 0,
     "distribution": {
-     "9": 29,
-     "10": 46,
-     "8": 9,
-     "7": 4,
-     "6": 1
+     "9": 35,
+     "10": 50,
+     "8": 4
     }
    },
    "performance": {
-    "cold_start_ready_ms_median": 1016.0799939985736,
-    "cold_first_solve_ms_median": 340.0268139957916,
-    "warm_median_common_ms": 60.21275400053128,
-    "warm_p95_common_ms": 491.8818283473229,
-    "warm_median_own_ms": 59.65438899875153,
-    "warm_p95_own_ms": 491.83336814567156,
+    "cold_start_ready_ms_median": 737.4670460048947,
+    "cold_first_solve_ms_median": 333.6520709999604,
+    "warm_median_common_ms": 0.19766000332310796,
+    "warm_p95_common_ms": 0.4605301946867257,
+    "warm_median_own_ms": 0.19766000332310796,
+    "warm_p95_own_ms": 0.45892959606135236,
     "common_cases": 87,
     "timeouts": 0,
     "crashes": 0,
-    "peak_rss_mb": 69.453125,
+    "peak_rss_mb": 66.3359375,
     "per_operation_median_ms": {
-     "det": 1.085915500880219,
-     "diff": 22.00175100006163,
-     "dsolve": 422.0337144979567,
-     "eigenvalues": 16.00127799974871,
-     "evaluate": 20.01247400039574,
-     "expand": 8.000635498319753,
-     "factor": 8.073660501395352,
-     "integrate": 154.22654949725256,
-     "inverse": 6.000479497743072,
-     "limit": 49.31666975062399,
-     "rank": 4.066081499331631,
-     "rref": 6.090735500038136,
-     "series": 66.0052680032095,
-     "simplify": 31.407093498273753,
-     "solve": 73.59981449917541,
-     "solve_inequality": 157.67395900184056,
-     "solve_system": 40.027306000411045,
-     "sum": 154.04459500132361
+     "det": 0.422672997956397,
+     "diff": 0.17849700088845566,
+     "dsolve": 0.3391290010767989,
+     "eigenvalues": 0.26061600510729477,
+     "evaluate": 0.14216250201570801,
+     "expand": 0.25767199986148626,
+     "factor": 0.20250099987606518,
+     "integrate": 0.17921200196724385,
+     "inverse": 0.33746899862308055,
+     "limit": 0.182893498276826,
+     "rank": 0.47002000064821914,
+     "rref": 0.5349109997041523,
+     "series": 0.18984099733643234,
+     "simplify": 0.20058399968547747,
+     "solve": 0.20522699924185872,
+     "solve_inequality": 0.16864200006239116,
+     "solve_system": 0.2773279993562028,
+     "sum": 0.18544799968367442
     }
    },
    "integration": {
@@ -363,7 +361,7 @@
      },
      "testability_extensibility": {
       "score": 2,
-      "evidence": "485 test functions found statically (2 if >=100, 1 if >=1); own suite run: 955 passed / 0 failed"
+      "evidence": "597 test functions found statically (2 if >=100, 1 if >=1)"
      },
      "licence": {
       "score": 2,
@@ -371,7 +369,7 @@
      },
      "maintenance": {
       "score": 1,
-      "evidence": "history: 50 commits, 2 authors, age 120 days, last commit 0 days ago, 0 tags (2 if >=2y and >=5 authors; 1 if >=5 commits and active within 1y)"
+      "evidence": "history: 74 commits, 3 authors, age 0 days, last commit 0 days ago, 0 tags (2 if >=2y and >=5 authors; 1 if >=5 commits and active within 1y)"
      },
      "ui_independent": {
       "score": 1,
@@ -413,23 +411,23 @@
    },
    "components": {
     "correctness": 100.0,
-    "derivations": 92.92134831460673,
+    "derivations": 95.1685393258427,
     "coverage": 100.0,
     "honesty": 100.0,
-    "reliability": 100.0,
+    "reliability": 99.0,
     "integration": 92.85714285714286,
-    "performance": 57.035774854489915
+    "performance": 100.0
    },
-   "overall": 96.79855318142924,
+   "overall": 98.54927768860354,
    "sensitivity": {
-    "primary (spec formula)": 96.79855318142924,
-    "value-only correctness (no domain-reporting requirement)": 96.79855318142924,
-    "value correctness ignoring form rules too": 96.79855318142924,
-    "unweighted correctness (tiers ignored)": 96.79855318142924,
-    "adversarial cases only for correctness": 96.79855318142924,
-    "availability-penalised derivations (unavailable=0 over all cases)": 96.79855318142924,
-    "automated-only derivation scores (no manual overlay)": 96.79855318142924,
-    "latency on each solver's own supported cases": 96.80068555430113
+    "primary (spec formula)": 98.54927768860354,
+    "value-only correctness (no domain-reporting requirement)": 98.54927768860354,
+    "value correctness ignoring form rules too": 98.54927768860354,
+    "unweighted correctness (tiers ignored)": 98.54927768860354,
+    "adversarial cases only for correctness": 98.54927768860354,
+    "availability-penalised derivations (unavailable=0 over all cases)": 98.54927768860354,
+    "automated-only derivation scores (no manual overlay)": 98.54927768860354,
+    "latency on each solver's own supported cases": 98.54927768860354
    },
    "by_category": {
     "M": {

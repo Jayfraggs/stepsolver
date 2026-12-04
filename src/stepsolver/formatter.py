@@ -23,7 +23,9 @@ from stepsolver.results import (
     ComplexNumber,
     ComplexRootsValue,
     DivergentResult,
+    EmptySolutionSet,
     ExactResult,
+    IntervalSolutionSet,
     MappingValue,
     MathValue,
     NoSolutionValue,
@@ -33,8 +35,10 @@ from stepsolver.results import (
     ScalarValue,
     SequenceValue,
     SingularMatrixResult,
+    SolutionSet,
     SolveResult,
     UndefinedResult,
+    UniversalSolutionSet,
     UniversalSolutionValue,
 )
 
@@ -96,8 +100,51 @@ def _format_number(expression: Number, *, parent_precedence: int) -> str:
     return rendered
 
 
+def _extract_negated(expression: Expression) -> Expression | None:
+    """Return the positive magnitude if ``expression`` has a leading unary negative sign."""
+    if isinstance(expression, UnaryExpression) and expression.operator is UnaryOperator.NEGATIVE:
+        return expression.operand
+    if isinstance(expression, Number) and expression.value < 0:
+        return Number(value=-expression.value)
+    if isinstance(expression, BinaryExpression):
+        if expression.operator is BinaryOperator.MULTIPLY:
+            pos_left = _extract_negated(expression.left)
+            if pos_left is not None:
+                if isinstance(pos_left, Number) and pos_left.value == 1:
+                    return expression.right
+                return BinaryExpression(
+                    operator=BinaryOperator.MULTIPLY,
+                    left=pos_left,
+                    right=expression.right,
+                )
+        if expression.operator is BinaryOperator.DIVIDE:
+            pos_left = _extract_negated(expression.left)
+            if pos_left is not None:
+                return BinaryExpression(
+                    operator=BinaryOperator.DIVIDE,
+                    left=pos_left,
+                    right=expression.right,
+                )
+    return None
+
+
 def _format_unary(expression: UnaryExpression, *, parent_precedence: int) -> str:
     """Render a unary expression with precedence-aware grouping."""
+    if (
+        expression.operator is UnaryOperator.NEGATIVE
+        and isinstance(expression.operand, UnaryExpression)
+        and expression.operand.operator is UnaryOperator.NEGATIVE
+    ):
+        return format_expression(expression.operand.operand, parent_precedence=parent_precedence)
+    if (
+        expression.operator is UnaryOperator.NEGATIVE
+        and isinstance(expression.operand, Number)
+        and expression.operand.value < 0
+    ):
+        return format_expression(
+            Number(value=-expression.operand.value),
+            parent_precedence=parent_precedence,
+        )
     operand = format_expression(expression.operand, parent_precedence=40)
     if expression.operator is UnaryOperator.FACTORIAL:
         rendered = f"{operand}!"
@@ -131,6 +178,29 @@ def format_expression(expression: Expression, *, parent_precedence: int = 0) -> 
         )
     if isinstance(expression, UnaryExpression):
         return _format_unary(expression, parent_precedence=parent_precedence)
+    if expression.operator is BinaryOperator.MULTIPLY:
+        if isinstance(expression.left, Number):
+            if expression.left.value == 1:
+                return format_expression(expression.right, parent_precedence=parent_precedence)
+            if expression.left.value == -1:
+                return _format_unary(
+                    UnaryExpression(operator=UnaryOperator.NEGATIVE, operand=expression.right),
+                    parent_precedence=parent_precedence,
+                )
+        if isinstance(expression.right, Number):
+            if expression.right.value == 1:
+                return format_expression(expression.left, parent_precedence=parent_precedence)
+            if expression.right.value == -1:
+                return _format_unary(
+                    UnaryExpression(operator=UnaryOperator.NEGATIVE, operand=expression.left),
+                    parent_precedence=parent_precedence,
+                )
+    if (
+        expression.operator is BinaryOperator.POWER
+        and isinstance(expression.right, Number)
+        and expression.right.value == 1
+    ):
+        return format_expression(expression.left, parent_precedence=parent_precedence)
     if (
         expression.operator is BinaryOperator.ADD
         and isinstance(expression.left, Symbol)
@@ -141,11 +211,33 @@ def format_expression(expression: Expression, *, parent_precedence: int = 0) -> 
             left=expression.right,
             right=expression.left,
         )
+    if expression.operator is BinaryOperator.ADD and not isinstance(expression.right, Number):
+        pos_right = _extract_negated(expression.right)
+        if pos_right is not None:
+            expression = BinaryExpression(
+                operator=BinaryOperator.SUBTRACT,
+                left=expression.left,
+                right=pos_right,
+            )
+    elif expression.operator is BinaryOperator.SUBTRACT and not isinstance(
+        expression.right, Number
+    ):
+        pos_right = _extract_negated(expression.right)
+        if pos_right is not None:
+            expression = BinaryExpression(
+                operator=BinaryOperator.ADD,
+                left=expression.left,
+                right=pos_right,
+            )
     precedence = _PRECEDENCE[expression.operator]
     left_precedence = precedence + 1 if expression.operator is BinaryOperator.POWER else precedence
     left = format_expression(expression.left, parent_precedence=left_precedence)
     right_precedence = precedence if expression.operator is BinaryOperator.POWER else precedence + 1
     right = format_expression(expression.right, parent_precedence=right_precedence)
+    if expression.operator in {BinaryOperator.ADD, BinaryOperator.SUBTRACT} and right.startswith(
+        "-"
+    ):
+        right = f"({right})"
     rendered = f"{left} {expression.operator.value} {right}"
     if precedence < parent_precedence:
         return f"({rendered})"
@@ -191,6 +283,22 @@ def format_value(value: MathValue) -> str:
     return f"matrix([{rows}])"
 
 
+def format_solution_set_ascii(solution_set: SolutionSet) -> str:
+    """Render a typed solution set in canonical ASCII notation."""
+    if isinstance(solution_set, IntervalSolutionSet):
+        return " U ".join(solution_set.intervals) if solution_set.intervals else "empty set"
+    if isinstance(solution_set, EmptySolutionSet):
+        return "empty set"
+    if isinstance(solution_set, UniversalSolutionSet):
+        domain = "real" if solution_set.domain is SolutionDomain.REAL else "complex"
+        base = f"all {domain} numbers"
+        if solution_set.exclusions:
+            excluded = ", ".join(format_expression(item) for item in solution_set.exclusions)
+            return f"{base} except {excluded}"
+        return base
+    return str(solution_set)
+
+
 def format_ascii(result: SolveResult) -> str:
     """Render a complete solve result as readable ASCII text."""
     lines = [f"Input: {result.query.source}"]
@@ -211,6 +319,8 @@ def format_ascii(result: SolveResult) -> str:
         )
     if isinstance(result, ExactResult):
         lines.append(f"Result: {format_value(result.value)}")
+        if isinstance(result.solution_set, IntervalSolutionSet):
+            lines.append(f"Solution set: {format_solution_set_ascii(result.solution_set)}")
     elif isinstance(result, NumericResult):
         lines.extend(
             (

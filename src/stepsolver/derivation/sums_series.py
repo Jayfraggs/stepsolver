@@ -10,6 +10,8 @@ from stepsolver.derivation.model import (
     BackendIdentity,
     BackendMathNote,
     BackendNotEqual,
+    BackendProduct,
+    BackendQuotient,
     BackendSigma,
 )
 from stepsolver.results import VerificationMethod
@@ -18,15 +20,54 @@ _SQUARE_POWER = 2
 _GEOMETRIC_POWER_ARITY = 2
 
 
-def _p_series_power(expression: sp.Basic, variable: sp.Symbol) -> int | None:
-    return next(
-        (
-            power
-            for power in range(1, 13)
-            if sp.simplify(expression - variable ** (-power)) == sp.Integer(0)
-        ),
-        None,
+def power_sum_formula(power: int, upper: sp.Basic) -> sp.Basic:
+    """Return the closed-form Faulhaber polynomial for sum_{k=1}^{upper} k^power."""
+    if power == 1:
+        return upper * (upper + 1) / 2
+    if power == _SQUARE_POWER:
+        return upper * (upper + 1) * (2 * upper + 1) / 6
+    if power == 3:
+        return (upper * (upper + 1) / 2) ** 2
+    if power == 4:
+        return upper * (upper + 1) * (2 * upper + 1) * (3 * upper**2 + 3 * upper - 1) / 30
+    if power == 5:
+        return upper**2 * (upper + 1) ** 2 * (2 * upper**2 + 2 * upper - 1) / 12
+    return (
+        upper * (upper + 1) * (2 * upper + 1) * (3 * upper**4 + 6 * upper**3 - 3 * upper + 1) / 42
     )
+
+
+def display_power_sum_formula(power: int, upper: sp.Basic) -> BackendExpression:
+    """Return a factored display form of the Faulhaber power-sum formula."""
+    consecutive = BackendProduct(factors=(upper, upper + 1))
+    half = BackendQuotient(numerator=consecutive, denominator=sp.Integer(2))
+    if power == 1:
+        return half
+    if power == _SQUARE_POWER:
+        return BackendQuotient(
+            numerator=BackendProduct(factors=(upper, upper + 1, 2 * upper + 1)),
+            denominator=sp.Integer(6),
+        )
+    if power == 3:
+        return BackendProduct(factors=(half, half))
+    return power_sum_formula(power, upper)
+
+
+def _p_series_power(expression: sp.Basic, variable: sp.Symbol) -> int | None:
+    if expression.is_Pow and len(expression.args) == 2 and expression.args[0] == variable:
+        exp = expression.args[1]
+        if isinstance(exp, sp.Integer) and -12 <= int(exp) <= -1:
+            return -int(exp)
+    if not expression.is_rational_function(variable):
+        return None
+    num, den = sp.fraction(sp.together(expression))
+    if num != sp.Integer(1):
+        return None
+    den_poly = den.as_poly(variable)
+    if den_poly is None or den_poly.degree() not in range(1, 13):
+        return None
+    deg = den_poly.degree()
+    return deg if den_poly.as_expr() == variable**deg else None
 
 
 def _derive_p_series(
@@ -111,20 +152,24 @@ def _derive_shifted_p_series(
     upper: sp.Basic,
     result: sp.Basic,
 ) -> tuple[BackendDerivationStep, ...]:
-    simplified = sp.simplify(expression)
-    if upper != sp.oo or not simplified.is_Pow or len(simplified.args) != _GEOMETRIC_POWER_ARITY:
+    if upper != sp.oo:
         return ()
-    base, exponent = simplified.args
-    power = next(
-        (candidate for candidate in range(1, 13) if exponent == -sp.Integer(candidate)),
-        None,
-    )
-    if power is None:
+    num, den = sp.fraction(sp.together(expression))
+    exponent: sp.Basic
+    if num == sp.Integer(1) and den.has(variable):
+        base, pos_exp = den.as_base_exp()
+        exponent = -pos_exp
+    elif expression.is_Pow and len(expression.args) == _GEOMETRIC_POWER_ARITY:
+        base, exponent = expression.args
+    else:
         return ()
-    shift = sp.simplify(variable - base)
+    if not isinstance(exponent, sp.Integer) or not (-12 <= int(exponent) <= -1):
+        return ()
+    power = -int(exponent)
+    shift = sp.expand(variable - base)
     if shift == sp.Integer(0) or variable in shift.free_symbols:
         return ()
-    if sp.simplify(lower - shift) != sp.Integer(1):
+    if sp.cancel(lower - shift) != sp.Integer(1):
         return ()
     shifted_variable = sp.Symbol("k", integer=True, positive=True)
     shifted_expression = shifted_variable ** (-power)
@@ -176,31 +221,33 @@ def _derive_even_odd_p_series(
     _result: sp.Basic,
 ) -> tuple[BackendDerivationStep, ...]:
     """Derive the even or odd residue class of a convergent p-series."""
-    if upper != sp.oo:
+    if upper != sp.oo or not expression.is_rational_function(variable):
         return ()
-    even_base = 2 * variable
-    odd_base = 2 * variable + 1
-    match = next(
-        (
-            (family, power, coefficient)
-            for family, base, expected_lower in (
-                ("even", even_base, sp.Integer(1)),
-                ("odd", odd_base, sp.Integer(0)),
-            )
-            for power in range(2, 13)
-            if lower == expected_lower
-            and not (coefficient := sp.simplify(expression * base**power)).has(variable)
-            and coefficient != sp.Integer(0)
-        ),
-        None,
-    )
-    if match is None:
+    num, den = sp.fraction(sp.together(expression))
+    if num.has(variable) or not den.has(variable):
         return ()
-    family, power, coefficient = match
+    den_poly = den.as_poly(variable)
+    if den_poly is None or den_poly.degree() not in range(2, 13):
+        return ()
+    power = den_poly.degree()
+    matched_family: tuple[str, sp.Basic] | None = None
+    if lower == sp.Integer(1):
+        even_poly = (2 * variable) ** power
+        c = sp.cancel(expression * even_poly)
+        if not c.has(variable) and c != sp.Integer(0):
+            matched_family = ("even", c)
+    elif lower == sp.Integer(0):
+        odd_poly = (2 * variable + 1) ** power
+        c = sp.cancel(expression * odd_poly)
+        if not c.has(variable) and c != sp.Integer(0):
+            matched_family = ("odd", c)
+    if matched_family is None:
+        return ()
+    family, coefficient = matched_family
     residue_factor = (
         sp.Rational(1, 2**power) if family == "even" else sp.Integer(1) - sp.Rational(1, 2**power)
     )
-    factor = sp.simplify(coefficient * residue_factor)
+    factor = sp.cancel(coefficient * residue_factor)
     explanation = (
         "Factor 2 from every even denominator, then use the p-series identity."
         if family == "even"
@@ -262,7 +309,7 @@ def _derive_geometric_series(
     power = variable_factors[0]
     if power.is_Pow and not power.args[1].has(variable):
         power = sp.powsimp(power)
-    amplitude = sp.simplify(expression / power)
+    amplitude = sp.cancel(expression / power)
     if (
         amplitude.has(variable)
         or not power.is_Pow
@@ -275,11 +322,11 @@ def _derive_geometric_series(
     if (
         slope.has(variable)
         or slope == sp.Integer(0)
-        or sp.simplify(exponent - slope * variable) != sp.Integer(0)
+        or sp.expand(exponent - slope * variable) != sp.Integer(0)
     ):
         return ()
     if slope != sp.Integer(1):
-        ratio = sp.simplify(sp.Pow(ratio, slope))
+        ratio = sp.Pow(ratio, slope)
     generic_ratio = sp.Symbol("r", real=True)
     generic_lower = sp.Symbol("m", integer=True, nonnegative=True)
     identity_lower = sp.Integer(0) if lower == sp.Integer(0) else generic_lower
@@ -296,10 +343,10 @@ def _derive_geometric_series(
         )
         condition = sp.Lt(sp.Abs(generic_ratio), sp.Integer(1))
         ratio_magnitude = sp.Abs(ratio)
-        converges = sp.simplify(sp.Lt(ratio_magnitude, sp.Integer(1)))
+        converges = sp.Lt(ratio_magnitude, sp.Integer(1))
         if converges is sp.true:
-            expected = sp.simplify(amplitude * ratio**lower / (1 - ratio))
-            if sp.simplify(expected - result) != sp.Integer(0):
+            expected = sp.cancel(amplitude * ratio**lower / (1 - ratio))
+            if sp.cancel(expected - result) != sp.Integer(0):
                 return ()
             explanation = "The common ratio satisfies |r| < 1, so the series converges."
             rule = "Apply the infinite geometric-series identity"
@@ -313,9 +360,13 @@ def _derive_geometric_series(
             rule = "Apply the geometric-series convergence test"
             after = sp.Ge(ratio_magnitude, sp.Integer(1), evaluate=False)
             verification_detail = "The convergence criterion was applied to the common ratio."
-    elif upper.is_integer is True:
-        expected = sp.simplify(amplitude * (ratio**lower - ratio ** (upper + 1)) / (1 - ratio))
-        if sp.simplify(expected - result) != sp.Integer(0):
+    elif upper != sp.oo and not upper.has(variable):
+        if sp.cancel(sp.Integer(1) - ratio) == sp.Integer(0):
+            return ()
+        expected = sp.cancel(amplitude * (ratio**lower - ratio ** (upper + 1)) / (1 - ratio))
+        if sp.cancel(expected - result) != sp.Integer(0) and sp.simplify(
+            expected - result
+        ) != sp.Integer(0):
             return ()
         identity = BackendIdentity(
             left=BackendSigma(
@@ -385,7 +436,11 @@ def _derive_differentiated_geometric_series(
     result: sp.Basic,
 ) -> tuple[BackendDerivationStep, ...]:
     """Sum c*n*r^n by differentiating the geometric-series identity."""
-    if lower != sp.Integer(1) or upper != sp.oo:
+    if lower.is_integer is not True:
+        return ()
+    if upper == sp.oo and lower != sp.Integer(1):
+        return ()
+    if upper != sp.oo and upper.has(variable):
         return ()
     power_match = next(
         (
@@ -401,25 +456,88 @@ def _derive_differentiated_geometric_series(
     exponent_slope = sp.diff(exponential_exponent, variable)
     ratio = sp.simplify(exponential_base**exponent_slope)
     coefficient = sp.simplify(expression / (variable * ratio**variable))
-    converges = sp.simplify(sp.Lt(sp.Abs(ratio), sp.Integer(1)))
-    if exponent_slope.has(variable) or coefficient.has(variable) or converges is not sp.true:
-        return ()
-    formula = sp.simplify(coefficient * ratio / (1 - ratio) ** 2)
-    if formula != result:
+    if exponent_slope.has(variable) or coefficient.has(variable):
         return ()
     generic_ratio = sp.Symbol("r", real=True)
+    if upper == sp.oo:
+        converges = sp.simplify(sp.Lt(sp.Abs(ratio), sp.Integer(1)))
+        if converges is not sp.true:
+            return ()
+        formula = sp.simplify(coefficient * ratio / (1 - ratio) ** 2)
+        if sp.cancel(formula - result) != sp.Integer(0) and sp.simplify(
+            formula - result
+        ) != sp.Integer(0):
+            return ()
+        identity = BackendIdentity(
+            left=BackendSigma(
+                expression=variable * generic_ratio**variable,
+                variable=variable,
+                lower=sp.Integer(1),
+                upper=sp.oo,
+            ),
+            right=generic_ratio / (1 - generic_ratio) ** 2,
+        )
+        return (
+            BackendDerivationStep(
+                rule="Differentiate the geometric-series identity",
+                before=BackendSigma(
+                    expression=expression,
+                    variable=variable,
+                    lower=lower,
+                    upper=upper,
+                ),
+                after=result,
+                explanation=(
+                    "Differentiate Σrⁿ = 1/(1-r), multiply by r, then substitute the common "
+                    "ratio and outside coefficient."
+                ),
+                verification_method=VerificationMethod.BACKEND_IDENTITY,
+                verification_detail="The differentiated geometric identity gives the exact sum.",
+                notes=(
+                    BackendMathNote(label="Weighted geometric identity", expression=identity),
+                    BackendMathNote(
+                        label="Common ratio",
+                        expression=BackendIdentity(left=generic_ratio, right=ratio),
+                    ),
+                    BackendMathNote(
+                        label="Convergence condition",
+                        expression=sp.Lt(sp.Abs(generic_ratio), sp.Integer(1)),
+                    ),
+                ),
+            ),
+        )
+
+    if sp.cancel(sp.Integer(1) - ratio) == sp.Integer(0):
+        return ()
+    finite_numerator = (
+        lower * ratio**lower
+        - (lower - 1) * ratio ** (lower + 1)
+        - (upper + 1) * ratio ** (upper + 1)
+        + upper * ratio ** (upper + 2)
+    )
+    formula = sp.cancel(coefficient * finite_numerator / (1 - ratio) ** 2)
+    if sp.cancel(formula - result) != sp.Integer(0) and sp.simplify(formula - result) != sp.Integer(
+        0
+    ):
+        return ()
+    generic_finite_numerator = (
+        lower * generic_ratio**lower
+        - (lower - 1) * generic_ratio ** (lower + 1)
+        - (upper + 1) * generic_ratio ** (upper + 1)
+        + upper * generic_ratio ** (upper + 2)
+    )
     identity = BackendIdentity(
         left=BackendSigma(
             expression=variable * generic_ratio**variable,
             variable=variable,
-            lower=sp.Integer(1),
-            upper=sp.oo,
+            lower=lower,
+            upper=upper,
         ),
-        right=generic_ratio / (1 - generic_ratio) ** 2,
+        right=generic_finite_numerator / (1 - generic_ratio) ** 2,
     )
     return (
         BackendDerivationStep(
-            rule="Differentiate the geometric-series identity",
+            rule="Apply the finite arithmetico-geometric sum identity",
             before=BackendSigma(
                 expression=expression,
                 variable=variable,
@@ -428,20 +546,20 @@ def _derive_differentiated_geometric_series(
             ),
             after=result,
             explanation=(
-                "Differentiate Σrⁿ = 1/(1-r), multiply by r, then substitute the common "
-                "ratio and outside coefficient."
+                "Multiply the finite sum by (1 - r) to shift indices into a finite geometric "
+                "series, subtract the shifted sum, and divide by (1 - r)."
             ),
             verification_method=VerificationMethod.BACKEND_IDENTITY,
-            verification_detail="The differentiated geometric identity gives the exact sum.",
+            verification_detail="The finite arithmetico-geometric identity matches the sum.",
             notes=(
-                BackendMathNote(label="Weighted geometric identity", expression=identity),
+                BackendMathNote(label="Finite weighted identity", expression=identity),
                 BackendMathNote(
                     label="Common ratio",
                     expression=BackendIdentity(left=generic_ratio, right=ratio),
                 ),
                 BackendMathNote(
-                    label="Convergence condition",
-                    expression=sp.Lt(sp.Abs(generic_ratio), sp.Integer(1)),
+                    label="Required condition",
+                    expression=BackendNotEqual(left=generic_ratio, right=sp.Integer(1)),
                 ),
             ),
         ),
@@ -566,43 +684,57 @@ def _derive_telescoping_rational_sum(
         expression, variable
     ):
         return ()
-    match = next(
-        (
-            (offset, shift, coefficient)
-            for offset in range(-6, 7)
-            for shift in range(1, 7)
-            if (
-                coefficient := sp.simplify(
-                    expression * (variable + offset) * (variable + offset + shift)
-                )
-            )
-            != sp.Integer(0)
-            and not coefficient.has(variable)
-            and sp.simplify(lower + offset).is_positive is True
-        ),
-        None,
-    )
-    if match is None:
+    part = sp.apart(expression, variable)
+    if not part.is_Add or len(part.args) != 2:
         return ()
-    offset, shift, coefficient = match
+    poles: list[tuple[sp.Basic, sp.Basic]] = []
+    for term in part.args:
+        tn, td = sp.fraction(term)
+        if tn.has(variable):
+            return ()
+        td_poly = td.as_poly(variable)
+        if td_poly is None or td_poly.degree() != 1:
+            return ()
+        lead = td_poly.coeff_monomial(variable)
+        const = td_poly.coeff_monomial(1)
+        weight = tn / lead
+        offset_val = const / lead
+        if weight.has(variable) or offset_val.has(variable):
+            return ()
+        poles.append((weight, offset_val))
+    (w1, s1), (w2, s2) = poles
+    if sp.cancel(w1 + w2) != sp.Integer(0):
+        return ()
+    if sp.Gt(s1, s2) is sp.true:
+        w1, s1, w2, s2 = w2, s2, w1, s1
+    diff = s2 - s1
+    if not isinstance(diff, sp.Integer) or int(diff) <= 0:
+        return ()
+    if (lower + s1).is_positive is not True:
+        return ()
+    shift = int(diff)
+    offset = s1
+    coefficient = w1 * shift
     shifted_variable = variable + offset
     decomposition = coefficient / shift * (1 / shifted_variable - 1 / (shifted_variable + shift))
-    if sp.simplify(decomposition - expression) != sp.Integer(0):
+    if sp.cancel(decomposition - expression) != sp.Integer(0):
         return ()
     leading_terms = sp.Add(
         *(1 / (lower + offset + index) for index in range(shift)),
     )
     match upper:
         case value if value == sp.oo:
-            boundary_value = sp.simplify(coefficient * leading_terms / shift)
-        case value if value.is_integer is True:
+            boundary_value = sp.cancel(coefficient * leading_terms / shift)
+        case value if value != sp.oo and not value.has(variable):
             trailing_terms = sp.Add(
                 *(1 / (value + 1 + offset + index) for index in range(shift)),
             )
-            boundary_value = sp.simplify(coefficient * (leading_terms - trailing_terms) / shift)
+            boundary_value = sp.cancel(coefficient * (leading_terms - trailing_terms) / shift)
         case _:
             return ()
-    if boundary_value != result:
+    if sp.cancel(boundary_value - result) != sp.Integer(0) and sp.simplify(
+        boundary_value - result
+    ) != sp.Integer(0):
         return ()
     decomposed_sigma = BackendSigma(
         expression=decomposition,
@@ -694,6 +826,94 @@ def _derive_gregory_leibniz_series(
     )
 
 
+def _derive_mercator_log_series(
+    expression: sp.Basic,
+    variable: sp.Symbol,
+    lower: sp.Basic,
+    upper: sp.Basic,
+    result: sp.Basic,
+) -> tuple[BackendDerivationStep, ...]:
+    """Sum c*r^k/k from k=1..oo using the Mercator series -c*ln(1 - r)."""
+    if lower != sp.Integer(1) or upper != sp.oo:
+        return ()
+    scaled = sp.cancel(expression * variable)
+    if scaled.is_Add:
+        return ()
+    ratio: sp.Basic = sp.Integer(1)
+    amplitude: sp.Basic = sp.Integer(1)
+    found_power = False
+    for factor in scaled.as_ordered_factors():
+        if not factor.has(variable):
+            amplitude *= factor
+            continue
+        match = _variable_power(factor, variable)
+        if match is None:
+            return ()
+        base, exponent = match
+        slope = sp.diff(exponent, variable)
+        shift_const = sp.expand(exponent - slope * variable)
+        if slope.has(variable) or slope == sp.Integer(0) or shift_const.has(variable):
+            return ()
+        ratio *= base**slope
+        amplitude *= base**shift_const
+        found_power = True
+    if not found_power:
+        return ()
+    ratio = sp.simplify(ratio)
+    amplitude = sp.simplify(amplitude)
+    converges_open = sp.simplify(sp.Lt(sp.Abs(ratio), sp.Integer(1))) is sp.true
+    if not converges_open:
+        return ()
+    expected = sp.simplify(-amplitude * sp.log(sp.Integer(1) - ratio))
+    if sp.simplify(expected - result) != sp.Integer(0):
+        return ()
+    generic_ratio = sp.Symbol("r", real=True)
+    identity = BackendIdentity(
+        left=BackendSigma(
+            expression=generic_ratio**variable / variable,
+            variable=variable,
+            lower=sp.Integer(1),
+            upper=sp.oo,
+        ),
+        right=-sp.log(sp.Integer(1) - generic_ratio),
+    )
+    condition_expr: sp.Basic = sp.Lt(sp.Abs(generic_ratio), sp.Integer(1))
+    notes = [
+        BackendMathNote(label="Mercator series", expression=identity),
+        BackendMathNote(
+            label="Common ratio",
+            expression=BackendIdentity(left=generic_ratio, right=ratio),
+        ),
+        BackendMathNote(label="Convergence condition", expression=condition_expr),
+    ]
+    if amplitude != sp.Integer(1):
+        notes.append(
+            BackendMathNote(
+                label="Outside factor",
+                expression=BackendIdentity(left=sp.Symbol("c", real=True), right=amplitude),
+            )
+        )
+    return (
+        BackendDerivationStep(
+            rule="Apply the Mercator logarithmic power series",
+            before=BackendSigma(
+                expression=expression,
+                variable=variable,
+                lower=lower,
+                upper=upper,
+            ),
+            after=result,
+            explanation=(
+                "Substitute the ratio r into the Mercator power series "
+                "Sum(r^k / k, k=1..oo) = -ln(1 - r) and simplify the logarithm."
+            ),
+            verification_method=VerificationMethod.BACKEND_IDENTITY,
+            verification_detail="The Mercator series evaluates the convergent logarithmic sum.",
+            notes=tuple(notes),
+        ),
+    )
+
+
 CLOSED_FORM_SUM_STRATEGIES = (
     _derive_p_series,
     _derive_shifted_p_series,
@@ -703,4 +923,5 @@ CLOSED_FORM_SUM_STRATEGIES = (
     _derive_second_moment_geometric_series,
     _derive_telescoping_rational_sum,
     _derive_gregory_leibniz_series,
+    _derive_mercator_log_series,
 )

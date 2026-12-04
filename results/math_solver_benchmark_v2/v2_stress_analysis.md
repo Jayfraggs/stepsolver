@@ -10,7 +10,7 @@ Reference validation: **PASS (69/69 V2 references)**.
 |---|---:|---:|---:|---:|---:|---:|
 | sympy-direct | 62/69 (89.9%) | 68/69 (98.6%) | 2 | 0 | 0 | 4.43 |
 | smartsolver | n/a | n/a | n/a | n/a | n/a | n/a |
-| stepsolver | 69/69 (100.0%) | 69/69 (100.0%) | 0 | 0 | 0 | 9.39 |
+| stepsolver | 69/69 (100.0%) | 69/69 (100.0%) | 0 | 0 | 0 | 9.55 |
 
 ## Strict-correct results by category
 
@@ -52,24 +52,24 @@ No strict-correctness misses in the V2 stress set.
 
 | Operation | V2 cases | First-call median (ms) | Max (ms) |
 |---|---:|---:|---:|
-| det | 1 | 0.00 | 0.00 |
-| diff | 4 | 20.78 | 59.08 |
-| dsolve | 2 | 360.71 | 445.12 |
-| evaluate | 7 | 0.00 | 4.02 |
-| expand | 1 | 3.03 | 3.03 |
-| factor | 2 | 4.94 | 6.05 |
-| gradient | 2 | 15.09 | 19.89 |
-| integrate | 7 | 22.21 | 97.44 |
-| inverse | 1 | 0.00 | 0.00 |
-| limit | 5 | 28.00 | 86.21 |
-| nsolve | 4 | 7.34 | 11.07 |
-| partial_derivative | 2 | 10.86 | 16.00 |
-| partial_fractions | 1 | 14.45 | 14.45 |
-| rref | 2 | 1.65 | 3.29 |
-| simplify | 7 | 6.85 | 97.50 |
-| solve | 15 | 52.25 | 150.64 |
-| solve_inequality | 3 | 135.77 | 136.41 |
-| solve_system | 3 | 16.00 | 17.70 |
+| det | 1 | 2.79 | 2.79 |
+| diff | 4 | 27.45 | 68.87 |
+| dsolve | 2 | 51.50 | 77.27 |
+| evaluate | 7 | 2.27 | 12.61 |
+| expand | 1 | 5.55 | 5.55 |
+| factor | 2 | 7.74 | 8.76 |
+| gradient | 2 | 20.16 | 22.13 |
+| integrate | 7 | 25.94 | 102.26 |
+| inverse | 1 | 4.29 | 4.29 |
+| limit | 5 | 28.19 | 89.39 |
+| nsolve | 4 | 14.32 | 17.68 |
+| partial_derivative | 2 | 13.07 | 15.23 |
+| partial_fractions | 1 | 22.84 | 22.84 |
+| rref | 2 | 5.65 | 5.69 |
+| simplify | 7 | 12.42 | 60.78 |
+| solve | 15 | 41.27 | 115.36 |
+| solve_inequality | 3 | 187.03 | 222.21 |
+| solve_system | 3 | 15.52 | 23.40 |
 
 Opaque placeholder-step cases: **0 / 69**.
 
@@ -77,7 +77,7 @@ Opaque placeholder-step cases: **0 / 69**.
 
 - Printer probes: 5 pass, 0 fail, 0 inconclusive.
 - Native `ln` alias: pass.
-- Unknown function probes failing safely: 0 / 3.
+- Unknown function probes failing safely: 3 / 3.
 - Zero-denominator probe: pass.
 
 Detailed direct probe evidence is in `stepsolver_v2_diagnostics.json`. Inconclusive printer probes are not passes and should be manually inspected against the step strings.

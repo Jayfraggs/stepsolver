@@ -1,265 +1,553 @@
-"""Strictly typed step-by-step symbolic mathematics."""
+"""Strictly typed step-by-step symbolic mathematics (lazy top-level exports)."""
 
 from __future__ import annotations
 
-from stepsolver.api import (
-    analyze_function,
-    clear_caches,
-    convert,
-    explain,
-    format_latex,
-    graph,
-    preview,
-    solve,
-)
-from stepsolver.ast import (
-    Expression,
-    Number,
-    Operation,
-    Query,
-    SolutionDomain,
-)
-from stepsolver.backend import SymbolicBackend
-from stepsolver.capabilities import capabilities, get_engine_version
-from stepsolver.derivation.geometry_formulas import (
-    GeometryFormula,
-    get_geometry_formula,
-    list_geometry_formulas,
-)
-from stepsolver.derivation.series_convergence import (
-    CONVERGENCE_TEST_ORDER,
-    SeriesTestReport,
-    run_series_test,
-    series_partial_sums,
-    test_series_convergence,
-)
-from stepsolver.errors import (
-    BackendError,
-    LimitCategory,
-    LimitError,
-    LimitViolation,
-    ParseError,
-    QueryError,
-    StepSolverError,
-)
-from stepsolver.formatter import format_ascii, format_expression, format_value
-from stepsolver.graph import (
-    ConicInfo,
-    ConstructionStep,
-    DirectionField,
-    DirectionFieldVector,
-    GeometryAngleMark,
-    GeometryArc,
-    GeometryPoint,
-    GeometryScene,
-    GeometrySegment,
-    GraphAnnotation,
-    GraphMarker,
-    GraphRegion,
-    GraphScene,
-    GraphSeries,
-    NumberLineInterval,
-    NumberLineScene,
-    QuadricInfo,
-    RegionMask,
-    SurfaceGrid,
-    VectorArrow,
-    VectorSceneData,
-    Viewport,
-    graph_scene,
-    graph_scene_from_json,
-    graph_scene_json,
-    graph_scene_svg,
-)
-from stepsolver.graph_conics import analyze_conic, graph_conic
-from stepsolver.graph_curves import (
-    PiecewiseBranch,
-    graph_direction_field,
-    graph_parametric,
-    graph_piecewise,
-    graph_polar,
-)
-from stepsolver.graph_geometry import (
-    construct_circle_scene,
-    construct_rectangle_scene,
-    construct_regular_polygon_scene,
-    construct_triangle_sss_scene,
-)
-from stepsolver.graph_implicit import graph_implicit, sample_implicit
-from stepsolver.graph_params import (
-    CompiledParametricGraph,
-    GraphKeyframe,
-    ParameterSet,
-    ParameterSpec,
-    ScenePair,
-    compile_parametric_graph,
-    parametric_keyframes,
-    parametric_scene_pair,
-    transformation_keyframes,
-)
-from stepsolver.graph_regions import (
-    LinearClipResult,
-    LinearHalfPlane,
-    clip_half_planes,
-    graph_number_line,
-    graph_region,
-    point_in_region,
-)
-from stepsolver.graph_stretch import classify_quadric, graph_complex_plane, sample_surface_grid
-from stepsolver.graph_vectors import (
-    graph_coordinate_geometry,
-    graph_vector_projection,
-    graph_vectors,
-)
-from stepsolver.isolated import (
-    DEFAULT_ISOLATED_LIMITS,
-    IsolatedConstraint,
-    IsolatedLimits,
-    IsolatedNote,
-    IsolatedSolution,
-    IsolatedStep,
-    ValidatedSolveRequest,
-    bounded_solution,
-    parse_isolated_request,
-    solve_isolated,
-    validate_solve_request,
-)
-from stepsolver.latex import format_latex_expression, format_latex_value
-from stepsolver.learning import (
-    HINT_LIBRARY,
-    MASTERY_FORMULA,
-    DifficultyFeatures,
-    ErrorSummary,
-    HintResponse,
-    HintTemplate,
-    MasteryReport,
-    PracticeProblem,
-    ProgressStore,
-    StepCheckResult,
-    check_step,
-    hint,
-    practice,
-    practice_batch,
-)
-from stepsolver.methods import (
-    Applicability,
-    Derivation,
-    Method,
-    MethodContext,
-    MethodRegistry,
-)
-from stepsolver.parser import parse, parse_expression
-from stepsolver.presentation import (
-    MatrixPayload,
-    PreviewPayload,
-    SolvePayload,
-    StepConstraintPayload,
-    StepNotePayload,
-    StepPayload,
-    function_analysis_payload,
-    matrix_payload,
-    preview_payload,
-    solve_payload,
-)
-from stepsolver.results import (
-    AngleInfo,
-    BooleanValue,
-    ComplexNumber,
-    ComplexPlanePoint,
-    ComplexRootsValue,
-    ComplexSolutionSet,
-    CompoundSolutionSet,
-    ConversionStep,
-    DivergenceKind,
-    DivergentResult,
-    DomainContext,
-    EmptySolutionSet,
-    EvalContext,
-    ExactResult,
-    ExplanationCompleteness,
-    Finding,
-    FindingStatus,
-    FiniteSolutionSet,
-    FunctionAnalysis,
-    IntervalSign,
-    IntervalSolutionSet,
-    MappingEntry,
-    MappingValue,
-    MathValue,
-    MatrixValue,
-    MethodTitle,
-    NoSolutionValue,
-    NumberLineBound,
-    NumberLinePoint,
-    NumberLinePoints,
-    NumericResult,
-    NumericRootsValue,
-    ParametricSolutionSet,
-    PolarComplexNumber,
-    PolynomialDivisionResult,
-    ReasonCode,
-    ScalarValue,
-    SequenceValue,
-    SignChartData,
-    SingularMatrixResult,
-    SolutionSet,
-    SolutionStep,
-    SolveOptions,
-    SolveResult,
-    StepConstraint,
-    StepNote,
-    TriangleSolution,
-    UndefinedResult,
-    UnitConversionResult,
-    UniversalSolutionSet,
-    UniversalSolutionValue,
-    UnsolvedResult,
-    Verification,
-    VerificationMethod,
-)
-from stepsolver.scenes import (
-    AlgebraTile,
-    AlgebraTilesScene,
-    BalanceItem,
-    BalanceScaleState,
-    EquationBalanceScene,
-    FractionAreaCell,
-    FractionBar,
-    FractionBarScene,
-    FractionSegment,
-    GeometryConstructionScene,
-    GraphTransformationScene,
-    StepAnimation,
-    StepFrameState,
-    StepKeyframe,
-    VisualScene,
-    algebra_tiles_scene,
-    build_step_animation,
-    equation_balance_scene,
-    fraction_bar_scene,
-    geometry_construction_scene,
-    graph_transformation_scene,
-    number_line_visual_scene,
-    scenes_for_result,
-    verify_algebra_tiles_consistency,
-    verify_step_animation_integrity,
-    visual_scene_from_json,
-    visual_scene_json,
-    visual_scene_svg,
-    visual_scene_to_dict,
-)
-from stepsolver.schemas import SCHEMA_VERSION, error_payload, sanitize_json_value
-from stepsolver.solver import Solver
-from stepsolver.sympy_backend import SympyBackend
+from importlib import import_module
+from typing import TYPE_CHECKING
 
-__version__ = get_engine_version()
+if TYPE_CHECKING:
+    from stepsolver.api import (
+        analyze_function,
+        clear_caches,
+        convert,
+        explain,
+        format_latex,
+        graph,
+        preview,
+        solve,
+    )
+    from stepsolver.ast import (
+        Expression,
+        Number,
+        Operation,
+        Query,
+        SolutionDomain,
+    )
+    from stepsolver.backend import SymbolicBackend
+    from stepsolver.capabilities import capabilities
+    from stepsolver.derivation.geometry_formulas import (
+        GeometryFormula,
+        get_geometry_formula,
+        list_geometry_formulas,
+    )
+    from stepsolver.derivation.series_convergence import (
+        CONVERGENCE_TEST_ORDER,
+        SeriesTestReport,
+        run_series_test,
+        series_partial_sums,
+        test_series_convergence,
+    )
+    from stepsolver.errors import (
+        BackendError,
+        LimitCategory,
+        LimitError,
+        LimitViolation,
+        ParseError,
+        QueryError,
+        StepSolverError,
+    )
+    from stepsolver.formatter import format_ascii, format_expression, format_value
+    from stepsolver.graph import (
+        ConicInfo,
+        ConstructionStep,
+        DirectionField,
+        DirectionFieldVector,
+        GeometryAngleMark,
+        GeometryArc,
+        GeometryPoint,
+        GeometryScene,
+        GeometrySegment,
+        GraphAnnotation,
+        GraphMarker,
+        GraphRegion,
+        GraphScene,
+        GraphSeries,
+        NumberLineInterval,
+        NumberLineScene,
+        QuadricInfo,
+        RegionMask,
+        SurfaceGrid,
+        VectorArrow,
+        VectorSceneData,
+        Viewport,
+        graph_scene,
+        graph_scene_from_json,
+        graph_scene_json,
+        graph_scene_svg,
+    )
+    from stepsolver.graph_conics import analyze_conic, graph_conic
+    from stepsolver.graph_curves import (
+        PiecewiseBranch,
+        graph_direction_field,
+        graph_parametric,
+        graph_piecewise,
+        graph_polar,
+    )
+    from stepsolver.graph_geometry import (
+        construct_circle_scene,
+        construct_rectangle_scene,
+        construct_regular_polygon_scene,
+        construct_triangle_sss_scene,
+    )
+    from stepsolver.graph_implicit import graph_implicit, sample_implicit
+    from stepsolver.graph_params import (
+        CompiledParametricGraph,
+        GraphKeyframe,
+        ParameterSet,
+        ParameterSpec,
+        ScenePair,
+        compile_parametric_graph,
+        parametric_keyframes,
+        parametric_scene_pair,
+        transformation_keyframes,
+    )
+    from stepsolver.graph_regions import (
+        LinearClipResult,
+        LinearHalfPlane,
+        clip_half_planes,
+        graph_number_line,
+        graph_region,
+        point_in_region,
+    )
+    from stepsolver.graph_stretch import classify_quadric, graph_complex_plane, sample_surface_grid
+    from stepsolver.graph_vectors import (
+        graph_coordinate_geometry,
+        graph_vector_projection,
+        graph_vectors,
+    )
+    from stepsolver.isolated import (
+        DEFAULT_ISOLATED_LIMITS,
+        IsolatedConstraint,
+        IsolatedLimits,
+        IsolatedNote,
+        IsolatedSolution,
+        IsolatedStep,
+        ValidatedSolveRequest,
+        bounded_solution,
+        parse_isolated_request,
+        solve_isolated,
+        validate_solve_request,
+    )
+    from stepsolver.latex import format_latex_expression, format_latex_value
+    from stepsolver.learning import (
+        HINT_LIBRARY,
+        MASTERY_FORMULA,
+        DifficultyFeatures,
+        ErrorSummary,
+        HintResponse,
+        HintTemplate,
+        MasteryReport,
+        PracticeProblem,
+        ProgressStore,
+        StepCheckResult,
+        check_step,
+        hint,
+        practice,
+        practice_batch,
+    )
+    from stepsolver.methods import (
+        Applicability,
+        Derivation,
+        Method,
+        MethodContext,
+        MethodRegistry,
+    )
+    from stepsolver.parser import parse, parse_expression
+    from stepsolver.presentation import (
+        MatrixPayload,
+        PreviewPayload,
+        SolvePayload,
+        StepConstraintPayload,
+        StepNotePayload,
+        StepPayload,
+        function_analysis_payload,
+        matrix_payload,
+        preview_payload,
+        solve_payload,
+    )
+    from stepsolver.results import (
+        AngleInfo,
+        BooleanValue,
+        ComplexNumber,
+        ComplexPlanePoint,
+        ComplexRootsValue,
+        ComplexSolutionSet,
+        CompoundSolutionSet,
+        ConversionStep,
+        DivergenceKind,
+        DivergentResult,
+        DomainContext,
+        EmptySolutionSet,
+        EvalContext,
+        ExactResult,
+        ExplanationCompleteness,
+        Finding,
+        FindingStatus,
+        FiniteSolutionSet,
+        FunctionAnalysis,
+        IntervalSign,
+        IntervalSolutionSet,
+        MappingEntry,
+        MappingValue,
+        MathValue,
+        MatrixValue,
+        MethodTitle,
+        NoSolutionValue,
+        NumberLineBound,
+        NumberLinePoint,
+        NumberLinePoints,
+        NumericResult,
+        NumericRootsValue,
+        ParametricSolutionSet,
+        PolarComplexNumber,
+        PolynomialDivisionResult,
+        ReasonCode,
+        ScalarValue,
+        SequenceValue,
+        SignChartData,
+        SingularMatrixResult,
+        SolutionSet,
+        SolutionStep,
+        SolveOptions,
+        SolveResult,
+        StepConstraint,
+        StepNote,
+        TriangleSolution,
+        UndefinedResult,
+        UnitConversionResult,
+        UniversalSolutionSet,
+        UniversalSolutionValue,
+        UnsolvedResult,
+        Verification,
+        VerificationMethod,
+    )
+    from stepsolver.scenes import (
+        AlgebraTile,
+        AlgebraTilesScene,
+        BalanceItem,
+        BalanceScaleState,
+        EquationBalanceScene,
+        FractionAreaCell,
+        FractionBar,
+        FractionBarScene,
+        FractionSegment,
+        GeometryConstructionScene,
+        GraphTransformationScene,
+        StepAnimation,
+        StepFrameState,
+        StepKeyframe,
+        VisualScene,
+        algebra_tiles_scene,
+        build_step_animation,
+        equation_balance_scene,
+        fraction_bar_scene,
+        geometry_construction_scene,
+        graph_transformation_scene,
+        number_line_visual_scene,
+        scenes_for_result,
+        verify_algebra_tiles_consistency,
+        verify_step_animation_integrity,
+        visual_scene_from_json,
+        visual_scene_json,
+        visual_scene_svg,
+        visual_scene_to_dict,
+    )
+    from stepsolver.schemas import SCHEMA_VERSION, error_payload, sanitize_json_value
+    from stepsolver.solver import Solver
+    from stepsolver.sympy_backend import SympyBackend
+
+    __version__: str
+
+_EXPORTS_BY_MODULE: tuple[tuple[str, tuple[str, ...]], ...] = (
+    (
+        "stepsolver.api",
+        (
+            "analyze_function",
+            "clear_caches",
+            "convert",
+            "explain",
+            "format_latex",
+            "graph",
+            "preview",
+            "solve",
+        ),
+    ),
+    ("stepsolver.ast", ("Expression", "Number", "Operation", "Query", "SolutionDomain")),
+    ("stepsolver.backend", ("SymbolicBackend",)),
+    ("stepsolver.capabilities", ("capabilities",)),
+    (
+        "stepsolver.derivation.geometry_formulas",
+        ("GeometryFormula", "get_geometry_formula", "list_geometry_formulas"),
+    ),
+    (
+        "stepsolver.derivation.series_convergence",
+        (
+            "CONVERGENCE_TEST_ORDER",
+            "SeriesTestReport",
+            "run_series_test",
+            "series_partial_sums",
+            "test_series_convergence",
+        ),
+    ),
+    (
+        "stepsolver.errors",
+        (
+            "BackendError",
+            "LimitCategory",
+            "LimitError",
+            "LimitViolation",
+            "ParseError",
+            "QueryError",
+            "StepSolverError",
+        ),
+    ),
+    ("stepsolver.formatter", ("format_ascii", "format_expression", "format_value")),
+    (
+        "stepsolver.graph",
+        (
+            "ConicInfo",
+            "ConstructionStep",
+            "DirectionField",
+            "DirectionFieldVector",
+            "GeometryAngleMark",
+            "GeometryArc",
+            "GeometryPoint",
+            "GeometryScene",
+            "GeometrySegment",
+            "GraphAnnotation",
+            "GraphMarker",
+            "GraphRegion",
+            "GraphScene",
+            "GraphSeries",
+            "NumberLineInterval",
+            "NumberLineScene",
+            "QuadricInfo",
+            "RegionMask",
+            "SurfaceGrid",
+            "VectorArrow",
+            "VectorSceneData",
+            "Viewport",
+            "graph_scene",
+            "graph_scene_from_json",
+            "graph_scene_json",
+            "graph_scene_svg",
+        ),
+    ),
+    ("stepsolver.graph_conics", ("analyze_conic", "graph_conic")),
+    (
+        "stepsolver.graph_curves",
+        (
+            "PiecewiseBranch",
+            "graph_direction_field",
+            "graph_parametric",
+            "graph_piecewise",
+            "graph_polar",
+        ),
+    ),
+    (
+        "stepsolver.graph_geometry",
+        (
+            "construct_circle_scene",
+            "construct_rectangle_scene",
+            "construct_regular_polygon_scene",
+            "construct_triangle_sss_scene",
+        ),
+    ),
+    ("stepsolver.graph_implicit", ("graph_implicit", "sample_implicit")),
+    (
+        "stepsolver.graph_params",
+        (
+            "CompiledParametricGraph",
+            "GraphKeyframe",
+            "ParameterSet",
+            "ParameterSpec",
+            "ScenePair",
+            "compile_parametric_graph",
+            "parametric_keyframes",
+            "parametric_scene_pair",
+            "transformation_keyframes",
+        ),
+    ),
+    (
+        "stepsolver.graph_regions",
+        (
+            "LinearClipResult",
+            "LinearHalfPlane",
+            "clip_half_planes",
+            "graph_number_line",
+            "graph_region",
+            "point_in_region",
+        ),
+    ),
+    (
+        "stepsolver.graph_stretch",
+        ("classify_quadric", "graph_complex_plane", "sample_surface_grid"),
+    ),
+    (
+        "stepsolver.graph_vectors",
+        ("graph_coordinate_geometry", "graph_vector_projection", "graph_vectors"),
+    ),
+    (
+        "stepsolver.isolated",
+        (
+            "DEFAULT_ISOLATED_LIMITS",
+            "IsolatedConstraint",
+            "IsolatedLimits",
+            "IsolatedNote",
+            "IsolatedSolution",
+            "IsolatedStep",
+            "ValidatedSolveRequest",
+            "bounded_solution",
+            "parse_isolated_request",
+            "solve_isolated",
+            "validate_solve_request",
+        ),
+    ),
+    ("stepsolver.latex", ("format_latex_expression", "format_latex_value")),
+    (
+        "stepsolver.learning",
+        (
+            "HINT_LIBRARY",
+            "MASTERY_FORMULA",
+            "DifficultyFeatures",
+            "ErrorSummary",
+            "HintResponse",
+            "HintTemplate",
+            "MasteryReport",
+            "PracticeProblem",
+            "ProgressStore",
+            "StepCheckResult",
+            "check_step",
+            "hint",
+            "practice",
+            "practice_batch",
+        ),
+    ),
+    (
+        "stepsolver.methods",
+        ("Applicability", "Derivation", "Method", "MethodContext", "MethodRegistry"),
+    ),
+    ("stepsolver.parser", ("parse", "parse_expression")),
+    (
+        "stepsolver.presentation",
+        (
+            "MatrixPayload",
+            "PreviewPayload",
+            "SolvePayload",
+            "StepConstraintPayload",
+            "StepNotePayload",
+            "StepPayload",
+            "function_analysis_payload",
+            "matrix_payload",
+            "preview_payload",
+            "solve_payload",
+        ),
+    ),
+    (
+        "stepsolver.results",
+        (
+            "AngleInfo",
+            "BooleanValue",
+            "ComplexNumber",
+            "ComplexPlanePoint",
+            "ComplexRootsValue",
+            "ComplexSolutionSet",
+            "CompoundSolutionSet",
+            "ConversionStep",
+            "DivergenceKind",
+            "DivergentResult",
+            "DomainContext",
+            "EmptySolutionSet",
+            "EvalContext",
+            "ExactResult",
+            "ExplanationCompleteness",
+            "Finding",
+            "FindingStatus",
+            "FiniteSolutionSet",
+            "FunctionAnalysis",
+            "IntervalSign",
+            "IntervalSolutionSet",
+            "MappingEntry",
+            "MappingValue",
+            "MathValue",
+            "MatrixValue",
+            "MethodTitle",
+            "NoSolutionValue",
+            "NumberLineBound",
+            "NumberLinePoint",
+            "NumberLinePoints",
+            "NumericResult",
+            "NumericRootsValue",
+            "ParametricSolutionSet",
+            "PolarComplexNumber",
+            "PolynomialDivisionResult",
+            "ReasonCode",
+            "ScalarValue",
+            "SequenceValue",
+            "SignChartData",
+            "SingularMatrixResult",
+            "SolutionSet",
+            "SolutionStep",
+            "SolveOptions",
+            "SolveResult",
+            "StepConstraint",
+            "StepNote",
+            "TriangleSolution",
+            "UndefinedResult",
+            "UnitConversionResult",
+            "UniversalSolutionSet",
+            "UniversalSolutionValue",
+            "UnsolvedResult",
+            "Verification",
+            "VerificationMethod",
+        ),
+    ),
+    (
+        "stepsolver.scenes",
+        (
+            "AlgebraTile",
+            "AlgebraTilesScene",
+            "BalanceItem",
+            "BalanceScaleState",
+            "EquationBalanceScene",
+            "FractionAreaCell",
+            "FractionBar",
+            "FractionBarScene",
+            "FractionSegment",
+            "GeometryConstructionScene",
+            "GraphTransformationScene",
+            "StepAnimation",
+            "StepFrameState",
+            "StepKeyframe",
+            "VisualScene",
+            "algebra_tiles_scene",
+            "build_step_animation",
+            "equation_balance_scene",
+            "fraction_bar_scene",
+            "geometry_construction_scene",
+            "graph_transformation_scene",
+            "number_line_visual_scene",
+            "scenes_for_result",
+            "verify_algebra_tiles_consistency",
+            "verify_step_animation_integrity",
+            "visual_scene_from_json",
+            "visual_scene_json",
+            "visual_scene_svg",
+            "visual_scene_to_dict",
+        ),
+    ),
+    ("stepsolver.schemas", ("SCHEMA_VERSION", "error_payload", "sanitize_json_value")),
+    ("stepsolver.solver", ("Solver",)),
+    ("stepsolver.sympy_backend", ("SympyBackend",)),
+)
+
+_EXPORT_INDEX: dict[str, str] = {
+    symbol: module_name
+    for module_name, symbols in _EXPORTS_BY_MODULE
+    for symbol in symbols
+}
 
 __all__ = [
-    "CONVERGENCE_TEST_ORDER",
-    "DEFAULT_ISOLATED_LIMITS",
-    "HINT_LIBRARY",
-    "MASTERY_FORMULA",
-    "SCHEMA_VERSION",
     "AlgebraTile",
     "AlgebraTilesScene",
     "AngleInfo",
@@ -268,6 +556,7 @@ __all__ = [
     "BalanceItem",
     "BalanceScaleState",
     "BooleanValue",
+    "CONVERGENCE_TEST_ORDER",
     "CompiledParametricGraph",
     "ComplexNumber",
     "ComplexPlanePoint",
@@ -277,6 +566,7 @@ __all__ = [
     "ConicInfo",
     "ConstructionStep",
     "ConversionStep",
+    "DEFAULT_ISOLATED_LIMITS",
     "Derivation",
     "DifficultyFeatures",
     "DirectionField",
@@ -313,6 +603,7 @@ __all__ = [
     "GraphScene",
     "GraphSeries",
     "GraphTransformationScene",
+    "HINT_LIBRARY",
     "HintResponse",
     "HintTemplate",
     "IntervalSign",
@@ -327,6 +618,7 @@ __all__ = [
     "LimitViolation",
     "LinearClipResult",
     "LinearHalfPlane",
+    "MASTERY_FORMULA",
     "MappingEntry",
     "MappingValue",
     "MasteryReport",
@@ -362,6 +654,7 @@ __all__ = [
     "QueryError",
     "ReasonCode",
     "RegionMask",
+    "SCHEMA_VERSION",
     "ScalarValue",
     "ScenePair",
     "SequenceValue",
@@ -482,3 +775,55 @@ __all__ = [
     "visual_scene_svg",
     "visual_scene_to_dict",
 ]
+
+
+_COLLIDING_EXPORTS: dict[str, str] = {
+    "capabilities": "stepsolver.capabilities",
+    "graph": "stepsolver.api",
+}
+_COLLIDING_CACHE: dict[str, object] = {}
+
+
+def _resolve_export(name: str) -> object:
+    if name == "__version__":
+        from stepsolver.capabilities import get_engine_version
+
+        version = get_engine_version()
+        globals()["__version__"] = version
+        return version
+    if name in _COLLIDING_EXPORTS:
+        cached = _COLLIDING_CACHE.get(name)
+        if cached is None:
+            module = import_module(_COLLIDING_EXPORTS[name])
+            cached = getattr(module, name)
+            _COLLIDING_CACHE[name] = cached
+        return cached
+    module_name = _EXPORT_INDEX.get(name)
+    if module_name is None:
+        msg = f"module 'stepsolver' has no attribute {name!r}"
+        raise AttributeError(msg)
+    module = import_module(module_name)
+    value: object = getattr(module, name)
+    globals()[name] = value
+    return value
+
+
+def __getattr__(name: str) -> object:
+    return _resolve_export(name)
+
+
+def __dir__() -> list[str]:
+    return list(__all__)
+
+
+if not TYPE_CHECKING:
+    import sys as _sys
+    from types import ModuleType as _ModuleType
+
+    class _StepsolverPackage(_ModuleType):
+        def __getattribute__(self, name: str) -> object:
+            if name in _COLLIDING_EXPORTS:
+                return _resolve_export(name)
+            return super().__getattribute__(name)
+
+    _sys.modules[__name__].__class__ = _StepsolverPackage

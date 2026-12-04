@@ -165,6 +165,16 @@ class BackendSigma:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class BackendIndexedProduct:
+    """A displayed finite or symbolic indexed product."""
+
+    expression: BackendExpression
+    variable: sp.Symbol
+    lower: sp.Basic
+    upper: sp.Basic
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class BackendUndefined:
     """A displayed undefined mathematical value."""
 
@@ -270,6 +280,7 @@ type BackendExpression = (
     | BackendEvaluationAtBounds
     | BackendEvaluationAtIndex
     | BackendSigma
+    | BackendIndexedProduct
     | BackendUndefined
     | BackendLimit
     | BackendNotEqual
@@ -321,3 +332,5 @@ class BackendDerivationStep:
     explanation_parts: tuple[str | BackendInlineMath, ...] = ()
     notes: tuple[BackendMathNote, ...] = ()
     introduced_constraints: tuple[BackendStepConstraint, ...] = ()
+    kind: str | None = None
+    focus: BackendExpression | None = None

@@ -178,7 +178,7 @@ The main abstractions are:
 ## Syntax
 
 ASCII query input uses explicit operators (write `2*x`, not `2x`; `parse_expression(..., allow_implicit_multiplication=True)` and calculator normalization helpers handle Unicode glyphs `× ÷ − π ∞ ≤ ≥ ≠ ° ² ³` in UI expressions). Constants include `pi`, `e`, `i`, and `oo`.
-Supported functions include `sin`, `cos`, `tan`, `sec`, `csc`, `cot`, `asin`, `acos`, `atan`, `asec`, `acsc`, `acot`, `sinh`, `cosh`, `tanh`, `sech`, `csch`, `coth`, `asinh`, `acosh`, `atanh`, `asech`, `acsch`, `acoth`, `exp`, `sqrt`, `abs`, `factorial`, `gamma`, `erf`, `log` (`ln(x)` alias), and `root`. Unknown function names are rejected instead of being echoed back as a result. Calculus operations may use single-letter abstract functions such as `f(x)` or `y(x)`.
+Supported functions include `sin`, `cos`, `tan`, `sec`, `csc`, `cot`, `asin`, `acos`, `atan`, `asec`, `acsc`, `acot`, `sinh`, `cosh`, `tanh`, `sech`, `csch`, `coth`, `asinh`, `acosh`, `atanh`, `asech`, `acsch`, `acoth`, `exp`, `sqrt`, `abs`, `sign` (`sgn(x)` alias), `conjugate` (`conj(z)` alias), `re` (`real(z)` alias), `im` (`imag(z)` alias), `arg`, `factorial`, `gamma`, `erf`, `binomial`, `combinations`, `permutations`, `log` (`ln(x)` alias), and `root`. Unknown function names are rejected instead of being echoed back as a result. Calculus operations may use single-letter abstract functions such as `f(x)` or `y(x)`.
 
 | Area | Query Operations |
 | --- | --- |

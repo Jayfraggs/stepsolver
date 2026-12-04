@@ -35,7 +35,7 @@ def solver() -> Solver:
                 "Integrate by parts once",
                 "Integrate by parts again and solve for the integral",
             ),
-            "Result: exp(x) * sin(x) / 2 + -exp(x) * cos(x) / 2 + C",
+            "Result: exp(x) * sin(x) / 2 - exp(x) * cos(x) / 2 + C",
         ),
         (
             "integrate(sin(2*x)*exp(x),x)",

@@ -1,0 +1,17 @@
+{
+ "rows_compared": 282,
+ "raw_output_differences": 0,
+ "verdict_differences": 0,
+ "derivation_score_differences": 0,
+ "details": [],
+ "timing_median_ms_run1_vs_run2": {
+  "sympy-direct": [
+   4.0,
+   4.0
+  ],
+  "stepsolver": [
+   0.19,
+   0.18
+  ]
+ }
+}

@@ -82,23 +82,32 @@ def match_alternating_p_series(
     upper: sp.Basic,
 ) -> AlternatingPSeries | None:
     """Match convergent scalar multiples of ``(-1)^n / n^p``."""
-    if lower != sp.Integer(1) or upper != sp.oo:
+    if lower != sp.Integer(1) or upper != sp.oo or not expression.has(variable):
         return None
-    for power in range(1, 13):
-        canonical = (-sp.Integer(1)) ** variable / variable**power
-        coefficient = sp.simplify(expression / canonical)
-        if variable in coefficient.free_symbols or coefficient.is_real is not True:
-            continue
-        if sp.simplify(expression - coefficient * canonical) != sp.Integer(0):
-            continue
-        eta_value = (
-            sp.log(sp.Integer(2))
-            if power == 1
-            else sp.simplify((1 - sp.Integer(2) ** (1 - power)) * sp.zeta(sp.Integer(power)))
-        )
-        return AlternatingPSeries(
-            coefficient=coefficient,
-            power=power,
-            value=sp.simplify(-coefficient * eta_value),
-        )
-    return None
+    alt_factor = (-sp.Integer(1)) ** variable
+    expanded = sp.expand_power_exp(expression)
+    if not expanded.has(alt_factor):
+        return None
+    rest = sp.cancel(expanded / alt_factor)
+    num, den = sp.fraction(sp.together(rest))
+    if num.has(variable) or not den.has(variable):
+        return None
+    den_poly = den.as_poly(variable)
+    if den_poly is None or den_poly.degree() not in range(1, 13):
+        return None
+    power = den_poly.degree()
+    if den_poly.as_expr() != variable**power:
+        return None
+    coefficient = num
+    if coefficient.is_real is not True:
+        return None
+    eta_value = (
+        sp.log(sp.Integer(2))
+        if power == 1
+        else sp.cancel((1 - sp.Integer(2) ** (1 - power)) * sp.zeta(sp.Integer(power)))
+    )
+    return AlternatingPSeries(
+        coefficient=coefficient,
+        power=power,
+        value=-coefficient * eta_value,
+    )

@@ -77,6 +77,12 @@
         "null"
       ]
     },
+    "solution_set": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
     "scenes": {
       "type": "array",
       "items": {

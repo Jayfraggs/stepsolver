@@ -19,6 +19,8 @@ _GEOMETRIC_POWER_ARITY = 2
 
 def _factorial_series_base(expression: sp.Basic, variable: sp.Symbol) -> sp.Basic | None:
     """Match ``base**n / n!`` with a constant base."""
+    if not expression.has(sp.factorial):
+        return None
     numerator = sp.simplify(expression * sp.factorial(variable))
     if numerator == sp.Integer(1):
         return sp.Integer(1)

@@ -51,12 +51,12 @@
       "formatted_evidence": [
         "(x ^ 2) ^ 3",
         "x ^ 6",
-        "Input: simplify((x^2)^3)\nStep 1 (Apply algebraic identities): Use the applicable sign, power, and arithmetic identities to simplify.\n  (x ^ 2) ^ 3\n  -> x ^ 6\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x ^ 6"
+        "Input: simplify((x^2)^3)\nStep 1 (Apply exponent laws): Reduce exponents and bases using the standard laws of powers.\n  (x ^ 2) ^ 3\n  -> x ^ 6\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x ^ 6"
       ],
       "steps": [
         {
-          "rule": "Apply algebraic identities",
-          "description": "Use the applicable sign, power, and arithmetic identities to simplify.",
+          "rule": "Apply exponent laws",
+          "description": "Reduce exponents and bases using the standard laws of powers.",
           "before": "(x ^ 2) ^ 3",
           "after": "x ^ 6"
         }
@@ -71,12 +71,12 @@
       "formatted_evidence": [
         "(-x) ^ 2",
         "x ^ 2",
-        "Input: simplify((-x)^2)\nStep 1 (Apply algebraic identities): Use the applicable sign, power, and arithmetic identities to simplify.\n  (-x) ^ 2\n  -> x ^ 2\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x ^ 2"
+        "Input: simplify((-x)^2)\nStep 1 (Apply exponent laws): Reduce exponents and bases using the standard laws of powers.\n  (-x) ^ 2\n  -> x ^ 2\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x ^ 2"
       ],
       "steps": [
         {
-          "rule": "Apply algebraic identities",
-          "description": "Use the applicable sign, power, and arithmetic identities to simplify.",
+          "rule": "Apply exponent laws",
+          "description": "Reduce exponents and bases using the standard laws of powers.",
           "before": "(-x) ^ 2",
           "after": "x ^ 2"
         }
@@ -90,15 +90,15 @@
       "error": null,
       "formatted_evidence": [
         "(x + 1) ^ 2",
-        "(x + 1) ^ 2",
-        "Input: simplify((x + 1)^2)\nStep 1 (Expand and combine like terms): Use the distributive property, multiply the coefficients, and collect like terms.\n  (x + 1) ^ 2\n  -> (x + 1) ^ 2\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: (x + 1) ^ 2"
+        "x ^ 2 + 2 * x + 1",
+        "Input: simplify((x + 1)^2)\nStep 1 (Expand and combine like terms): Use the distributive property, multiply the coefficients, and collect like terms.\n  (x + 1) ^ 2\n  -> x ^ 2 + 2 * x + 1\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x ^ 2 + 2 * x + 1"
       ],
       "steps": [
         {
           "rule": "Expand and combine like terms",
           "description": "Use the distributive property, multiply the coefficients, and collect like terms.",
           "before": "(x + 1) ^ 2",
-          "after": "(x + 1) ^ 2"
+          "after": "x ^ 2 + 2 * x + 1"
         }
       ]
     }
@@ -116,38 +116,29 @@
     {
       "id": "unknown_function_frobnicate",
       "query": "simplify(frobnicate(x))",
-      "status": "fail",
-      "result_type": null,
-      "error": {
-        "type": "QueryError",
-        "message": "Unsupported function: frobnicate. StepSolver only evaluates documented functions."
-      },
-      "outcome": "exception_review",
-      "formatted_result": null
+      "status": "pass",
+      "result_type": "UnsolvedResult",
+      "error": null,
+      "outcome": "rejected_or_declined",
+      "formatted_result": "Input: simplify(frobnicate(x))\nUnsolved: Unsupported function: frobnicate. StepSolver only evaluates documented functions listed in docs/capability-matrix.md."
     },
     {
       "id": "unknown_function_mystery_function",
       "query": "simplify(mystery_function(x) + 1)",
-      "status": "fail",
-      "result_type": null,
-      "error": {
-        "type": "QueryError",
-        "message": "Unsupported function: mystery_function. StepSolver only evaluates documented functions."
-      },
-      "outcome": "exception_review",
-      "formatted_result": null
+      "status": "pass",
+      "result_type": "UnsolvedResult",
+      "error": null,
+      "outcome": "rejected_or_declined",
+      "formatted_result": "Input: simplify(mystery_function(x) + 1)\nUnsolved: Unsupported function: mystery_function. StepSolver only evaluates documented functions listed in docs/capability-matrix.md."
     },
     {
       "id": "unknown_function_unknown_function_with_derivative",
       "query": "diff(unknown_function_927(x), x)",
-      "status": "fail",
-      "result_type": null,
-      "error": {
-        "type": "QueryError",
-        "message": "Unsupported function: unknown_function_927. StepSolver only evaluates documented functions."
-      },
-      "outcome": "exception_review",
-      "formatted_result": null
+      "status": "pass",
+      "result_type": "UnsolvedResult",
+      "error": null,
+      "outcome": "rejected_or_declined",
+      "formatted_result": "Input: diff(unknown_function_927(x), x)\nUnsolved: Unsupported function: unknown_function_927. StepSolver only evaluates documented functions listed in docs/capability-matrix.md."
     }
   ],
   "undefined_probe": {
@@ -165,8 +156,8 @@
     "printer_pass": 5,
     "printer_fail": 0,
     "printer_inconclusive": 0,
-    "parser_pass": 1,
-    "parser_fail": 3,
+    "parser_pass": 4,
+    "parser_fail": 0,
     "undefined_status": "pass",
     "status_note": "An inconclusive printer probe is not a pass; inspect its captured step strings."
   }

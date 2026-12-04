@@ -163,19 +163,28 @@ def nth_term_divergence_test(
     try:
         lim = sp.limit(sym_expr, n_sym, sp.oo)
     except Exception:
-        return SeriesTestReport(
-            test_id="nth_term_divergence",
-            test_name="n-th Term Divergence Test",
-            applicable=False,
-            applicability_reason="Could not evaluate limit of a_n as n -> oo.",
-            decision="inconclusive",
-            summary="Limit could not be evaluated cleanly.",
-        )
+        lim = sp.nan
 
-    if lim.has(sp.AccumBounds) or lim in {sp.oo, -sp.oo, sp.zoo} or not _is_zero(lim):
+    abs_diverges = False
+    if lim is sp.nan or lim.has(sp.Limit):
+        n_int = sp.Symbol(n_sym.name, integer=True, positive=True)
+        try:
+            abs_lim = sp.limit(sp.Abs(sym_expr.xreplace({n_sym: n_int})), n_int, sp.oo)
+        except Exception:
+            abs_lim = sp.nan
+        if abs_lim in {sp.oo, -sp.oo, sp.zoo} or (
+            abs_lim is not sp.nan and not abs_lim.has(sp.Limit) and not _is_zero(abs_lim)
+        ):
+            abs_diverges = True
+            lim = sp.Symbol("nonexistent")
+
+    if abs_diverges or (
+        lim is not sp.nan
+        and (lim.has(sp.AccumBounds) or lim in {sp.oo, -sp.oo, sp.zoo} or not _is_zero(lim))
+    ):
         lim_ast = (
             Symbol(name=Identifier("nonexistent"))
-            if lim.has(sp.AccumBounds, sp.oo, -sp.oo, sp.zoo, sp.nan)
+            if lim.has(sp.AccumBounds, sp.oo, -sp.oo, sp.zoo, sp.nan) or abs_diverges
             else converter.from_sympy(lim)
         )
         step = _step(
@@ -195,6 +204,16 @@ def nth_term_divergence_test(
             limit_value=lim_ast,
             steps=(step,),
             summary=f"Diverges because lim a_n = {lim} != 0.",
+        )
+
+    if lim is sp.nan or lim.has(sp.Limit):
+        return SeriesTestReport(
+            test_id="nth_term_divergence",
+            test_name="n-th Term Divergence Test",
+            applicable=False,
+            applicability_reason="Could not evaluate limit of a_n as n -> oo.",
+            decision="inconclusive",
+            summary="Limit could not be evaluated cleanly.",
         )
 
     step = _step(

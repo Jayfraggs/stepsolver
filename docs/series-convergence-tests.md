@@ -21,6 +21,6 @@ The combined solver tries tests in the following deterministic order and **stops
 
 ## Result Status Mapping
 
-- **`"converges"`** → `ExactResult` with decision, winning `test_id`, `convergence_kind` (`"absolute"` or `"conditional"`), and exact sum/limit when available.
-- **`"diverges"`** → `DivergentResult` (Part 02 contract) with worked divergence proof step.
+- **`"converges"`** → `ExactResult` via `Solver.test_series_convergence(...)` (with decision, winning `test_id`, `convergence_kind`, and exact sum/limit when available); when `sum(..., oo)` has no closed form, `Solver.solve(...)` returns `UnsolvedResult(reason_code="no_closed_form")` noting convergence with the winning convergence-test proof steps.
+- **`"diverges"`** → `DivergentResult` (Part 02 contract) with honest `DivergenceKind` (`positive_infinity`, `negative_infinity`, or `nonfinite`) and worked divergence proof steps (including `lim |a_n|` checks in `nth_term_divergence`).
 - **`"inconclusive"`** → `UnsolvedResult(reason_code="inconclusive")` — StepSolver never fabricates a convergence claim when preconditions fail or tests return `inconclusive`.

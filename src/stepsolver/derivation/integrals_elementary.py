@@ -774,7 +774,7 @@ def derive_function_substitution_integral(
             argument_derivative = sp.diff(argument, variable)
             if argument_derivative == sp.Integer(0):
                 continue
-            coefficient = sp.simplify(integrand / (factor * argument_derivative))
+            coefficient = sp.cancel(integrand / (factor * argument_derivative))
             if coefficient.has(variable):
                 continue
             substitution_variable = sp.Symbol("u", real=True)

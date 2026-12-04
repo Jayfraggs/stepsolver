@@ -5,13 +5,18 @@ from typing import Literal, cast
 
 from stepsolver.ast import FunctionCall, Number, OpaqueExpression, Operation, Relation
 from stepsolver.formatter import format_ascii, format_expression, format_value
-from stepsolver.latex import format_latex_expression, format_latex_value
+from stepsolver.latex import (
+    format_latex_expression,
+    format_latex_value,
+    format_solution_set_latex,
+)
 from stepsolver.results import (
     DivergenceKind,
     DivergentResult,
     ExactResult,
     ExplanationCompleteness,
     FunctionAnalysis,
+    IntervalSolutionSet,
     MappingValue,
     MathValue,
     MatrixValue,
@@ -68,6 +73,9 @@ class StepPayload:
     verification_detail: str
     notes: tuple[StepNotePayload, ...]
     introduced_constraints: tuple[StepConstraintPayload, ...]
+    kind: str | None = None
+    focus_ascii: str | None = None
+    focus_latex: str | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -137,6 +145,7 @@ class SolvePayload:
     subexpression: str | None = None
     explanation_completeness: ExplanationCompleteness = ExplanationCompleteness.partial
     matrix_data: MatrixPayload | None = None
+    solution_set: dict[str, object] | None = None
     scenes: tuple[dict[str, object], ...] = ()
     schema_version: int = SCHEMA_VERSION
 
@@ -165,6 +174,8 @@ def _single_variable_solutions_latex(value: MathValue) -> str | None:
 
 
 def _exact_result_latex(result: ExactResult) -> str:
+    if isinstance(result.solution_set, IntervalSolutionSet):
+        return format_solution_set_latex(result.solution_set)
     if result.query.operation is Operation.SOLVE:
         if result.steps:
             final_step = result.steps[-1]
@@ -259,6 +270,9 @@ def _step_payloads(result: SolveResult) -> tuple[StepPayload, ...]:
                 )
                 for constraint in step.introduced_constraints
             ),
+            kind=step.kind,
+            focus_ascii=format_expression(step.focus) if step.focus is not None else None,
+            focus_latex=format_latex_expression(step.focus) if step.focus is not None else None,
         )
         for index, step in enumerate(result.steps, start=1)
     )
@@ -358,6 +372,11 @@ def solve_payload(result: SolveResult, *, include_scenes: bool = False) -> Solve
 
             raw_scenes = result.scenes or scenes_for_result(result)
             encoded_scenes = tuple(visual_scene_to_dict(item) for item in raw_scenes)
+        sol_set_data = (
+            cast("dict[str, object]", sanitize_json_value(result.solution_set))
+            if result.solution_set is not None
+            else None
+        )
         return SolvePayload(
             status="exact",
             source=result.query.source,
@@ -367,6 +386,7 @@ def solve_payload(result: SolveResult, *, include_scenes: bool = False) -> Solve
             steps=steps,
             explanation_completeness=completeness,
             matrix_data=mat_data,
+            solution_set=sol_set_data,
             scenes=encoded_scenes,
         )
     if isinstance(result, NumericResult):

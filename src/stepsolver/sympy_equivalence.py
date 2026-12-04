@@ -47,7 +47,13 @@ def fast_equivalence(
     if difference.is_number:
         if difference.has(sp.Float):
             return None
-        return sp.simplify(difference) == sp.Integer(0)
+        simplified = sp.simplify(difference)
+        if simplified == sp.Integer(0):
+            return True
+        if simplified.has(sp.asinh, sp.acosh, sp.atanh, sp.acoth, sp.asech, sp.acsch):
+            if sp.simplify(simplified.rewrite(sp.log)) == sp.Integer(0):
+                return True
+        return False
     variables = difference.free_symbols
     if not variables or (variable is not None and not variables.issubset({variable})):
         return None

@@ -9,859 +9,7 @@
     "status": "completed",
     "actual": "14",
     "steps_count": 1,
-    "runtime_s": 0.007249
-  },
-  {
-    "id": "A02",
-    "category": "A",
-    "operation": "evaluate",
-    "solver": "StepSolver",
-    "query": "simplify((2 + 3) * 4)",
-    "expected": "20",
-    "status": "completed",
-    "actual": "20",
-    "steps_count": 1,
-    "runtime_s": 0.000748
-  },
-  {
-    "id": "A03",
-    "category": "A",
-    "operation": "evaluate",
-    "solver": "StepSolver",
-    "query": "simplify(7/12 + 5/18)",
-    "expected": "31/36",
-    "status": "completed",
-    "actual": "31/36",
-    "steps_count": 1,
-    "runtime_s": 0.043906
-  },
-  {
-    "id": "A04",
-    "category": "A",
-    "operation": "simplify",
-    "solver": "StepSolver",
-    "query": "simplify(sqrt(72))",
-    "expected": "6*sqrt(2)",
-    "status": "completed",
-    "actual": "6 * sqrt(2)",
-    "steps_count": 1,
-    "runtime_s": 0.176918
-  },
-  {
-    "id": "A05",
-    "category": "A",
-    "operation": "evaluate",
-    "solver": "StepSolver",
-    "query": "simplify((2^3)^2)",
-    "expected": "64",
-    "status": "completed",
-    "actual": "64",
-    "steps_count": 1,
-    "runtime_s": 0.000865
-  },
-  {
-    "id": "A06",
-    "category": "A",
-    "operation": "evaluate",
-    "solver": "StepSolver",
-    "query": "simplify(0.125 * 80)",
-    "expected": "10",
-    "status": "completed",
-    "actual": "10",
-    "steps_count": 1,
-    "runtime_s": 0.000511
-  },
-  {
-    "id": "A07",
-    "category": "A",
-    "operation": "evaluate",
-    "solver": "StepSolver",
-    "query": "simplify((-3)^2 - 3^2)",
-    "expected": "0",
-    "status": "completed",
-    "actual": "0",
-    "steps_count": 1,
-    "runtime_s": 0.000604
-  },
-  {
-    "id": "A08",
-    "category": "A",
-    "operation": "evaluate",
-    "solver": "StepSolver",
-    "query": "simplify(abs(-7) + abs(3-9))",
-    "expected": "13",
-    "status": "completed",
-    "actual": "13",
-    "steps_count": 1,
-    "runtime_s": 0.000896
-  },
-  {
-    "id": "B01",
-    "category": "B",
-    "operation": "simplify",
-    "solver": "StepSolver",
-    "query": "simplify(3*x + 5*x - 2*x)",
-    "expected": "6*x",
-    "status": "completed",
-    "actual": "6 * x",
-    "steps_count": 1,
-    "runtime_s": 0.004941
-  },
-  {
-    "id": "B02",
-    "category": "B",
-    "operation": "simplify",
-    "solver": "StepSolver",
-    "query": "simplify(2*(x + 3) - x)",
-    "expected": "x + 6",
-    "status": "completed",
-    "actual": "x + 6",
-    "steps_count": 1,
-    "runtime_s": 0.007414
-  },
-  {
-    "id": "B03",
-    "category": "B",
-    "operation": "expand",
-    "solver": "StepSolver",
-    "query": "expand((x + 2)*(x + 3))",
-    "expected": "x^2 + 5*x + 6",
-    "status": "completed",
-    "actual": "x ^ 2 + 5 * x + 6",
-    "steps_count": 1,
-    "runtime_s": 0.002773
-  },
-  {
-    "id": "B04",
-    "category": "B",
-    "operation": "factor",
-    "solver": "StepSolver",
-    "query": "factor(x^2 + 5*x + 6)",
-    "expected": "(x + 2)*(x + 3)",
-    "status": "completed",
-    "actual": "(x + 2) * (x + 3)",
-    "steps_count": 1,
-    "runtime_s": 0.004277
-  },
-  {
-    "id": "B05",
-    "category": "B",
-    "operation": "factor",
-    "solver": "StepSolver",
-    "query": "factor(x^2 - 9)",
-    "expected": "(x - 3)*(x + 3)",
-    "status": "completed",
-    "actual": "(x - 3) * (x + 3)",
-    "steps_count": 1,
-    "runtime_s": 0.004009
-  },
-  {
-    "id": "B06",
-    "category": "B",
-    "operation": "simplify",
-    "solver": "StepSolver",
-    "query": "simplify((x^2 - 1)/(x - 1))",
-    "expected": "x + 1",
-    "status": "completed",
-    "actual": "x + 1",
-    "steps_count": 1,
-    "runtime_s": 0.010875
-  },
-  {
-    "id": "B07",
-    "category": "B",
-    "operation": "simplify",
-    "solver": "StepSolver",
-    "query": "simplify(x/x)",
-    "expected": "1",
-    "status": "completed",
-    "actual": "1",
-    "steps_count": 1,
-    "runtime_s": 0.00389
-  },
-  {
-    "id": "B08",
-    "category": "B",
-    "operation": "simplify",
-    "solver": "StepSolver",
-    "query": "simplify((2*x^2*y)/(4*x*y^2))",
-    "expected": "x/(2*y)",
-    "status": "completed",
-    "actual": "x / (2 * y)",
-    "steps_count": 1,
-    "runtime_s": 0.009018
-  },
-  {
-    "id": "C01",
-    "category": "C",
-    "operation": "solve_equation",
-    "solver": "StepSolver",
-    "query": "solve(2*x + 3 = 11, x)",
-    "expected": "x = 4",
-    "status": "completed",
-    "actual": "[{x: 4}]",
-    "steps_count": 6,
-    "runtime_s": 0.020156
-  },
-  {
-    "id": "C02",
-    "category": "C",
-    "operation": "solve_equation",
-    "solver": "StepSolver",
-    "query": "solve(2*(x + 3) = 14, x)",
-    "expected": "x = 4",
-    "status": "completed",
-    "actual": "[{x: 4}]",
-    "steps_count": 6,
-    "runtime_s": 0.011486
-  },
-  {
-    "id": "C03",
-    "category": "C",
-    "operation": "solve_equation",
-    "solver": "StepSolver",
-    "query": "solve(3*x - 7 = x + 5, x)",
-    "expected": "x = 6",
-    "status": "completed",
-    "actual": "[{x: 6}]",
-    "steps_count": 9,
-    "runtime_s": 0.021409
-  },
-  {
-    "id": "C04",
-    "category": "C",
-    "operation": "solve_equation",
-    "solver": "StepSolver",
-    "query": "solve(x/3 + 2 = 5, x)",
-    "expected": "x = 9",
-    "status": "completed",
-    "actual": "[{x: 9}]",
-    "steps_count": 6,
-    "runtime_s": 0.023845
-  },
-  {
-    "id": "C05",
-    "category": "C",
-    "operation": "solve_equation",
-    "solver": "StepSolver",
-    "query": "solve(x^2 - 5*x + 6 = 0, x)",
-    "expected": "x = 2, 3",
-    "status": "completed",
-    "actual": "[{x: 2}, {x: 3}]",
-    "steps_count": 3,
-    "runtime_s": 0.0448
-  },
-  {
-    "id": "C06",
-    "category": "C",
-    "operation": "solve_equation",
-    "solver": "StepSolver",
-    "query": "solve(x^2 - 4 = 0, x)",
-    "expected": "x = -2, 2",
-    "status": "completed",
-    "actual": "[{x: -2}, {x: 2}]",
-    "steps_count": 3,
-    "runtime_s": 0.027814
-  },
-  {
-    "id": "C07",
-    "category": "C",
-    "operation": "solve_equation",
-    "solver": "StepSolver",
-    "query": "solve(x^2 + 1 = 0, x)",
-    "expected": "complex: x = i, -i; no real solutions",
-    "status": "completed",
-    "actual": "[{x: -i}, {x: i}]",
-    "steps_count": 1,
-    "runtime_s": 0.01627
-  },
-  {
-    "id": "C08",
-    "category": "C",
-    "operation": "solve_equation",
-    "solver": "StepSolver",
-    "query": "solve(x^2 + 2*x + 1 = 0, x)",
-    "expected": "x = -1 (repeated root)",
-    "status": "completed",
-    "actual": "[{x: -1}]",
-    "steps_count": 3,
-    "runtime_s": 0.030808
-  },
-  {
-    "id": "C09",
-    "category": "C",
-    "operation": "solve_equation",
-    "solver": "StepSolver",
-    "query": "solve(2*x + 1 = 2*x + 3, x)",
-    "expected": "no solution",
-    "status": "completed",
-    "actual": "No solution",
-    "steps_count": 2,
-    "runtime_s": 0.004277
-  },
-  {
-    "id": "C10",
-    "category": "C",
-    "operation": "solve_equation",
-    "solver": "StepSolver",
-    "query": "solve(2*x + 1 = 2*x + 1, x)",
-    "expected": "all admissible x",
-    "status": "completed",
-    "actual": "all real numbers",
-    "steps_count": 2,
-    "runtime_s": 0.001076
-  },
-  {
-    "id": "D01",
-    "category": "D",
-    "operation": "solve_system",
-    "solver": "StepSolver",
-    "query": "solve([x + y = 7, x - y = 1], [x,y])",
-    "expected": "x = 4, y = 3",
-    "status": "completed",
-    "actual": "[{x: 4, y: 3}]",
-    "steps_count": 3,
-    "runtime_s": 0.013089
-  },
-  {
-    "id": "D02",
-    "category": "D",
-    "operation": "solve_system",
-    "solver": "StepSolver",
-    "query": "solve([2*x + y = 8, x - y = 1], [x,y])",
-    "expected": "x = 3, y = 2",
-    "status": "completed",
-    "actual": "[{x: 3, y: 2}]",
-    "steps_count": 3,
-    "runtime_s": 0.012707
-  },
-  {
-    "id": "D03",
-    "category": "D",
-    "operation": "solve_system",
-    "solver": "StepSolver",
-    "query": "solve([x + y = 2, x + y = 5], [x,y])",
-    "expected": "no solution",
-    "status": "completed",
-    "actual": "No solution",
-    "steps_count": 2,
-    "runtime_s": 0.008604
-  },
-  {
-    "id": "D04",
-    "category": "D",
-    "operation": "solve_inequality",
-    "solver": "StepSolver",
-    "query": "solve_inequality(2*x + 3 < 11, x)",
-    "expected": "x < 4",
-    "status": "completed",
-    "actual": "x < 4",
-    "steps_count": 3,
-    "runtime_s": 0.048707
-  },
-  {
-    "id": "D05",
-    "category": "D",
-    "operation": "solve_inequality",
-    "solver": "StepSolver",
-    "query": "solve_inequality(-2*x > 6, x)",
-    "expected": "x < -3",
-    "status": "completed",
-    "actual": "x < -3",
-    "steps_count": 3,
-    "runtime_s": 0.042337
-  },
-  {
-    "id": "D06",
-    "category": "D",
-    "operation": "solve_inequality",
-    "solver": "StepSolver",
-    "query": "solve_inequality(x^2 - 4 > 0, x)",
-    "expected": "x < -2 or x > 2",
-    "status": "completed",
-    "actual": "(2 < x) | (x < -2)",
-    "steps_count": 3,
-    "runtime_s": 0.097322
-  },
-  {
-    "id": "E01",
-    "category": "E",
-    "operation": "simplify",
-    "solver": "StepSolver",
-    "query": "simplify(x^3 * x^4)",
-    "expected": "x^7",
-    "status": "completed",
-    "actual": "x ^ 7",
-    "steps_count": 1,
-    "runtime_s": 0.003963
-  },
-  {
-    "id": "E02",
-    "category": "E",
-    "operation": "simplify",
-    "solver": "StepSolver",
-    "query": "simplify(x^6 / x^2)",
-    "expected": "x^4",
-    "status": "completed",
-    "actual": "x ^ 4",
-    "steps_count": 1,
-    "runtime_s": 0.008647
-  },
-  {
-    "id": "E03",
-    "category": "E",
-    "operation": "simplify",
-    "solver": "StepSolver",
-    "query": "simplify(sqrt(x^2))",
-    "expected": "abs(x)",
-    "status": "completed",
-    "actual": "abs(x)",
-    "steps_count": 1,
-    "runtime_s": 0.001206
-  },
-  {
-    "id": "E04",
-    "category": "E",
-    "operation": "evaluate",
-    "solver": "StepSolver",
-    "query": "simplify(log(1000, 10))",
-    "expected": "3",
-    "status": "completed",
-    "actual": "3",
-    "steps_count": 1,
-    "runtime_s": 0.001337
-  },
-  {
-    "id": "E05",
-    "category": "E",
-    "operation": "simplify",
-    "solver": "StepSolver",
-    "query": "simplify(ln(e^x))",
-    "expected": "x",
-    "status": "completed",
-    "actual": "x",
-    "steps_count": 1,
-    "runtime_s": 0.000577
-  },
-  {
-    "id": "E06",
-    "category": "E",
-    "operation": "evaluate",
-    "solver": "StepSolver",
-    "query": "simplify(sin(pi/6))",
-    "expected": "1/2",
-    "status": "completed",
-    "actual": "1/2",
-    "steps_count": 1,
-    "runtime_s": 0.004446
-  },
-  {
-    "id": "E07",
-    "category": "E",
-    "operation": "evaluate",
-    "solver": "StepSolver",
-    "query": "simplify(cos(pi/3))",
-    "expected": "1/2",
-    "status": "completed",
-    "actual": "1/2",
-    "steps_count": 1,
-    "runtime_s": 0.001453
-  },
-  {
-    "id": "E08",
-    "category": "E",
-    "operation": "evaluate",
-    "solver": "StepSolver",
-    "query": "simplify(tan(pi/4))",
-    "expected": "1",
-    "status": "completed",
-    "actual": "1",
-    "steps_count": 1,
-    "runtime_s": 0.002734
-  },
-  {
-    "id": "F01",
-    "category": "F",
-    "operation": "differentiate",
-    "solver": "StepSolver",
-    "query": "diff(x^3, x)",
-    "expected": "3*x^2",
-    "status": "completed",
-    "actual": "3 * x ^ 2",
-    "steps_count": 1,
-    "runtime_s": 0.003365
-  },
-  {
-    "id": "F02",
-    "category": "F",
-    "operation": "differentiate",
-    "solver": "StepSolver",
-    "query": "diff(5*x^4 - 2*x + 7, x)",
-    "expected": "20*x^3 - 2",
-    "status": "completed",
-    "actual": "20 * x ^ 3 - 2",
-    "steps_count": 1,
-    "runtime_s": 0.019336
-  },
-  {
-    "id": "F03",
-    "category": "F",
-    "operation": "differentiate",
-    "solver": "StepSolver",
-    "query": "diff(x^2 * sin(x), x)",
-    "expected": "2*x*sin(x) + x^2*cos(x)",
-    "status": "completed",
-    "actual": "x ^ 2 * cos(x) + 2 * x * sin(x)",
-    "steps_count": 2,
-    "runtime_s": 0.014817
-  },
-  {
-    "id": "F04",
-    "category": "F",
-    "operation": "differentiate",
-    "solver": "StepSolver",
-    "query": "diff(sin(x^2), x)",
-    "expected": "2*x*cos(x^2)",
-    "status": "completed",
-    "actual": "2 * x * cos(x ^ 2)",
-    "steps_count": 1,
-    "runtime_s": 0.013069
-  },
-  {
-    "id": "F05",
-    "category": "F",
-    "operation": "differentiate",
-    "solver": "StepSolver",
-    "query": "diff(ln(x), x)",
-    "expected": "1/x",
-    "status": "completed",
-    "actual": "1 / x",
-    "steps_count": 1,
-    "runtime_s": 0.002133
-  },
-  {
-    "id": "F06",
-    "category": "F",
-    "operation": "differentiate",
-    "solver": "StepSolver",
-    "query": "diff(x^x, x)",
-    "expected": "x^x*(ln(x) + 1)",
-    "status": "completed",
-    "actual": "x ^ x * (log(x) + 1)",
-    "steps_count": 1,
-    "runtime_s": 0.006542
-  },
-  {
-    "id": "G01",
-    "category": "G",
-    "operation": "integrate",
-    "solver": "StepSolver",
-    "query": "integrate(3*x^2, x)",
-    "expected": "x^3 + C",
-    "status": "completed",
-    "actual": "x ^ 3 + C",
-    "steps_count": 1,
-    "runtime_s": 0.003346
-  },
-  {
-    "id": "G02",
-    "category": "G",
-    "operation": "integrate",
-    "solver": "StepSolver",
-    "query": "integrate(2*x + 5, x)",
-    "expected": "x^2 + 5*x + C",
-    "status": "completed",
-    "actual": "x ^ 2 + 5 * x + C",
-    "steps_count": 2,
-    "runtime_s": 0.004285
-  },
-  {
-    "id": "G03",
-    "category": "G",
-    "operation": "integrate",
-    "solver": "StepSolver",
-    "query": "integrate(cos(x), x)",
-    "expected": "sin(x) + C",
-    "status": "completed",
-    "actual": "sin(x) + C",
-    "steps_count": 1,
-    "runtime_s": 0.002002
-  },
-  {
-    "id": "G04",
-    "category": "G",
-    "operation": "integrate",
-    "solver": "StepSolver",
-    "query": "integrate(1/x, x)",
-    "expected": "ln(abs(x)) + C",
-    "status": "completed",
-    "actual": "log(abs(x)) + C",
-    "steps_count": 3,
-    "runtime_s": 0.12263
-  },
-  {
-    "id": "G05",
-    "category": "G",
-    "operation": "integrate",
-    "solver": "StepSolver",
-    "query": "integrate(x*exp(x^2), x)",
-    "expected": "exp(x^2)/2 + C",
-    "status": "completed",
-    "actual": "exp(x ^ 2) / 2 + C",
-    "steps_count": 3,
-    "runtime_s": 0.081767
-  },
-  {
-    "id": "G06",
-    "category": "G",
-    "operation": "definite_integral",
-    "solver": "StepSolver",
-    "query": "integrate(x^2, x, 0, 3)",
-    "expected": "9",
-    "status": "completed",
-    "actual": "9",
-    "steps_count": 3,
-    "runtime_s": 0.017535
-  },
-  {
-    "id": "H01",
-    "category": "H",
-    "operation": "limit",
-    "solver": "StepSolver",
-    "query": "limit(sin(x)/x, x, 0)",
-    "expected": "1",
-    "status": "completed",
-    "actual": "1",
-    "steps_count": 3,
-    "runtime_s": 0.004652
-  },
-  {
-    "id": "H02",
-    "category": "H",
-    "operation": "limit",
-    "solver": "StepSolver",
-    "query": "limit((x^2 - 4)/(x - 2), x, 2)",
-    "expected": "4",
-    "status": "completed",
-    "actual": "4",
-    "steps_count": 2,
-    "runtime_s": 0.038509
-  },
-  {
-    "id": "H03",
-    "category": "H",
-    "operation": "limit",
-    "solver": "StepSolver",
-    "query": "limit((3*x^2 + 1)/(x^2 - 5), x, oo)",
-    "expected": "3",
-    "status": "completed",
-    "actual": "3",
-    "steps_count": 1,
-    "runtime_s": 0.174445
-  },
-  {
-    "id": "H04",
-    "category": "H",
-    "operation": "limit",
-    "solver": "StepSolver",
-    "query": "limit((1 - cos(x))/x^2, x, 0)",
-    "expected": "1/2",
-    "status": "completed",
-    "actual": "1/2",
-    "steps_count": 4,
-    "runtime_s": 0.04636
-  },
-  {
-    "id": "I01",
-    "category": "I",
-    "operation": "solve_system",
-    "solver": "StepSolver",
-    "query": "solve([x + y = 5, x - y = 1], [x,y])",
-    "expected": "x = 3, y = 2",
-    "status": "completed",
-    "actual": "[{x: 3, y: 2}]",
-    "steps_count": 3,
-    "runtime_s": 0.012096
-  },
-  {
-    "id": "I02",
-    "category": "I",
-    "operation": "determinant",
-    "solver": "StepSolver",
-    "query": "det(matrix([[1,2],[3,4]]))",
-    "expected": "-2",
-    "status": "completed",
-    "actual": "-2",
-    "steps_count": 2,
-    "runtime_s": 0.001234
-  },
-  {
-    "id": "I03",
-    "category": "I",
-    "operation": "inverse",
-    "solver": "StepSolver",
-    "query": "inverse(matrix([[1,2],[3,4]]))",
-    "expected": "[[-2,1],[3/2,-1/2]]",
-    "status": "completed",
-    "actual": "matrix([[-2, 1], [3/2, -1/2]])",
-    "steps_count": 4,
-    "runtime_s": 0.003065
-  },
-  {
-    "id": "I04",
-    "category": "I",
-    "operation": "rref",
-    "solver": "StepSolver",
-    "query": "rref(matrix([[1,2,3],[2,4,6]]))",
-    "expected": "[[1,2,3],[0,0,0]]",
-    "status": "completed",
-    "actual": "[matrix([[1, 2, 3], [0, 0, 0]]), [0]]",
-    "steps_count": 2,
-    "runtime_s": 0.001999
-  },
-  {
-    "id": "J01",
-    "category": "J",
-    "operation": "solve_ode",
-    "solver": "StepSolver",
-    "query": "dsolve(diff(y(x), x) = 3*y(x), y(x))",
-    "expected": "y = C*exp(3*x)",
-    "status": "completed",
-    "actual": "Eq(y(x), C1 * exp(3 * x))",
-    "steps_count": 3,
-    "runtime_s": 0.289699
-  },
-  {
-    "id": "J02",
-    "category": "J",
-    "operation": "solve_ode",
-    "solver": "StepSolver",
-    "query": "dsolve(diff(y(x), x, 2) + y(x) = 0, y(x))",
-    "expected": "y = C1*cos(x) + C2*sin(x)",
-    "status": "completed",
-    "actual": "Eq(y(x), C1 * sin(x) + C2 * cos(x))",
-    "steps_count": 3,
-    "runtime_s": 0.261237
-  },
-  {
-    "id": "J03",
-    "category": "J",
-    "operation": "differentiate",
-    "solver": "StepSolver",
-    "query": "diff(exp(x*y), x)",
-    "expected": "y*exp(x*y)",
-    "status": "completed",
-    "actual": "y * exp(x * y)",
-    "steps_count": 1,
-    "runtime_s": 0.013048
-  },
-  {
-    "id": "J04",
-    "category": "J",
-    "operation": "gradient",
-    "solver": "StepSolver",
-    "query": "diff(x^2 + x*y + y^2, x) ; diff(x^2 + x*y + y^2, y)",
-    "expected": "(2*x + y, x + 2*y)",
-    "status": "completed",
-    "actual": "(2 * x + y, x + 2 * y)",
-    "steps_count": 2,
-    "runtime_s": 0.035538
-  },
-  {
-    "id": "K01",
-    "category": "K",
-    "operation": "apart",
-    "solver": "StepSolver",
-    "query": "apart(1/(x^2 - 1), x)",
-    "expected": "1/(2*(x - 1)) - 1/(2*(x + 1))",
-    "status": "completed",
-    "actual": "-1 / (2 * (x + 1)) + 1 / (2 * (x - 1))",
-    "steps_count": 1,
-    "runtime_s": 0.018357
-  },
-  {
-    "id": "K02",
-    "category": "K",
-    "operation": "solve_equation",
-    "solver": "StepSolver",
-    "query": "solve(x^3 - 1 = 0, x)",
-    "expected": "1, (-1 + i*sqrt(3))/2, (-1 - i*sqrt(3))/2",
-    "status": "completed",
-    "actual": "[{x: 1}, {x: -1 / 2 - sqrt(3) * i / 2}, {x: -1 / 2 + sqrt(3) * i / 2}]",
-    "steps_count": 3,
-    "runtime_s": 0.126732
-  },
-  {
-    "id": "K03",
-    "category": "K",
-    "operation": "numeric_solve",
-    "solver": "StepSolver",
-    "query": "nsolve(cos(x) = x, x, 0.7)",
-    "expected": "x ~= 0.7390851332",
-    "status": "completed",
-    "actual": "0.739085133215161",
-    "steps_count": 3,
-    "runtime_s": 0.012792
-  },
-  {
-    "id": "K04",
-    "category": "K",
-    "operation": "numeric_solve",
-    "solver": "StepSolver",
-    "query": "nsolve(x^5 - x - 1 = 0, x)",
-    "expected": "real root ~= 1.167304015",
-    "status": "completed",
-    "actual": "1.16730397826144",
-    "steps_count": 3,
-    "runtime_s": 0.024116
-  },
-  {
-    "id": "L01",
-    "category": "L",
-    "operation": "solve_equation",
-    "solver": "StepSolver",
-    "query": "solve((x^2 - 1)/(x - 1) = 0, x)",
-    "expected": "x = -1; x=1 excluded",
-    "status": "completed",
-    "actual": "[{x: -1}]",
-    "steps_count": 6,
-    "runtime_s": 0.053396
-  },
-  {
-    "id": "L02",
-    "category": "L",
-    "operation": "solve_equation",
-    "solver": "StepSolver",
-    "query": "solve(sqrt(x + 1) = x - 1, x)",
-    "expected": "x = 3",
-    "status": "completed",
-    "actual": "[{x: 3}]",
-    "steps_count": 6,
-    "runtime_s": 0.077938
-  },
-  {
-    "id": "L03",
-    "category": "L",
-    "operation": "simplify",
-    "solver": "StepSolver",
-    "query": "simplify(sqrt(x^2))",
-    "expected": "abs(x)",
-    "status": "completed",
-    "actual": "abs(x)",
-    "steps_count": 1,
-    "runtime_s": 0.000737
-  },
-  {
-    "id": "L04",
-    "category": "L",
-    "operation": "solve_equation",
-    "solver": "StepSolver",
-    "query": "solve(1/(x - x) = 2, x)",
-    "expected": "undefined/domain error; no solution",
-    "status": "completed",
-    "actual": "UndefinedResult: This expression is undefined because a denominator is zero.",
-    "steps_count": 2,
-    "runtime_s": 0.000353
+    "runtime_s": 0.052818
   },
   {
     "id": "A01",
@@ -873,7 +21,19 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.526951
+    "runtime_s": 0.590492
+  },
+  {
+    "id": "A02",
+    "category": "A",
+    "operation": "evaluate",
+    "solver": "StepSolver",
+    "query": "simplify((2 + 3) * 4)",
+    "expected": "20",
+    "status": "completed",
+    "actual": "20",
+    "steps_count": 1,
+    "runtime_s": 0.001616
   },
   {
     "id": "A02",
@@ -885,7 +45,19 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.542661
+    "runtime_s": 0.591742
+  },
+  {
+    "id": "A03",
+    "category": "A",
+    "operation": "evaluate",
+    "solver": "StepSolver",
+    "query": "simplify(7/12 + 5/18)",
+    "expected": "31/36",
+    "status": "completed",
+    "actual": "31/36",
+    "steps_count": 1,
+    "runtime_s": 0.048069
   },
   {
     "id": "A03",
@@ -897,7 +69,19 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.545794
+    "runtime_s": 0.621365
+  },
+  {
+    "id": "A04",
+    "category": "A",
+    "operation": "simplify",
+    "solver": "StepSolver",
+    "query": "simplify(sqrt(72))",
+    "expected": "6*sqrt(2)",
+    "status": "completed",
+    "actual": "6 * sqrt(2)",
+    "steps_count": 1,
+    "runtime_s": 0.206478
   },
   {
     "id": "A04",
@@ -907,9 +91,21 @@
     "query": "sqrt(72)",
     "expected": "6*sqrt(2)",
     "status": "completed",
-    "actual": "",
+    "actual": "6*sqrt(2)",
     "steps_count": 0,
-    "runtime_s": 0.787191
+    "runtime_s": 0.882647
+  },
+  {
+    "id": "A05",
+    "category": "A",
+    "operation": "evaluate",
+    "solver": "StepSolver",
+    "query": "simplify((2^3)^2)",
+    "expected": "64",
+    "status": "completed",
+    "actual": "64",
+    "steps_count": 1,
+    "runtime_s": 0.001873
   },
   {
     "id": "A05",
@@ -921,7 +117,19 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.537439
+    "runtime_s": 0.630163
+  },
+  {
+    "id": "A06",
+    "category": "A",
+    "operation": "evaluate",
+    "solver": "StepSolver",
+    "query": "simplify(0.125 * 80)",
+    "expected": "10",
+    "status": "completed",
+    "actual": "10",
+    "steps_count": 1,
+    "runtime_s": 0.001283
   },
   {
     "id": "A06",
@@ -933,7 +141,19 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.541239
+    "runtime_s": 0.606292
+  },
+  {
+    "id": "A07",
+    "category": "A",
+    "operation": "evaluate",
+    "solver": "StepSolver",
+    "query": "simplify((-3)^2 - 3^2)",
+    "expected": "0",
+    "status": "completed",
+    "actual": "0",
+    "steps_count": 1,
+    "runtime_s": 0.001869
   },
   {
     "id": "A07",
@@ -945,7 +165,19 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.548251
+    "runtime_s": 0.589829
+  },
+  {
+    "id": "A08",
+    "category": "A",
+    "operation": "evaluate",
+    "solver": "StepSolver",
+    "query": "simplify(abs(-7) + abs(3-9))",
+    "expected": "13",
+    "status": "completed",
+    "actual": "13",
+    "steps_count": 1,
+    "runtime_s": 0.002577
   },
   {
     "id": "A08",
@@ -957,7 +189,19 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.542767
+    "runtime_s": 0.584531
+  },
+  {
+    "id": "B01",
+    "category": "B",
+    "operation": "simplify",
+    "solver": "StepSolver",
+    "query": "simplify(3*x + 5*x - 2*x)",
+    "expected": "6*x",
+    "status": "completed",
+    "actual": "6 * x",
+    "steps_count": 1,
+    "runtime_s": 0.002573
   },
   {
     "id": "B01",
@@ -967,9 +211,21 @@
     "query": "3*x + 5*x - 2*x",
     "expected": "6*x",
     "status": "completed",
-    "actual": "",
+    "actual": "6*x",
     "steps_count": 0,
-    "runtime_s": 0.81034
+    "runtime_s": 0.85846
+  },
+  {
+    "id": "B02",
+    "category": "B",
+    "operation": "simplify",
+    "solver": "StepSolver",
+    "query": "simplify(2*(x + 3) - x)",
+    "expected": "x + 6",
+    "status": "completed",
+    "actual": "x + 6",
+    "steps_count": 1,
+    "runtime_s": 0.003404
   },
   {
     "id": "B02",
@@ -979,9 +235,21 @@
     "query": "2*(x + 3) - x",
     "expected": "x + 6",
     "status": "completed",
-    "actual": "",
+    "actual": "x + 6",
     "steps_count": 0,
-    "runtime_s": 0.813982
+    "runtime_s": 0.860212
+  },
+  {
+    "id": "B03",
+    "category": "B",
+    "operation": "expand",
+    "solver": "StepSolver",
+    "query": "expand((x + 2)*(x + 3))",
+    "expected": "x^2 + 5*x + 6",
+    "status": "completed",
+    "actual": "x ^ 2 + 5 * x + 6",
+    "steps_count": 1,
+    "runtime_s": 0.003782
   },
   {
     "id": "B03",
@@ -991,9 +259,21 @@
     "query": "(x + 2)*(x + 3)",
     "expected": "x^2 + 5*x + 6",
     "status": "completed",
-    "actual": "",
+    "actual": "x**2 + 5*x + 6",
     "steps_count": 0,
-    "runtime_s": 0.612981
+    "runtime_s": 0.659719
+  },
+  {
+    "id": "B04",
+    "category": "B",
+    "operation": "factor",
+    "solver": "StepSolver",
+    "query": "factor(x^2 + 5*x + 6)",
+    "expected": "(x + 2)*(x + 3)",
+    "status": "completed",
+    "actual": "(x + 2) * (x + 3)",
+    "steps_count": 1,
+    "runtime_s": 0.005897
   },
   {
     "id": "B04",
@@ -1003,9 +283,21 @@
     "query": "x^2 + 5*x + 6",
     "expected": "(x + 2)*(x + 3)",
     "status": "completed",
-    "actual": "",
+    "actual": "(x + 2)*(x + 3)",
     "steps_count": 0,
-    "runtime_s": 0.601184
+    "runtime_s": 0.69596
+  },
+  {
+    "id": "B05",
+    "category": "B",
+    "operation": "factor",
+    "solver": "StepSolver",
+    "query": "factor(x^2 - 9)",
+    "expected": "(x - 3)*(x + 3)",
+    "status": "completed",
+    "actual": "(x - 3) * (x + 3)",
+    "steps_count": 1,
+    "runtime_s": 0.004948
   },
   {
     "id": "B05",
@@ -1015,9 +307,21 @@
     "query": "x^2 - 9",
     "expected": "(x - 3)*(x + 3)",
     "status": "completed",
-    "actual": "",
+    "actual": "(x - 3)*(x + 3)",
     "steps_count": 0,
-    "runtime_s": 0.609681
+    "runtime_s": 0.681397
+  },
+  {
+    "id": "B06",
+    "category": "B",
+    "operation": "simplify",
+    "solver": "StepSolver",
+    "query": "simplify((x^2 - 1)/(x - 1))",
+    "expected": "x + 1",
+    "status": "completed",
+    "actual": "x + 1",
+    "steps_count": 1,
+    "runtime_s": 0.013477
   },
   {
     "id": "B06",
@@ -1027,9 +331,21 @@
     "query": "(x^2 - 1)/(x - 1)",
     "expected": "x + 1",
     "status": "completed",
-    "actual": "",
+    "actual": "x + 1",
     "steps_count": 0,
-    "runtime_s": 0.8112
+    "runtime_s": 0.882373
+  },
+  {
+    "id": "B07",
+    "category": "B",
+    "operation": "simplify",
+    "solver": "StepSolver",
+    "query": "simplify(x/x)",
+    "expected": "1",
+    "status": "completed",
+    "actual": "1",
+    "steps_count": 1,
+    "runtime_s": 0.004035
   },
   {
     "id": "B07",
@@ -1039,9 +355,21 @@
     "query": "x/x",
     "expected": "1",
     "status": "completed",
-    "actual": "",
+    "actual": "1",
     "steps_count": 0,
-    "runtime_s": 0.597188
+    "runtime_s": 0.669842
+  },
+  {
+    "id": "B08",
+    "category": "B",
+    "operation": "simplify",
+    "solver": "StepSolver",
+    "query": "simplify((2*x^2*y)/(4*x*y^2))",
+    "expected": "x/(2*y)",
+    "status": "completed",
+    "actual": "x / (2 * y)",
+    "steps_count": 1,
+    "runtime_s": 0.01243
   },
   {
     "id": "B08",
@@ -1051,9 +379,21 @@
     "query": "(2*x^2*y)/(4*x*y^2)",
     "expected": "x/(2*y)",
     "status": "completed",
-    "actual": "",
+    "actual": "x/(2*y)",
     "steps_count": 0,
-    "runtime_s": 0.791716
+    "runtime_s": 0.917694
+  },
+  {
+    "id": "C01",
+    "category": "C",
+    "operation": "solve_equation",
+    "solver": "StepSolver",
+    "query": "solve(2*x + 3 = 11, x)",
+    "expected": "x = 4",
+    "status": "completed",
+    "actual": "[{x: 4}]",
+    "steps_count": 6,
+    "runtime_s": 0.027339
   },
   {
     "id": "C01",
@@ -1063,9 +403,21 @@
     "query": "2*x + 3 = 11",
     "expected": "x = 4",
     "status": "completed",
-    "actual": "",
+    "actual": "[4]",
     "steps_count": 0,
-    "runtime_s": 0.638022
+    "runtime_s": 0.712382
+  },
+  {
+    "id": "C02",
+    "category": "C",
+    "operation": "solve_equation",
+    "solver": "StepSolver",
+    "query": "solve(2*(x + 3) = 14, x)",
+    "expected": "x = 4",
+    "status": "completed",
+    "actual": "[{x: 4}]",
+    "steps_count": 6,
+    "runtime_s": 0.013475
   },
   {
     "id": "C02",
@@ -1075,9 +427,21 @@
     "query": "2*(x + 3) = 14",
     "expected": "x = 4",
     "status": "completed",
-    "actual": "",
+    "actual": "[4]",
     "steps_count": 0,
-    "runtime_s": 0.604057
+    "runtime_s": 0.703241
+  },
+  {
+    "id": "C03",
+    "category": "C",
+    "operation": "solve_equation",
+    "solver": "StepSolver",
+    "query": "solve(3*x - 7 = x + 5, x)",
+    "expected": "x = 6",
+    "status": "completed",
+    "actual": "[{x: 6}]",
+    "steps_count": 9,
+    "runtime_s": 0.024773
   },
   {
     "id": "C03",
@@ -1087,9 +451,21 @@
     "query": "3*x - 7 = x + 5",
     "expected": "x = 6",
     "status": "completed",
-    "actual": "",
+    "actual": "[6]",
     "steps_count": 0,
-    "runtime_s": 0.604057
+    "runtime_s": 0.691224
+  },
+  {
+    "id": "C04",
+    "category": "C",
+    "operation": "solve_equation",
+    "solver": "StepSolver",
+    "query": "solve(x/3 + 2 = 5, x)",
+    "expected": "x = 9",
+    "status": "completed",
+    "actual": "[{x: 9}]",
+    "steps_count": 6,
+    "runtime_s": 0.027137
   },
   {
     "id": "C04",
@@ -1099,9 +475,21 @@
     "query": "x/3 + 2 = 5",
     "expected": "x = 9",
     "status": "completed",
-    "actual": "",
+    "actual": "[9]",
     "steps_count": 0,
-    "runtime_s": 0.620059
+    "runtime_s": 0.670826
+  },
+  {
+    "id": "C05",
+    "category": "C",
+    "operation": "solve_equation",
+    "solver": "StepSolver",
+    "query": "solve(x^2 - 5*x + 6 = 0, x)",
+    "expected": "x = 2, 3",
+    "status": "completed",
+    "actual": "[{x: 2}, {x: 3}]",
+    "steps_count": 3,
+    "runtime_s": 0.046984
   },
   {
     "id": "C05",
@@ -1111,9 +499,21 @@
     "query": "x^2 - 5*x + 6 = 0",
     "expected": "x = 2, 3",
     "status": "completed",
-    "actual": "",
+    "actual": "[2, 3]",
     "steps_count": 0,
-    "runtime_s": 0.620059
+    "runtime_s": 0.700213
+  },
+  {
+    "id": "C06",
+    "category": "C",
+    "operation": "solve_equation",
+    "solver": "StepSolver",
+    "query": "solve(x^2 - 4 = 0, x)",
+    "expected": "x = -2, 2",
+    "status": "completed",
+    "actual": "[{x: -2}, {x: 2}]",
+    "steps_count": 3,
+    "runtime_s": 0.035593
   },
   {
     "id": "C06",
@@ -1123,9 +523,21 @@
     "query": "x^2 - 4 = 0",
     "expected": "x = -2, 2",
     "status": "completed",
-    "actual": "",
+    "actual": "[-2, 2]",
     "steps_count": 0,
-    "runtime_s": 0.620059
+    "runtime_s": 0.694088
+  },
+  {
+    "id": "C07",
+    "category": "C",
+    "operation": "solve_equation",
+    "solver": "StepSolver",
+    "query": "solve(x^2 + 1 = 0, x)",
+    "expected": "complex: x = i, -i; no real solutions",
+    "status": "completed",
+    "actual": "[{x: -i}, {x: i}]",
+    "steps_count": 1,
+    "runtime_s": 0.018174
   },
   {
     "id": "C07",
@@ -1135,9 +547,21 @@
     "query": "x^2 + 1 = 0",
     "expected": "complex: x = i, -i; no real solutions",
     "status": "completed",
-    "actual": "",
+    "actual": "[]",
     "steps_count": 0,
-    "runtime_s": 0.785095
+    "runtime_s": 0.892851
+  },
+  {
+    "id": "C08",
+    "category": "C",
+    "operation": "solve_equation",
+    "solver": "StepSolver",
+    "query": "solve(x^2 + 2*x + 1 = 0, x)",
+    "expected": "x = -1 (repeated root)",
+    "status": "completed",
+    "actual": "[{x: -1}]",
+    "steps_count": 3,
+    "runtime_s": 0.041247
   },
   {
     "id": "C08",
@@ -1147,9 +571,21 @@
     "query": "x^2 + 2*x + 1 = 0",
     "expected": "x = -1 (repeated root)",
     "status": "completed",
-    "actual": "",
+    "actual": "[-1]",
     "steps_count": 0,
-    "runtime_s": 0.610993
+    "runtime_s": 0.722839
+  },
+  {
+    "id": "C09",
+    "category": "C",
+    "operation": "solve_equation",
+    "solver": "StepSolver",
+    "query": "solve(2*x + 1 = 2*x + 3, x)",
+    "expected": "no solution",
+    "status": "completed",
+    "actual": "No solution",
+    "steps_count": 2,
+    "runtime_s": 0.006004
   },
   {
     "id": "C09",
@@ -1159,9 +595,21 @@
     "query": "2*x + 1 = 2*x + 3",
     "expected": "no solution",
     "status": "completed",
-    "actual": "",
+    "actual": "[]",
     "steps_count": 0,
-    "runtime_s": 0.533335
+    "runtime_s": 0.624259
+  },
+  {
+    "id": "C10",
+    "category": "C",
+    "operation": "solve_equation",
+    "solver": "StepSolver",
+    "query": "solve(2*x + 1 = 2*x + 1, x)",
+    "expected": "all admissible x",
+    "status": "completed",
+    "actual": "all real numbers",
+    "steps_count": 2,
+    "runtime_s": 0.002629
   },
   {
     "id": "C10",
@@ -1171,9 +619,21 @@
     "query": "2*x + 1 = 2*x + 1",
     "expected": "all admissible x",
     "status": "completed",
-    "actual": "",
+    "actual": "all admissible x",
     "steps_count": 0,
-    "runtime_s": 0.535992
+    "runtime_s": 0.588782
+  },
+  {
+    "id": "D01",
+    "category": "D",
+    "operation": "solve_system",
+    "solver": "StepSolver",
+    "query": "solve([x + y = 7, x - y = 1], [x,y])",
+    "expected": "x = 4, y = 3",
+    "status": "completed",
+    "actual": "[{x: 4, y: 3}]",
+    "steps_count": 3,
+    "runtime_s": 0.015837
   },
   {
     "id": "D01",
@@ -1183,9 +643,21 @@
     "query": "x + y = 7; x - y = 1",
     "expected": "x = 4, y = 3",
     "status": "completed",
-    "actual": "",
+    "actual": "[{x: 7 - y}]",
     "steps_count": 0,
-    "runtime_s": 0.664436
+    "runtime_s": 0.668988
+  },
+  {
+    "id": "D02",
+    "category": "D",
+    "operation": "solve_system",
+    "solver": "StepSolver",
+    "query": "solve([2*x + y = 8, x - y = 1], [x,y])",
+    "expected": "x = 3, y = 2",
+    "status": "completed",
+    "actual": "[{x: 3, y: 2}]",
+    "steps_count": 3,
+    "runtime_s": 0.014815
   },
   {
     "id": "D02",
@@ -1195,9 +667,21 @@
     "query": "2*x + y = 8; x - y = 1",
     "expected": "x = 3, y = 2",
     "status": "completed",
-    "actual": "",
+    "actual": "[{x: 4 - y/2}]",
     "steps_count": 0,
-    "runtime_s": 0.619153
+    "runtime_s": 0.678942
+  },
+  {
+    "id": "D03",
+    "category": "D",
+    "operation": "solve_system",
+    "solver": "StepSolver",
+    "query": "solve([x + y = 2, x + y = 5], [x,y])",
+    "expected": "no solution",
+    "status": "completed",
+    "actual": "No solution",
+    "steps_count": 2,
+    "runtime_s": 0.01271
   },
   {
     "id": "D03",
@@ -1207,9 +691,21 @@
     "query": "x + y = 2; x + y = 5",
     "expected": "no solution",
     "status": "completed",
-    "actual": "",
+    "actual": "[{x: 2 - y}]",
     "steps_count": 0,
-    "runtime_s": 0.604573
+    "runtime_s": 0.662068
+  },
+  {
+    "id": "D04",
+    "category": "D",
+    "operation": "solve_inequality",
+    "solver": "StepSolver",
+    "query": "solve_inequality(2*x + 3 < 11, x)",
+    "expected": "x < 4",
+    "status": "completed",
+    "actual": "x < 4",
+    "steps_count": 3,
+    "runtime_s": 0.056055
   },
   {
     "id": "D04",
@@ -1219,9 +715,21 @@
     "query": "2*x + 3 < 11",
     "expected": "x < 4",
     "status": "completed",
-    "actual": "",
+    "actual": "x < 4",
     "steps_count": 0,
-    "runtime_s": 0.812029
+    "runtime_s": 0.911989
+  },
+  {
+    "id": "D05",
+    "category": "D",
+    "operation": "solve_inequality",
+    "solver": "StepSolver",
+    "query": "solve_inequality(-2*x > 6, x)",
+    "expected": "x < -3",
+    "status": "completed",
+    "actual": "x < -3",
+    "steps_count": 3,
+    "runtime_s": 0.047315
   },
   {
     "id": "D05",
@@ -1231,9 +739,21 @@
     "query": "-2*x > 6",
     "expected": "x < -3",
     "status": "completed",
-    "actual": "",
+    "actual": "x < -3",
     "steps_count": 0,
-    "runtime_s": 0.803634
+    "runtime_s": 0.893062
+  },
+  {
+    "id": "D06",
+    "category": "D",
+    "operation": "solve_inequality",
+    "solver": "StepSolver",
+    "query": "solve_inequality(x^2 - 4 > 0, x)",
+    "expected": "x < -2 or x > 2",
+    "status": "completed",
+    "actual": "(2 < x) | (x < -2)",
+    "steps_count": 3,
+    "runtime_s": 0.149255
   },
   {
     "id": "D06",
@@ -1243,9 +763,21 @@
     "query": "x^2 - 4 > 0",
     "expected": "x < -2 or x > 2",
     "status": "completed",
-    "actual": "",
+    "actual": "(2 < x) | (x < -2)",
     "steps_count": 0,
-    "runtime_s": 0.832648
+    "runtime_s": 0.896121
+  },
+  {
+    "id": "E01",
+    "category": "E",
+    "operation": "simplify",
+    "solver": "StepSolver",
+    "query": "simplify(x^3 * x^4)",
+    "expected": "x^7",
+    "status": "completed",
+    "actual": "x ^ 7",
+    "steps_count": 1,
+    "runtime_s": 0.002135
   },
   {
     "id": "E01",
@@ -1255,9 +787,21 @@
     "query": "x^3 * x^4",
     "expected": "x^7",
     "status": "completed",
-    "actual": "",
+    "actual": "x**7",
     "steps_count": 0,
-    "runtime_s": 0.86346
+    "runtime_s": 0.863971
+  },
+  {
+    "id": "E02",
+    "category": "E",
+    "operation": "simplify",
+    "solver": "StepSolver",
+    "query": "simplify(x^6 / x^2)",
+    "expected": "x^4",
+    "status": "completed",
+    "actual": "x ^ 4",
+    "steps_count": 1,
+    "runtime_s": 0.00616
   },
   {
     "id": "E02",
@@ -1267,9 +811,21 @@
     "query": "x^6 / x^2",
     "expected": "x^4",
     "status": "completed",
-    "actual": "",
+    "actual": "x**4",
     "steps_count": 0,
-    "runtime_s": 0.814044
+    "runtime_s": 0.904506
+  },
+  {
+    "id": "E03",
+    "category": "E",
+    "operation": "simplify",
+    "solver": "StepSolver",
+    "query": "simplify(sqrt(x^2))",
+    "expected": "abs(x)",
+    "status": "completed",
+    "actual": "abs(x)",
+    "steps_count": 1,
+    "runtime_s": 0.0
   },
   {
     "id": "E03",
@@ -1279,9 +835,21 @@
     "query": "sqrt(x^2)",
     "expected": "abs(x)",
     "status": "completed",
-    "actual": "",
+    "actual": "Abs(x)",
     "steps_count": 0,
-    "runtime_s": 0.554616
+    "runtime_s": 0.604043
+  },
+  {
+    "id": "E04",
+    "category": "E",
+    "operation": "evaluate",
+    "solver": "StepSolver",
+    "query": "simplify(log(1000, 10))",
+    "expected": "3",
+    "status": "completed",
+    "actual": "3",
+    "steps_count": 1,
+    "runtime_s": 0.004
   },
   {
     "id": "E04",
@@ -1293,7 +861,19 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.540051
+    "runtime_s": 0.600043
+  },
+  {
+    "id": "E05",
+    "category": "E",
+    "operation": "simplify",
+    "solver": "StepSolver",
+    "query": "simplify(ln(e^x))",
+    "expected": "x",
+    "status": "completed",
+    "actual": "x",
+    "steps_count": 1,
+    "runtime_s": 0.004
   },
   {
     "id": "E05",
@@ -1303,9 +883,21 @@
     "query": "ln(e^x)",
     "expected": "x",
     "status": "completed",
-    "actual": "",
+    "actual": "x",
     "steps_count": 0,
-    "runtime_s": 0.536051
+    "runtime_s": 0.608043
+  },
+  {
+    "id": "E06",
+    "category": "E",
+    "operation": "evaluate",
+    "solver": "StepSolver",
+    "query": "simplify(sin(pi/6))",
+    "expected": "1/2",
+    "status": "completed",
+    "actual": "1/2",
+    "steps_count": 1,
+    "runtime_s": 0.008001
   },
   {
     "id": "E06",
@@ -1317,7 +909,19 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.613238
+    "runtime_s": 0.672048
+  },
+  {
+    "id": "E07",
+    "category": "E",
+    "operation": "evaluate",
+    "solver": "StepSolver",
+    "query": "simplify(cos(pi/3))",
+    "expected": "1/2",
+    "status": "completed",
+    "actual": "1/2",
+    "steps_count": 1,
+    "runtime_s": 0.004
   },
   {
     "id": "E07",
@@ -1329,7 +933,19 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.610826
+    "runtime_s": 0.656047
+  },
+  {
+    "id": "E08",
+    "category": "E",
+    "operation": "evaluate",
+    "solver": "StepSolver",
+    "query": "simplify(tan(pi/4))",
+    "expected": "1",
+    "status": "completed",
+    "actual": "1",
+    "steps_count": 1,
+    "runtime_s": 0.008001
   },
   {
     "id": "E08",
@@ -1341,7 +957,19 @@
     "status": "error",
     "actual": "TypeError: run.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
     "steps_count": 0,
-    "runtime_s": 0.608442
+    "runtime_s": 0.676048
+  },
+  {
+    "id": "F01",
+    "category": "F",
+    "operation": "differentiate",
+    "solver": "StepSolver",
+    "query": "diff(x^3, x)",
+    "expected": "3*x^2",
+    "status": "completed",
+    "actual": "3 * x ^ 2",
+    "steps_count": 1,
+    "runtime_s": 0.004
   },
   {
     "id": "F01",
@@ -1351,9 +979,21 @@
     "query": "x^3",
     "expected": "3*x^2",
     "status": "completed",
-    "actual": "",
+    "actual": "3*x**2",
     "steps_count": 0,
-    "runtime_s": 0.604432
+    "runtime_s": 0.728052
+  },
+  {
+    "id": "F02",
+    "category": "F",
+    "operation": "differentiate",
+    "solver": "StepSolver",
+    "query": "diff(5*x^4 - 2*x + 7, x)",
+    "expected": "20*x^3 - 2",
+    "status": "completed",
+    "actual": "20 * x ^ 3 - 2",
+    "steps_count": 1,
+    "runtime_s": 0.020001
   },
   {
     "id": "F02",
@@ -1363,9 +1003,21 @@
     "query": "5*x^4 - 2*x + 7",
     "expected": "20*x^3 - 2",
     "status": "completed",
-    "actual": "",
+    "actual": "20*x**3 - 2",
     "steps_count": 0,
-    "runtime_s": 0.615363
+    "runtime_s": 0.680048
+  },
+  {
+    "id": "F03",
+    "category": "F",
+    "operation": "differentiate",
+    "solver": "StepSolver",
+    "query": "diff(x^2 * sin(x), x)",
+    "expected": "2*x*sin(x) + x^2*cos(x)",
+    "status": "completed",
+    "actual": "x ^ 2 * cos(x) + 2 * x * sin(x)",
+    "steps_count": 2,
+    "runtime_s": 0.016001
   },
   {
     "id": "F03",
@@ -1375,9 +1027,21 @@
     "query": "x^2 * sin(x)",
     "expected": "2*x*sin(x) + x^2*cos(x)",
     "status": "completed",
-    "actual": "",
+    "actual": "x**2*cos(x) + 2*x*sin(x)",
     "steps_count": 0,
-    "runtime_s": 0.615856
+    "runtime_s": 0.680048
+  },
+  {
+    "id": "F04",
+    "category": "F",
+    "operation": "differentiate",
+    "solver": "StepSolver",
+    "query": "diff(sin(x^2), x)",
+    "expected": "2*x*cos(x^2)",
+    "status": "completed",
+    "actual": "2 * x * cos(x ^ 2)",
+    "steps_count": 1,
+    "runtime_s": 0.020001
   },
   {
     "id": "F04",
@@ -1387,9 +1051,21 @@
     "query": "sin(x^2)",
     "expected": "2*x*cos(x^2)",
     "status": "completed",
-    "actual": "",
+    "actual": "2*x*cos(x**2)",
     "steps_count": 0,
-    "runtime_s": 0.60019
+    "runtime_s": 0.680048
+  },
+  {
+    "id": "F05",
+    "category": "F",
+    "operation": "differentiate",
+    "solver": "StepSolver",
+    "query": "diff(ln(x), x)",
+    "expected": "1/x",
+    "status": "completed",
+    "actual": "1 / x",
+    "steps_count": 1,
+    "runtime_s": 0.004
   },
   {
     "id": "F05",
@@ -1399,9 +1075,21 @@
     "query": "ln(x)",
     "expected": "1/x",
     "status": "completed",
-    "actual": "",
+    "actual": "1/x",
     "steps_count": 0,
-    "runtime_s": 0.527872
+    "runtime_s": 0.596042
+  },
+  {
+    "id": "F06",
+    "category": "F",
+    "operation": "differentiate",
+    "solver": "StepSolver",
+    "query": "diff(x^x, x)",
+    "expected": "x^x*(ln(x) + 1)",
+    "status": "completed",
+    "actual": "x ^ x * (log(x) + 1)",
+    "steps_count": 1,
+    "runtime_s": 0.008001
   },
   {
     "id": "F06",
@@ -1411,9 +1099,21 @@
     "query": "x^x",
     "expected": "x^x*(ln(x) + 1)",
     "status": "completed",
-    "actual": "",
+    "actual": "x**x*(log(x) + 1)",
     "steps_count": 0,
-    "runtime_s": 0.592439
+    "runtime_s": 0.676048
+  },
+  {
+    "id": "G01",
+    "category": "G",
+    "operation": "integrate",
+    "solver": "StepSolver",
+    "query": "integrate(3*x^2, x)",
+    "expected": "x^3 + C",
+    "status": "completed",
+    "actual": "x ^ 3 + C",
+    "steps_count": 1,
+    "runtime_s": 0.012001
   },
   {
     "id": "G01",
@@ -1423,9 +1123,21 @@
     "query": "3*x^2",
     "expected": "x^3 + C",
     "status": "completed",
-    "actual": "",
+    "actual": "x**3",
     "steps_count": 0,
-    "runtime_s": 0.635633
+    "runtime_s": 0.71205
+  },
+  {
+    "id": "G02",
+    "category": "G",
+    "operation": "integrate",
+    "solver": "StepSolver",
+    "query": "integrate(2*x + 5, x)",
+    "expected": "x^2 + 5*x + C",
+    "status": "completed",
+    "actual": "x ^ 2 + 5 * x + C",
+    "steps_count": 2,
+    "runtime_s": 0.008001
   },
   {
     "id": "G02",
@@ -1435,9 +1147,21 @@
     "query": "2*x + 5",
     "expected": "x^2 + 5*x + C",
     "status": "completed",
-    "actual": "",
+    "actual": "x**2 + 5*x",
     "steps_count": 0,
-    "runtime_s": 0.63606
+    "runtime_s": 0.70405
+  },
+  {
+    "id": "G03",
+    "category": "G",
+    "operation": "integrate",
+    "solver": "StepSolver",
+    "query": "integrate(cos(x), x)",
+    "expected": "sin(x) + C",
+    "status": "completed",
+    "actual": "sin(x) + C",
+    "steps_count": 1,
+    "runtime_s": 0.004
   },
   {
     "id": "G03",
@@ -1447,9 +1171,21 @@
     "query": "cos(x)",
     "expected": "sin(x) + C",
     "status": "completed",
-    "actual": "",
+    "actual": "sin(x)",
     "steps_count": 0,
-    "runtime_s": 0.644061
+    "runtime_s": 0.720051
+  },
+  {
+    "id": "G04",
+    "category": "G",
+    "operation": "integrate",
+    "solver": "StepSolver",
+    "query": "integrate(1/x, x)",
+    "expected": "ln(abs(x)) + C",
+    "status": "completed",
+    "actual": "log(abs(x)) + C",
+    "steps_count": 3,
+    "runtime_s": 0.136614
   },
   {
     "id": "G04",
@@ -1459,9 +1195,21 @@
     "query": "1/x",
     "expected": "ln(abs(x)) + C",
     "status": "completed",
-    "actual": "",
+    "actual": "log(x)",
     "steps_count": 0,
-    "runtime_s": 0.636128
+    "runtime_s": 0.7314
+  },
+  {
+    "id": "G05",
+    "category": "G",
+    "operation": "integrate",
+    "solver": "StepSolver",
+    "query": "integrate(x*exp(x^2), x)",
+    "expected": "exp(x^2)/2 + C",
+    "status": "completed",
+    "actual": "exp(x ^ 2) / 2 + C",
+    "steps_count": 3,
+    "runtime_s": 0.085943
   },
   {
     "id": "G05",
@@ -1471,9 +1219,21 @@
     "query": "x*exp(x^2)",
     "expected": "exp(x^2)/2 + C",
     "status": "completed",
-    "actual": "",
+    "actual": "exp(x**2)/2",
     "steps_count": 0,
-    "runtime_s": 0.683951
+    "runtime_s": 0.770044
+  },
+  {
+    "id": "G06",
+    "category": "G",
+    "operation": "definite_integral",
+    "solver": "StepSolver",
+    "query": "integrate(x^2, x, 0, 3)",
+    "expected": "9",
+    "status": "completed",
+    "actual": "9",
+    "steps_count": 3,
+    "runtime_s": 0.020269
   },
   {
     "id": "G06",
@@ -1483,9 +1243,21 @@
     "query": "x^2; bounds: x=0..3",
     "expected": "9",
     "status": "completed",
-    "actual": "",
+    "actual": "9",
     "steps_count": 0,
-    "runtime_s": 0.66025
+    "runtime_s": 0.779735
+  },
+  {
+    "id": "H01",
+    "category": "H",
+    "operation": "limit",
+    "solver": "StepSolver",
+    "query": "limit(sin(x)/x, x, 0)",
+    "expected": "1",
+    "status": "completed",
+    "actual": "1",
+    "steps_count": 3,
+    "runtime_s": 0.004
   },
   {
     "id": "H01",
@@ -1497,7 +1269,19 @@
     "status": "error",
     "actual": "ValueError: not enough values to unpack (expected 2, got 1)",
     "steps_count": 0,
-    "runtime_s": 0.53982
+    "runtime_s": 0.592042
+  },
+  {
+    "id": "H02",
+    "category": "H",
+    "operation": "limit",
+    "solver": "StepSolver",
+    "query": "limit((x^2 - 4)/(x - 2), x, 2)",
+    "expected": "4",
+    "status": "completed",
+    "actual": "4",
+    "steps_count": 2,
+    "runtime_s": 0.044003
   },
   {
     "id": "H02",
@@ -1509,7 +1293,19 @@
     "status": "error",
     "actual": "ValueError: not enough values to unpack (expected 2, got 1)",
     "steps_count": 0,
-    "runtime_s": 0.544052
+    "runtime_s": 0.632045
+  },
+  {
+    "id": "H03",
+    "category": "H",
+    "operation": "limit",
+    "solver": "StepSolver",
+    "query": "limit((3*x^2 + 1)/(x^2 - 5), x, oo)",
+    "expected": "3",
+    "status": "completed",
+    "actual": "3",
+    "steps_count": 1,
+    "runtime_s": 0.020001
   },
   {
     "id": "H03",
@@ -1521,7 +1317,19 @@
     "status": "error",
     "actual": "ValueError: not enough values to unpack (expected 2, got 1)",
     "steps_count": 0,
-    "runtime_s": 0.536051
+    "runtime_s": 0.592042
+  },
+  {
+    "id": "H04",
+    "category": "H",
+    "operation": "limit",
+    "solver": "StepSolver",
+    "query": "limit((1 - cos(x))/x^2, x, 0)",
+    "expected": "1/2",
+    "status": "completed",
+    "actual": "1/2",
+    "steps_count": 4,
+    "runtime_s": 0.055526
   },
   {
     "id": "H04",
@@ -1533,7 +1341,19 @@
     "status": "error",
     "actual": "ValueError: not enough values to unpack (expected 2, got 1)",
     "steps_count": 0,
-    "runtime_s": 0.53205
+    "runtime_s": 0.604488
+  },
+  {
+    "id": "I01",
+    "category": "I",
+    "operation": "solve_system",
+    "solver": "StepSolver",
+    "query": "solve([x + y = 5, x - y = 1], [x,y])",
+    "expected": "x = 3, y = 2",
+    "status": "completed",
+    "actual": "[{x: 3, y: 2}]",
+    "steps_count": 3,
+    "runtime_s": 0.016001
   },
   {
     "id": "I01",
@@ -1543,9 +1363,21 @@
     "query": "x + y = 5; x - y = 1; method=elimination",
     "expected": "x = 3, y = 2",
     "status": "completed",
-    "actual": "",
+    "actual": "[{x: 5 - y}]",
     "steps_count": 0,
-    "runtime_s": 0.608058
+    "runtime_s": 0.699342
+  },
+  {
+    "id": "I02",
+    "category": "I",
+    "operation": "determinant",
+    "solver": "StepSolver",
+    "query": "det(matrix([[1,2],[3,4]]))",
+    "expected": "-2",
+    "status": "completed",
+    "actual": "-2",
+    "steps_count": 2,
+    "runtime_s": 0.004223
   },
   {
     "id": "I02",
@@ -1555,9 +1387,21 @@
     "query": "[[1,2],[3,4]]",
     "expected": "-2",
     "status": "completed",
-    "actual": "",
+    "actual": "-2",
     "steps_count": 0,
-    "runtime_s": 0.53205
+    "runtime_s": 0.616102
+  },
+  {
+    "id": "I03",
+    "category": "I",
+    "operation": "inverse",
+    "solver": "StepSolver",
+    "query": "inverse(matrix([[1,2],[3,4]]))",
+    "expected": "[[-2,1],[3/2,-1/2]]",
+    "status": "completed",
+    "actual": "matrix([[-2, 1], [3/2, -1/2]])",
+    "steps_count": 4,
+    "runtime_s": 0.003798
   },
   {
     "id": "I03",
@@ -1567,9 +1411,21 @@
     "query": "[[1,2],[3,4]]",
     "expected": "[[-2,1],[3/2,-1/2]]",
     "status": "completed",
-    "actual": "",
+    "actual": "Matrix([[-2, 1], [3/2, -1/2]])",
     "steps_count": 0,
-    "runtime_s": 0.53205
+    "runtime_s": 0.60694
+  },
+  {
+    "id": "I04",
+    "category": "I",
+    "operation": "rref",
+    "solver": "StepSolver",
+    "query": "rref(matrix([[1,2,3],[2,4,6]]))",
+    "expected": "[[1,2,3],[0,0,0]]",
+    "status": "completed",
+    "actual": "[matrix([[1, 2, 3], [0, 0, 0]]), [0]]",
+    "steps_count": 2,
+    "runtime_s": 0.003525
   },
   {
     "id": "I04",
@@ -1579,9 +1435,21 @@
     "query": "[[1,2,3],[2,4,6]]",
     "expected": "[[1,2,3],[0,0,0]]",
     "status": "completed",
-    "actual": "",
+    "actual": "Matrix([[1, 2, 3], [0, 0, 0]])",
     "steps_count": 0,
-    "runtime_s": 0.52805
+    "runtime_s": 0.62545
+  },
+  {
+    "id": "J01",
+    "category": "J",
+    "operation": "solve_ode",
+    "solver": "StepSolver",
+    "query": "dsolve(diff(y(x), x) = 3*y(x), y(x))",
+    "expected": "y = C*exp(3*x)",
+    "status": "completed",
+    "actual": "Eq(y(x), C1 * exp(3 * x))",
+    "steps_count": 3,
+    "runtime_s": 0.026284
   },
   {
     "id": "J01",
@@ -1591,9 +1459,21 @@
     "query": "y' = 3*y",
     "expected": "y = C*exp(3*x)",
     "status": "completed",
-    "actual": "",
+    "actual": "Eq(f(x), C1*exp(3*x))",
     "steps_count": 0,
-    "runtime_s": 0.84008
+    "runtime_s": 0.946755
+  },
+  {
+    "id": "J02",
+    "category": "J",
+    "operation": "solve_ode",
+    "solver": "StepSolver",
+    "query": "dsolve(diff(y(x), x, 2) + y(x) = 0, y(x))",
+    "expected": "y = C1*cos(x) + C2*sin(x)",
+    "status": "completed",
+    "actual": "Eq(y(x), C1 * sin(x) + C2 * cos(x))",
+    "steps_count": 3,
+    "runtime_s": 0.028132
   },
   {
     "id": "J02",
@@ -1603,9 +1483,21 @@
     "query": "y'' + y = 0",
     "expected": "y = C1*cos(x) + C2*sin(x)",
     "status": "completed",
-    "actual": "",
+    "actual": "Eq(f(x), C1*sin(x) + C2*cos(x))",
     "steps_count": 0,
-    "runtime_s": 0.664063
+    "runtime_s": 0.765382
+  },
+  {
+    "id": "J03",
+    "category": "J",
+    "operation": "differentiate",
+    "solver": "StepSolver",
+    "query": "diff(exp(x*y), x)",
+    "expected": "y*exp(x*y)",
+    "status": "completed",
+    "actual": "y * exp(x * y)",
+    "steps_count": 1,
+    "runtime_s": 0.01273
   },
   {
     "id": "J03",
@@ -1615,9 +1507,21 @@
     "query": "exp(x*y); variable=x; y constant",
     "expected": "y*exp(x*y)",
     "status": "completed",
-    "actual": "",
+    "actual": "y*exp(x*y)",
     "steps_count": 0,
-    "runtime_s": 0.552052
+    "runtime_s": 0.647146
+  },
+  {
+    "id": "J04",
+    "category": "J",
+    "operation": "gradient",
+    "solver": "StepSolver",
+    "query": "diff(x^2 + x*y + y^2, x) ; diff(x^2 + x*y + y^2, y)",
+    "expected": "(2*x + y, x + 2*y)",
+    "status": "completed",
+    "actual": "(2 * x + y, x + 2 * y)",
+    "steps_count": 2,
+    "runtime_s": 0.040081
   },
   {
     "id": "J04",
@@ -1627,9 +1531,21 @@
     "query": "f(x,y) = x^2 + x*y + y^2",
     "expected": "(2*x + y, x + 2*y)",
     "status": "completed",
-    "actual": "",
+    "actual": "(2*x + y, x + 2*y)",
     "steps_count": 0,
-    "runtime_s": 0.608058
+    "runtime_s": 0.701608
+  },
+  {
+    "id": "K01",
+    "category": "K",
+    "operation": "apart",
+    "solver": "StepSolver",
+    "query": "apart(1/(x^2 - 1), x)",
+    "expected": "1/(2*(x - 1)) - 1/(2*(x + 1))",
+    "status": "completed",
+    "actual": "-1 / (2 * (x + 1)) + 1 / (2 * (x - 1))",
+    "steps_count": 1,
+    "runtime_s": 0.020384
   },
   {
     "id": "K01",
@@ -1639,9 +1555,21 @@
     "query": "1/(x^2 - 1)",
     "expected": "1/(2*(x - 1)) - 1/(2*(x + 1))",
     "status": "completed",
-    "actual": "",
+    "actual": "-1/(2*(x + 1)) + 1/(2*(x - 1))",
     "steps_count": 0,
-    "runtime_s": 0.624059
+    "runtime_s": 0.710265
+  },
+  {
+    "id": "K02",
+    "category": "K",
+    "operation": "solve_equation",
+    "solver": "StepSolver",
+    "query": "solve(x^3 - 1 = 0, x)",
+    "expected": "1, (-1 + i*sqrt(3))/2, (-1 - i*sqrt(3))/2",
+    "status": "completed",
+    "actual": "[{x: 1}, {x: -1/2 - sqrt(3) * i / 2}, {x: -1/2 + sqrt(3) * i / 2}]",
+    "steps_count": 3,
+    "runtime_s": 0.137902
   },
   {
     "id": "K02",
@@ -1651,9 +1579,21 @@
     "query": "x^3 - 1 = 0; domain=complex",
     "expected": "1, (-1 + i*sqrt(3))/2, (-1 - i*sqrt(3))/2",
     "status": "completed",
-    "actual": "",
+    "actual": "[1]",
     "steps_count": 0,
-    "runtime_s": 0.640061
+    "runtime_s": 0.726908
+  },
+  {
+    "id": "K03",
+    "category": "K",
+    "operation": "numeric_solve",
+    "solver": "StepSolver",
+    "query": "nsolve(cos(x) = x, x, 0.7)",
+    "expected": "x ~= 0.7390851332",
+    "status": "completed",
+    "actual": "0.739085133215161",
+    "steps_count": 3,
+    "runtime_s": 0.014187
   },
   {
     "id": "K03",
@@ -1663,9 +1603,21 @@
     "query": "cos(x) = x; initial=0.7",
     "expected": "x ~= 0.7390851332",
     "status": "completed",
-    "actual": "",
+    "actual": "0.739085133215161",
     "steps_count": 0,
-    "runtime_s": 0.620059
+    "runtime_s": 0.761276
+  },
+  {
+    "id": "K04",
+    "category": "K",
+    "operation": "numeric_solve",
+    "solver": "StepSolver",
+    "query": "nsolve(x^5 - x - 1 = 0, x)",
+    "expected": "real root ~= 1.167304015",
+    "status": "completed",
+    "actual": "1.16730397826144",
+    "steps_count": 3,
+    "runtime_s": 0.02548
   },
   {
     "id": "K04",
@@ -1675,9 +1627,21 @@
     "query": "x^5 - x - 1 = 0",
     "expected": "real root ~= 1.167304015",
     "status": "completed",
-    "actual": "",
+    "actual": "1.16730397826142",
     "steps_count": 0,
-    "runtime_s": 0.616059
+    "runtime_s": 0.669047
+  },
+  {
+    "id": "L01",
+    "category": "L",
+    "operation": "solve_equation",
+    "solver": "StepSolver",
+    "query": "solve((x^2 - 1)/(x - 1) = 0, x)",
+    "expected": "x = -1; x=1 excluded",
+    "status": "completed",
+    "actual": "[{x: -1}]",
+    "steps_count": 6,
+    "runtime_s": 0.057768
   },
   {
     "id": "L01",
@@ -1687,9 +1651,21 @@
     "query": "(x^2 - 1)/(x - 1) = 0",
     "expected": "x = -1; x=1 excluded",
     "status": "completed",
-    "actual": "",
+    "actual": "[-1]",
     "steps_count": 0,
-    "runtime_s": 0.812077
+    "runtime_s": 0.903942
+  },
+  {
+    "id": "L02",
+    "category": "L",
+    "operation": "solve_equation",
+    "solver": "StepSolver",
+    "query": "solve(sqrt(x + 1) = x - 1, x)",
+    "expected": "x = 3",
+    "status": "completed",
+    "actual": "[{x: 3}]",
+    "steps_count": 6,
+    "runtime_s": 0.08104
   },
   {
     "id": "L02",
@@ -1699,9 +1675,21 @@
     "query": "sqrt(x + 1) = x - 1; domain=real",
     "expected": "x = 3",
     "status": "completed",
-    "actual": "",
+    "actual": "[3]",
     "steps_count": 0,
-    "runtime_s": 0.832079
+    "runtime_s": 0.912737
+  },
+  {
+    "id": "L03",
+    "category": "L",
+    "operation": "simplify",
+    "solver": "StepSolver",
+    "query": "simplify(sqrt(x^2))",
+    "expected": "abs(x)",
+    "status": "completed",
+    "actual": "abs(x)",
+    "steps_count": 1,
+    "runtime_s": 0.001399
   },
   {
     "id": "L03",
@@ -1711,9 +1699,21 @@
     "query": "sqrt(x^2)",
     "expected": "abs(x)",
     "status": "completed",
-    "actual": "",
+    "actual": "Abs(x)",
     "steps_count": 0,
-    "runtime_s": 0.564054
+    "runtime_s": 0.633704
+  },
+  {
+    "id": "L04",
+    "category": "L",
+    "operation": "solve_equation",
+    "solver": "StepSolver",
+    "query": "solve(1/(x - x) = 2, x)",
+    "expected": "undefined/domain error; no solution",
+    "status": "completed",
+    "actual": "UndefinedResult: This expression is undefined because a denominator is zero.",
+    "steps_count": 2,
+    "runtime_s": 0.00065
   },
   {
     "id": "L04",
@@ -1725,6 +1725,6 @@
     "status": "error",
     "actual": "ValueError: Undefined expression: denominator is identically zero",
     "steps_count": 0,
-    "runtime_s": 0.540051
+    "runtime_s": 0.594736
   }
 ]

@@ -29,6 +29,7 @@ _UNEVALUATED_OPERATION_TYPES: frozenset[tuple[str, str]] = frozenset(
         ("sympy.concrete.summations", "Sum"),
         ("sympy.core.function", "Derivative"),
         ("sympy.integrals.integrals", "Integral"),
+        ("sympy.integrals.risch", "NonElementaryIntegral"),
         ("sympy.series.limits", "Limit"),
     }
 )
@@ -106,6 +107,58 @@ def _interval_condition(
     return _AND(sp.Gt(variable, lower), sp.Lt(variable, upper))
 
 
+def _resolve_piecewise_signs_on_interval(
+    difference: sp.Basic,
+    variable: sp.Symbol,
+    lower: sp.Basic,
+    upper: sp.Basic,
+) -> sp.Basic | None:
+    """Substitute constant +1/-1 signs for Abs/sign on an interval free of their zeros."""
+    sample: sp.Basic
+    if lower == -sp.oo and upper == sp.oo:
+        sample = sp.Integer(0)
+    elif lower == -sp.oo:
+        sample = upper - sp.Integer(1)
+    elif upper == sp.oo:
+        sample = lower + sp.Integer(1)
+    else:
+        sample = (lower + upper) / sp.Integer(2)
+
+    replacements: dict[sp.Basic, sp.Basic] = {}
+    for atom in difference.atoms(sp.Abs, sp.sign):
+        inner = atom.args[0]
+        if not inner.has(variable):
+            continue
+        val = inner.subs(variable, sample)
+        if val.has(sp.nan, sp.zoo, sp.oo, -sp.oo):
+            return None
+        if val.is_positive is True or sp.Gt(val, 0) is sp.true:
+            replacements[atom] = inner if isinstance(atom, sp.Abs) else sp.Integer(1)
+        elif val.is_negative is True or sp.Lt(val, 0) is sp.true:
+            replacements[atom] = -inner if isinstance(atom, sp.Abs) else sp.Integer(-1)
+        else:
+            return None
+    for deriv in difference.atoms(sp.Derivative):
+        if (
+            isinstance(deriv, sp.Derivative)
+            and len(deriv.args) == 2
+            and isinstance(deriv.args[0], sp.Abs)
+            and deriv.variables == (variable,)
+        ):
+            inner = deriv.args[0].args[0]
+            val = inner.subs(variable, sample)
+            if val.has(sp.nan, sp.zoo, sp.oo, -sp.oo):
+                return None
+            d_inner = sp.diff(inner, variable)
+            if val.is_positive is True or sp.Gt(val, 0) is sp.true:
+                replacements[deriv] = d_inner
+            elif val.is_negative is True or sp.Lt(val, 0) is sp.true:
+                replacements[deriv] = -d_inner
+            else:
+                return None
+    return difference.xreplace(replacements) if replacements else difference
+
+
 def differentiates_on_real_intervals(
     antiderivative: sp.Basic,
     integrand: sp.Basic,
@@ -123,19 +176,26 @@ def differentiates_on_real_intervals(
     difference = sp.diff(antiderivative, variable) - integrand
     candidates = [sp.fraction(sp.together(integrand))[1]]
     candidates.extend(
-        absolute.args[0] for absolute in antiderivative.atoms(sp.Abs) if absolute.has(variable)
+        atom.args[0]
+        for atom in (*antiderivative.atoms(sp.Abs), *difference.atoms(sp.Abs, sp.sign))
+        if atom.has(variable)
     )
     boundaries = _real_zero_boundaries(candidates, variable)
     if boundaries is None:
         return False
     edges = (-sp.oo, *boundaries, sp.oo)
     for lower, upper in pairwise(edges):
-        condition = _interval_condition(variable, lower, upper)
-        try:
-            refined = refine_expression(difference, condition)
-            if sp.simplify(refined) != sp.Integer(0):
+        resolved = _resolve_piecewise_signs_on_interval(difference, variable, lower, upper)
+        if resolved is None:
+            condition = _interval_condition(variable, lower, upper)
+            try:
+                resolved = refine_expression(difference, condition)
+            except (sp.PolynomialError, NotImplementedError, TypeError, ValueError):
                 return False
-        except (sp.PolynomialError, NotImplementedError, TypeError, ValueError):
+        if resolved.is_rational_function(variable):
+            if sp.cancel(resolved) != sp.Integer(0):
+                return False
+        elif sp.simplify(resolved) != sp.Integer(0):
             return False
     return True
 

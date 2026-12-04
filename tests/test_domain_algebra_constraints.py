@@ -182,7 +182,7 @@ def test_non_denestable_nested_radical_keeps_its_radical_form(solver: Solver) ->
     """A nested radical that is not a perfect square must not be rewritten."""
     result = solver.solve("sqrt(2 + sqrt(2))")
     assert isinstance(result, ExactResult)
-    assert tuple(step.rule for step in result.steps) == ("Apply algebraic identities",)
+    assert tuple(step.rule for step in result.steps) == ("Confirm the radical is in simplest form",)
     assert "Rewrite the radicand as a perfect square" not in format_ascii(result)
 
 
@@ -198,7 +198,7 @@ def test_irrational_square_root_remains_unchanged(solver: Solver) -> None:
     """A non-square integer radicand has no exact denesting."""
     result = solver.solve("simplify(sqrt(5))")
     assert isinstance(result, ExactResult)
-    assert tuple(step.rule for step in result.steps) == ("Apply algebraic identities",)
+    assert tuple(step.rule for step in result.steps) == ("Confirm the radical is in simplest form",)
     assert format_ascii(result).endswith("Result: sqrt(5)")
 
 

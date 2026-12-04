@@ -122,6 +122,7 @@ JSON_SCHEMAS: dict[str, dict[str, object]] = {
             },
             "steps": {"type": "array", "items": {"type": "object"}},
             "matrix_data": {"type": ["object", "null"]},
+            "solution_set": {"type": ["object", "null"]},
             "scenes": {"type": "array", "items": {"type": "object"}},
         },
     ),

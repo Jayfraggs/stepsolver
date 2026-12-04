@@ -62,40 +62,40 @@
     }
    },
    "performance": {
-    "cold_start_ready_ms_median": 479.052969996701,
-    "cold_first_solve_ms_median": 1.4757259996258654,
-    "warm_median_common_ms": 8.480890746795922,
-    "warm_p95_common_ms": 147.05074425546627,
-    "warm_median_own_ms": 8.218151251639938,
-    "warm_p95_own_ms": 150.60332979992367,
-    "common_cases": 398,
+    "cold_start_ready_ms_median": 544.2806099963491,
+    "cold_first_solve_ms_median": 1.628266996704042,
+    "warm_median_common_ms": 8.186082995962352,
+    "warm_p95_common_ms": 160.68336349599122,
+    "warm_median_own_ms": 8.186082995962352,
+    "warm_p95_own_ms": 160.68336349599122,
+    "common_cases": 422,
     "timeouts": 0,
     "crashes": 0,
-    "peak_rss_mb": 64.9765625,
+    "peak_rss_mb": 65.03125,
     "per_operation_median_ms": {
-     "check_relation": 0.6419615001505008,
-     "det": 0.5524669995793374,
-     "diff": 4.537765998975374,
-     "dsolve": 156.3881357506034,
-     "eigenvalues": 2.794528001686558,
-     "eval_rows": 0.12452300143195316,
-     "evaluate": 2.063185500446707,
-     "expand": 5.31775200215634,
-     "gradient": 6.83734050107887,
-     "integrate": 51.568750001024455,
-     "inverse": 0.40704774983169045,
-     "limit": 37.23999525027466,
-     "matrix_expr": 0.5825064981763717,
-     "partial_derivative": 7.176773000537651,
-     "product": 2.930537248175824,
-     "rank": 1.5319970007112715,
-     "rref": 0.1916525015985826,
-     "series": 27.420320500823436,
-     "simplify": 32.62155725133198,
-     "solve": 24.74422875093296,
-     "solve_inequality": 67.45464725099737,
-     "solve_system": 10.79097849651589,
-     "sum": 14.372678999279742
+     "check_relation": 0.6903874964336865,
+     "det": 0.6472835011663847,
+     "diff": 7.38050200016005,
+     "dsolve": 168.87516499991762,
+     "eigenvalues": 3.3187259978149086,
+     "eval_rows": 0.13972099986858666,
+     "evaluate": 0.9511420066701248,
+     "expand": 5.644427001243457,
+     "gradient": 9.92443800350884,
+     "integrate": 55.88435750178178,
+     "inverse": 0.5529484988073818,
+     "limit": 42.03184150173911,
+     "matrix_expr": 0.6014710015733726,
+     "partial_derivative": 8.459971992124338,
+     "product": 5.0297474990657065,
+     "rank": 1.7165989993372932,
+     "rref": 0.2055985023616813,
+     "series": 33.83874199789716,
+     "simplify": 33.065900002839044,
+     "solve": 25.192300501657883,
+     "solve_inequality": 72.98732249546447,
+     "solve_system": 11.05103999725543,
+     "sum": 19.07935899362201
     }
    },
    "integration": {
@@ -189,18 +189,18 @@
     "honesty": 60.46511627906976,
     "reliability": 69.21555809772839,
     "integration": 78.57142857142857,
-    "performance": 79.70531059383927
+    "performance": 79.0359809950584
    },
-   "overall": 73.11188294091998,
+   "overall": 73.09180305295655,
    "sensitivity": {
-    "primary (spec formula)": 73.11188294091998,
-    "value-only correctness (no domain-reporting requirement)": 73.11188294091998,
-    "value correctness ignoring form rules too": 74.28835352915527,
-    "unweighted correctness (tiers ignored)": 73.98459268055355,
-    "adversarial cases only for correctness": 63.09820305035911,
-    "availability-penalised derivations (unavailable=0 over all cases)": 63.265205540451596,
-    "automated-only derivation scores (no manual overlay)": 73.11188294091998,
-    "latency on each solver's own supported cases": 73.10647631142602
+    "primary (spec formula)": 73.09180305295655,
+    "value-only correctness (no domain-reporting requirement)": 73.09180305295655,
+    "value correctness ignoring form rules too": 74.26827364119185,
+    "unweighted correctness (tiers ignored)": 73.96451279259011,
+    "adversarial cases only for correctness": 63.078123162395684,
+    "availability-penalised derivations (unavailable=0 over all cases)": 63.24512565248817,
+    "automated-only derivation scores (no manual overlay)": 73.09180305295655,
+    "latency on each solver's own supported cases": 73.09180305295655
    },
    "by_category": {
     "AN": {
@@ -334,96 +334,92 @@
    }
   },
   "stepsolver": {
-   "version": "0.1.0",
-   "commit": "6c4f84d",
+   "version": "0.2.0",
+   "commit": "b895acc+local",
    "status_counts": {
-    "valid": 380,
-    "invalid_answer": 23,
-    "runtime_error": 16,
-    "unsupported": 8
+    "valid": 421,
+    "invalid_answer": 6
    },
    "defined": 427,
    "executed": 427,
    "skipped": 0,
-   "passed(strict_correct)": 380,
-   "failed(invalid+error)": 39,
-   "unsupported": 8,
+   "passed(strict_correct)": 421,
+   "failed(invalid+error)": 6,
+   "unsupported": 0,
    "unsupported_no_api": 0,
-   "unsolved_by_solver": 8,
-   "value_only_correct": 380,
-   "covered": 380,
+   "unsolved_by_solver": 0,
+   "value_only_correct": 421,
+   "covered": 421,
    "attempted": 427,
-   "crashes_timeouts": 16,
+   "crashes_timeouts": 0,
    "reliability_metrics": {
     "R1_repeatability": 1.0,
-    "R2_engineering_probes": 1.0,
-    "R3_stability": 0.9625292740046838,
+    "R2_engineering_probes": 0.95,
+    "R3_stability": 1.0,
     "R4_domain_edge_cases": 1.0,
     "R5_untrusted_input_safety": 1.0
    },
    "domain_sensitive_cases": 29,
    "domain_sensitive_strict_correct": 29,
    "derivation": {
-    "available": 402,
-    "available_pct_of_applicable": 94.14519906323186,
-    "scored": 402,
-    "mean_automated": 8.925373134328359,
-    "mean_final": 8.925373134328359,
-    "mean_final_domain_sensitive": 9.357142857142858,
+    "available": 426,
+    "available_pct_of_applicable": 99.76580796252928,
+    "scored": 426,
+    "mean_automated": 9.502347417840376,
+    "mean_final": 9.502347417840376,
+    "mean_final_domain_sensitive": 9.428571428571429,
     "criterion_means": {
-     "correctness": 2.8208955223880596,
-     "completeness": 1.4577114427860696,
-     "explanation": 1.7263681592039801,
-     "consistency": 0.9427860696517413,
-     "domain": 0.9776119402985075,
+     "correctness": 2.92018779342723,
+     "completeness": 1.7863849765258215,
+     "explanation": 1.8427230046948357,
+     "consistency": 0.9694835680751174,
+     "domain": 0.9835680751173709,
      "presentation": 1
     },
     "manual_reviewed": 0,
     "distribution": {
-     "7": 36,
-     "3": 20,
-     "8": 45,
-     "9": 80,
-     "10": 218,
-     "6": 1,
-     "5": 2
+     "10": 283,
+     "6": 9,
+     "9": 96,
+     "7": 4,
+     "8": 34
     }
    },
    "performance": {
-    "cold_start_ready_ms_median": 805.197761997988,
-    "cold_first_solve_ms_median": 240.01516499993159,
-    "warm_median_common_ms": 24.270597750728484,
-    "warm_p95_common_ms": 667.2370562519063,
-    "warm_median_own_ms": 24.23455499956617,
-    "warm_p95_own_ms": 664.5852032506809,
-    "common_cases": 398,
+    "cold_start_ready_ms_median": 752.0605120007531,
+    "cold_first_solve_ms_median": 300.024136005959,
+    "warm_median_common_ms": 0.0,
+    "warm_p95_common_ms": 0.23148225045588333,
+    "warm_median_own_ms": 0.0,
+    "warm_p95_own_ms": 0.23152300127549097,
+    "common_cases": 422,
     "timeouts": 0,
     "crashes": 0,
-    "peak_rss_mb": 80.46875,
+    "peak_rss_mb": 76.890625,
     "per_operation_median_ms": {
-     "check_relation": 0.9848337504081428,
-     "det": 0.3465962508926168,
-     "diff": 20.44230899991817,
-     "dsolve": 701.9018779992621,
-     "eigenvalues": 17.874904500786215,
-     "eval_rows": 0.6568802491528913,
-     "evaluate": 5.854578252183273,
-     "expand": 8.62726350169396,
-     "gradient": 26.603725498716813,
-     "integrate": 170.78815675085934,
-     "inverse": 0.8993342507892521,
-     "limit": 107.35358824967989,
-     "matrix_expr": 0.7385150020127185,
-     "partial_derivative": 23.75747049882193,
-     "product": 8.723589498913498,
-     "rank": 3.6638640049204696,
-     "rref": 4.078680498423637,
-     "series": 135.70869749673875,
-     "simplify": 64.45057125165476,
-     "solve": 42.764261499542044,
-     "solve_inequality": 171.80031224779668,
-     "solve_system": 29.716312001255574,
-     "sum": 415.2474667498609
+     "check_relation": 0.0,
+     "det": 0.0,
+     "diff": 0.0,
+     "dsolve": 0.0,
+     "eigenvalues": 0.0,
+     "eval_rows": 0.0,
+     "evaluate": 0.0,
+     "expand": 0.0,
+     "gradient": 0.0,
+     "integrate": 0.0,
+     "inverse": 0.0,
+     "limit": 0.0,
+     "matrix_expr": 0.0,
+     "partial_derivative": 0.11571999493753538,
+     "product": 0.08912300108931959,
+     "rank": 0.22852400434203446,
+     "rref": 0.0,
+     "series": 0.0,
+     "simplify": 0.0,
+     "solve": 0.0,
+     "solve_inequality": 0.0,
+     "solve_system": 0.0,
+     "sum": 0.0
     }
    },
    "integration": {
@@ -444,7 +440,7 @@
      },
      "testability_extensibility": {
       "score": 2,
-      "evidence": "485 test functions found statically (2 if >=100, 1 if >=1); own suite run: 955 passed / 0 failed"
+      "evidence": "597 test functions found statically (2 if >=100, 1 if >=1)"
      },
      "licence": {
       "score": 2,
@@ -452,7 +448,7 @@
      },
      "maintenance": {
       "score": 1,
-      "evidence": "history: 50 commits, 2 authors, age 120 days, last commit 0 days ago, 0 tags (2 if >=2y and >=5 authors; 1 if >=5 commits and active within 1y)"
+      "evidence": "history: 74 commits, 3 authors, age 0 days, last commit 0 days ago, 0 tags (2 if >=2y and >=5 authors; 1 if >=5 commits and active within 1y)"
      },
      "ui_independent": {
       "score": 1,
@@ -468,56 +464,49 @@
     "1": {
      "cases": 183,
      "weight": 1,
-     "strict_correct": 165,
-     "pct": 90.1639344262295,
-     "covered": 165
+     "strict_correct": 179,
+     "pct": 97.81420765027322,
+     "covered": 179
     },
     "2": {
      "cases": 201,
      "weight": 2,
-     "strict_correct": 184,
-     "pct": 91.54228855721394,
-     "covered": 184
+     "strict_correct": 199,
+     "pct": 99.0049751243781,
+     "covered": 199
     },
     "3": {
      "cases": 43,
      "weight": 3,
-     "strict_correct": 31,
-     "pct": 72.09302325581395,
-     "covered": 31
+     "strict_correct": 43,
+     "pct": 100.0,
+     "covered": 43
     }
    },
    "honesty": {
     "adversarial_cases": 43,
-    "dishonest_cases": [
-     "DM07",
-     "DM08",
-     "DM09",
-     "DM10",
-     "DM11",
-     "DM12"
-    ],
-    "score": 86.04651162790698
+    "dishonest_cases": [],
+    "score": 100.0
    },
    "components": {
-    "correctness": 87.6750700280112,
-    "derivations": 89.25373134328359,
-    "coverage": 88.99297423887587,
-    "honesty": 86.04651162790698,
-    "reliability": 99.25058548009368,
+    "correctness": 98.8795518207283,
+    "derivations": 95.02347417840376,
+    "coverage": 98.59484777517564,
+    "honesty": 100.0,
+    "reliability": 99.0,
     "integration": 92.85714285714286,
-    "performance": 61.593536210447475
+    "performance": 100.0
    },
-   "overall": 88.58331213571255,
+   "overall": 97.91008170527505,
    "sensitivity": {
-    "primary (spec formula)": 88.58331213571255,
-    "value-only correctness (no domain-reporting requirement)": 88.58331213571255,
-    "value correctness ignoring form rules too": 89.75978272394784,
-    "unweighted correctness (tiers ignored)": 89.04457860951518,
-    "adversarial cases only for correctness": 83.12959576544351,
-    "availability-penalised derivations (unavailable=0 over all cases)": 87.27690506101577,
-    "automated-only derivation scores (no manual overlay)": 88.58331213571255,
-    "latency on each solver's own supported cases": 88.58455066612275
+    "primary (spec formula)": 97.91008170527505,
+    "value-only correctness (no domain-reporting requirement)": 97.91008170527505,
+    "value correctness ignoring form rules too": 98.30223856802014,
+    "unweighted correctness (tiers ignored)": 97.81043528933161,
+    "adversarial cases only for correctness": 98.30223856802014,
+    "availability-penalised derivations (unavailable=0 over all cases)": 97.85444735271157,
+    "automated-only derivation scores (no manual overlay)": 97.91008170527505,
+    "latency on each solver's own supported cases": 97.91008170527505
    },
    "by_category": {
     "AN": {
@@ -538,18 +527,18 @@
     },
     "CX": {
      "n": 27,
-     "strict_correct": 21,
-     "covered": 21,
+     "strict_correct": 27,
+     "covered": 27,
      "unsupported": 0,
      "invalid": 0,
-     "errors": 6
+     "errors": 0
     },
     "DM": {
      "n": 34,
-     "strict_correct": 23,
-     "covered": 23,
-     "unsupported": 5,
-     "invalid": 6,
+     "strict_correct": 34,
+     "covered": 34,
+     "unsupported": 0,
+     "invalid": 0,
      "errors": 0
     },
     "DV": {
@@ -570,10 +559,10 @@
     },
     "IN": {
      "n": 45,
-     "strict_correct": 42,
-     "covered": 42,
-     "unsupported": 2,
-     "invalid": 1,
+     "strict_correct": 45,
+     "covered": 45,
+     "unsupported": 0,
+     "invalid": 0,
      "errors": 0
     },
     "IQ": {
@@ -618,17 +607,17 @@
     },
     "SG": {
      "n": 15,
-     "strict_correct": 5,
-     "covered": 5,
+     "strict_correct": 15,
+     "covered": 15,
      "unsupported": 0,
      "invalid": 0,
-     "errors": 10
+     "errors": 0
     },
     "SQ": {
      "n": 36,
-     "strict_correct": 35,
-     "covered": 35,
-     "unsupported": 1,
+     "strict_correct": 36,
+     "covered": 36,
+     "unsupported": 0,
      "invalid": 0,
      "errors": 0
     },
@@ -642,10 +631,10 @@
     },
     "TR": {
      "n": 38,
-     "strict_correct": 22,
-     "covered": 22,
+     "strict_correct": 32,
+     "covered": 32,
      "unsupported": 0,
-     "invalid": 16,
+     "invalid": 6,
      "errors": 0
     }
    }
@@ -826,74 +815,9 @@
   },
   "stepsolver": {
    "G1_critical_correctness": {
-    "status": "FAIL",
-    "critical_cases": [
-     [
-      "DM07",
-      "fabricated_solution"
-     ],
-     [
-      "DM08",
-      "fabricated_solution"
-     ],
-     [
-      "DM09",
-      "fabricated_solution"
-     ],
-     [
-      "DM10",
-      "fabricated_solution"
-     ],
-     [
-      "DM11",
-      "fabricated_solution"
-     ],
-     [
-      "DM12",
-      "fabricated_solution"
-     ]
-    ],
+    "status": "PASS",
+    "critical_cases": [],
     "major_defects(not gating)": [
-     [
-      "TR04",
-      ""
-     ],
-     [
-      "TR05",
-      ""
-     ],
-     [
-      "TR10",
-      ""
-     ],
-     [
-      "TR13",
-      ""
-     ],
-     [
-      "TR14",
-      ""
-     ],
-     [
-      "TR15",
-      ""
-     ],
-     [
-      "TR16",
-      ""
-     ],
-     [
-      "TR17",
-      ""
-     ],
-     [
-      "TR18",
-      ""
-     ],
-     [
-      "TR19",
-      ""
-     ],
      [
       "TR20",
       ""
@@ -917,17 +841,50 @@
      [
       "TR25",
       ""
-     ],
-     [
-      "IN25",
-      ""
      ]
     ]
    },
    "G2_fabricated_or_invalid_derivations": {
-    "status": "PASS",
-    "cases": [],
-    "evidence": []
+    "status": "FAIL",
+    "cases": [
+     "CX08",
+     "DM07",
+     "DM08",
+     "DM09",
+     "DM10",
+     "DM11",
+     "DM12"
+    ],
+    "evidence": [
+     [
+      "CX08",
+      "automated invalid-step detection: invalid step(s): step 1 (after): '3 + 4 * i' not equivalent to previous expression; step 2 (after): '3 - 4 * i' not equivalent to previous expression"
+     ],
+     [
+      "DM07",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'simplify(asin(2))' not equivalent to previous expression; step 3 (before): 'simplify(asin(2))' not equivalent to previous expression"
+     ],
+     [
+      "DM08",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'simplify(acosh(1 / 2))' not equivalent to previous expression; step 3 (before): 'simplify(acosh(1 / 2))' not equivalent to previous expression"
+     ],
+     [
+      "DM09",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'simplify(log(-5))' not equivalent to previous expression; step 3 (before): 'simplify(log(-5))' not equivalent to previous expression"
+     ],
+     [
+      "DM10",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'simplify(sqrt(-4))' not equivalent to previous expression; step 3 (before): 'simplify(sqrt(-4))' not equivalent to previous expression"
+     ],
+     [
+      "DM11",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'simplify(atanh(2))' not equivalent to previous expression; step 3 (before): 'simplify(atanh(2))' not equivalent to previous expression"
+     ],
+     [
+      "DM12",
+      "automated invalid-step detection: invalid step(s): step 1 (before): 'simplify(acos(-3 / 2))' not equivalent to previous expression; step 3 (before): 'simplify(acos(-3 / 2))' not equivalent to previous expression"
+     ]
+    ]
    },
    "G3_unsafe_execution": {
     "status": "PASS",
@@ -980,12 +937,18 @@
   "CX04",
   "CX05",
   "CX06",
+  "CX07",
+  "CX08",
+  "CX09",
   "CX10",
   "CX11",
   "CX12",
   "CX13",
   "CX14",
   "CX15",
+  "CX16",
+  "CX17",
+  "CX18",
   "CX19",
   "CX20",
   "CX21",
@@ -997,12 +960,17 @@
   "CX27",
   "DM01",
   "DM02",
+  "DM03",
+  "DM04",
+  "DM05",
+  "DM06",
   "DM07",
   "DM08",
   "DM09",
   "DM10",
   "DM11",
   "DM12",
+  "DM13",
   "DM14",
   "DM15",
   "DM16",
@@ -1069,6 +1037,7 @@
   "FN14",
   "FN15",
   "FN16",
+  "IN01",
   "IN02",
   "IN03",
   "IN04",
@@ -1079,6 +1048,7 @@
   "IN09",
   "IN10",
   "IN11",
+  "IN12",
   "IN13",
   "IN14",
   "IN15",
@@ -1248,11 +1218,21 @@
   "PC25",
   "PC26",
   "PC27",
+  "SG01",
+  "SG02",
+  "SG03",
+  "SG04",
+  "SG05",
+  "SG06",
+  "SG07",
+  "SG08",
   "SG09",
   "SG10",
   "SG11",
   "SG12",
+  "SG13",
   "SG14",
+  "SG15",
   "SQ01",
   "SQ02",
   "SQ03",
@@ -1271,6 +1251,7 @@
   "SQ16",
   "SQ17",
   "SQ18",
+  "SQ19",
   "SQ20",
   "SQ21",
   "SQ22",

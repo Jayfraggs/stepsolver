@@ -1,5 +1,7 @@
 """Public solver orchestration."""
 
+from __future__ import annotations
+
 import time
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
@@ -29,50 +31,14 @@ from stepsolver.ast import (
 from stepsolver.backend import SymbolicBackend
 from stepsolver.errors import QueryError
 from stepsolver.formatter import format_expression
-from stepsolver.graph import (
-    ConicInfo,
-    GraphScene,
-    QuadricInfo,
-    SurfaceGrid,
-    Viewport,
-    graph_scene,
-    graph_scene_from_json,
-    graph_scene_json,
-    graph_scene_svg,
-)
-from stepsolver.graph_conics import analyze_conic, graph_conic
-from stepsolver.graph_curves import (
-    PiecewiseBranch,
-    graph_direction_field,
-    graph_parametric,
-    graph_piecewise,
-    graph_polar,
-)
-from stepsolver.graph_geometry import (
-    construct_circle_scene,
-    construct_rectangle_scene,
-    construct_regular_polygon_scene,
-    construct_triangle_sss_scene,
-)
-from stepsolver.graph_implicit import graph_implicit
-from stepsolver.graph_params import (
-    CompiledParametricGraph,
-    GraphKeyframe,
-    ParameterSet,
-    ScenePair,
-    compile_parametric_graph,
-    parametric_keyframes,
-    parametric_scene_pair,
-    transformation_keyframes,
-)
-from stepsolver.graph_regions import graph_number_line, graph_region
-from stepsolver.graph_stretch import classify_quadric, graph_complex_plane, sample_surface_grid
-from stepsolver.graph_vectors import (
-    graph_coordinate_geometry,
-    graph_vector_projection,
-    graph_vectors,
-)
 from stepsolver.parser import parse, parse_expression
+from stepsolver.perf import (
+    DEFAULT_STAGE_TIME_BUDGET_MS,
+    SoftTimeoutError,
+    soft_time_budget,
+    solve_cache_get,
+    solve_cache_put,
+)
 from stepsolver.presentation import MatrixPayload, PreviewPayload, matrix_payload, preview_payload
 from stepsolver.results import (
     AngleInfo,
@@ -86,6 +52,7 @@ from stepsolver.results import (
     FindingStatus,
     FiniteSolutionSet,
     FunctionAnalysis,
+    IntervalSolutionSet,
     MappingValue,
     MatrixValue,
     NoSolutionValue,
@@ -97,6 +64,7 @@ from stepsolver.results import (
     PolarComplexNumber,
     PolynomialDivisionResult,
     ReasonCode,
+    ScalarValue,
     SequenceValue,
     SingularMatrixResult,
     SolutionSet,
@@ -118,6 +86,20 @@ if TYPE_CHECKING:
         LinearProgramSpec,
         LPSense,
         NumberLike,
+    )
+    from stepsolver.graph import (
+        ConicInfo,
+        GraphScene,
+        QuadricInfo,
+        SurfaceGrid,
+        Viewport,
+    )
+    from stepsolver.graph_curves import PiecewiseBranch
+    from stepsolver.graph_params import (
+        CompiledParametricGraph,
+        GraphKeyframe,
+        ParameterSet,
+        ScenePair,
     )
     from stepsolver.learning import (
         DifficultyTier,
@@ -213,45 +195,82 @@ class Solver:
                 steps=(),
                 reason_code="time_budget_exceeded",
             )
-        if options is not None and options.mode == "RESULT_ONLY":
-            result = self.backend.solve(query)
-            if budget_ms is not None and (time.perf_counter() - t0) * 1000.0 > budget_ms:
-                return UnsolvedResult(
-                    query=query,
-                    reason="Solve exceeded caller time budget.",
-                    steps=(),
-                    reason_code="time_budget_exceeded",
+        is_default_sympy = isinstance(self.backend, SympyBackend) and type(self.backend) is SympyBackend
+        opts_key = (
+            (
+                options.mode,
+                options.domain.value if options.domain is not None else None,
+                options.angle_mode,
+                options.precision,
+                options.include_alternatives,
+                options.include_graph,
+                options.include_scenes,
+            )
+            if options is not None
+            else None
+        )
+        cache_key: tuple[object, ...] | None = None
+        if is_default_sympy:
+            q_key: object = (
+                (problem, requested.value if requested is not None else None)
+                if isinstance(problem, str)
+                else (
+                    query.operation.value,
+                    query.arguments,
+                    query.domain.value if query.domain is not None else None,
+                    query.source,
                 )
-            if options.include_scenes and isinstance(result, ExactResult):
-                from stepsolver.scenes import scenes_for_result
+            )
+            cache_key = (q_key, opts_key)
+            cached = solve_cache_get(cache_key)
+            if cached is not None:
+                return cast("SolveResult", cached)
 
-                return replace(result, scenes=scenes_for_result(result))
-            return result
-        result = self.backend.solve(query)
-        if budget_ms is not None and (time.perf_counter() - t0) * 1000.0 > budget_ms:
+        effective_budget_ms = budget_ms if budget_ms is not None else DEFAULT_STAGE_TIME_BUDGET_MS
+        try:
+            with soft_time_budget(effective_budget_ms):
+                result = self.backend.solve(query)
+                if budget_ms is not None and (time.perf_counter() - t0) * 1000.0 > budget_ms:
+                    return UnsolvedResult(
+                        query=query,
+                        reason="Solve exceeded caller time budget.",
+                        steps=(),
+                        reason_code="time_budget_exceeded",
+                    )
+                if options is not None and options.mode == "RESULT_ONLY":
+                    if options.include_scenes and isinstance(result, ExactResult):
+                        from stepsolver.scenes import scenes_for_result
+
+                        result = replace(result, scenes=scenes_for_result(result))
+                    if cache_key is not None:
+                        solve_cache_put(cache_key, result)
+                    return result
+                if isinstance(result, ExactResult):
+                    from stepsolver.methods import MethodRegistry
+
+                    alternatives = MethodRegistry.with_defaults().applicable_methods(query)
+                    solution_set = self._solution_set(result)
+                    scenes_tuple = ()
+                    if options is not None and options.include_scenes:
+                        from stepsolver.scenes import scenes_for_result
+
+                        scenes_tuple = scenes_for_result(result)
+                    result = replace(
+                        result,
+                        alternative_methods=alternatives,
+                        solution_set=solution_set,
+                        scenes=scenes_tuple,
+                    )
+                if cache_key is not None:
+                    solve_cache_put(cache_key, result)
+                return result
+        except SoftTimeoutError:
             return UnsolvedResult(
                 query=query,
-                reason="Solve exceeded caller time budget.",
+                reason="Symbolic computation exceeded the soft time budget.",
                 steps=(),
-                reason_code="time_budget_exceeded",
+                reason_code=ReasonCode.TIMEOUT,
             )
-        if isinstance(result, ExactResult):
-            from stepsolver.methods import MethodRegistry
-
-            alternatives = MethodRegistry.with_defaults().applicable_methods(query)
-            solution_set = self._solution_set(result)
-            scenes_tuple = ()
-            if options is not None and options.include_scenes:
-                from stepsolver.scenes import scenes_for_result
-
-                scenes_tuple = scenes_for_result(result)
-            return replace(
-                result,
-                alternative_methods=alternatives,
-                solution_set=solution_set,
-                scenes=scenes_tuple,
-            )
-        return result
 
     def preview(
         self,
@@ -1002,6 +1021,15 @@ class Solver:
                     values.append(item.expression)
             if values:
                 return FiniteSolutionSet(values=tuple(values), domain=domain)
+        if (
+            isinstance(value, ScalarValue)
+            and result.query.operation is Operation.SOLVE_INEQUALITY
+        ):
+            interval_set = Solver._inequality_interval_set(
+                value.expression, result.query, domain
+            )
+            if interval_set is not None:
+                return interval_set
         if isinstance(value, MappingValue):
             return ParametricSolutionSet(
                 parameters=tuple(str(entry.key) for entry in value.entries),
@@ -1012,6 +1040,64 @@ class Solver:
             return FiniteSolutionSet(values=value.roots, domain=SolutionDomain.REAL)
         return None
 
+    @staticmethod
+    def _inequality_interval_set(
+        expression: Expression,
+        query: Query,
+        domain: SolutionDomain,
+    ) -> IntervalSolutionSet | None:
+        """Convert a univariate inequality relation expression into IntervalSolutionSet."""
+        import sympy as sp
+
+        from stepsolver.ast import OpaqueExpression, Relation
+        from stepsolver.formatter import format_expression
+        from stepsolver.parser import parse_expression
+        from stepsolver.sympy_conversion import SympyConverter
+
+        var_name: str | None = None
+        if len(query.arguments) >= 2 and isinstance(query.arguments[1], Symbol):
+            var_name = query.arguments[1].name
+        conv = SympyConverter()
+        sym_expr: object | None = None
+        if isinstance(expression, Relation):
+            sym_expr = conv.to_sympy(expression)
+        elif isinstance(expression, OpaqueExpression):
+            text = expression.text.strip()
+            try:
+                loc = {var_name: sp.Symbol(var_name, real=True)} if var_name else {}
+                sym_expr = sp.sympify(text.replace("^", "**"), locals=loc)
+            except (sp.SympifyError, TypeError, ValueError):
+                try:
+                    sym_expr = conv.to_sympy(parse_expression(text))
+                except Exception:
+                    sym_expr = None
+        if sym_expr is None:
+            return None
+        as_set_fn = getattr(sym_expr, "as_set", None)
+        if not callable(as_set_fn):
+            return None
+        try:
+            sol_set = as_set_fn()
+        except (NotImplementedError, TypeError, ValueError):
+            return None
+        if not isinstance(sol_set, sp.Set):
+            return None
+        parts = list(sol_set.args) if isinstance(sol_set, sp.Union) else [sol_set]
+        intervals: list[str] = []
+        for part in parts:
+            if isinstance(part, sp.Interval):
+                lb = "(" if part.left_open else "["
+                rb = ")" if part.right_open else "]"
+                start_s = "-oo" if part.start == -sp.oo else format_expression(conv.from_sympy(part.start))
+                end_s = "oo" if part.end == sp.oo else format_expression(conv.from_sympy(part.end))
+                intervals.append(f"{lb}{start_s}, {end_s}{rb}")
+            elif isinstance(part, sp.FiniteSet) and part.args:
+                pts = ", ".join(format_expression(conv.from_sympy(a)) for a in part.args)
+                intervals.append(f"{{{pts}}}")
+            else:
+                return None
+        return IntervalSolutionSet(intervals=tuple(intervals), domain=domain)
+
     def graph(
         self,
         expression_or_list: str | list[str],
@@ -1021,8 +1107,11 @@ class Solver:
         options: SolveOptions | None = None,
     ) -> GraphScene:
         """Build a renderer-neutral graph scene from expressions, relations, or inequalities."""
+        from stepsolver.graph import Viewport as ViewportCls
+        from stepsolver.graph import graph_scene
+
         _ = options
-        vp = viewport or Viewport(x_min=-10.0, x_max=10.0, y_min=-10.0, y_max=10.0)
+        vp = viewport or ViewportCls(x_min=-10.0, x_max=10.0, y_min=-10.0, y_max=10.0)
         return graph_scene(expression_or_list, vp, parameters=parameters)
 
     def graph_implicit(
@@ -1033,6 +1122,8 @@ class Solver:
         parameters: Mapping[str, float] | None = None,
     ) -> GraphScene:
         """Graph one or more implicit 2D relations using adaptive marching squares."""
+        from stepsolver.graph_implicit import graph_implicit
+
         return graph_implicit(relation_or_expr, viewport, parameters=parameters)
 
     def graph_region(
@@ -1041,6 +1132,8 @@ class Solver:
         viewport: Viewport,
     ) -> GraphScene:
         """Graph 1-variable inequalities on a number line or 2D inequality regions/systems."""
+        from stepsolver.graph_regions import graph_region
+
         return graph_region(inequalities, viewport)
 
     def graph_number_line(
@@ -1051,6 +1144,8 @@ class Solver:
         variable: str = "x",
     ) -> GraphScene:
         """Graph 1-variable inequality intervals on a 1D number line."""
+        from stepsolver.graph_regions import graph_number_line
+
         return graph_number_line(inequalities, viewport, variable=variable)
 
     def graph_piecewise(
@@ -1061,6 +1156,8 @@ class Solver:
         variable: str = "x",
     ) -> GraphScene:
         """Graph a piecewise function with per-interval series and endpoint markers."""
+        from stepsolver.graph_curves import graph_piecewise
+
         return graph_piecewise(branches, viewport, variable=variable)
 
     def graph_parametric(
@@ -1075,6 +1172,8 @@ class Solver:
         parameters: Mapping[str, float] | None = None,
     ) -> GraphScene:
         """Graph an adaptive parametric curve (x(t), y(t)) over [t_min, t_max]."""
+        from stepsolver.graph_curves import graph_parametric
+
         return graph_parametric(
             x_expr,
             y_expr,
@@ -1096,6 +1195,8 @@ class Solver:
         parameters: Mapping[str, float] | None = None,
     ) -> GraphScene:
         """Graph an adaptive polar curve r = f(theta) over [theta_min, theta_max]."""
+        from stepsolver.graph_curves import graph_polar
+
         return graph_polar(
             r_expr,
             theta_min,
@@ -1107,6 +1208,8 @@ class Solver:
 
     def analyze_conic(self, equation_or_coeffs: str | Expression | Sequence[float]) -> ConicInfo:
         """Identify a conic section from its general quadratic equation or coefficients."""
+        from stepsolver.graph_conics import analyze_conic
+
         return analyze_conic(equation_or_coeffs)
 
     def graph_conic(
@@ -1115,6 +1218,8 @@ class Solver:
         viewport: Viewport | None = None,
     ) -> GraphScene:
         """Identify a conic and generate its analytic curve, markers, and asymptotes."""
+        from stepsolver.graph_conics import graph_conic
+
         return graph_conic(equation_or_coeffs, viewport)
 
     def compile_parametric_graph(
@@ -1126,6 +1231,8 @@ class Solver:
         samples: int = 201,
     ) -> CompiledParametricGraph:
         """Compile a parameterized function once for fast slider recomputation."""
+        from stepsolver.graph_params import compile_parametric_graph
+
         return compile_parametric_graph(expression, viewport, variable=variable, samples=samples)
 
     def graph_scene_pair(
@@ -1138,6 +1245,8 @@ class Solver:
         transformation: str = "parameter_change",
     ) -> ScenePair:
         """Generate a before/after GraphScene pair for parameter or transformation changes."""
+        from stepsolver.graph_params import parametric_scene_pair
+
         return parametric_scene_pair(
             expression_or_compiled,
             before_params,
@@ -1157,6 +1266,8 @@ class Solver:
         transformation: str = "parameter_interpolation",
     ) -> tuple[GraphKeyframe, ...]:
         """Generate ordered keyframes interpolating between two parameter states."""
+        from stepsolver.graph_params import parametric_keyframes
+
         return parametric_keyframes(
             expression_or_compiled,
             before_params,
@@ -1180,6 +1291,8 @@ class Solver:
         frames: int = 5,
     ) -> tuple[GraphKeyframe, ...]:
         """Generate shift/stretch/reflection transformation keyframes."""
+        from stepsolver.graph_params import transformation_keyframes
+
         return transformation_keyframes(
             base_expression,
             viewport,
@@ -1202,6 +1315,8 @@ class Solver:
         parameters: Mapping[str, float] | None = None,
     ) -> GraphScene:
         """Build a slope direction-field scene for a first-order ODE dy/dx = f(x, y)."""
+        from stepsolver.graph_curves import graph_direction_field
+
         return graph_direction_field(
             ode_expression, viewport, rows=rows, cols=cols, parameters=parameters
         )
@@ -1216,10 +1331,14 @@ class Solver:
         ny: int = 21,
     ) -> SurfaceGrid:
         """Sample a 3D surface grid z = f(x, y)."""
+        from stepsolver.graph_stretch import sample_surface_grid
+
         return sample_surface_grid(expression, x_range=x_range, y_range=y_range, nx=nx, ny=ny)
 
     def classify_quadric(self, equation: str | Expression) -> QuadricInfo:
         """Classify a 3D quadric surface as structured data."""
+        from stepsolver.graph_stretch import classify_quadric
+
         return classify_quadric(equation)
 
     def graph_complex_plane(
@@ -1231,6 +1350,8 @@ class Solver:
         connect_polygon: bool = False,
     ) -> GraphScene:
         """Build an Argand complex-plane GraphScene."""
+        from stepsolver.graph_stretch import graph_complex_plane
+
         return graph_complex_plane(
             points,
             viewport,
@@ -1240,14 +1361,20 @@ class Solver:
 
     def graph_svg(self, scene: GraphScene) -> str:
         """Export a deterministic reference SVG graph."""
+        from stepsolver.graph import graph_scene_svg
+
         return graph_scene_svg(scene)
 
     def graph_json(self, scene: GraphScene) -> str:
         """Export a deterministic versioned JSON graph definition."""
+        from stepsolver.graph import graph_scene_json
+
         return graph_scene_json(scene)
 
     def graph_from_json(self, document: str) -> GraphScene:
         """Import a versioned graph scene JSON document."""
+        from stepsolver.graph import graph_scene_from_json
+
         return graph_scene_from_json(document)
 
     @staticmethod
@@ -2175,6 +2302,8 @@ class Solver:
         show_components: bool = False,
     ) -> GraphScene:
         """Build a drawable GraphScene showing 2D or 3D vectors."""
+        from stepsolver.graph_vectors import graph_vectors
+
         return graph_vectors(
             vectors,
             viewport,
@@ -2190,6 +2319,8 @@ class Solver:
         viewport: Viewport | None = None,
     ) -> GraphScene:
         """Build a drawable GraphScene showing u, v, proj_v(u), and rejection."""
+        from stepsolver.graph_vectors import graph_vector_projection
+
         return graph_vector_projection(u, v, viewport)
 
     def graph_coordinate_geometry(
@@ -2202,6 +2333,8 @@ class Solver:
         viewport: Viewport | None = None,
     ) -> GraphScene:
         """Build a drawable GraphScene for lines, circles, segments, and points."""
+        from stepsolver.graph_vectors import graph_coordinate_geometry
+
         return graph_coordinate_geometry(
             points=points,
             lines=lines,
@@ -2529,6 +2662,8 @@ class Solver:
         viewport: Viewport | None = None,
     ) -> GraphScene:
         """Construct a deterministic SSS triangle diagram with animation steps."""
+        from stepsolver.graph_geometry import construct_triangle_sss_scene
+
         return construct_triangle_sss_scene(a, b, c, labels=labels, viewport=viewport)
 
     def construct_rectangle_scene(
@@ -2539,6 +2674,8 @@ class Solver:
         viewport: Viewport | None = None,
     ) -> GraphScene:
         """Construct a deterministic rectangle diagram with ordered steps."""
+        from stepsolver.graph_geometry import construct_rectangle_scene
+
         return construct_rectangle_scene(width, height, viewport=viewport)
 
     def construct_circle_scene(
@@ -2549,6 +2686,8 @@ class Solver:
         viewport: Viewport | None = None,
     ) -> GraphScene:
         """Construct a deterministic circle/sector/chord diagram."""
+        from stepsolver.graph_geometry import construct_circle_scene
+
         return construct_circle_scene(
             radius, central_angle_deg=central_angle_deg, viewport=viewport
         )
@@ -2561,6 +2700,8 @@ class Solver:
         viewport: Viewport | None = None,
     ) -> GraphScene:
         """Construct a deterministic regular polygon diagram."""
+        from stepsolver.graph_geometry import construct_regular_polygon_scene
+
         return construct_regular_polygon_scene(n_sides, side, viewport=viewport)
 
     def identify_sequence(

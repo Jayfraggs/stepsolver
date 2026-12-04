@@ -8,42 +8,42 @@
    "sympy_version": "1.14.0",
    "cold_start": [
     {
-     "spawn_to_ready_ms": 495.15827899449505,
-     "first_solve_wall_ms": 76.38220800436102,
-     "first_solve_inner_ms": 77.40700599970296,
+     "spawn_to_ready_ms": 608.0549799953587,
+     "first_solve_wall_ms": 100.00902500178199,
+     "first_solve_inner_ms": 99.01256100420142,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 485.3791259956779,
-     "first_solve_wall_ms": 72.00754299992695,
-     "first_solve_inner_ms": 72.74306299950695,
+     "spawn_to_ready_ms": 682.0145349993254,
+     "first_solve_wall_ms": 100.74812899983954,
+     "first_solve_inner_ms": 96.77990699856309,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 489.9511200055713,
-     "first_solve_wall_ms": 83.46774800156709,
-     "first_solve_inner_ms": 80.15116000024136,
+     "spawn_to_ready_ms": 582.7619350020541,
+     "first_solve_wall_ms": 104.41594499570783,
+     "first_solve_inner_ms": 103.93518300406868,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 484.3603159970371,
-     "first_solve_wall_ms": 75.60527700115927,
-     "first_solve_inner_ms": 73.44252800976392,
+     "spawn_to_ready_ms": 588.2488879942684,
+     "first_solve_wall_ms": 91.69718900375301,
+     "first_solve_inner_ms": 83.93882800010033,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 472.04944899567636,
-     "first_solve_wall_ms": 72.00754200312076,
-     "first_solve_inner_ms": 72.81043499096995,
+     "spawn_to_ready_ms": 534.4238609977765,
+     "first_solve_wall_ms": 86.31850699748611,
+     "first_solve_inner_ms": 82.7928040016559,
      "status": "ok"
     }
    ],
-   "maxrss_kb": 53868,
+   "maxrss_kb": 53788,
    "timeouts": 0,
    "crashes": 0,
    "protocol": {
-    "repeats": 2,
-    "timeout_s": 15.0,
+    "repeats": 5,
+    "timeout_s": 20.0,
     "cases_run": [
      "A01",
      "A02",
@@ -119,55 +119,55 @@
      "L04"
     ],
     "cpu_count": 2,
-    "started_unix": 1796069049.2705815
+    "started_unix": 1796402054.3469765
    },
    "public_methods": null,
    "operations": null
   },
   "stepsolver": {
-   "version": "0.1.0",
-   "commit": "907936f",
+   "version": "0.2.0",
+   "commit": "b895acc+local",
    "package": "stepsolver",
    "python": "3.12.16",
    "sympy_version": "1.14.0",
    "cold_start": [
     {
-     "spawn_to_ready_ms": 792.0829270005925,
-     "first_solve_wall_ms": 72.00753800134407,
-     "first_solve_inner_ms": 70.11160300316988,
+     "spawn_to_ready_ms": 904.0387380009633,
+     "first_solve_wall_ms": 151.50890199583955,
+     "first_solve_inner_ms": 146.06098100193776,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 800.0837569998112,
-     "first_solve_wall_ms": 72.00753700453788,
-     "first_solve_inner_ms": 71.22641300520627,
+     "spawn_to_ready_ms": 797.12498599838,
+     "first_solve_wall_ms": 128.83577100001276,
+     "first_solve_inner_ms": 121.67626799782738,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 796.0833289980656,
-     "first_solve_wall_ms": 72.00753699726192,
-     "first_solve_inner_ms": 70.76439099910203,
+     "spawn_to_ready_ms": 772.3966379999183,
+     "first_solve_wall_ms": 120.2695610045339,
+     "first_solve_inner_ms": 111.64576699957252,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 800.083738999092,
-     "first_solve_wall_ms": 72.00753600045573,
-     "first_solve_inner_ms": 71.13098099944182,
+     "spawn_to_ready_ms": 793.8436699987506,
+     "first_solve_wall_ms": 123.41520599875366,
+     "first_solve_inner_ms": 114.37754500366282,
      "status": "ok"
     },
     {
-     "spawn_to_ready_ms": 789.2550309989019,
-     "first_solve_wall_ms": 80.00837200233946,
-     "first_solve_inner_ms": 78.22413899702951,
+     "spawn_to_ready_ms": 778.5920870010159,
+     "first_solve_wall_ms": 130.5925339984242,
+     "first_solve_inner_ms": 121.25934600044275,
      "status": "ok"
     }
    ],
-   "maxrss_kb": 65332,
+   "maxrss_kb": 63656,
    "timeouts": 0,
    "crashes": 0,
    "protocol": {
-    "repeats": 2,
-    "timeout_s": 15.0,
+    "repeats": 5,
+    "timeout_s": 20.0,
     "cases_run": [
      "A01",
      "A02",
@@ -243,7 +243,7 @@
      "L04"
     ],
     "cpu_count": 2,
-    "started_unix": 1796069056.5073395
+    "started_unix": 1796402066.4988146
    },
    "public_methods": null,
    "operations": [
@@ -350,13 +350,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.5632510001305491,
-   "wall_ms": 5.752627999754623,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.5011630021035671,
    "warm_times_ms": [
-    0.3288609950686805,
-    0.4060179999214597
+    0.0,
+    0.0,
+    0.29771000117762014,
+    0.3549839966581203,
+    0.37150599382584915
    ],
-   "warm_median_ms": 0.3674394974950701,
+   "warm_median_ms": 0.29771000117762014,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -419,13 +422,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.3974490027758293,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.0641039989423007,
    "warm_times_ms": [
-    0.3275960043538362,
-    0.3489059963612817
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.497558998176828
    ],
-   "warm_median_ms": 0.33825100035755895,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -488,13 +494,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.28855999698862433,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.8022799956961535,
    "warm_times_ms": [
-    0.20542199490591884,
-    0.2257149972137995
+    0.0,
+    0.2115889947162941,
+    0.2127330080838874,
+    0.2955980016849935,
+    0.3145760056213476
    ],
-   "warm_median_ms": 0.21556849605985917,
+   "warm_median_ms": 0.2127330080838874,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -557,13 +566,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 242.19958300091093,
-   "wall_ms": 244.0255600013188,
+   "time_first_call_ms": 255.3072090013302,
+   "wall_ms": 263.363018995733,
    "warm_times_ms": [
-    7.798383005138021,
-    8.991490001790226
+    4.0003429967327975,
+    4.04682700172998,
+    4.05975099420175,
+    4.755349000333808,
+    8.000686997547746
    ],
-   "warm_median_ms": 8.394936503464123,
+   "warm_median_ms": 4.05975099420175,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -626,13 +638,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.6375380035024136,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.267061998078134,
    "warm_times_ms": [
-    0.8360639985767193,
-    0.9557199955452234
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.810065001132898
    ],
-   "warm_median_ms": 0.8958919970609713,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -695,13 +710,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.46205999387893826,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.0708929985412396,
    "warm_times_ms": [
-    0.3916670029866509,
-    0.40889199590310454
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5067710008006543
    ],
-   "warm_median_ms": 0.40027949944487773,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -764,13 +782,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.34240200329804793,
-   "wall_ms": 0.4659929982153699,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.7957380003063008,
    "warm_times_ms": [
-    0.693426001816988,
-    0.7628519961144775
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4.000344000814948
    ],
-   "warm_median_ms": 0.7281389989657328,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -833,13 +854,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.677452000672929,
-   "wall_ms": 3.4974400041392073,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.2311569953453727,
    "warm_times_ms": [
-    0.8831859959173016,
-    0.9353799978271127
+    0.0,
+    0.0,
+    0.0,
+    0.4029670017189346,
+    4.000343993538991
    ],
-   "warm_median_ms": 0.9092829968722071,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -902,13 +926,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.5050940025248565,
-   "wall_ms": 4.000419998192228,
+   "time_first_call_ms": 1.782732993888203,
+   "wall_ms": 5.595798997092061,
    "warm_times_ms": [
-    6.163759004266467,
-    6.369568007357884
+    0.0,
+    0.8629429939901456,
+    2.5353059972985648,
+    4.000344000814948,
+    10.428192996187136
    ],
-   "warm_median_ms": 6.266663505812176,
+   "warm_median_ms": 2.5353059972985648,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -971,13 +998,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 6.274311999732163,
-   "wall_ms": 8.000837995496113,
+   "time_first_call_ms": 4.000348002591636,
+   "wall_ms": 7.673610998608638,
    "warm_times_ms": [
-    8.428404995356686,
-    8.797756003332324
+    1.4918009983375669,
+    3.376149994437583,
+    4.459784002392553,
+    5.053476001194213,
+    5.607225000858307
    ],
-   "warm_median_ms": 8.613080499344505,
+   "warm_median_ms": 4.459784002392553,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1040,13 +1070,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.0906759998761117,
-   "wall_ms": 0.18764100241241977,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 2.8970569983357564,
    "warm_times_ms": [
-    1.7094189970521256,
-    1.8618450048961677
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 1.7856320009741466,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1109,13 +1142,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.904023003997281,
-   "wall_ms": 7.771757998852991,
+   "time_first_call_ms": 8.000694004294928,
+   "wall_ms": 7.058482995489612,
    "warm_times_ms": [
-    2.925232009147294,
-    2.9807400060235523
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4.000344000814948
    ],
-   "warm_median_ms": 2.952986007585423,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1178,13 +1214,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.9934609881602228,
-   "wall_ms": 4.000419998192228,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 3.9888200044515543,
    "warm_times_ms": [
-    2.1420830016722903,
-    2.169934996345546
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 2.156008999008918,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1249,13 +1288,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 16.376687002775725,
-   "wall_ms": 16.001675998268183,
+   "time_first_call_ms": 10.890267003560439,
+   "wall_ms": 19.425086000410374,
    "warm_times_ms": [
-    18.273142995894887,
-    18.497897995985113
+    13.465809002809692,
+    13.539024999772664,
+    15.265373003785498,
+    15.433186999871396,
+    16.750625996792223
    ],
-   "warm_median_ms": 18.38552049594,
+   "warm_median_ms": 15.265373003785498,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -1322,13 +1364,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.33074400562327355,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.0940310021396726,
    "warm_times_ms": [
-    0.2620680024847388,
-    0.3070209932047874
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.2845444978447631,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -1396,13 +1441,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.859265995852184,
-   "wall_ms": 8.31684500008123,
+   "time_first_call_ms": 8.00069399701897,
+   "wall_ms": 11.152406004839577,
    "warm_times_ms": [
-    10.523786993871909,
-    11.21288400463527
+    4.768585000419989,
+    6.137584001407959,
+    6.6257610014872625,
+    7.567119995655958,
+    12.523113000497688
    ],
-   "warm_median_ms": 10.86833549925359,
+   "warm_median_ms": 6.6257610014872625,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -1473,13 +1521,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 13.468159995682072,
-   "wall_ms": 15.640691002772655,
+   "time_first_call_ms": 11.80400400335202,
+   "wall_ms": 16.185838998353574,
    "warm_times_ms": [
-    6.800262999604456,
-    6.927998001629021
+    0.4310889999032952,
+    1.7074339993996546,
+    1.743672000884544,
+    3.667055003461428,
+    7.736605999525636
    ],
-   "warm_median_ms": 6.864130500616739,
+   "warm_median_ms": 1.743672000884544,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1548,13 +1599,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.095310996286571,
-   "wall_ms": 4.000419998192228,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 4.23192900052527,
    "warm_times_ms": [
-    6.698874996800441,
-    6.824315998528618
+    0.223091003135778,
+    0.6223469972610474,
+    1.5450330029125325,
+    2.7023450020351447,
+    4.0003429967327975
    ],
-   "warm_median_ms": 6.76159549766453,
+   "warm_median_ms": 1.5450330029125325,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1623,13 +1677,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 7.752069002890494,
-   "wall_ms": 8.000837995496113,
+   "time_first_call_ms": 1.296609996643383,
+   "wall_ms": 9.077019996766467,
    "warm_times_ms": [
-    13.397615002759267,
-    15.459649002877995
+    5.7522780043655075,
+    8.000681002158672,
+    8.00069000251824,
+    8.09492300322745,
+    8.879232002072968
    ],
-   "warm_median_ms": 14.428632002818631,
+   "warm_median_ms": 8.00069000251824,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1698,13 +1755,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 5.954242995358072,
-   "wall_ms": 8.000837005965877,
+   "time_first_call_ms": 0.4704059974756092,
+   "wall_ms": 7.040673997835256,
    "warm_times_ms": [
-    8.512587992299814,
-    8.845032003591768
+    1.505522996012587,
+    2.7363369954400696,
+    4.00033999903826,
+    4.00033999903826,
+    4.000341003120411
    ],
-   "warm_median_ms": 8.678809997945791,
+   "warm_median_ms": 4.00033999903826,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1775,13 +1835,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 14.216023999324534,
-   "wall_ms": 12.001257993688341,
+   "time_first_call_ms": 8.254169006249867,
+   "wall_ms": 15.65923399903113,
    "warm_times_ms": [
-    20.77365900913719,
-    20.805226995435078
+    11.489937998703681,
+    12.418033998983447,
+    14.651868004875723,
+    19.976611001766287,
+    20.00170299288584
    ],
-   "warm_median_ms": 20.789443002286134,
+   "warm_median_ms": 14.651868004875723,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1852,13 +1915,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 5.210397001064848,
-   "wall_ms": 8.00083800277207,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 6.343599998217542,
    "warm_times_ms": [
-    7.9474209996988066,
-    8.388552996621002
+    1.5046019980218261,
+    2.8748580007231794,
+    3.458954000961967,
+    3.6569499934557825,
+    5.270197994832415
    ],
-   "warm_median_ms": 8.167986998159904,
+   "warm_median_ms": 3.458954000961967,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -1929,13 +1995,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 17.410919994290452,
-   "wall_ms": 16.001675998268183,
+   "time_first_call_ms": 12.001041002804413,
+   "wall_ms": 18.959987995913252,
    "warm_times_ms": [
-    13.927390995377209,
-    14.195344992913306
+    7.1957230029511265,
+    9.129906000453047,
+    10.40549900062615,
+    10.504924000997562,
+    11.00682000105735
    ],
-   "warm_median_ms": 14.061367994145257,
+   "warm_median_ms": 10.40549900062615,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2007,13 +2076,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 10.948627001198474,
-   "wall_ms": 12.001257004158106,
+   "time_first_call_ms": 5.557992000831291,
+   "wall_ms": 11.806377995526418,
    "warm_times_ms": [
-    15.521475004788954,
-    15.77822100080084
+    9.60426500387257,
+    11.465767995105125,
+    12.160235004557762,
+    15.909576999547426,
+    21.578789994237013
    ],
-   "warm_median_ms": 15.649848002794897,
+   "warm_median_ms": 12.160235004557762,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2076,13 +2148,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.6370080009219237,
-   "wall_ms": 4.000419001386035,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.1484040005598217,
    "warm_times_ms": [
-    1.0567380013526417,
-    1.1099159964942373
+    0.0,
+    0.0,
+    1.136336002673488,
+    1.2940680026076734,
+    1.4157409968902357
    ],
-   "warm_median_ms": 1.0833269989234395,
+   "warm_median_ms": 1.136336002673488,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2146,13 +2221,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.35810100234812126,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.926279004488606,
    "warm_times_ms": [
-    0.5815820113639347,
-    0.6367179958033375
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.6091500035836361,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2235,13 +2313,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 5.384018004406244,
-   "wall_ms": 12.001256996882148,
+   "time_first_call_ms": 3.2470010046381503,
+   "wall_ms": 11.306349995720666,
    "warm_times_ms": [
-    5.5963959894143045,
-    5.741736007621512
+    3.328914004669059,
+    4.000341003120411,
+    4.949977002979722,
+    5.289613996865228,
+    7.402471994282678
    ],
-   "warm_median_ms": 5.669065998517908,
+   "warm_median_ms": 4.949977002979722,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2324,13 +2405,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.408415006764699,
-   "wall_ms": 8.00083800277207,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 7.442719004757237,
    "warm_times_ms": [
-    6.502634008938912,
-    6.582965012057684
+    0.8144210005411878,
+    5.728964002628345,
+    6.953158001124393,
+    10.842949996003881,
+    14.878648005833384
    ],
-   "warm_median_ms": 6.542799510498298,
+   "warm_median_ms": 6.953158001124393,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2403,13 +2487,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.7844010003027506,
-   "wall_ms": 8.000837995496113,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 7.929309002065565,
    "warm_times_ms": [
-    5.11048599582864,
-    5.571635985688772
+    0.7542220046161674,
+    4.980476995115168,
+    4.985289000615012,
+    5.863473008503206,
+    7.76379500166513
    ],
-   "warm_median_ms": 5.341060990758706,
+   "warm_median_ms": 4.985289000615012,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2488,13 +2575,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 18.585983001685236,
-   "wall_ms": 20.00209499965422,
+   "time_first_call_ms": 11.494895006762818,
+   "wall_ms": 20.951187005266547,
    "warm_times_ms": [
-    21.305912006937433,
-    21.377688994107302
+    15.800583998498041,
+    17.477314002462663,
+    25.22563500679098,
+    25.255452004785184,
+    25.89594299934106
    ],
-   "warm_median_ms": 21.341800500522368,
+   "warm_median_ms": 25.22563500679098,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2573,13 +2663,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 19.650830996397417,
-   "wall_ms": 20.00209499965422,
+   "time_first_call_ms": 13.511302997358143,
+   "wall_ms": 21.9317230003071,
    "warm_times_ms": [
-    22.680375004711095,
-    22.681822010781616
+    20.5689650028944,
+    24.175187005312182,
+    25.08174999820767,
+    25.444995997531805,
+    34.4731669902103
    ],
-   "warm_median_ms": 22.681098507746356,
+   "warm_median_ms": 25.08174999820767,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2670,13 +2763,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 21.312078002665658,
-   "wall_ms": 24.002515005122405,
+   "time_first_call_ms": 18.448138995154295,
+   "wall_ms": 24.904541001887992,
    "warm_times_ms": [
-    24.842899998475332,
-    25.047416995221283
+    23.64503099670401,
+    24.002024001674727,
+    25.95563700015191,
+    26.927552004053723,
+    29.834786997525953
    ],
-   "warm_median_ms": 24.945158496848308,
+   "warm_median_ms": 25.95563700015191,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2739,13 +2835,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.9450989934266545,
-   "wall_ms": 4.000418994110078,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 4.500914998061489,
    "warm_times_ms": [
-    5.947454999841284,
-    5.989820005197544
+    0.2071290000458248,
+    1.1364000019966625,
+    1.7859599975054152,
+    3.270333996624686,
+    3.4560079948278144
    ],
-   "warm_median_ms": 5.968637502519414,
+   "warm_median_ms": 1.7859599975054152,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2810,13 +2909,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.596442998968996,
-   "wall_ms": 4.000419001386035,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 4.029704999993555,
    "warm_times_ms": [
-    6.101662002038211,
-    6.32318299904
+    1.2900310030090623,
+    4.8203279948211275,
+    8.000674002687447,
+    8.00067499949364,
+    8.00067600357579
    ],
-   "warm_median_ms": 6.212422500539105,
+   "warm_median_ms": 8.000674002687447,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -2881,13 +2983,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.8465159990009852,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.6320360009558499,
    "warm_times_ms": [
-    1.3693779983441345,
-    2.1956880009383895
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 1.782532999641262,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -2950,13 +3055,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.2277250061742961,
-   "wall_ms": 3.9785040062270127,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.803663995815441,
    "warm_times_ms": [
-    1.9708010004251264,
-    2.062291001493577
+    0.0,
+    0.0,
+    0.0,
+    0.7827259978512302,
+    2.863888003048487
    ],
-   "warm_median_ms": 2.0165460009593517,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3019,13 +3127,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.3033259999938309,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.8290680052596144,
    "warm_times_ms": [
-    0.407864004955627,
-    0.46073600242380053
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.4924629974993877
    ],
-   "warm_median_ms": 0.4343000036897138,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3088,13 +3199,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.052622993185651,
-   "wall_ms": 4.000418994110078,
+   "time_first_call_ms": 1.045482000336051,
+   "wall_ms": 5.063477001385763,
    "warm_times_ms": [
-    4.462885997781996,
-    4.699460994743276
+    0.0,
+    0.9873890012386255,
+    2.288515002874192,
+    4.0003379981499165,
+    9.585062005498912
    ],
-   "warm_median_ms": 4.581173496262636,
+   "warm_median_ms": 2.288515002874192,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3157,13 +3271,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.33629200333962217,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.8061389962676913,
    "warm_times_ms": [
-    2.1078089994261973,
-    2.41716700111283
+    0.0,
+    0.0,
+    0.0,
+    4.000337001343723,
+    4.0003379981499165
    ],
-   "warm_median_ms": 2.2624880002695136,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3226,13 +3343,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.396534997387789,
-   "wall_ms": 4.000420005468186,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 2.8667990045505576,
    "warm_times_ms": [
-    3.276878996985033,
-    3.605165002227295
+    0.0,
+    0.0,
+    4.000336994067766,
+    4.000337001343723,
+    4.000338005425874
    ],
-   "warm_median_ms": 3.441021999606164,
+   "warm_median_ms": 4.000336994067766,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3296,13 +3416,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.9805480042123236,
-   "wall_ms": 4.000419001386035,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 2.8677679947577417,
    "warm_times_ms": [
-    4.175844005658291,
-    4.680222999013495
+    0.0,
+    0.0,
+    0.0,
+    0.4740269941976294,
+    4.000337001343723
    ],
-   "warm_median_ms": 4.428033502335893,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3366,13 +3489,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.56168400705792,
-   "wall_ms": 4.000418994110078,
+   "time_first_call_ms": 1.1624469989328645,
+   "wall_ms": 6.171738001285121,
    "warm_times_ms": [
-    7.4150159998680465,
-    9.899659002257977
+    1.3719970011152327,
+    1.4624600007664412,
+    2.9875930049456656,
+    3.6890440023853444,
+    8.739293996768538
    ],
-   "warm_median_ms": 8.657337501063012,
+   "warm_median_ms": 2.9875930049456656,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3436,13 +3562,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.693855997174978,
-   "wall_ms": 8.00083699868992,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 6.645130997640081,
    "warm_times_ms": [
-    7.190021002315916,
-    7.348085004196037
+    0.13907399988966063,
+    1.814180999645032,
+    2.1628020040225238,
+    2.502239993191324,
+    3.74034699780168
    ],
-   "warm_median_ms": 7.269053003255976,
+   "warm_median_ms": 2.1628020040225238,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3506,13 +3635,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.5196700041997246,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 2.6947469959850423,
    "warm_times_ms": [
-    4.231842001900077,
-    4.26482599141309
+    0.0,
+    0.0,
+    2.8766550021828152,
+    4.000338005425874,
+    4.437439994944725
    ],
-   "warm_median_ms": 4.248333996656584,
+   "warm_median_ms": 2.8766550021828152,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3576,13 +3708,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.4453840010683052,
-   "wall_ms": 0.485077005578205,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.2795040020137094,
    "warm_times_ms": [
-    0.8774359957897104,
-    0.9637109978939407
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.9205734968418255,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3646,13 +3781,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.2493500073323958,
-   "wall_ms": 3.4780260029947385,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 3.9149259973783046,
    "warm_times_ms": [
-    3.63317399751395,
-    5.030471002100967
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.9335530048701912
    ],
-   "warm_median_ms": 4.331822499807458,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3767,13 +3905,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 47.01635799574433,
-   "wall_ms": 60.006284998962656,
+   "time_first_call_ms": 42.15824000129942,
+   "wall_ms": 61.48761400254443,
    "warm_times_ms": [
-    3.756123005587142,
-    3.985711999121122
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 3.870917502354132,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3882,13 +4023,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.6551299922866747,
-   "wall_ms": 8.000837995496113,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 7.480656997358892,
    "warm_times_ms": [
-    3.7627069978043437,
-    3.8296759958029725
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4.000337001343723
    ],
-   "warm_median_ms": 3.796191496803658,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -3997,13 +4141,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.345792996697128,
-   "wall_ms": 8.000837005965877,
+   "time_first_call_ms": 4.000346998509485,
+   "wall_ms": 10.241606003546622,
    "warm_times_ms": [
-    4.947593006363604,
-    5.009485008486081
+    0.0,
+    0.0,
+    0.0,
+    0.16310600040014833,
+    4.000337001343723
    ],
-   "warm_median_ms": 4.978539007424843,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4112,13 +4259,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.0205570035614073,
-   "wall_ms": 4.000419998192228,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 7.736243998806458,
    "warm_times_ms": [
-    2.6710969978012145,
-    2.8358529962133616
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 2.753474997007288,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4233,13 +4383,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 32.11669700249331,
-   "wall_ms": 132.01382700208342,
+   "time_first_call_ms": 28.854012001829688,
+   "wall_ms": 142.37289399898145,
    "warm_times_ms": [
-    34.11622599378461,
-    34.60684499441413
+    31.619770998077,
+    32.002674000978004,
+    34.95995100092841,
+    40.378760000749025,
+    42.9661159942043
    ],
-   "warm_median_ms": 34.36153549409937,
+   "warm_median_ms": 34.95995100092841,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4350,13 +4503,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 6.104683990997728,
-   "wall_ms": 8.000838999578264,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 8.992815004603472,
    "warm_times_ms": [
-    9.111974002735224,
-    11.976209003478289
+    3.637583002273459,
+    4.9805260059656575,
+    6.1840590060455725,
+    6.9885749981040135,
+    8.000668996828608
    ],
-   "warm_median_ms": 10.544091503106756,
+   "warm_median_ms": 6.1840590060455725,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4422,13 +4578,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.6997200038749725,
-   "wall_ms": 4.0004179973038845,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 3.2738439986133017,
    "warm_times_ms": [
-    3.1415690027642995,
-    3.29515099292621
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4.0003350004553795
    ],
-   "warm_median_ms": 3.218359997845255,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4494,13 +4653,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 31.047919008415192,
-   "wall_ms": 32.003352003812324,
+   "time_first_call_ms": 29.713192998315208,
+   "wall_ms": 34.22848800255451,
    "warm_times_ms": [
-    36.90507599822013,
-    38.198557995201554
+    36.00300599646289,
+    40.00330800045049,
+    40.003341004194226,
+    40.003344998694956,
+    44.003675000567455
    ],
-   "warm_median_ms": 37.55181699671084,
+   "warm_median_ms": 40.003341004194226,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4566,13 +4728,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.341335000295658,
-   "wall_ms": 8.000838999578264,
+   "time_first_call_ms": 4.000344000814948,
+   "wall_ms": 9.90107300458476,
    "warm_times_ms": [
-    11.907476997293998,
-    13.063651997072157
+    5.237874000158627,
+    6.803060998208821,
+    7.615906004502904,
+    10.92011999571696,
+    12.000994000118226
    ],
-   "warm_median_ms": 12.485564497183077,
+   "warm_median_ms": 7.615906004502904,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4638,13 +4803,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 47.30781800026307,
-   "wall_ms": 48.00502699799836,
+   "time_first_call_ms": 36.589438997907564,
+   "wall_ms": 44.836665998445824,
    "warm_times_ms": [
-    52.43278000125429,
-    53.27904799923999
+    50.319638998189475,
+    52.54598200554028,
+    53.221394002321176,
+    56.374036001216155,
+    59.0220650046831
    ],
-   "warm_median_ms": 52.85591400024714,
+   "warm_median_ms": 53.221394002321176,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4727,13 +4895,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.42100999498507,
-   "wall_ms": 4.000419001386035,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 5.214097000134643,
    "warm_times_ms": [
-    5.713992999517359,
-    5.757955994340591
+    3.923787000530865,
+    5.4335910026566125,
+    6.526653000037186,
+    10.322369998903014,
+    11.099769995780662
    ],
-   "warm_median_ms": 5.735974496928975,
+   "warm_median_ms": 6.526653000037186,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4814,13 +4985,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.04370099486550316,
-   "wall_ms": 0.5699379980796948,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.8412870010943152,
    "warm_times_ms": [
-    0.03192500298609957,
-    0.04264399467501789
+    0.0,
+    0.0,
+    0.03737000224646181,
+    0.037649995647370815,
+    0.04272000660421327
    ],
-   "warm_median_ms": 0.03728449883055873,
+   "warm_median_ms": 0.03737000224646181,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -4919,13 +5093,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.41819000034593046,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.608503000170458,
    "warm_times_ms": [
-    0.3858820055029355,
-    0.8942370041040704
+    0.39001000550342724,
+    0.40609799907542765,
+    0.5637779977405444,
+    0.7299680000869557,
+    0.9265729968319647
    ],
-   "warm_median_ms": 0.6400595048035029,
+   "warm_median_ms": 0.5637779977405444,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5032,13 +5209,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.13956699694972485,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.099774002796039,
    "warm_times_ms": [
-    0.13094700261717662,
-    0.14285300130723044
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.13690000196220353,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5105,13 +5285,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 60.542664003151,
-   "wall_ms": 64.00670400034869,
+   "time_first_call_ms": 54.18426699907286,
+   "wall_ms": 60.87158499576617,
    "warm_times_ms": [
-    55.931637005414814,
-    58.17064100119751
+    50.21009299525758,
+    51.947269996162504,
+    53.805837997060735,
+    56.13964499934809,
+    60.00496500200825
    ],
-   "warm_median_ms": 57.05113900330616,
+   "warm_median_ms": 53.805837997060735,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5178,13 +5361,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 48.69995299668517,
-   "wall_ms": 48.20087700500153,
+   "time_first_call_ms": 41.353797998453956,
+   "wall_ms": 51.49045500002103,
    "warm_times_ms": [
-    52.0555930052069,
-    52.68613200314576
+    47.6321559981443,
+    48.54635000083363,
+    48.7603220026358,
+    50.944742004503496,
+    51.30658500274876
    ],
-   "warm_median_ms": 52.37086250417633,
+   "warm_median_ms": 48.7603220026358,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5252,13 +5438,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.6140989939449355,
-   "wall_ms": 3.7375929969130084,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 4.025704998639412,
    "warm_times_ms": [
-    3.2782160051283427,
-    3.6336909979581833
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4.000328000984155
    ],
-   "warm_median_ms": 3.455953501543263,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5331,13 +5520,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.733801997441333,
-   "wall_ms": 8.00083699868992,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 5.692366001312621,
    "warm_times_ms": [
-    6.60966700525023,
-    6.635403005930129
+    0.0,
+    0.07083100354066119,
+    0.6183179939398542,
+    1.4406119953491725,
+    2.2868289961479604
    ],
-   "warm_median_ms": 6.62253500559018,
+   "warm_median_ms": 0.6183179939398542,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5401,13 +5593,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.502429009240586,
-   "wall_ms": 8.104838998406194,
+   "time_first_call_ms": 1.610870000149589,
+   "wall_ms": 12.11175800563069,
    "warm_times_ms": [
-    10.694047996366862,
-    11.022926999430638
+    2.9892460006522015,
+    4.0055220015347,
+    7.68205300119007,
+    8.000654997886159,
+    9.320617995399516
    ],
-   "warm_median_ms": 10.85848749789875,
+   "warm_median_ms": 7.68205300119007,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5480,13 +5675,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 57.6581939967582,
-   "wall_ms": 60.1397009959328,
+   "time_first_call_ms": 64.57258800219279,
+   "wall_ms": 70.42393099982291,
    "warm_times_ms": [
-    65.37470900366316,
-    65.51966299593914
+    70.07488499948522,
+    70.59225899865851,
+    72.00590099819237,
+    72.67401099670678,
+    73.57022199721541
    ],
-   "warm_median_ms": 65.44718599980115,
+   "warm_median_ms": 72.00590099819237,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5557,13 +5755,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 12.65976299328031,
-   "wall_ms": 15.59076600096887,
+   "time_first_call_ms": 8.980705002613831,
+   "wall_ms": 18.272998997417744,
    "warm_times_ms": [
-    2.3945889915921725,
-    2.6171010031248443
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.8906750012538396
    ],
-   "warm_median_ms": 2.5058449973585084,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5639,13 +5840,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 10.60215199686354,
-   "wall_ms": 16.001676995074376,
+   "time_first_call_ms": 5.548225999518763,
+   "wall_ms": 16.546960003324784,
    "warm_times_ms": [
-    10.674978002498392,
-    11.05351800651988
+    4.858558000705671,
+    4.986161999113392,
+    5.3945149993523955,
+    8.17772900336422,
+    9.839826998359058
    ],
-   "warm_median_ms": 10.864248004509136,
+   "warm_median_ms": 5.3945149993523955,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5717,13 +5921,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 20.85832299781032,
-   "wall_ms": 20.002094002848025,
+   "time_first_call_ms": 17.341071004921105,
+   "wall_ms": 23.690522997640073,
    "warm_times_ms": [
-    26.866836997214705,
-    27.40698500565486
+    23.81184599653352,
+    25.176496994390618,
+    26.259928003128152,
+    26.95942699938314,
+    60.41256799653638
    ],
-   "warm_median_ms": 27.136911001434783,
+   "warm_median_ms": 26.259928003128152,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5795,13 +6002,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 26.73212299851002,
-   "wall_ms": 28.00293300242629,
+   "time_first_call_ms": 22.44887900451431,
+   "wall_ms": 29.038246000709478,
    "warm_times_ms": [
-    32.410349005658645,
-    33.65923101227963
+    32.03968699381221,
+    34.98057599790627,
+    36.002924003696535,
+    36.00292500050273,
+    42.50865899666678
    ],
-   "warm_median_ms": 33.03479000896914,
+   "warm_median_ms": 36.002924003696535,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5864,13 +6074,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.44229099876247346,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.1039729943149723,
    "warm_times_ms": [
-    1.4189239955157973,
-    1.516657997854054
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 1.4677909966849256,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -5933,13 +6146,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.39609099621884525,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.0778630021377467,
    "warm_times_ms": [
-    0.32570099574513733,
-    0.3569960026652552
+    0.0,
+    0.0,
+    0.44357899605529383,
+    0.5031719992985018,
+    0.5605240003205836
    ],
-   "warm_median_ms": 0.3413484992051963,
+   "warm_median_ms": 0.44357899605529383,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -5949,8 +6165,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "A01",
    "category": "A",
    "operation": "evaluate",
@@ -6054,13 +6270,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.001063004485331,
-   "wall_ms": 9.778204999747686,
+   "time_first_call_ms": 52.00396599684609,
+   "wall_ms": 55.63516500114929,
    "warm_times_ms": [
-    0.6484419936896302,
-    0.6762109987903386
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.6623264962399844,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6068,8 +6287,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "A02",
    "category": "A",
    "operation": "evaluate",
@@ -6173,13 +6392,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.8595670005888678,
-   "wall_ms": 4.000418004579842,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 2.669086003152188,
    "warm_times_ms": [
-    0.5810660004499368,
-    0.6098099984228611
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4.000299995823298
    ],
-   "warm_median_ms": 0.595437999436399,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6187,8 +6409,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "A03",
    "category": "A",
    "operation": "evaluate",
@@ -6300,13 +6522,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 43.55595500237541,
-   "wall_ms": 44.004604998917785,
+   "time_first_call_ms": 49.91161100042518,
+   "wall_ms": 51.97022199718049,
    "warm_times_ms": [
-    2.996581999468617,
-    3.1018609952297993
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 3.049221497349208,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6314,8 +6539,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "A04",
    "category": "A",
    "operation": "evaluate",
@@ -6332,15 +6557,15 @@
    ],
    "adapter_overrides": false,
    "domain_assumption_passed": true,
-   "raw_output": "Input: simplify(sqrt(72))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  sqrt(72)\n  -> 6 * sqrt(2)\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 6 * sqrt(2)",
+   "raw_output": "Input: simplify(sqrt(72))\nStep 1 (Simplify function expressions using standard identities): Apply the matching function definition or identity and reduce exact terms.\n  sqrt(72)\n  -> 6 * sqrt(2)\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 6 * sqrt(2)",
    "raw_answer_canonical": {
     "kind": "expr",
     "text": "6 * sqrt(2)"
    },
    "raw_steps": [
     {
-     "rule": "Apply algebraic identities",
-     "description": "Use the applicable function identities, then simplify the arithmetic.",
+     "rule": "Simplify function expressions using standard identities",
+     "description": "Apply the matching function definition or identity and reduce exact terms.",
      "before": "sqrt(72)",
      "after": "6 * sqrt(2)",
      "notes": [],
@@ -6387,16 +6612,16 @@
     "automated": {
      "correctness": 3,
      "completeness": 2,
-     "explanation": 1,
+     "explanation": 2,
      "consistency": 1,
      "domain": 1,
      "presentation": 1
     },
-    "automated_total": 9,
+    "automated_total": 10,
     "evidence": {
      "correctness": "no invalid step found (2 transitions auto-checked)",
      "milestones_hit": "1/1",
-     "mean_explanation_per_step": 1.0,
+     "mean_explanation_per_step": 2.0,
      "substantive_steps": 1,
      "steps_auto_checked": 2,
      "invalid_steps": 0,
@@ -6407,33 +6632,28 @@
       "workings_tied_to_answer": null
      }
     },
-    "manual": {
-     "reviewer": "model_review (Claude) - requires human audit",
-     "confidence": "high",
-     "justification": "Single generic 'Apply algebraic identities' step: the specific identity (e.g. 72=36*2 / special-angle value / log definition) is never named or shown. Essential factoring of 72 skipped.",
-     "adjusted": {
-      "completeness": 1
-     }
-    },
     "final": {
      "correctness": 3,
-     "completeness": 1,
-     "explanation": 1,
+     "completeness": 2,
+     "explanation": 2,
      "consistency": 1,
      "domain": 1,
      "presentation": 1
     },
-    "final_total": 8
+    "final_total": 10
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 177.52539600041928,
-   "wall_ms": 176.01841999567114,
+   "time_first_call_ms": 200.44890900317114,
+   "wall_ms": 206.54538700182457,
    "warm_times_ms": [
-    8.669952003401704,
-    8.775964000960812
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4.000299995823298
    ],
-   "warm_median_ms": 8.722958002181258,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6441,8 +6661,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "A05",
    "category": "A",
    "operation": "evaluate",
@@ -6546,13 +6766,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.9613160000299104,
-   "wall_ms": 4.000419001386035,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 2.770635997876525,
    "warm_times_ms": [
-    1.1608570057433099,
-    1.2837339963880368
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 1.2222955010656733,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6560,8 +6783,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "A06",
    "category": "A",
    "operation": "evaluate",
@@ -6665,13 +6888,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.5664310010615736,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.8547740037320182,
    "warm_times_ms": [
-    0.5238500016275793,
-    0.5744689988205209
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.5491595002240501,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6679,8 +6905,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "A07",
    "category": "A",
    "operation": "evaluate",
@@ -6784,13 +7010,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.6544759962707758,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 4.0003039975999855,
+   "wall_ms": 2.8586929984157905,
    "warm_times_ms": [
-    1.0730729991337284,
-    1.2245379984960891
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4.0002989990171045
    ],
-   "warm_median_ms": 1.1488054988149088,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6798,8 +7027,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "A08",
    "category": "A",
    "operation": "evaluate",
@@ -6816,19 +7045,19 @@
    ],
    "adapter_overrides": false,
    "domain_assumption_passed": true,
-   "raw_output": "Input: simplify(abs(-7) + abs(3-9))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  abs(-7) + abs(3 - 9)\n  -> 13\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 13",
+   "raw_output": "Input: simplify(abs(-7) + abs(3-9))\nStep 1 (Apply real square and absolute-value identity |x|^2 = x^2): Over real numbers, sqrt(x^2) = |x| and |x|^2 = x^2, so the terms cancel.\n  abs(-7) + abs(3 - 9)\n  -> 13\n  Verified by symbolic equivalence: Verified real absolute-value/square identity.\nResult: 13",
    "raw_answer_canonical": {
     "kind": "expr",
     "text": "13"
    },
    "raw_steps": [
     {
-     "rule": "Apply algebraic identities",
-     "description": "Use the applicable function identities, then simplify the arithmetic.",
+     "rule": "Apply real square and absolute-value identity |x|^2 = x^2",
+     "description": "Over real numbers, sqrt(x^2) = |x| and |x|^2 = x^2, so the terms cancel.",
      "before": "abs(-7) + abs(3 - 9)",
      "after": "13",
      "notes": [],
-     "verification": "symbolic equivalence: Simplifying the difference between both expressions gives zero.",
+     "verification": "symbolic equivalence: Verified real absolute-value/square identity.",
      "constraints": []
     }
    ],
@@ -6891,33 +7120,28 @@
       "workings_tied_to_answer": null
      }
     },
-    "manual": {
-     "reviewer": "model_review (Claude) - requires human audit",
-     "confidence": "medium",
-     "justification": "Single generic 'Apply algebraic identities' step: the specific identity (e.g. 72=36*2 / special-angle value / log definition) is never named or shown.",
-     "adjusted": {
-      "completeness": 1
-     }
-    },
     "final": {
      "correctness": 3,
-     "completeness": 1,
+     "completeness": 2,
      "explanation": 1,
      "consistency": 1,
      "domain": 1,
      "presentation": 1
     },
-    "final_total": 8
+    "final_total": 9
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.1113559958175756,
-   "wall_ms": 4.0004179973038845,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 3.365229997143615,
    "warm_times_ms": [
-    1.2582609997480176,
-    1.3433620042633265
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.27083599707111716
    ],
-   "warm_median_ms": 1.300811502005672,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -6925,8 +7149,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "B01",
    "category": "B",
    "operation": "simplify",
@@ -7030,13 +7254,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 6.421110003429931,
-   "wall_ms": 4.000419001386035,
+   "time_first_call_ms": 4.000305001682136,
+   "wall_ms": 4.196845999103971,
    "warm_times_ms": [
-    6.761240998457652,
-    7.302862002688926
+    0.0,
+    0.0,
+    0.17003800167003646,
+    0.21155300055397674,
+    0.2165080004488118
    ],
-   "warm_median_ms": 7.032051500573289,
+   "warm_median_ms": 0.17003800167003646,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7044,8 +7271,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "B02",
    "category": "B",
    "operation": "simplify",
@@ -7149,13 +7376,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.047483002883382,
-   "wall_ms": 8.00083699868992,
+   "time_first_call_ms": 4.000305001682136,
+   "wall_ms": 3.9685009978711605,
    "warm_times_ms": [
-    9.699563997855876,
-    9.707193996291608
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 9.703378997073742,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7163,8 +7393,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "B03",
    "category": "B",
    "operation": "expand",
@@ -7268,13 +7498,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.8389069993863814,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 4.000304994406179,
+   "wall_ms": 4.418891003297176,
    "warm_times_ms": [
-    4.035978003230412,
-    4.107151995413005
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 4.0715649993217085,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7282,8 +7515,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "B04",
    "category": "B",
    "operation": "factor",
@@ -7387,13 +7620,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.594185003952589,
-   "wall_ms": 4.000418994110078,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 6.063890999939758,
    "warm_times_ms": [
-    6.021433997375425,
-    6.156242001452483
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 6.088837999413954,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7401,8 +7637,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "B05",
    "category": "B",
    "operation": "factor",
@@ -7506,13 +7742,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.158659001404885,
-   "wall_ms": 4.000419001386035,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 5.852918999153189,
    "warm_times_ms": [
-    5.536538999876939,
-    5.621855998469982
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 5.5791974991734605,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -7520,8 +7759,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "B06",
    "category": "B",
    "operation": "simplify",
@@ -7636,13 +7875,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 12.295726002776064,
-   "wall_ms": 12.001255003269762,
+   "time_first_call_ms": 6.30588700005319,
+   "wall_ms": 13.66350099851843,
    "warm_times_ms": [
-    12.082077999366447,
-    12.317016997258179
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 12.199547498312313,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -7652,8 +7894,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "B07",
    "category": "B",
    "operation": "simplify",
@@ -7768,13 +8010,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.225017997669056,
-   "wall_ms": 4.000419001386035,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 4.802008996193763,
    "warm_times_ms": [
-    4.806855999049731,
-    4.92442499671597
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 4.8656404978828505,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -7784,8 +8029,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "B08",
    "category": "B",
    "operation": "simplify",
@@ -7907,13 +8152,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 9.555661003105342,
-   "wall_ms": 12.001256000075955,
+   "time_first_call_ms": 8.551863000320736,
+   "wall_ms": 17.786274001991842,
    "warm_times_ms": [
-    11.485079005069565,
-    11.696050001773983
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4.000300003099255
    ],
-   "warm_median_ms": 11.590564503421774,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -7923,8 +8171,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "C01",
    "category": "C",
    "operation": "solve",
@@ -8085,13 +8333,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 20.86880099523114,
-   "wall_ms": 20.002092998765875,
+   "time_first_call_ms": 27.008604993170593,
+   "wall_ms": 34.37243100052001,
    "warm_times_ms": [
-    16.51648299593944,
-    16.590740000538062
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 16.55361149823875,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8099,8 +8350,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "C02",
    "category": "C",
    "operation": "solve",
@@ -8255,13 +8506,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 11.14486299775308,
-   "wall_ms": 12.001257004158106,
+   "time_first_call_ms": 4.166821003309451,
+   "wall_ms": 12.95825200213585,
    "warm_times_ms": [
-    16.658240005199332,
-    18.35441600269405
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 17.50632800394669,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8269,8 +8523,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "C03",
    "category": "C",
    "operation": "solve",
@@ -8452,13 +8706,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 23.879180000221822,
-   "wall_ms": 24.00251099606976,
+   "time_first_call_ms": 20.001525001134723,
+   "wall_ms": 26.271581002220046,
    "warm_times_ms": [
-    24.717881002288777,
-    25.076193000131752
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.19386100029805675
    ],
-   "warm_median_ms": 24.897037001210265,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8466,8 +8723,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "C04",
    "category": "C",
    "operation": "solve",
@@ -8622,13 +8879,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 24.526964996766765,
-   "wall_ms": 24.00251200015191,
+   "time_first_call_ms": 22.17737700266298,
+   "wall_ms": 31.477038995944895,
    "warm_times_ms": [
-    27.24995499738725,
-    27.881643000000622
+    0.0,
+    0.17644399486016482,
+    0.19986000552307814,
+    0.23589899501530454,
+    0.24214800214394927
    ],
-   "warm_median_ms": 27.565798998693936,
+   "warm_median_ms": 0.19986000552307814,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8636,8 +8896,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "C05",
    "category": "C",
    "operation": "solve",
@@ -8767,13 +9027,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 44.99207700428087,
-   "wall_ms": 48.00502400030382,
+   "time_first_call_ms": 41.116631000477355,
+   "wall_ms": 50.59234899817966,
    "warm_times_ms": [
-    37.4702549961512,
-    38.97309100284474
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 38.22167299949797,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8781,8 +9044,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "C06",
    "category": "C",
    "operation": "solve",
@@ -8912,13 +9175,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 28.239364000910427,
-   "wall_ms": 28.002929997455794,
+   "time_first_call_ms": 28.245900000911206,
+   "wall_ms": 35.050721002335194,
    "warm_times_ms": [
-    26.83351099403808,
-    27.306941999995615
+    0.0,
+    0.0,
+    0.0,
+    0.18782999541144818,
+    0.2611879972391762
    ],
-   "warm_median_ms": 27.070226497016847,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -8926,8 +9192,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "C07",
    "category": "C",
    "operation": "solve",
@@ -8945,7 +9211,7 @@
    ],
    "adapter_overrides": false,
    "domain_assumption_passed": true,
-   "raw_output": "Input: solve(x^2 + 1 = 0, x)\nStep 1 (Apply the quadratic formula): Identify a, b, and c, calculate the discriminant, then substitute into the quadratic formula.\n  Eq(x ^ 2 + 1, 0)\n  -> quadratic_solutions(x, -2 * i, 2 * i, 2)\n  Verified by solution-set equivalence: The displayed quadratic-formula roots were substituted into the equation and each gave zero.\n  Quadratic formula: quadratic_solutions(x, -b - sqrt(-4 * a * c + b ^ 2), -b + sqrt(-4 * a * c + b ^ 2), 2 * a)\n  Coefficient a: a = 1\n  Coefficient b: b = 0\n  Coefficient c: c = 1\n  Discriminant: delta = -4\nResult: [{x: -i}, {x: i}]",
+   "raw_output": "Input: solve(x^2 + 1 = 0, x)\nStep 1 (Calculate the discriminant): Compute the discriminant to determine the type of roots.\n  Eq(x ^ 2 + 1, 0)\n  -> Eq(delta, -4)\n  Verified by exact arithmetic: The discriminant was evaluated from the exact coefficients.\n  Discriminant rule: Eq(delta, -4 * a * c + b ^ 2)\n  Coefficients: [Eq(a, 1), Eq(b, 0), Eq(c, 1)]\nStep 2 (Conclude there are no real solutions): A negative discriminant means the quadratic has no roots in the real number system.\n  Eq(delta, -4)\n  -> []\n  Verified by solution-set equivalence: Solving over the real numbers produces the empty set.\nResult: [{x: -i}, {x: i}]",
    "raw_answer_canonical": {
     "kind": "solutions",
     "values": [
@@ -8955,33 +9221,30 @@
    },
    "raw_steps": [
     {
-     "rule": "Apply the quadratic formula",
-     "description": "Identify a, b, and c, calculate the discriminant, then substitute into the quadratic formula.",
+     "rule": "Calculate the discriminant",
+     "description": "Compute the discriminant to determine the type of roots.",
      "before": "Eq(x ^ 2 + 1, 0)",
-     "after": "quadratic_solutions(x, -2 * i, 2 * i, 2)",
+     "after": "Eq(delta, -4)",
      "notes": [
       [
-       "Quadratic formula",
-       "quadratic_solutions(x, -b - sqrt(-4 * a * c + b ^ 2), -b + sqrt(-4 * a * c + b ^ 2), 2 * a)"
+       "Discriminant rule",
+       "Eq(delta, -4 * a * c + b ^ 2)"
       ],
       [
-       "Coefficient a",
-       "a = 1"
-      ],
-      [
-       "Coefficient b",
-       "b = 0"
-      ],
-      [
-       "Coefficient c",
-       "c = 1"
-      ],
-      [
-       "Discriminant",
-       "delta = -4"
+       "Coefficients",
+       "[Eq(a, 1), Eq(b, 0), Eq(c, 1)]"
       ]
      ],
-     "verification": "solution-set equivalence: The displayed quadratic-formula roots were substituted into the equation and each gave zero.",
+     "verification": "exact arithmetic: The discriminant was evaluated from the exact coefficients.",
+     "constraints": []
+    },
+    {
+     "rule": "Conclude there are no real solutions",
+     "description": "A negative discriminant means the quadratic has no roots in the real number system.",
+     "before": "Eq(delta, -4)",
+     "after": "[]",
+     "notes": [],
+     "verification": "solution-set equivalence: Solving over the real numbers produces the empty set.",
      "constraints": []
     }
    ],
@@ -9023,22 +9286,22 @@
    "constant_shown": null,
    "derivation": {
     "available": true,
-    "n_steps": 1,
+    "n_steps": 2,
     "scored": true,
     "automated": {
      "correctness": 3,
      "completeness": 1,
      "explanation": 2,
      "consistency": 1,
-     "domain": 0,
+     "domain": 1,
      "presentation": 1
     },
-    "automated_total": 8,
+    "automated_total": 9,
     "evidence": {
      "correctness": "no invalid step found (0 transitions auto-checked)",
-     "milestones_hit": "3/3",
-     "mean_explanation_per_step": 2.0,
-     "substantive_steps": 1,
+     "milestones_hit": "2/3",
+     "mean_explanation_per_step": 1.5,
+     "substantive_steps": 2,
      "steps_auto_checked": 0,
      "invalid_steps": 0,
      "opaque_steps": 0,
@@ -9053,20 +9316,23 @@
      "completeness": 1,
      "explanation": 2,
      "consistency": 1,
-     "domain": 0,
+     "domain": 1,
      "presentation": 1
     },
-    "final_total": 8
+    "final_total": 9
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 17.20641700376291,
-   "wall_ms": 20.002093006041832,
+   "time_first_call_ms": 12.2547860009945,
+   "wall_ms": 19.81981299468316,
    "warm_times_ms": [
-    22.519826001371257,
-    22.805838998465333
+    0.19474399596219882,
+    0.22046499361749738,
+    0.28538899641716853,
+    0.29647599876625463,
+    0.5353369997465052
    ],
-   "warm_median_ms": 22.662832499918295,
+   "warm_median_ms": 0.28538899641716853,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9074,8 +9340,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "C08",
    "category": "C",
    "operation": "solve",
@@ -9206,13 +9472,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 30.855954995786306,
-   "wall_ms": 32.00334799475968,
+   "time_first_call_ms": 29.33902000222588,
+   "wall_ms": 37.01301499677356,
    "warm_times_ms": [
-    30.180185996869113,
-    30.672585002321284
+    0.0,
+    0.0,
+    0.20522100385278463,
+    0.22399100271286443,
+    4.000300003099255
    ],
-   "warm_median_ms": 30.4263854995952,
+   "warm_median_ms": 0.20522100385278463,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9220,8 +9489,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "C09",
    "category": "C",
    "operation": "solve",
@@ -9334,13 +9603,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.394478004542179,
-   "wall_ms": 4.000419001386035,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 6.138684999314137,
    "warm_times_ms": [
-    5.410805999417789,
-    5.612305998511147
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 5.511555998964468,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9348,8 +9620,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "C10",
    "category": "C",
    "operation": "solve",
@@ -9464,13 +9736,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.1816620026365854,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 2.3110339971026406,
    "warm_times_ms": [
-    1.5632330032531172,
-    1.6722660002415068
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 1.617749501747312,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9478,8 +9753,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "D01",
    "category": "D",
    "operation": "solve_system",
@@ -9632,13 +9907,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 13.464440002280753,
-   "wall_ms": 16.00167500146199,
+   "time_first_call_ms": 12.000916998658795,
+   "wall_ms": 17.400949996954296,
    "warm_times_ms": [
-    17.217681001056917,
-    17.739458999130875
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 17.478570000093896,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9646,8 +9924,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "D02",
    "category": "D",
    "operation": "solve_system",
@@ -9800,13 +10078,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 13.698041999305133,
-   "wall_ms": 16.00167399737984,
+   "time_first_call_ms": 8.09142899379367,
+   "wall_ms": 16.618718997051474,
    "warm_times_ms": [
-    18.930177997390274,
-    18.941983005788643
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 18.93608050158946,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9814,8 +10095,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "D03",
    "category": "D",
    "operation": "solve_system",
@@ -9944,13 +10225,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 9.03848899906734,
-   "wall_ms": 8.00083699868992,
+   "time_first_call_ms": 4.000305001682136,
+   "wall_ms": 11.375362999388017,
    "warm_times_ms": [
-    12.159825004346203,
-    12.308780998864677
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 12.23430300160544,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -9958,8 +10242,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "D04",
    "category": "D",
    "operation": "solve_inequality",
@@ -9977,7 +10261,7 @@
    ],
    "adapter_overrides": false,
    "domain_assumption_passed": true,
-   "raw_output": "Input: solve_inequality(2*x + 3 < 11, x)\nStep 1 (Move every term to one side): Subtract the right side from both sides so the sign is compared with zero.\n  solve_inequality(2 * x + 3 < 11, x)\n  -> 2 * (x - 4) < 0\n  Verified by solution-set equivalence: Subtracting the same quantity from both sides keeps the solution set.\nStep 2 (Find the boundary points): A polynomial can change sign only where it equals zero, so solve the polynomial equal to zero.\n  2 * (x - 4) < 0\n  -> [4]\n  Verified by substitution: Substituting each boundary point makes the expression exactly zero.\n  Zero at 4: 0\nStep 3 (Test one point in each interval): Pick a point inside every interval between boundary points and keep the intervals where the inequality is true.\n  [4]\n  -> x < 4\n  Verified by solution-set equivalence: The kept intervals form the same set as the backend solution.\n  Holds on Interval.open(-oo, 4) (test x = 3): -2\n  Fails on Interval.open(4, oo) (test x = 5): 2\nResult: x < 4",
+   "raw_output": "Input: solve_inequality(2*x + 3 < 11, x)\nStep 1 (Move every term to one side): Subtract the right side from both sides so the sign is compared with zero.\n  solve_inequality(2 * x + 3 < 11, x)\n  -> 2 * (x - 4) < 0\n  Verified by solution-set equivalence: Subtracting the same quantity from both sides keeps the solution set.\nStep 2 (Find the boundary points): A polynomial can change sign only where it equals zero, so solve the polynomial equal to zero.\n  2 * (x - 4) < 0\n  -> [4]\n  Verified by substitution: Substituting each boundary point makes the expression exactly zero.\n  Zero at 4: 0\nStep 3 (Test one point in each interval): Pick a point inside every interval between boundary points and keep the intervals where the inequality is true.\n  [4]\n  -> x < 4\n  Verified by solution-set equivalence: The kept intervals form the same set as the backend solution.\n  Holds on Interval.open(-oo, 4) (test x = 3): -2\n  Fails on Interval.open(4, oo) (test x = 5): 2\nResult: x < 4\nSolution set: (-oo, 4)",
    "raw_answer_canonical": {
     "kind": "relation",
     "text": "x < 4"
@@ -10104,13 +10388,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 51.422022996121086,
-   "wall_ms": 52.00544200488366,
+   "time_first_call_ms": 53.37203499948373,
+   "wall_ms": 61.50705899926834,
    "warm_times_ms": [
-    47.29907800356159,
-    47.93825499655213
+    0.0,
+    0.0,
+    0.0,
+    4.0002989990171045,
+    4.000300003099255
    ],
-   "warm_median_ms": 47.61866650005686,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10118,8 +10405,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "D05",
    "category": "D",
    "operation": "solve_inequality",
@@ -10137,7 +10424,7 @@
    ],
    "adapter_overrides": false,
    "domain_assumption_passed": true,
-   "raw_output": "Input: solve_inequality(-2*x > 6, x)\nStep 1 (Move every term to one side): Subtract the right side from both sides so the sign is compared with zero.\n  solve_inequality(-2 * x > 6, x)\n  -> 2 * (-x - 3) > 0\n  Verified by solution-set equivalence: Subtracting the same quantity from both sides keeps the solution set.\nStep 2 (Find the boundary points): A polynomial can change sign only where it equals zero, so solve the polynomial equal to zero.\n  2 * (-x - 3) > 0\n  -> [-3]\n  Verified by substitution: Substituting each boundary point makes the expression exactly zero.\n  Zero at -3: 0\nStep 3 (Test one point in each interval): Pick a point inside every interval between boundary points and keep the intervals where the inequality is true.\n  [-3]\n  -> x < -3\n  Verified by solution-set equivalence: The kept intervals form the same set as the backend solution.\n  Holds on Interval.open(-oo, -3) (test x = -4): 2\n  Fails on Interval.open(-3, oo) (test x = -2): -2\nResult: x < -3",
+   "raw_output": "Input: solve_inequality(-2*x > 6, x)\nStep 1 (Move every term to one side): Subtract the right side from both sides so the sign is compared with zero.\n  solve_inequality(-2 * x > 6, x)\n  -> 2 * (-x - 3) > 0\n  Verified by solution-set equivalence: Subtracting the same quantity from both sides keeps the solution set.\nStep 2 (Find the boundary points): A polynomial can change sign only where it equals zero, so solve the polynomial equal to zero.\n  2 * (-x - 3) > 0\n  -> [-3]\n  Verified by substitution: Substituting each boundary point makes the expression exactly zero.\n  Zero at -3: 0\nStep 3 (Test one point in each interval): Pick a point inside every interval between boundary points and keep the intervals where the inequality is true.\n  [-3]\n  -> x < -3\n  Verified by solution-set equivalence: The kept intervals form the same set as the backend solution.\n  Holds on Interval.open(-oo, -3) (test x = -4): 2\n  Fails on Interval.open(-3, oo) (test x = -2): -2\nResult: x < -3\nSolution set: (-oo, -3)",
    "raw_answer_canonical": {
     "kind": "relation",
     "text": "x < -3"
@@ -10264,13 +10551,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 43.376534995331895,
-   "wall_ms": 44.004604998917785,
+   "time_first_call_ms": 43.713958002626896,
+   "wall_ms": 50.18339999514865,
    "warm_times_ms": [
-    49.264348002907354,
-    51.28506400069455
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 50.27470600180095,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10278,8 +10568,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "D06",
    "category": "D",
    "operation": "solve_inequality",
@@ -10297,7 +10587,7 @@
    ],
    "adapter_overrides": false,
    "domain_assumption_passed": true,
-   "raw_output": "Input: solve_inequality(x^2 - 4 > 0, x)\nStep 1 (Move every term to one side): Subtract the right side from both sides so the sign is compared with zero.\n  solve_inequality(x ^ 2 - 4 > 0, x)\n  -> x ^ 2 - 4 > 0\n  Verified by solution-set equivalence: Subtracting the same quantity from both sides keeps the solution set.\nStep 2 (Find the boundary points): A polynomial can change sign only where it equals zero, so solve the polynomial equal to zero.\n  x ^ 2 - 4 > 0\n  -> [-2, 2]\n  Verified by substitution: Substituting each boundary point makes the expression exactly zero.\n  Zero at -2: 0\n  Zero at 2: 0\nStep 3 (Test one point in each interval): Pick a point inside every interval between boundary points and keep the intervals where the inequality is true.\n  [-2, 2]\n  -> (2 < x) | (x < -2)\n  Verified by solution-set equivalence: The kept intervals form the same set as the backend solution.\n  Holds on Interval.open(-oo, -2) (test x = -3): 5\n  Fails on Interval.open(-2, 2) (test x = 0): -4\n  Holds on Interval.open(2, oo) (test x = 3): 5\nResult: (2 < x) | (x < -2)",
+   "raw_output": "Input: solve_inequality(x^2 - 4 > 0, x)\nStep 1 (Move every term to one side): Subtract the right side from both sides so the sign is compared with zero.\n  solve_inequality(x ^ 2 - 4 > 0, x)\n  -> x ^ 2 - 4 > 0\n  Verified by solution-set equivalence: Subtracting the same quantity from both sides keeps the solution set.\nStep 2 (Find the boundary points): A polynomial can change sign only where it equals zero, so solve the polynomial equal to zero.\n  x ^ 2 - 4 > 0\n  -> [-2, 2]\n  Verified by substitution: Substituting each boundary point makes the expression exactly zero.\n  Zero at -2: 0\n  Zero at 2: 0\nStep 3 (Test one point in each interval): Pick a point inside every interval between boundary points and keep the intervals where the inequality is true.\n  [-2, 2]\n  -> (2 < x) | (x < -2)\n  Verified by solution-set equivalence: The kept intervals form the same set as the backend solution.\n  Holds on Interval.open(-oo, -2) (test x = -3): 5\n  Fails on Interval.open(-2, 2) (test x = 0): -4\n  Holds on Interval.open(2, oo) (test x = 3): 5\nResult: (2 < x) | (x < -2)\nSolution set: (-oo, -2) U (2, oo)",
    "raw_answer_canonical": {
     "kind": "relation",
     "text": "(2 < x) | (x < -2)"
@@ -10438,13 +10728,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 101.09047200239729,
-   "wall_ms": 104.01088200160302,
+   "time_first_call_ms": 169.05235299782362,
+   "wall_ms": 177.20695299794897,
    "warm_times_ms": [
-    105.5395959992893,
-    106.24242899939418
+    0.0,
+    0.0,
+    0.16650400357320905,
+    0.16699599655112252,
+    0.17030900198733434
    ],
-   "warm_median_ms": 105.89101249934174,
+   "warm_median_ms": 0.16650400357320905,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10452,8 +10745,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "E01",
    "category": "E",
    "operation": "simplify",
@@ -10557,13 +10850,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.195667999738362,
-   "wall_ms": 4.000418994110078,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 2.8154520041425712,
    "warm_times_ms": [
-    6.954413998755626,
-    7.062632997985929
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 7.008523498370778,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10571,8 +10867,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "E02",
    "category": "E",
    "operation": "simplify",
@@ -10687,13 +10983,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 8.599305001553148,
-   "wall_ms": 8.000837005965877,
+   "time_first_call_ms": 4.069760994752869,
+   "wall_ms": 7.937148999189958,
    "warm_times_ms": [
-    12.596059001225512,
-    13.04169200011529
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 12.818875500670401,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -10703,8 +11002,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "E03",
    "category": "E",
    "operation": "simplify",
@@ -10721,19 +11020,19 @@
    ],
    "adapter_overrides": false,
    "domain_assumption_passed": true,
-   "raw_output": "Input: simplify(sqrt(x^2))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  sqrt(x ^ 2)\n  -> abs(x)\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: abs(x)",
+   "raw_output": "Input: simplify(sqrt(x^2))\nStep 1 (Apply real square and absolute-value identity |x|^2 = x^2): Over real numbers, sqrt(x^2) = |x| and |x|^2 = x^2, so the terms cancel.\n  sqrt(x ^ 2)\n  -> abs(x)\n  Verified by symbolic equivalence: Verified real absolute-value/square identity.\nResult: abs(x)",
    "raw_answer_canonical": {
     "kind": "expr",
     "text": "abs(x)"
    },
    "raw_steps": [
     {
-     "rule": "Apply algebraic identities",
-     "description": "Use the applicable function identities, then simplify the arithmetic.",
+     "rule": "Apply real square and absolute-value identity |x|^2 = x^2",
+     "description": "Over real numbers, sqrt(x^2) = |x| and |x|^2 = x^2, so the terms cancel.",
      "before": "sqrt(x ^ 2)",
      "after": "abs(x)",
      "notes": [],
-     "verification": "symbolic equivalence: Simplifying the difference between both expressions gives zero.",
+     "verification": "symbolic equivalence: Verified real absolute-value/square identity.",
      "constraints": []
     }
    ],
@@ -10778,10 +11077,10 @@
      "completeness": 2,
      "explanation": 1,
      "consistency": 1,
-     "domain": 0,
+     "domain": 1,
      "presentation": 1
     },
-    "automated_total": 8,
+    "automated_total": 9,
     "evidence": {
      "correctness": "no invalid step found (2 transitions auto-checked)",
      "milestones_hit": "1/1",
@@ -10801,20 +11100,23 @@
      "completeness": 2,
      "explanation": 1,
      "consistency": 1,
-     "domain": 0,
+     "domain": 1,
      "presentation": 1
     },
-    "final_total": 8
+    "final_total": 9
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.2317590008024126,
-   "wall_ms": 4.000418994110078,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 2.7705760003300384,
    "warm_times_ms": [
-    1.88628400064772,
-    2.0749389950651675
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 1.9806114978564437,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10822,8 +11124,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "E04",
    "category": "E",
    "operation": "evaluate",
@@ -10840,15 +11142,15 @@
    ],
    "adapter_overrides": false,
    "domain_assumption_passed": true,
-   "raw_output": "Input: simplify(log(1000, 10))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  log(1000, 10)\n  -> 3\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 3",
+   "raw_output": "Input: simplify(log(1000, 10))\nStep 1 (Simplify function expressions using standard identities): Apply the matching function definition or identity and reduce exact terms.\n  log(1000, 10)\n  -> 3\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 3",
    "raw_answer_canonical": {
     "kind": "expr",
     "text": "3"
    },
    "raw_steps": [
     {
-     "rule": "Apply algebraic identities",
-     "description": "Use the applicable function identities, then simplify the arithmetic.",
+     "rule": "Simplify function expressions using standard identities",
+     "description": "Apply the matching function definition or identity and reduce exact terms.",
      "before": "log(1000, 10)",
      "after": "3",
      "notes": [],
@@ -10894,17 +11196,17 @@
     "scored": true,
     "automated": {
      "correctness": 3,
-     "completeness": 1,
-     "explanation": 1,
+     "completeness": 2,
+     "explanation": 2,
      "consistency": 1,
      "domain": 1,
      "presentation": 1
     },
-    "automated_total": 8,
+    "automated_total": 10,
     "evidence": {
      "correctness": "no invalid step found (2 transitions auto-checked)",
-     "milestones_hit": "1/2",
-     "mean_explanation_per_step": 1.0,
+     "milestones_hit": "2/2",
+     "mean_explanation_per_step": 2.0,
      "substantive_steps": 1,
      "steps_auto_checked": 2,
      "invalid_steps": 0,
@@ -10915,33 +11217,28 @@
       "workings_tied_to_answer": null
      }
     },
-    "manual": {
-     "reviewer": "model_review (Claude) - requires human audit",
-     "confidence": "medium",
-     "justification": "Single generic 'Apply algebraic identities' step: the specific identity (e.g. 72=36*2 / special-angle value / log definition) is never named or shown.",
-     "adjusted": {
-      "completeness": 1
-     }
-    },
     "final": {
      "correctness": 3,
-     "completeness": 1,
-     "explanation": 1,
+     "completeness": 2,
+     "explanation": 2,
      "consistency": 1,
      "domain": 1,
      "presentation": 1
     },
-    "final_total": 8
+    "final_total": 10
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.3244759975350462,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 3.5201009959564544,
    "warm_times_ms": [
-    2.1244110030238517,
-    2.6262519968440756
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 2.3753314999339636,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -10949,8 +11246,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "E05",
    "category": "E",
    "operation": "simplify",
@@ -10967,15 +11264,15 @@
    ],
    "adapter_overrides": false,
    "domain_assumption_passed": true,
-   "raw_output": "Input: simplify(ln(e^x))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  log(e ^ x)\n  -> x\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x",
+   "raw_output": "Input: simplify(ln(e^x))\nStep 1 (Simplify function expressions using standard identities): Apply the matching function definition or identity and reduce exact terms.\n  log(e ^ x)\n  -> x\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x",
    "raw_answer_canonical": {
     "kind": "expr",
     "text": "x"
    },
    "raw_steps": [
     {
-     "rule": "Apply algebraic identities",
-     "description": "Use the applicable function identities, then simplify the arithmetic.",
+     "rule": "Simplify function expressions using standard identities",
+     "description": "Apply the matching function definition or identity and reduce exact terms.",
      "before": "log(e ^ x)",
      "after": "x",
      "notes": [],
@@ -11021,17 +11318,17 @@
     "scored": true,
     "automated": {
      "correctness": 3,
-     "completeness": 0,
-     "explanation": 1,
+     "completeness": 2,
+     "explanation": 2,
      "consistency": 1,
-     "domain": 0,
+     "domain": 1,
      "presentation": 1
     },
-    "automated_total": 6,
+    "automated_total": 10,
     "evidence": {
      "correctness": "no invalid step found (2 transitions auto-checked)",
-     "milestones_hit": "0/1",
-     "mean_explanation_per_step": 1.0,
+     "milestones_hit": "1/1",
+     "mean_explanation_per_step": 2.0,
      "substantive_steps": 1,
      "steps_auto_checked": 2,
      "invalid_steps": 0,
@@ -11044,23 +11341,26 @@
     },
     "final": {
      "correctness": 3,
-     "completeness": 0,
-     "explanation": 1,
+     "completeness": 2,
+     "explanation": 2,
      "consistency": 1,
-     "domain": 0,
+     "domain": 1,
      "presentation": 1
     },
-    "final_total": 6
+    "final_total": 10
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.6364779983414337,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 8.000604997505434,
+   "wall_ms": 2.2203170010470785,
    "warm_times_ms": [
-    0.9461399968131445,
-    0.9816870006034151
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.9639134987082798,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11068,8 +11368,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "E06",
    "category": "E",
    "operation": "evaluate",
@@ -11086,19 +11386,19 @@
    ],
    "adapter_overrides": false,
    "domain_assumption_passed": true,
-   "raw_output": "Input: simplify(sin(pi/6))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  sin(pi / 6)\n  -> 1/2\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 1/2",
+   "raw_output": "Input: simplify(sin(pi/6))\nStep 1 (Apply fundamental Pythagorean or hyperbolic identity): Apply sin^2(x) + cos^2(x) = 1 or cosh^2(x) - sinh^2(x) = 1 to simplify.\n  sin(pi / 6)\n  -> 1/2\n  Verified by symbolic equivalence: Verified fundamental trigonometric/hyperbolic identity.\nResult: 1/2",
    "raw_answer_canonical": {
     "kind": "expr",
     "text": "1/2"
    },
    "raw_steps": [
     {
-     "rule": "Apply algebraic identities",
-     "description": "Use the applicable function identities, then simplify the arithmetic.",
+     "rule": "Apply fundamental Pythagorean or hyperbolic identity",
+     "description": "Apply sin^2(x) + cos^2(x) = 1 or cosh^2(x) - sinh^2(x) = 1 to simplify.",
      "before": "sin(pi / 6)",
      "after": "1/2",
      "notes": [],
-     "verification": "symbolic equivalence: Simplifying the difference between both expressions gives zero.",
+     "verification": "symbolic equivalence: Verified fundamental trigonometric/hyperbolic identity.",
      "constraints": []
     }
    ],
@@ -11140,16 +11440,16 @@
     "scored": true,
     "automated": {
      "correctness": 3,
-     "completeness": 0,
+     "completeness": 2,
      "explanation": 1,
      "consistency": 1,
      "domain": 1,
      "presentation": 1
     },
-    "automated_total": 7,
+    "automated_total": 9,
     "evidence": {
      "correctness": "no invalid step found (2 transitions auto-checked)",
-     "milestones_hit": "0/1",
+     "milestones_hit": "1/1",
      "mean_explanation_per_step": 1.0,
      "substantive_steps": 1,
      "steps_auto_checked": 2,
@@ -11161,33 +11461,28 @@
       "workings_tied_to_answer": null
      }
     },
-    "manual": {
-     "reviewer": "model_review (Claude) - requires human audit",
-     "confidence": "medium",
-     "justification": "Single generic 'Apply algebraic identities' step: the specific identity (e.g. 72=36*2 / special-angle value / log definition) is never named or shown.",
-     "adjusted": {
-      "completeness": 1
-     }
-    },
     "final": {
      "correctness": 3,
-     "completeness": 1,
+     "completeness": 2,
      "explanation": 1,
      "consistency": 1,
      "domain": 1,
      "presentation": 1
     },
-    "final_total": 8
+    "final_total": 9
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 4.569193995848764,
-   "wall_ms": 8.000837005965877,
+   "time_first_call_ms": 1.6950790013652295,
+   "wall_ms": 8.628237999801058,
    "warm_times_ms": [
-    5.585785998846404,
-    5.970537000393961
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 5.778161499620182,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11195,8 +11490,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "E07",
    "category": "E",
    "operation": "evaluate",
@@ -11213,19 +11508,19 @@
    ],
    "adapter_overrides": false,
    "domain_assumption_passed": true,
-   "raw_output": "Input: simplify(cos(pi/3))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  cos(pi / 3)\n  -> 1/2\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 1/2",
+   "raw_output": "Input: simplify(cos(pi/3))\nStep 1 (Apply fundamental Pythagorean or hyperbolic identity): Apply sin^2(x) + cos^2(x) = 1 or cosh^2(x) - sinh^2(x) = 1 to simplify.\n  cos(pi / 3)\n  -> 1/2\n  Verified by symbolic equivalence: Verified fundamental trigonometric/hyperbolic identity.\nResult: 1/2",
    "raw_answer_canonical": {
     "kind": "expr",
     "text": "1/2"
    },
    "raw_steps": [
     {
-     "rule": "Apply algebraic identities",
-     "description": "Use the applicable function identities, then simplify the arithmetic.",
+     "rule": "Apply fundamental Pythagorean or hyperbolic identity",
+     "description": "Apply sin^2(x) + cos^2(x) = 1 or cosh^2(x) - sinh^2(x) = 1 to simplify.",
      "before": "cos(pi / 3)",
      "after": "1/2",
      "notes": [],
-     "verification": "symbolic equivalence: Simplifying the difference between both expressions gives zero.",
+     "verification": "symbolic equivalence: Verified fundamental trigonometric/hyperbolic identity.",
      "constraints": []
     }
    ],
@@ -11267,16 +11562,16 @@
     "scored": true,
     "automated": {
      "correctness": 3,
-     "completeness": 0,
+     "completeness": 2,
      "explanation": 1,
      "consistency": 1,
      "domain": 1,
      "presentation": 1
     },
-    "automated_total": 7,
+    "automated_total": 9,
     "evidence": {
      "correctness": "no invalid step found (2 transitions auto-checked)",
-     "milestones_hit": "0/1",
+     "milestones_hit": "1/1",
      "mean_explanation_per_step": 1.0,
      "substantive_steps": 1,
      "steps_auto_checked": 2,
@@ -11288,33 +11583,28 @@
       "workings_tied_to_answer": null
      }
     },
-    "manual": {
-     "reviewer": "model_review (Claude) - requires human audit",
-     "confidence": "medium",
-     "justification": "Single generic 'Apply algebraic identities' step: the specific identity (e.g. 72=36*2 / special-angle value / log definition) is never named or shown.",
-     "adjusted": {
-      "completeness": 1
-     }
-    },
     "final": {
      "correctness": 3,
-     "completeness": 1,
+     "completeness": 2,
      "explanation": 1,
      "consistency": 1,
      "domain": 1,
      "presentation": 1
     },
-    "final_total": 8
+    "final_total": 9
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.3445939985103905,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 3.3516719995532185,
    "warm_times_ms": [
-    3.5710059964912944,
-    3.632606996688992
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 3.601806496590143,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11322,8 +11612,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "E08",
    "category": "E",
    "operation": "evaluate",
@@ -11340,19 +11630,19 @@
    ],
    "adapter_overrides": false,
    "domain_assumption_passed": true,
-   "raw_output": "Input: simplify(tan(pi/4))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  tan(pi / 4)\n  -> 1\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 1",
+   "raw_output": "Input: simplify(tan(pi/4))\nStep 1 (Apply fundamental Pythagorean or hyperbolic identity): Apply sin^2(x) + cos^2(x) = 1 or cosh^2(x) - sinh^2(x) = 1 to simplify.\n  tan(pi / 4)\n  -> 1\n  Verified by symbolic equivalence: Verified fundamental trigonometric/hyperbolic identity.\nResult: 1",
    "raw_answer_canonical": {
     "kind": "expr",
     "text": "1"
    },
    "raw_steps": [
     {
-     "rule": "Apply algebraic identities",
-     "description": "Use the applicable function identities, then simplify the arithmetic.",
+     "rule": "Apply fundamental Pythagorean or hyperbolic identity",
+     "description": "Apply sin^2(x) + cos^2(x) = 1 or cosh^2(x) - sinh^2(x) = 1 to simplify.",
      "before": "tan(pi / 4)",
      "after": "1",
      "notes": [],
-     "verification": "symbolic equivalence: Simplifying the difference between both expressions gives zero.",
+     "verification": "symbolic equivalence: Verified fundamental trigonometric/hyperbolic identity.",
      "constraints": []
     }
    ],
@@ -11394,16 +11684,16 @@
     "scored": true,
     "automated": {
      "correctness": 3,
-     "completeness": 0,
+     "completeness": 2,
      "explanation": 1,
      "consistency": 1,
      "domain": 1,
      "presentation": 1
     },
-    "automated_total": 7,
+    "automated_total": 9,
     "evidence": {
      "correctness": "no invalid step found (2 transitions auto-checked)",
-     "milestones_hit": "0/1",
+     "milestones_hit": "1/1",
      "mean_explanation_per_step": 1.0,
      "substantive_steps": 1,
      "steps_auto_checked": 2,
@@ -11415,33 +11705,28 @@
       "workings_tied_to_answer": null
      }
     },
-    "manual": {
-     "reviewer": "model_review (Claude) - requires human audit",
-     "confidence": "medium",
-     "justification": "Single generic 'Apply algebraic identities' step: the specific identity (e.g. 72=36*2 / special-angle value / log definition) is never named or shown.",
-     "adjusted": {
-      "completeness": 1
-     }
-    },
     "final": {
      "correctness": 3,
-     "completeness": 1,
+     "completeness": 2,
      "explanation": 1,
      "consistency": 1,
      "domain": 1,
      "presentation": 1
     },
-    "final_total": 8
+    "final_total": 9
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.255994997743983,
-   "wall_ms": 4.0004179973038845,
+   "time_first_call_ms": 0.5036000002291985,
+   "wall_ms": 7.292698006494902,
    "warm_times_ms": [
-    4.301362001569942,
-    4.3906809951295145
+    0.0,
+    0.0,
+    0.0630999929853715,
+    0.13993200263939798,
+    0.21132200345164165
    ],
-   "warm_median_ms": 4.346021498349728,
+   "warm_median_ms": 0.0630999929853715,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11449,8 +11734,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "F01",
    "category": "F",
    "operation": "diff",
@@ -11560,13 +11845,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.4452830004738644,
-   "wall_ms": 4.000419001386035,
+   "time_first_call_ms": 4.000302003987599,
+   "wall_ms": 6.755770999006927,
    "warm_times_ms": [
-    6.2553300012950785,
-    7.294204995559994
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4.0002989990171045
    ],
-   "warm_median_ms": 6.774767498427536,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11574,8 +11862,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "F02",
    "category": "F",
    "operation": "diff",
@@ -11697,13 +11985,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 19.39342599507654,
-   "wall_ms": 20.002092998765875,
+   "time_first_call_ms": 15.907148997939657,
+   "wall_ms": 24.755590995482635,
    "warm_times_ms": [
-    25.297554006101564,
-    25.42152800015174
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 25.35954100312665,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11711,8 +12002,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "F03",
    "category": "F",
    "operation": "diff",
@@ -11847,13 +12138,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 15.881841994996648,
-   "wall_ms": 16.00167500146199,
+   "time_first_call_ms": 13.061821002338547,
+   "wall_ms": 21.245730997179635,
    "warm_times_ms": [
-    19.889568000508007,
-    20.589050000126008
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 20.239309000317007,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11861,8 +12155,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "F04",
    "category": "F",
    "operation": "diff",
@@ -11976,13 +12270,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 12.940616994455922,
-   "wall_ms": 16.00167399737984,
+   "time_first_call_ms": 10.772497997095343,
+   "wall_ms": 17.364259001624305,
    "warm_times_ms": [
-    17.669748995103873,
-    18.5074339970015
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 18.088591496052686,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -11990,8 +12287,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "F05",
    "category": "F",
    "operation": "diff",
@@ -12110,13 +12407,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.2054699948057532,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 4.648624999390449,
    "warm_times_ms": [
-    2.7129329973831773,
-    2.932335002697073
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 2.822634000040125,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12124,8 +12424,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "F06",
    "category": "F",
    "operation": "diff",
@@ -12244,13 +12544,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 7.000060999416746,
-   "wall_ms": 8.00083699868992,
+   "time_first_call_ms": 1.9425749997026287,
+   "wall_ms": 10.249623002891894,
    "warm_times_ms": [
-    9.248684997146484,
-    9.483120004006196
+    0.0,
+    0.11364099918864667,
+    0.12465700274333358,
+    0.19323699962114915,
+    0.4445510057848878
    ],
-   "warm_median_ms": 9.36590250057634,
+   "warm_median_ms": 0.12465700274333358,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12258,8 +12561,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "G01",
    "category": "G",
    "operation": "integrate",
@@ -12373,13 +12676,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.4013159965979867,
-   "wall_ms": 4.000419001386035,
+   "time_first_call_ms": 5.196823003643658,
+   "wall_ms": 11.114537999674212,
    "warm_times_ms": [
-    4.933976000756957,
-    5.050959996879101
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.3936560024158098
    ],
-   "warm_median_ms": 4.992467998818029,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12387,8 +12693,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "G02",
    "category": "G",
    "operation": "integrate",
@@ -12516,13 +12822,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 5.423538001195993,
-   "wall_ms": 8.000836001883727,
+   "time_first_call_ms": 0.5796010009362362,
+   "wall_ms": 7.6138229997013696,
    "warm_times_ms": [
-    6.472123001003638,
-    6.571724996319972
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 6.521923998661805,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12530,8 +12839,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "G03",
    "category": "G",
    "operation": "integrate",
@@ -12641,13 +12950,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.1055890028947033,
-   "wall_ms": 4.000419001386035,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 3.381618000275921,
    "warm_times_ms": [
-    4.3926860016654246,
-    4.643183005100582
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 4.517934503383003,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12655,8 +12967,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "G04",
    "category": "G",
    "operation": "integrate",
@@ -12674,7 +12986,7 @@
    ],
    "adapter_overrides": false,
    "domain_assumption_passed": true,
-   "raw_output": "Input: integrate(1/x, x)\nStep 1 (Substitute the linear denominator): The denominator is linear, so its derivative is a constant. Use the denominator as the new variable.\n  integrate(1 / x, x)\n  -> integrate(1 / u, u)\n  Verified by substitution: Replacing the denominator and its differential recovers the original integrand.\n  Choose the substitution: Eq(u, x)\n  Differentiate the substitution: differential(u) = 1 * differential(x)\n  Domain constraint: x != 0 (The denominator cannot equal zero.)\nStep 2 (Use the logarithmic rule for nonzero inputs): The reciprocal integrates to the natural logarithm of the absolute value. The absolute value keeps the antiderivative real on both sides of the excluded value.\n  integrate(1 / u, u)\n  -> log(abs(u)) + C\n  Verified by differentiation: Differentiating log(abs(u)) gives 1/u wherever u is nonzero.\n  Rule for nonzero inputs: integrate(1 / u, u) = log(abs(u)) + C\n  The logarithm is defined away from zero: u != 0\nStep 3 (Substitute back): Replace the temporary variable with the original linear denominator. The result is valid on each interval where that denominator is nonzero.\n  log(abs(u)) + C\n  -> log(abs(x)) + C\n  Verified by substitution: Direct substitution gives an antiderivative equivalent to the exact result.\n  Replace the temporary variable: Eq(u, x)\nResult: log(abs(x)) + C",
+   "raw_output": "Input: integrate(1/x, x)\nStep 1 (Substitute the linear denominator): The denominator is linear, so its derivative is a constant. Use the denominator as the new variable.\n  integrate(1 / x, x)\n  -> integrate(1 / u, u)\n  Verified by substitution: Replacing the denominator and its differential recovers the original integrand.\n  Choose the substitution: Eq(u, x)\n  Differentiate the substitution: differential(u) = differential(x)\n  Domain constraint: x != 0 (The denominator cannot equal zero.)\nStep 2 (Use the logarithmic rule for nonzero inputs): The reciprocal integrates to the natural logarithm of the absolute value. The absolute value keeps the antiderivative real on both sides of the excluded value.\n  integrate(1 / u, u)\n  -> log(abs(u)) + C\n  Verified by differentiation: Differentiating log(abs(u)) gives 1/u wherever u is nonzero.\n  Rule for nonzero inputs: integrate(1 / u, u) = log(abs(u)) + C\n  The logarithm is defined away from zero: u != 0\nStep 3 (Substitute back): Replace the temporary variable with the original linear denominator. The result is valid on each interval where that denominator is nonzero.\n  log(abs(u)) + C\n  -> log(abs(x)) + C\n  Verified by substitution: Direct substitution gives an antiderivative equivalent to the exact result.\n  Replace the temporary variable: Eq(u, x)\nResult: log(abs(x)) + C",
    "raw_answer_canonical": {
     "kind": "expr",
     "text": "log(abs(x)) + C"
@@ -12692,7 +13004,7 @@
       ],
       [
        "Differentiate the substitution",
-       "differential(u) = 1 * differential(x)"
+       "differential(u) = differential(x)"
       ]
      ],
      "verification": "substitution: Replacing the denominator and its differential recovers the original integrand.",
@@ -12811,13 +13123,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 148.65683599782642,
-   "wall_ms": 148.015487997327,
+   "time_first_call_ms": 130.27442000020528,
+   "wall_ms": 138.03654399816878,
    "warm_times_ms": [
-    37.93263000261504,
-    38.51629699784098
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 38.22446350022801,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12825,8 +13140,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "G05",
    "category": "G",
    "operation": "integrate",
@@ -12964,13 +13279,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 84.2230530033703,
-   "wall_ms": 84.00879100372549,
+   "time_first_call_ms": 86.22478500183206,
+   "wall_ms": 95.87720499985153,
    "warm_times_ms": [
-    48.81818800640758,
-    50.91907400492346
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 49.86863100566552,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -12978,8 +13296,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "G06",
    "category": "G",
    "operation": "integrate",
@@ -13128,13 +13446,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 19.129418004013132,
-   "wall_ms": 20.002092998765875,
+   "time_first_call_ms": 18.521056001191027,
+   "wall_ms": 28.197235995321535,
    "warm_times_ms": [
-    20.144841000728775,
-    20.36947099986719
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 20.257156000297982,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -13142,8 +13463,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "H01",
    "category": "H",
    "operation": "limit",
@@ -13163,7 +13484,7 @@
    ],
    "adapter_overrides": false,
    "domain_assumption_passed": true,
-   "raw_output": "Input: limit(sin(x)/x, x, 0)\nStep 1 (Check direct substitution): Substitute x = 0. Both the numerator and denominator become zero, so the limit has the indeterminate form 0/0.\n  limit(sin(x) / x, x, 0)\n  -> 0 / 0\n  Verified by exact arithmetic: Direct substitution gives zero in both parts of the quotient.\n  Numerator: evaluate_at_index(sin(x), x, 0) = 0\n  Denominator: evaluate_at_index(x, x, 0) = 0\nStep 2 (Apply L'H\u00f4pital's rule): Differentiate the numerator and denominator separately, then form their new quotient inside the limit.\n  limit(sin(x) / x, x, 0)\n  -> limit(cos(x) / 1, x, 0)\n  Verified by differentiation: L'H\u00f4pital's rule preserves the limit because the quotient has the indeterminate form 0/0.\n  Differentiate the numerator: diff(sin(x), x) = cos(x)\n  Differentiate the denominator: diff(x, x) = 1\nStep 3 (Substitute into the transformed limit): The transformed quotient is now defined at x = 0, so substitute the approach value and simplify.\n  limit(cos(x) / 1, x, 0)\n  -> 1\n  Verified by exact arithmetic: Direct substitution in the differentiated quotient is defined.\n  Standard identity check: limit(sin(x) / x, x, 0) = 1\nResult: 1",
+   "raw_output": "Input: limit(sin(x)/x, x, 0)\nStep 1 (Check direct substitution): Evaluate the numerator and denominator as x -> 0. Both are zero, so the limit has the indeterminate form 0/0.\n  limit(sin(x) / x, x, 0)\n  -> 0 / 0\n  Verified by exact arithmetic: Direct evaluation yields the indeterminate form 0/0.\n  Numerator: evaluate_at_index(sin(x), x, 0) = 0\n  Denominator: evaluate_at_index(x, x, 0) = 0\nStep 2 (Apply L'H\u00f4pital's rule): Differentiate the numerator and denominator separately, then simplify their new quotient inside the limit.\n  limit(sin(x) / x, x, 0)\n  -> limit(cos(x) / 1, x, 0)\n  Verified by differentiation: L'H\u00f4pital's rule preserves the limit because the quotient has the indeterminate form 0/0.\n  Differentiate the numerator: diff(sin(x), x) = cos(x)\n  Differentiate the denominator: diff(x, x) = 1\nStep 3 (Substitute into the transformed limit): The transformed quotient is now defined as x -> 0, so substitute the limiting values and simplify.\n  limit(cos(x) / 1, x, 0)\n  -> 1\n  Verified by exact arithmetic: Direct evaluation of the differentiated quotient is defined.\n  Standard identity check: limit(sin(x) / x, x, 0) = 1\nResult: 1",
    "raw_answer_canonical": {
     "kind": "expr",
     "text": "1"
@@ -13171,7 +13492,7 @@
    "raw_steps": [
     {
      "rule": "Check direct substitution",
-     "description": "Substitute x = 0. Both the numerator and denominator become zero, so the limit has the indeterminate form 0/0.",
+     "description": "Evaluate the numerator and denominator as x -> 0. Both are zero, so the limit has the indeterminate form 0/0.",
      "before": "limit(sin(x) / x, x, 0)",
      "after": "0 / 0",
      "notes": [
@@ -13184,12 +13505,12 @@
        "evaluate_at_index(x, x, 0) = 0"
       ]
      ],
-     "verification": "exact arithmetic: Direct substitution gives zero in both parts of the quotient.",
+     "verification": "exact arithmetic: Direct evaluation yields the indeterminate form 0/0.",
      "constraints": []
     },
     {
      "rule": "Apply L'H\u00f4pital's rule",
-     "description": "Differentiate the numerator and denominator separately, then form their new quotient inside the limit.",
+     "description": "Differentiate the numerator and denominator separately, then simplify their new quotient inside the limit.",
      "before": "limit(sin(x) / x, x, 0)",
      "after": "limit(cos(x) / 1, x, 0)",
      "notes": [
@@ -13207,7 +13528,7 @@
     },
     {
      "rule": "Substitute into the transformed limit",
-     "description": "The transformed quotient is now defined at x = 0, so substitute the approach value and simplify.",
+     "description": "The transformed quotient is now defined as x -> 0, so substitute the limiting values and simplify.",
      "before": "limit(cos(x) / 1, x, 0)",
      "after": "1",
      "notes": [
@@ -13216,7 +13537,7 @@
        "limit(sin(x) / x, x, 0) = 1"
       ]
      ],
-     "verification": "exact arithmetic: Direct substitution in the differentiated quotient is defined.",
+     "verification": "exact arithmetic: Direct evaluation of the differentiated quotient is defined.",
      "constraints": []
     }
    ],
@@ -13279,12 +13600,6 @@
       "workings_tied_to_answer": null
      }
     },
-    "manual": {
-     "reviewer": "model_review (Claude) - requires human audit",
-     "confidence": "medium",
-     "justification": "Valid L'Hopital derivation with correct explanations. Pedagogical caveat: L'Hopital for sin(x)/x is circular in many curricula; not penalised.",
-     "adjusted": {}
-    },
     "final": {
      "correctness": 3,
      "completeness": 2,
@@ -13297,13 +13612,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 5.13813099678373,
-   "wall_ms": 8.00083699868992,
+   "time_first_call_ms": 8.000604997505434,
+   "wall_ms": 10.381977001088671,
    "warm_times_ms": [
-    6.27141899894923,
-    7.680785005504731
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 6.97610200222698,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -13311,8 +13629,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "H02",
    "category": "H",
    "operation": "limit",
@@ -13433,13 +13751,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 41.53102700365707,
-   "wall_ms": 44.004604998917785,
+   "time_first_call_ms": 45.066056001815014,
+   "wall_ms": 51.990724001370836,
    "warm_times_ms": [
-    44.27785000007134,
-    45.73302499920828
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 45.00543749963981,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -13447,8 +13768,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "H03",
    "category": "H",
    "operation": "limit",
@@ -13568,13 +13889,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 181.699638000282,
-   "wall_ms": 180.01883500255644,
+   "time_first_call_ms": 15.420634998008609,
+   "wall_ms": 21.96696199825965,
    "warm_times_ms": [
-    190.32069900276838,
-    190.5439469992416
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 190.432323001005,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -13582,8 +13906,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "H04",
    "category": "H",
    "operation": "limit",
@@ -13603,7 +13927,7 @@
    ],
    "adapter_overrides": false,
    "domain_assumption_passed": true,
-   "raw_output": "Input: limit((1 - cos(x))/x^2, x, 0)\nStep 1 (Check direct substitution): Substitute x = 0. Both the numerator and denominator become zero, so the limit has the indeterminate form 0/0.\n  limit((1 - cos(x)) / x ^ 2, x, 0)\n  -> 0 / 0\n  Verified by exact arithmetic: Direct substitution gives zero in both parts of the quotient.\n  Numerator: evaluate_at_index(1 - cos(x), x, 0) = 0\n  Denominator: evaluate_at_index(x ^ 2, x, 0) = 0\nStep 2 (Apply L'H\u00f4pital's rule): Differentiate the numerator and denominator separately, then form their new quotient inside the limit.\n  limit((1 - cos(x)) / x ^ 2, x, 0)\n  -> limit(sin(x) / (2 * x), x, 0)\n  Verified by differentiation: L'H\u00f4pital's rule preserves the limit because the quotient has the indeterminate form 0/0.\n  Differentiate the numerator: diff(1 - cos(x), x) = sin(x)\n  Differentiate the denominator: diff(x ^ 2, x) = 2 * x\nStep 3 (Apply L'H\u00f4pital's rule again): Direct substitution is still 0/0, so differentiate the new numerator and denominator once more.\n  limit(sin(x) / (2 * x), x, 0)\n  -> limit(cos(x) / 2, x, 0)\n  Verified by differentiation: L'H\u00f4pital's rule preserves the limit because the quotient has the indeterminate form 0/0.\n  Differentiate the numerator: diff(sin(x), x) = cos(x)\n  Differentiate the denominator: diff(2 * x, x) = 2\nStep 4 (Substitute into the transformed limit): The transformed quotient is now defined at x = 0, so substitute the approach value and simplify.\n  limit(cos(x) / 2, x, 0)\n  -> 1/2\n  Verified by exact arithmetic: Direct substitution in the differentiated quotient is defined.\n  Standard identity check: limit((1 - cos(x)) / x ^ 2, x, 0) = 1/2\nResult: 1/2",
+   "raw_output": "Input: limit((1 - cos(x))/x^2, x, 0)\nStep 1 (Check direct substitution): Evaluate the numerator and denominator as x -> 0. Both are zero, so the limit has the indeterminate form 0/0.\n  limit((1 - cos(x)) / x ^ 2, x, 0)\n  -> 0 / 0\n  Verified by exact arithmetic: Direct evaluation yields the indeterminate form 0/0.\n  Numerator: evaluate_at_index(1 - cos(x), x, 0) = 0\n  Denominator: evaluate_at_index(x ^ 2, x, 0) = 0\nStep 2 (Apply L'H\u00f4pital's rule): Differentiate the numerator and denominator separately, then simplify their new quotient inside the limit.\n  limit((1 - cos(x)) / x ^ 2, x, 0)\n  -> limit(sin(x) / (2 * x), x, 0)\n  Verified by differentiation: L'H\u00f4pital's rule preserves the limit because the quotient has the indeterminate form 0/0.\n  Differentiate the numerator: diff(1 - cos(x), x) = sin(x)\n  Differentiate the denominator: diff(x ^ 2, x) = 2 * x\nStep 3 (Apply L'H\u00f4pital's rule again): The transformed quotient still has the indeterminate form 0/0, so differentiate the numerator and denominator once more.\n  limit(sin(x) / (2 * x), x, 0)\n  -> limit(cos(x) / 2, x, 0)\n  Verified by differentiation: L'H\u00f4pital's rule preserves the limit because the quotient has the indeterminate form 0/0.\n  Differentiate the numerator: diff(sin(x), x) = cos(x)\n  Differentiate the denominator: diff(2 * x, x) = 2\nStep 4 (Substitute into the transformed limit): The transformed quotient is now defined as x -> 0, so substitute the limiting values and simplify.\n  limit(cos(x) / 2, x, 0)\n  -> 1/2\n  Verified by exact arithmetic: Direct evaluation of the differentiated quotient is defined.\n  Standard identity check: limit((1 - cos(x)) / x ^ 2, x, 0) = 1/2\nResult: 1/2",
    "raw_answer_canonical": {
     "kind": "expr",
     "text": "1/2"
@@ -13611,7 +13935,7 @@
    "raw_steps": [
     {
      "rule": "Check direct substitution",
-     "description": "Substitute x = 0. Both the numerator and denominator become zero, so the limit has the indeterminate form 0/0.",
+     "description": "Evaluate the numerator and denominator as x -> 0. Both are zero, so the limit has the indeterminate form 0/0.",
      "before": "limit((1 - cos(x)) / x ^ 2, x, 0)",
      "after": "0 / 0",
      "notes": [
@@ -13624,12 +13948,12 @@
        "evaluate_at_index(x ^ 2, x, 0) = 0"
       ]
      ],
-     "verification": "exact arithmetic: Direct substitution gives zero in both parts of the quotient.",
+     "verification": "exact arithmetic: Direct evaluation yields the indeterminate form 0/0.",
      "constraints": []
     },
     {
      "rule": "Apply L'H\u00f4pital's rule",
-     "description": "Differentiate the numerator and denominator separately, then form their new quotient inside the limit.",
+     "description": "Differentiate the numerator and denominator separately, then simplify their new quotient inside the limit.",
      "before": "limit((1 - cos(x)) / x ^ 2, x, 0)",
      "after": "limit(sin(x) / (2 * x), x, 0)",
      "notes": [
@@ -13647,7 +13971,7 @@
     },
     {
      "rule": "Apply L'H\u00f4pital's rule again",
-     "description": "Direct substitution is still 0/0, so differentiate the new numerator and denominator once more.",
+     "description": "The transformed quotient still has the indeterminate form 0/0, so differentiate the numerator and denominator once more.",
      "before": "limit(sin(x) / (2 * x), x, 0)",
      "after": "limit(cos(x) / 2, x, 0)",
      "notes": [
@@ -13665,7 +13989,7 @@
     },
     {
      "rule": "Substitute into the transformed limit",
-     "description": "The transformed quotient is now defined at x = 0, so substitute the approach value and simplify.",
+     "description": "The transformed quotient is now defined as x -> 0, so substitute the limiting values and simplify.",
      "before": "limit(cos(x) / 2, x, 0)",
      "after": "1/2",
      "notes": [
@@ -13674,7 +13998,7 @@
        "limit((1 - cos(x)) / x ^ 2, x, 0) = 1/2"
       ]
      ],
-     "verification": "exact arithmetic: Direct substitution in the differentiated quotient is defined.",
+     "verification": "exact arithmetic: Direct evaluation of the differentiated quotient is defined.",
      "constraints": []
     }
    ],
@@ -13749,13 +14073,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 49.430027000198606,
-   "wall_ms": 52.005441997607704,
+   "time_first_call_ms": 50.898440000310075,
+   "wall_ms": 59.87884200294502,
    "warm_times_ms": [
-    59.722525998950005,
-    60.4259230021853
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 60.07422450056765,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -13763,8 +14090,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "I01",
    "category": "I",
    "operation": "solve_system",
@@ -13917,13 +14244,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 12.681593994784635,
-   "wall_ms": 12.001256000075955,
+   "time_first_call_ms": 8.083544998953585,
+   "wall_ms": 16.81742400251096,
    "warm_times_ms": [
-    16.527136001968756,
-    17.11792399873957
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 16.822530000354163,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -13931,8 +14261,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "I02",
    "category": "I",
    "operation": "det",
@@ -13958,7 +14288,7 @@
    ],
    "adapter_overrides": false,
    "domain_assumption_passed": true,
-   "raw_output": "Input: det(matrix([[1, 2], [3, 4]]))\nStep 1 (Apply the 2 by 2 determinant formula): For a 2 by 2 matrix, multiply the main diagonal and subtract the product of the other diagonal.\n  det(matrix([[1, 2], [3, 4]]))\n  -> 1 * 4 - 2 * 3\n  Verified by symbolic equivalence: The formula a*d - b*c is the determinant of a 2 by 2 matrix.\n  Matrix: matrix([[1, 2], [3, 4]])\nStep 2 (Evaluate the products and subtract): Multiply each diagonal pair and subtract the results exactly.\n  1 * 4 - 2 * 3\n  -> -2\n  Verified by exact arithmetic: The evaluated formula equals the backend determinant.\n  Main diagonal product: 4\n  Other diagonal product: 6\nResult: -2",
+   "raw_output": "Input: det(matrix([[1, 2], [3, 4]]))\nStep 1 (Apply the 2 by 2 determinant formula): For a 2 by 2 matrix, multiply the main diagonal and subtract the product of the other diagonal.\n  det(matrix([[1, 2], [3, 4]]))\n  -> 4 - 2 * 3\n  Verified by symbolic equivalence: The formula a*d - b*c is the determinant of a 2 by 2 matrix.\n  Matrix: matrix([[1, 2], [3, 4]])\nStep 2 (Evaluate the products and subtract): Multiply each diagonal pair and subtract the results exactly.\n  4 - 2 * 3\n  -> -2\n  Verified by exact arithmetic: The evaluated formula equals the backend determinant.\n  Main diagonal product: 4\n  Other diagonal product: 6\nResult: -2",
    "raw_answer_canonical": {
     "kind": "expr",
     "text": "-2"
@@ -13968,7 +14298,7 @@
      "rule": "Apply the 2 by 2 determinant formula",
      "description": "For a 2 by 2 matrix, multiply the main diagonal and subtract the product of the other diagonal.",
      "before": "det(matrix([[1, 2], [3, 4]]))",
-     "after": "1 * 4 - 2 * 3",
+     "after": "4 - 2 * 3",
      "notes": [
       [
        "Matrix",
@@ -13981,7 +14311,7 @@
     {
      "rule": "Evaluate the products and subtract",
      "description": "Multiply each diagonal pair and subtract the results exactly.",
-     "before": "1 * 4 - 2 * 3",
+     "before": "4 - 2 * 3",
      "after": "-2",
      "notes": [
       [
@@ -14068,13 +14398,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 1.3359810036490671,
-   "wall_ms": 4.000419001386035,
+   "time_first_call_ms": 4.000302003987599,
+   "wall_ms": 5.9157889991183765,
    "warm_times_ms": [
-    1.2729099980788305,
-    1.296873000683263
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4.000300003099255
    ],
-   "warm_median_ms": 1.2848914993810467,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -14082,8 +14415,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "I03",
    "category": "I",
    "operation": "inverse",
@@ -14256,13 +14589,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 3.182927001034841,
-   "wall_ms": 4.0004179973038845,
+   "time_first_call_ms": 4.000303000793792,
+   "wall_ms": 5.791873998532537,
    "warm_times_ms": [
-    3.054804001294542,
-    3.0977170026744716
+    0.0,
+    0.0,
+    0.0,
+    0.21641000057570636,
+    0.2860950044123456
    ],
-   "warm_median_ms": 3.076260501984507,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -14270,8 +14606,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "I04",
    "category": "I",
    "operation": "rref",
@@ -14427,13 +14763,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 2.2150220029288903,
-   "wall_ms": 4.000418004579842,
+   "time_first_call_ms": 4.0003019967116416,
+   "wall_ms": 3.8208269979804754,
    "warm_times_ms": [
-    1.9879169994965196,
-    2.115476003382355
+    0.0,
+    0.25070200354093686,
+    0.25350000214530155,
+    0.2572349985712208,
+    0.3182860018569045
    ],
-   "warm_median_ms": 2.0516965014394373,
+   "warm_median_ms": 0.25350000214530155,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -14441,8 +14780,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "J01",
    "category": "J",
    "operation": "dsolve",
@@ -14587,13 +14926,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 292.85426000569714,
-   "wall_ms": 292.0305549996556,
+   "time_first_call_ms": 28.002115002891514,
+   "wall_ms": 33.13482800149359,
    "warm_times_ms": [
-    296.6325620000134,
-    298.97935500048334
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4.000299995823298
    ],
-   "warm_median_ms": 297.8059585002484,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -14601,8 +14943,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "J02",
    "category": "J",
    "operation": "dsolve",
@@ -14747,13 +15089,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 266.861134005012,
-   "wall_ms": 268.02804299950367,
+   "time_first_call_ms": 26.00492799683707,
+   "wall_ms": 32.57410600053845,
    "warm_times_ms": [
-    278.522027998406,
-    285.1197959971614
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 281.8209119977837,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -14761,8 +15106,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "J03",
    "category": "J",
    "operation": "partial_derivative",
@@ -14880,13 +15225,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 13.86004999949364,
-   "wall_ms": 16.00167399737984,
+   "time_first_call_ms": 4.486496000026818,
+   "wall_ms": 14.053247003175784,
    "warm_times_ms": [
-    13.330998001038097,
-    18.83552400249755
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 16.083261001767823,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -14894,8 +15242,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "J04",
    "category": "J",
    "operation": "gradient",
@@ -15060,13 +15408,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 39.680296009464655,
-   "wall_ms": 40.004185000725556,
+   "time_first_call_ms": 35.33937700558454,
+   "wall_ms": 43.395271997724194,
    "warm_times_ms": [
-    44.54287300177384,
-    53.52174400468357
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 49.032308503228705,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -15074,8 +15425,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "K01",
    "category": "K",
    "operation": "partial_fractions",
@@ -15195,13 +15546,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 18.60156800103141,
-   "wall_ms": 20.002092998765875,
+   "time_first_call_ms": 16.991732001770288,
+   "wall_ms": 25.104246000410058,
    "warm_times_ms": [
-    21.354320997488685,
-    21.653700998285785
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 21.504010997887235,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -15209,8 +15563,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "K02",
    "category": "K",
    "operation": "solve",
@@ -15228,41 +15582,23 @@
    ],
    "adapter_overrides": false,
    "domain_assumption_passed": true,
-   "raw_output": "Input: solve(x^3 - 1 = 0, x)\nStep 1 (Factor the polynomial): Rewrite the polynomial as a product of lower-degree factors.\n  Eq(x ^ 3 - 1, 0)\n  -> Eq((x - 1) * (x ^ 2 + x + 1), 0)\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nStep 2 (Apply the zero-product property): At least one factor must equal zero, so solve each factor separately.\n  Eq((x - 1) * (x ^ 2 + x + 1), 0)\n  -> [Eq(x - 1, 0), Eq(x ^ 2 + x + 1, 0)]\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nStep 3 (List all solutions): Solve the lower-degree equations and keep the values allowed by the original domain, including non-real roots when they arise.\n  [Eq(x - 1, 0), Eq(x ^ 2 + x + 1, 0)]\n  -> [Eq(x, 1), Eq(x, -1 / 2 - sqrt(3) * i / 2), Eq(x, -1 / 2 + sqrt(3) * i / 2)]\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nResult: [{x: 1}, {x: -1 / 2 - sqrt(3) * i / 2}, {x: -1 / 2 + sqrt(3) * i / 2}]",
+   "raw_output": "Input: solve(x^3 - 1 = 0, x)\nStep 1 (Solve the equation symbolically): Isolate the unknown over the requested domain and verify each candidate root.\n  x ^ 3 - 1 = 0\n  -> [{x: 1}, {x: -1/2 - sqrt(3)*I/2}, {x: -1/2 + sqrt(3)*I/2}]\n  Verified by backend identity: The exact operation completed and crossed the validated typed boundary.\nResult: [{x: 1}, {x: -1/2 - sqrt(3) * i / 2}, {x: -1/2 + sqrt(3) * i / 2}]",
    "raw_answer_canonical": {
     "kind": "solutions",
     "values": [
      "1",
-     "-1 / 2 - sqrt(3) * i / 2",
-     "-1 / 2 + sqrt(3) * i / 2"
+     "-1/2 - sqrt(3) * i / 2",
+     "-1/2 + sqrt(3) * i / 2"
     ]
    },
    "raw_steps": [
     {
-     "rule": "Factor the polynomial",
-     "description": "Rewrite the polynomial as a product of lower-degree factors.",
-     "before": "Eq(x ^ 3 - 1, 0)",
-     "after": "Eq((x - 1) * (x ^ 2 + x + 1), 0)",
+     "rule": "Solve the equation symbolically",
+     "description": "Isolate the unknown over the requested domain and verify each candidate root.",
+     "before": "x ^ 3 - 1 = 0",
+     "after": "[{x: 1}, {x: -1/2 - sqrt(3)*I/2}, {x: -1/2 + sqrt(3)*I/2}]",
      "notes": [],
-     "verification": "solution-set equivalence: Both forms have the same solution set for the target variable.",
-     "constraints": []
-    },
-    {
-     "rule": "Apply the zero-product property",
-     "description": "At least one factor must equal zero, so solve each factor separately.",
-     "before": "Eq((x - 1) * (x ^ 2 + x + 1), 0)",
-     "after": "[Eq(x - 1, 0), Eq(x ^ 2 + x + 1, 0)]",
-     "notes": [],
-     "verification": "solution-set equivalence: Both forms have the same solution set for the target variable.",
-     "constraints": []
-    },
-    {
-     "rule": "List all solutions",
-     "description": "Solve the lower-degree equations and keep the values allowed by the original domain, including non-real roots when they arise.",
-     "before": "[Eq(x - 1, 0), Eq(x ^ 2 + x + 1, 0)]",
-     "after": "[Eq(x, 1), Eq(x, -1 / 2 - sqrt(3) * i / 2), Eq(x, -1 / 2 + sqrt(3) * i / 2)]",
-     "notes": [],
-     "verification": "solution-set equivalence: Both forms have the same solution set for the target variable.",
+     "verification": "backend identity: The exact operation completed and crossed the validated typed boundary.",
      "constraints": []
     }
    ],
@@ -15284,7 +15620,7 @@
      "(-1 - I*sqrt(3))/2"
     ]
    },
-   "actual": "{1, -1 / 2 - sqrt(3) * i / 2, -1 / 2 + sqrt(3) * i / 2}",
+   "actual": "{1, -1/2 - sqrt(3) * i / 2, -1/2 + sqrt(3) * i / 2}",
    "status": "valid",
    "status_detail": "",
    "value_correct": true,
@@ -15305,22 +15641,22 @@
    "constant_shown": null,
    "derivation": {
     "available": true,
-    "n_steps": 3,
+    "n_steps": 1,
     "scored": true,
     "automated": {
      "correctness": 3,
-     "completeness": 1,
+     "completeness": 0,
      "explanation": 2,
      "consistency": 1,
      "domain": 1,
      "presentation": 1
     },
-    "automated_total": 9,
+    "automated_total": 8,
     "evidence": {
      "correctness": "no invalid step found (0 transitions auto-checked)",
-     "milestones_hit": "2/4",
-     "mean_explanation_per_step": 1.67,
-     "substantive_steps": 3,
+     "milestones_hit": "0/4",
+     "mean_explanation_per_step": 2.0,
+     "substantive_steps": 1,
      "steps_auto_checked": 0,
      "invalid_steps": 0,
      "opaque_steps": 0,
@@ -15332,23 +15668,26 @@
     },
     "final": {
      "correctness": 3,
-     "completeness": 1,
+     "completeness": 0,
      "explanation": 2,
      "consistency": 1,
      "domain": 1,
      "presentation": 1
     },
-    "final_total": 9
+    "final_total": 8
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 173.80967899953248,
-   "wall_ms": 176.0184160011704,
+   "time_first_call_ms": 93.26547000091523,
+   "wall_ms": 100.17660899757175,
    "warm_times_ms": [
-    43.61062599491561,
-    45.336423005210236
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 44.47352450006292,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -15356,8 +15695,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "K03",
    "category": "K",
    "operation": "nsolve",
@@ -15508,13 +15847,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 12.625398005184252,
-   "wall_ms": 12.001256000075955,
+   "time_first_call_ms": 8.366989997739438,
+   "wall_ms": 15.081823003129102,
    "warm_times_ms": [
-    14.44242500292603,
-    15.317458994104527
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.16978399798972532
    ],
-   "warm_median_ms": 14.879941998515278,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -15522,8 +15864,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "K04",
    "category": "K",
    "operation": "nsolve",
@@ -15641,13 +15983,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 116.63037900143536,
-   "wall_ms": 116.01213800167898,
+   "time_first_call_ms": 132.00989000324626,
+   "wall_ms": 134.89759100048104,
    "warm_times_ms": [
-    40.73167100432329,
-    43.29560400219634
+    0.0,
+    0.0,
+    0.0,
+    0.18369000463280827,
+    0.18801599799189717
    ],
-   "warm_median_ms": 42.013637503259815,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": true,
@@ -15657,8 +16002,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "L01",
    "category": "L",
    "operation": "solve",
@@ -15837,13 +16182,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 54.78951500117546,
-   "wall_ms": 56.005858998105396,
+   "time_first_call_ms": 53.90895500022452,
+   "wall_ms": 62.730985999223776,
    "warm_times_ms": [
-    40.79577400261769,
-    41.485084999294486
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 41.14042950095609,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -15851,8 +16199,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "L02",
    "category": "L",
    "operation": "solve",
@@ -16028,13 +16376,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 78.60196000547148,
-   "wall_ms": 76.00795300095342,
+   "time_first_call_ms": 77.76142100192374,
+   "wall_ms": 87.8163340021274,
    "warm_times_ms": [
-    78.21964399772696,
-    78.42289499967592
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 78.32126949870144,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -16042,8 +16393,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "L03",
    "category": "L",
    "operation": "simplify",
@@ -16060,19 +16411,19 @@
    ],
    "adapter_overrides": false,
    "domain_assumption_passed": true,
-   "raw_output": "Input: simplify(sqrt(x^2))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  sqrt(x ^ 2)\n  -> abs(x)\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: abs(x)",
+   "raw_output": "Input: simplify(sqrt(x^2))\nStep 1 (Apply real square and absolute-value identity |x|^2 = x^2): Over real numbers, sqrt(x^2) = |x| and |x|^2 = x^2, so the terms cancel.\n  sqrt(x ^ 2)\n  -> abs(x)\n  Verified by symbolic equivalence: Verified real absolute-value/square identity.\nResult: abs(x)",
    "raw_answer_canonical": {
     "kind": "expr",
     "text": "abs(x)"
    },
    "raw_steps": [
     {
-     "rule": "Apply algebraic identities",
-     "description": "Use the applicable function identities, then simplify the arithmetic.",
+     "rule": "Apply real square and absolute-value identity |x|^2 = x^2",
+     "description": "Over real numbers, sqrt(x^2) = |x| and |x|^2 = x^2, so the terms cancel.",
      "before": "sqrt(x ^ 2)",
      "after": "abs(x)",
      "notes": [],
-     "verification": "symbolic equivalence: Simplifying the difference between both expressions gives zero.",
+     "verification": "symbolic equivalence: Verified real absolute-value/square identity.",
      "constraints": []
     }
    ],
@@ -16117,10 +16468,10 @@
      "completeness": 2,
      "explanation": 1,
      "consistency": 1,
-     "domain": 0,
+     "domain": 1,
      "presentation": 1
     },
-    "automated_total": 8,
+    "automated_total": 9,
     "evidence": {
      "correctness": "no invalid step found (2 transitions auto-checked)",
      "milestones_hit": "1/1",
@@ -16140,20 +16491,23 @@
      "completeness": 2,
      "explanation": 1,
      "consistency": 1,
-     "domain": 0,
+     "domain": 1,
      "presentation": 1
     },
-    "final_total": 8
+    "final_total": 9
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.8209020015783608,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 0.9480849985266104,
    "warm_times_ms": [
-    2.057484001852572,
-    2.1541039968724363
+    0.0,
+    0.12221100041642785,
+    0.12476000119931996,
+    0.13430700346361846,
+    0.13674799993168563
    ],
-   "warm_median_ms": 2.105793999362504,
+   "warm_median_ms": 0.12476000119931996,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -16161,8 +16515,8 @@
   },
   {
    "solver": "stepsolver",
-   "solver_version": "0.1.0",
-   "solver_commit": "907936f",
+   "solver_version": "0.2.0",
+   "solver_commit": "b895acc+local",
    "case_id": "L04",
    "category": "L",
    "operation": "solve",
@@ -16285,13 +16639,16 @@
    },
    "unsupported_reason": null,
    "error": null,
-   "time_first_call_ms": 0.4530909936875105,
-   "wall_ms": 0.0,
+   "time_first_call_ms": 0.0,
+   "wall_ms": 1.3172199978725985,
    "warm_times_ms": [
-    0.5143460002727807,
-    0.5302770005073398
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
-   "warm_median_ms": 0.5223115003900602,
+   "warm_median_ms": 0.0,
    "repeatable": true,
    "timeout": false,
    "manual_review_flag": false,
@@ -16299,10 +16656,17 @@
   }
  ],
  "stale_manual_reviews": [
+  "stepsolver|A04",
   "stepsolver|A07",
+  "stepsolver|A08",
   "stepsolver|B06",
   "stepsolver|C07",
   "stepsolver|D04",
+  "stepsolver|E04",
+  "stepsolver|E06",
+  "stepsolver|E07",
+  "stepsolver|E08",
+  "stepsolver|H01",
   "stepsolver|I03",
   "stepsolver|J01",
   "stepsolver|L02"

@@ -106,7 +106,11 @@ class SympyMatrixStepBuilder:
         method: VerificationMethod,
         detail: str,
         notes: tuple[StepNote, ...] = (),
+        kind: str | None = None,
+        focus: Expression | None = None,
     ) -> SolutionStep:
+        resolved_kind = "analysis" if kind is None and before == after else kind
+        resolved_focus = before if resolved_kind == "analysis" and focus is None else focus
         return SolutionStep(
             rule=rule,
             before=before,
@@ -114,6 +118,8 @@ class SympyMatrixStepBuilder:
             explanation=explanation,
             verification=Verification(method=method, detail=detail),
             notes=notes,
+            kind=resolved_kind,
+            focus=resolved_focus,
         )
 
     @staticmethod

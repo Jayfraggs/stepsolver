@@ -1,56 +1,55 @@
 {
-  "sympy-direct": {
-    "installed": true,
-    "install_seconds": 0.0,
-    "runtime_deps": 1,
-    "python_requires": ">=3.12",
-    "licence": "BSD-3-Clause",
-    "licence_class": "permissive",
-    "source": "local Poetry venv",
-    "tests": {
-      "static_test_functions": 0,
-      "own_suite": {
-        "run": false
-      }
-    }
-  },
-  "smartsolver": {
-    "installed": false,
-    "install_error": "Skipped: external repository clone disabled in offline local benchmark.",
-    "source": "external",
-    "tests": {
-      "static_test_functions": 0,
-      "own_suite": {
-        "run": false
-      }
-    }
-  },
-  "stepsolver": {
-    "installed": true,
-    "install_seconds": 0.0,
-    "commit": "6c4f84d",
-    "url": "/home/antigravity/Jayfraggs/stepsolver",
-    "ref": "main",
-    "source": "local main (/home/antigravity/Jayfraggs/stepsolver)",
-    "licence": "MIT",
-    "licence_class": "permissive",
-    "runtime_deps": 1,
-    "source_dir": "/home/antigravity/Jayfraggs/stepsolver",
-    "checkout_dir": "/home/antigravity/Jayfraggs/stepsolver",
-    "history": {
-      "commits": 50,
-      "authors": 2,
-      "age_days": 120,
-      "days_since_last_commit": 0,
-      "tags": 0
-    },
-    "tests": {
-      "static_test_functions": 485,
-      "own_suite": {
-        "run": true,
-        "passed": 955,
-        "failed": 0
-      }
-    }
+ "sympy-direct": {
+  "installed": true,
+  "install_seconds": 0.0,
+  "runtime_deps": 1,
+  "python_requires": ">=3.12",
+  "licence": "BSD-3-Clause",
+  "licence_class": "permissive",
+  "source": "local Poetry venv",
+  "commit": null,
+  "tests": {
+   "static_test_functions": 0,
+   "own_suite": {
+    "run": false
+   }
   }
+ },
+ "smartsolver": {
+  "installed": false,
+  "install_error": "Skipped: external repository clone disabled in offline local benchmark.",
+  "source": "external",
+  "tests": {
+   "static_test_functions": 0,
+   "own_suite": {
+    "run": false
+   }
+  }
+ },
+ "stepsolver": {
+  "installed": true,
+  "install_seconds": 0.0,
+  "commit": "b895acc+local",
+  "url": "/home/antigravity/Jayfraggs/stepsolver",
+  "ref": "main",
+  "source": "local main (/home/antigravity/Jayfraggs/stepsolver) @ b895acc+local",
+  "licence": "MIT",
+  "licence_class": "permissive",
+  "runtime_deps": 1,
+  "source_dir": "/home/antigravity/Jayfraggs/stepsolver/src",
+  "checkout_dir": "/home/antigravity/Jayfraggs/stepsolver",
+  "history": {
+   "commits": 74,
+   "authors": 3,
+   "age_days": 0,
+   "days_since_last_commit": 0,
+   "tags": 0
+  },
+  "tests": {
+   "static_test_functions": 597,
+   "own_suite": {
+    "run": false
+   }
+  }
+ }
 }

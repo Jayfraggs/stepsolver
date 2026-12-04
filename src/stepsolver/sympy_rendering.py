@@ -28,6 +28,7 @@ from stepsolver.derivation.model import (
     BackendExpression,
     BackendGrouped,
     BackendIdentity,
+    BackendIndexedProduct,
     BackendIntegral,
     BackendIntegrationByPartsRule,
     BackendIntroducedOperation,
@@ -67,10 +68,17 @@ class SympyDerivationRenderer:
 
     def solution_step(self, step: BackendDerivationStep) -> SolutionStep:
         """Convert one backend derivation step to the public step model."""
+        before_expr = self.derivation_expression(step.before)
+        after_expr = self.derivation_expression(step.after)
+        focus_expr = self.derivation_expression(step.focus) if step.focus is not None else None
+        kind_val = step.kind
+        if kind_val is None and before_expr == after_expr and focus_expr is None:
+            kind_val = "analysis"
+            focus_expr = before_expr
         return SolutionStep(
             rule=step.rule,
-            before=self.derivation_expression(step.before),
-            after=self.derivation_expression(step.after),
+            before=before_expr,
+            after=after_expr,
             explanation=step.explanation,
             explanation_parts=tuple(
                 part
@@ -96,6 +104,8 @@ class SympyDerivationRenderer:
                 )
                 for constraint in step.introduced_constraints
             ),
+            kind=kind_val,
+            focus=focus_expr,
         )
 
     def derivation_expression(
@@ -182,6 +192,16 @@ class SympyDerivationRenderer:
         if isinstance(value, BackendSigma):
             return FunctionCall(
                 name=Identifier(Operation.SUM.value),
+                arguments=(
+                    self.derivation_expression(value.expression),
+                    self._converter.from_sympy(value.variable),
+                    self._converter.from_sympy(value.lower),
+                    self._converter.from_sympy(value.upper),
+                ),
+            )
+        if isinstance(value, BackendIndexedProduct):
+            return FunctionCall(
+                name=Identifier(Operation.PRODUCT.value),
                 arguments=(
                     self.derivation_expression(value.expression),
                     self._converter.from_sympy(value.variable),

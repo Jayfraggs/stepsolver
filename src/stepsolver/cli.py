@@ -42,6 +42,7 @@ def _add_common_solve_flags(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--angle", choices=["radians", "degrees"], default="radians")
     parser.add_argument("--precision", type=int, default=None)
     parser.add_argument("--time-budget", type=int, default=None, dest="time_budget_ms")
+    parser.add_argument("--audit", action="store_true", help="Run step quality audit diagnostics.")
     parser.add_argument("--json", action="store_true", help="Emit versioned JSON payload.")
 
 
@@ -104,6 +105,7 @@ def _run_solve_like(
     opts: SolveOptions,
     *,
     as_json: bool,
+    audit: bool = False,
 ) -> int:
     source = query_src if query_src is not None else sys.stdin.read().strip()
     solver = Solver()
@@ -135,11 +137,23 @@ def _run_solve_like(
         print(text)
         return _exit_code_for_result(result)
 
-    print(
-        json.dumps(solve_payload(result).as_dict(), allow_nan=False)
-        if as_json
-        else format_ascii(result)
-    )
+    if as_json:
+        payload_dict = solve_payload(result).as_dict()
+        if audit:
+            from stepsolver.step_audit import audit_result  # ruff: ignore[import-outside-top-level]
+
+            payload_dict["audit"] = audit_result(result).as_dict()
+        print(json.dumps(payload_dict, allow_nan=False))
+    else:
+        print(format_ascii(result))
+        if audit:
+            from stepsolver.step_audit import audit_result  # ruff: ignore[import-outside-top-level]
+
+            report = audit_result(result)
+            status_lbl = "PASS" if report.passed else "FAIL"
+            print(f"Audit: {status_lbl} ({report.step_count} steps)")
+            for issue in report.issues:
+                print(f"  - [{issue.code}] {issue.message}")
     return _exit_code_for_result(result)
 
 
@@ -258,9 +272,10 @@ def _build_subcommand_parser() -> argparse.ArgumentParser:
 def _dispatch_subcommand(args: argparse.Namespace) -> int:
     opts = _options_from_args(args)
     as_json = bool(args.json)
+    audit = bool(getattr(args, "audit", False))
     cmd = str(args.command)
     if cmd in {"solve", "explain", "preview"}:
-        return _run_solve_like(cmd, args.query, opts, as_json=as_json)
+        return _run_solve_like(cmd, args.query, opts, as_json=as_json, audit=audit)
     if cmd == "analyze":
         return _run_analyze(args.expression, opts, as_json=as_json)
     if cmd == "graph":
@@ -292,7 +307,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         args = p_default.parse_args(raw_argv)
     except SystemExit as exc:
         return int(exc.code) if isinstance(exc.code, int) else _ERROR_EXIT_CODE
-    return _run_solve_like("solve", args.query, _options_from_args(args), as_json=bool(args.json))
+    return _run_solve_like(
+        "solve",
+        args.query,
+        _options_from_args(args),
+        as_json=bool(args.json),
+        audit=bool(getattr(args, "audit", False)),
+    )
 
 
 if __name__ == "__main__":

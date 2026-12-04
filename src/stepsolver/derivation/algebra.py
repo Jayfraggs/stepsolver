@@ -246,8 +246,8 @@ def _simplification_description(
         )
     elif _contains_function(expression):
         description = AlgebraStepDescription(
-            rule="Apply algebraic identities",
-            explanation="Use the applicable function identities, then simplify the arithmetic.",
+            rule="Simplify function expressions using standard identities",
+            explanation="Apply the matching function definition or identity and reduce exact terms.",
         )
     elif _has_like_term_sum(expression):
         description = AlgebraStepDescription(
@@ -265,10 +265,15 @@ def _simplification_description(
                 "the numerical coefficients."
             ),
         )
+    elif isinstance(expression, BinaryExpression) and expression.operator is BinaryOperator.POWER:
+        description = AlgebraStepDescription(
+            rule="Apply exponent laws",
+            explanation="Reduce exponents and bases using the standard laws of powers.",
+        )
     else:
         description = AlgebraStepDescription(
-            rule="Apply algebraic identities",
-            explanation="Use the applicable sign, power, and arithmetic identities to simplify.",
+            rule="Simplify the algebraic expression",
+            explanation="Apply exact arithmetic, power, and structural simplifications.",
         )
     return description
 

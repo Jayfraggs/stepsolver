@@ -78,6 +78,6 @@ Cases that needed a documented adapter override/normalisation/composition: none.
 
 - Restriction reporting is decided by text matching of reported constraints.
 - K03/K04 use the closest documented API; K04's reference differs from the specification's printed digits (specification typo).
-- Derivation completeness/explanation are regex/word-count proxies; a manual overlay applies only to the exact output it reviewed (16 applied, 7 stale and ignored).
+- Derivation completeness/explanation are regex/word-count proxies; a manual overlay applies only to the exact output it reviewed (9 applied, 14 stale and ignored).
 - Expression equivalence is symbolic where possible, otherwise numeric at exact rational sample points (flagged when numeric-only).
 

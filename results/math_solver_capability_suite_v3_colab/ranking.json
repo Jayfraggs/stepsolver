@@ -15,48 +15,54 @@
   "sympy-direct": false
  },
  "copeland": {
-  "sympy-direct": 1,
-  "stepsolver": 0
+  "sympy-direct": 0,
+  "stepsolver": 1
  },
  "copeland_order": [
-  "sympy-direct",
-  "stepsolver"
+  "stepsolver",
+  "sympy-direct"
  ],
  "head_to_head": {
   "sympy-direct>stepsolver": {
-   "a_only_weight": 27,
-   "b_only_weight": 17,
-   "margin": 10,
-   "a_only_cases": [
-    "CX07",
-    "CX08",
-    "CX09",
-    "CX16",
-    "CX17",
-    "CX18",
-    "SG01",
-    "SG02",
-    "SG03",
-    "SG04",
-    "SG05",
-    "SG06",
-    "SG07",
-    "SG08",
-    "SG13",
-    "SG15",
-    "IN12"
-   ]
+   "a_only_weight": 0,
+   "b_only_weight": 70,
+   "margin": -70,
+   "a_only_cases": []
   },
   "stepsolver>sympy-direct": {
-   "a_only_weight": 17,
-   "b_only_weight": 27,
-   "margin": -10,
+   "a_only_weight": 70,
+   "b_only_weight": 0,
+   "margin": 70,
    "a_only_cases": [
+    "TR04",
+    "TR05",
+    "TR10",
+    "TR13",
+    "TR14",
+    "TR15",
+    "TR16",
+    "TR17",
+    "TR18",
+    "TR19",
+    "SQ19",
     "SQ21",
     "LM34",
+    "IN01",
     "IN03",
+    "IN25",
     "DM01",
     "DM02",
+    "DM03",
+    "DM04",
+    "DM05",
+    "DM06",
+    "DM07",
+    "DM08",
+    "DM09",
+    "DM10",
+    "DM11",
+    "DM12",
+    "DM13",
     "DM14"
    ]
   }
@@ -68,10 +74,10 @@
     1.0
    ],
    "overall_ci95": [
-    70.17234179270366,
-    75.86823923039107
+    70.15226190474023,
+    75.84815934242764
    ],
-   "overall_mean": 73.09845387851777
+   "overall_mean": 73.07837399055434
   },
   "stepsolver": {
    "rank_probability": [
@@ -79,10 +85,10 @@
     0.0
    ],
    "overall_ci95": [
-    85.70489688675572,
-    90.8293567666198
+    97.2216925707901,
+    98.43733401887188
    ],
-   "overall_mean": 88.56814218301648
+   "overall_mean": 97.9063213568722
   }
  },
  "pairwise_prob_outranks": {
@@ -95,9 +101,9 @@
    "stepsolver": 1.0
   },
   "arbitrary reweighting (uniform over all weight vectors)": {
-   "sympy-direct": 0.0315,
-   "stepsolver": 0.9685
+   "sympy-direct": 0.0,
+   "stepsolver": 1.0
   }
  },
- "primary_vs_copeland_agree": false
+ "primary_vs_copeland_agree": true
 }

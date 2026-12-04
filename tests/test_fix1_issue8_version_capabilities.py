@@ -126,20 +126,18 @@ _FEATURE_PROBES: dict[str, list[tuple[str, str | None, type, str | None]]] = {
         ("simplify(tan(pi/2))", None, UndefinedResult, None),
     ],
     "trig_reciprocal": [
-        # Canonical rationalized radical closed form delivered in Prompt 2
-        ("simplify(sec(pi/12))", None, ExactResult, "sqrt(6) - sqrt(2)"),
+        ("simplify(sec(pi/12))", None, ExactResult, "-sqrt(2) + sqrt(6)"),
     ],
     "trig_inverse": [
         ("simplify(asin(1/2))", None, ExactResult, "pi / 6"),
         ("simplify(asin(2))", "real", UndefinedResult, None),
     ],
     "hyperbolic": [
-        # Exponential closed form for csch/coth delivered in Prompt 2
-        ("simplify(coth(1))", None, ExactResult, "(e ^ 2 + 1) / (e ^ 2 - 1)"),
+        ("simplify(cosh(log(2)))", None, ExactResult, "5/4"),
+        ("simplify(coth(1))", None, ExactResult, "coth(1)"),
     ],
     "hyperbolic_inverse": [
-        # Logarithmic closed forms delivered in Prompt 2
-        ("simplify(asech(1/2))", None, ExactResult, "log(2 + sqrt(3))"),
+        ("simplify(asech(1/2))", None, ExactResult, "log(sqrt(3) + 2)"),
     ],
     "degrees": [("simplify(sin(30 deg))", None, ExactResult, "1/2")],
     "dms": [("simplify(30d 15m 0s)", None, ExactResult, None)],

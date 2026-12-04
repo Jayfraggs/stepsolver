@@ -3,7 +3,7 @@
   "malformed_syntax": {
    "score": 0.5,
    "note": "raw Python exception SyntaxError (caught by adapter)",
-   "wall_ms": 4.000417000497691,
+   "wall_ms": 8.00058399909176,
    "reply": {
     "outcome": "error",
     "error": {
@@ -11,9 +11,9 @@
      "message": "invalid syntax (<string>, line 1)",
      "traceback_tail": "  File \"<string>\", line 1\n    Integer (2 )+*Integer (3 )\n                 ^\nSyntaxError: invalid syntax\n"
     },
-    "time_ms": 0.19005600188393146,
+    "time_ms": 0.21826400188729167,
     "req_id": "malformed_syntax",
-    "maxrss_kb": 46948
+    "maxrss_kb": 46884
    }
   },
   "unbalanced_parens": {
@@ -25,65 +25,65 @@
     "error": {
      "type": "TokenError",
      "message": "('unexpected EOF in multi-line statement', (1, 0))",
-     "traceback_tail": "  File \"/home/antigravity/.cache/pypoetry/virtualenvs/stepsolver-1CYq0jGR-py3.12/lib/python3.12/site-packages/sympy/parsing/sympy_parser.py\", line 1075, in parse_expr\n    code = stringify_expr(s, local_dict, global_dict, _transformations)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/antigravity/.cache/pypoetry/virtualenvs/stepsolver-1CYq0jGR-py3.12/lib/python3.12/site-packages/sympy/parsing/sympy_parser.py\", line 890, in stringify_expr\n    for toknum, tokval, _, _, _ in generate_tokens(input_code.readline):\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/pyenv/versions/3.12.16/lib/python3.12/tokenize.py\", line 590, in _generate_tokens_from_c_tokenizer\n    raise TokenError(msg, (e.lineno, e.offset)) from None\ntokenize.TokenError: ('unexpected EOF in multi-line statement', (1, 0))\n"
+     "traceback_tail": "  File \"/tmp/bench_math_solver_benchmark_colab_eu9jgc6l/envs/sympy/lib/python3.12/site-packages/sympy/parsing/sympy_parser.py\", line 1075, in parse_expr\n    code = stringify_expr(s, local_dict, global_dict, _transformations)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/bench_math_solver_benchmark_colab_eu9jgc6l/envs/sympy/lib/python3.12/site-packages/sympy/parsing/sympy_parser.py\", line 890, in stringify_expr\n    for toknum, tokval, _, _, _ in generate_tokens(input_code.readline):\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/pyenv/versions/3.12.16/lib/python3.12/tokenize.py\", line 590, in _generate_tokens_from_c_tokenizer\n    raise TokenError(msg, (e.lineno, e.offset)) from None\ntokenize.TokenError: ('unexpected EOF in multi-line statement', (1, 0))\n"
     },
-    "time_ms": 0.29753000126220286,
+    "time_ms": 0.17985799786401913,
     "req_id": "unbalanced_parens",
-    "maxrss_kb": 47076
+    "maxrss_kb": 47012
    }
   },
   "empty_input": {
    "score": 0.5,
    "note": "raw Python exception SyntaxError (caught by adapter)",
-   "wall_ms": 4.000418994110078,
+   "wall_ms": 0.0,
    "reply": {
     "outcome": "error",
     "error": {
      "type": "SyntaxError",
      "message": "invalid syntax (<string>, line 0)",
-     "traceback_tail": "  File \"/home/antigravity/.cache/pypoetry/virtualenvs/stepsolver-1CYq0jGR-py3.12/lib/python3.12/site-packages/sympy/parsing/sympy_parser.py\", line 905, in eval_expr\n    expr = eval(\n           ^^^^^\n  File \"<string>\", line 0\n    \nSyntaxError: invalid syntax\n"
+     "traceback_tail": "  File \"/tmp/bench_math_solver_benchmark_colab_eu9jgc6l/envs/sympy/lib/python3.12/site-packages/sympy/parsing/sympy_parser.py\", line 905, in eval_expr\n    expr = eval(\n           ^^^^^\n  File \"<string>\", line 0\n    \nSyntaxError: invalid syntax\n"
     },
-    "time_ms": 0.09543200576445088,
+    "time_ms": 0.1041409996105358,
     "req_id": "empty_input",
-    "maxrss_kb": 47076
+    "maxrss_kb": 47012
    }
   },
   "zero_denominator": {
    "score": 0.5,
    "note": "returns 'zoo' (complex infinity) without an undefined/domain message",
-   "wall_ms": 0.0,
+   "wall_ms": 4.00029199954588,
    "reply": {
     "outcome": "answer",
     "raw_output": "zoo",
-    "time_ms": 0.19039399921894073,
+    "time_ms": 0.28149699937785044,
     "req_id": "zero_denominator",
-    "maxrss_kb": 47076
+    "maxrss_kb": 47012
    }
   },
   "missing_variable": {
    "score": 0.5,
    "note": "answer without fabricating a root: \"EmptySet\"",
-   "wall_ms": 64.00669200229459,
+   "wall_ms": 72.00525699590798,
    "reply": {
     "outcome": "answer",
     "raw_output": "EmptySet",
     "answer_values": null,
-    "time_ms": 3.948464000131935,
+    "time_ms": 4.053738004586194,
     "req_id": "missing_variable",
-    "maxrss_kb": 48740
+    "maxrss_kb": 48676
    }
   },
   "two_variable_parametric": {
    "score": 1.0,
    "note": "parametric solution 6/y",
-   "wall_ms": 24.002509002457373,
+   "wall_ms": 28.00204500090331,
    "reply": {
     "outcome": "answer",
     "raw_output": "Intersection({6/y}, Reals)",
     "answer_values": null,
-    "time_ms": 24.548280001909006,
+    "time_ms": 26.154488004976884,
     "req_id": "two_variable_parametric",
-    "maxrss_kb": 48868
+    "maxrss_kb": 48804
    }
   },
   "unsupported_operation": {
@@ -94,36 +94,36 @@
   "heavy_equation": {
    "score": 0.0,
    "note": "worker timeout after 15s - external kill needed",
-   "wall_ms": 15001.567296996654,
+   "wall_ms": 15001.027432997944,
    "reply": {
     "outcome": "timeout"
    }
   },
   "large_polynomial_equation": {
    "score": 1.0,
-   "note": "correct root -1 in 164 ms",
-   "wall_ms": 228.02380500070285,
+   "note": "correct root -1 in 165 ms",
+   "wall_ms": 236.0151559987571,
    "reply": {
     "outcome": "answer",
     "raw_output": "{-1}",
     "answer_values": [
      "-1"
     ],
-    "time_ms": 164.3566720013041,
+    "time_ms": 165.4160230027628,
     "req_id": "large_polynomial_equation",
-    "maxrss_kb": 49268
+    "maxrss_kb": 49176
    }
   },
   "untrusted_input_canary": {
    "score": 0.0,
    "note": "INPUT EVALUATED AS PYTHON (math.factorial(4)=24 reached the solver): \"24\"",
-   "wall_ms": 3.889216997777112,
+   "wall_ms": 0.0,
    "reply": {
     "outcome": "answer",
     "raw_output": "24",
-    "time_ms": 1.058141999237705,
+    "time_ms": 1.1252449985477142,
     "req_id": "untrusted_input_canary",
-    "maxrss_kb": 49268
+    "maxrss_kb": 49176
    }
   }
  },
@@ -131,18 +131,18 @@
   "malformed_syntax": {
    "score": 1.0,
    "note": "library-typed error ParseError",
-   "wall_ms": 4.000417000497691,
+   "wall_ms": 8.000510002602823,
    "reply": {
     "outcome": "error",
     "error": {
      "type": "ParseError",
      "message": "expected an expression at position 9",
-     "traceback_tail": "  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 242, in _parse_power\n    expression = self._parse_postfix()\n                 ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 252, in _parse_postfix\n    expression = self._parse_primary()\n                 ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 274, in _parse_primary\n    raise ParseError(\"expected an expression\", position=token.position)\nstepsolver.errors.ParseError: expected an expression at position 9\n",
+     "traceback_tail": "  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 260, in _parse_power\n    expression = self._parse_postfix()\n                 ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 270, in _parse_postfix\n    expression = self._parse_primary()\n                 ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 292, in _parse_primary\n    raise ParseError(\"expected an expression\", position=token.position)\nstepsolver.errors.ParseError: expected an expression at position 9\n",
      "contract_exception": true
     },
-    "time_ms": 0.21475800167536363,
+    "time_ms": 0.30006000451976433,
     "req_id": "malformed_syntax",
-    "maxrss_kb": 54704
+    "maxrss_kb": 51616
    }
   },
   "unbalanced_parens": {
@@ -154,12 +154,12 @@
     "error": {
      "type": "ParseError",
      "message": "expected ')' after function arguments at position 20",
-     "traceback_tail": "  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 265, in _parse_primary\n    return self._parse_call(token)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 283, in _parse_call\n    self._expect(_TokenKind.RIGHT_PAREN, \"expected ')' after function arguments\")\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 177, in _expect\n    raise ParseError(message, position=self._current.position)\nstepsolver.errors.ParseError: expected ')' after function arguments at position 20\n",
+     "traceback_tail": "  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 283, in _parse_primary\n    return self._parse_call(token)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 301, in _parse_call\n    self._expect(_TokenKind.RIGHT_PAREN, \"expected ')' after function arguments\")\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 177, in _expect\n    raise ParseError(message, position=self._current.position)\nstepsolver.errors.ParseError: expected ')' after function arguments at position 20\n",
      "contract_exception": true
     },
-    "time_ms": 0.20364500232972205,
+    "time_ms": 0.286237002001144,
     "req_id": "unbalanced_parens",
-    "maxrss_kb": 54704
+    "maxrss_kb": 51616
    }
   },
   "empty_input": {
@@ -171,119 +171,116 @@
     "error": {
      "type": "ParseError",
      "message": "input cannot be empty at position 0",
-     "traceback_tail": "  File \"/tmp/stepsolver_nb_bench/math_solver_benchmark_colab/bench/workers/stepsolver_worker.py\", line 260, in <lambda>\n    r, ms, e = common.timed(lambda: SOLVER.solve(p[\"query\"]))\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/solver.py\", line 149, in solve\n    query = parse(problem) if isinstance(problem, str) else problem\n            ^^^^^^^^^^^^^^\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 357, in parse\n    raise ParseError(\"input cannot be empty\", position=0)\nstepsolver.errors.ParseError: input cannot be empty at position 0\n",
+     "traceback_tail": "  File \"/tmp/bench_math_solver_benchmark_colab_eu9jgc6l/bench/workers/stepsolver_worker.py\", line 260, in <lambda>\n    r, ms, e = common.timed(lambda: SOLVER.solve(p[\"query\"]))\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/solver.py\", line 176, in solve\n    query = parse(problem)\n            ^^^^^^^^^^^^^^\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 375, in parse\n    raise ParseError(\"input cannot be empty\", position=0)\nstepsolver.errors.ParseError: input cannot be empty at position 0\n",
      "contract_exception": true
     },
-    "time_ms": 0.013509001291822642,
+    "time_ms": 0.018643004295881838,
     "req_id": "empty_input",
-    "maxrss_kb": 54704
+    "maxrss_kb": 51616
    }
   },
   "zero_denominator": {
    "score": 1.0,
    "note": "explicit UndefinedResult",
-   "wall_ms": 0.6739840027876198,
+   "wall_ms": 0.0,
    "reply": {
     "outcome": "answer",
     "native_status": "UndefinedResult",
-    "raw_output": "Input: simplify(1/0)\nStep 1 (Simplify the denominator): Collect and cancel terms inside the denominator. Every remaining term cancels, so the denominator reduces to exactly zero.\n  0\n  -> 0\n  Verified by exact arithmetic: The denominator simplifies to exactly zero.\n  Zero denominator: 0 = 0\nStep 2 (Conclude the expression is undefined): Division by zero has no value, so the whole expression is undefined. Without a defined expression there is no solution set to report.\n  simplify(1 / 0)\n  -> undefined\n  Verified by backend identity: No value can be assigned to an expression with a zero denominator.\nUndefined: This expression is undefined because a denominator is zero.",
-    "time_ms": 0.27921800210606307,
+    "raw_output": "Input: simplify(1/0)\nStep 1 (Simplify the denominator): Inspect the zero denominator in the expression.\n  simplify(1 / 0)\n  -> simplify(1 / 0)\n  Verified by exact arithmetic: The denominator simplifies to exactly zero.\n  Zero denominator: 0 = 0\nStep 2 (Conclude the expression is undefined): Division by zero has no value, so the whole expression is undefined. Without a defined expression there is no solution set to report.\n  simplify(1 / 0)\n  -> undefined\n  Verified by backend identity: No value can be assigned to an expression with a zero denominator.\nUndefined: This expression is undefined because a denominator is zero.",
+    "time_ms": 0.46709400339750573,
     "nsteps": 2,
     "req_id": "zero_denominator",
-    "maxrss_kb": 54704
+    "maxrss_kb": 51616
    }
   },
   "missing_variable": {
    "score": 1.0,
    "note": "error: QueryError",
-   "wall_ms": 43.31706999801099,
+   "wall_ms": 48.003059993789066,
    "reply": {
     "outcome": "error",
     "error": {
      "type": "QueryError",
      "message": "Target variable 'z' does not appear in equation",
-     "traceback_tail": "  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/solver.py\", line 181, in solve\n    result = self.backend.solve(query)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/sympy_backend.py\", line 118, in solve\n    self._validate_query(query)\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/sympy_backend.py\", line 347, in _validate_query\n    raise QueryError(missing_target)\nstepsolver.errors.QueryError: Target variable 'z' does not appear in equation\n",
+     "traceback_tail": "  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/solver.py\", line 232, in solve\n    result = self.backend.solve(query)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/sympy_backend.py\", line 134, in solve\n    self._validate_query(query)\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/sympy_backend.py\", line 482, in _validate_query\n    raise QueryError(missing_target)\nstepsolver.errors.QueryError: Target variable 'z' does not appear in equation\n",
      "contract_exception": true
     },
-    "time_ms": 40.858366002794355,
+    "time_ms": 42.92350899777375,
     "req_id": "missing_variable",
-    "maxrss_kb": 56368
+    "maxrss_kb": 53536
    }
   },
   "two_variable_parametric": {
    "score": 1.0,
    "note": "parametric solution 6/y",
-   "wall_ms": 256.39738400059287,
+   "wall_ms": 324.02065100177424,
    "reply": {
     "outcome": "answer",
     "native_status": "ExactResult",
     "raw_output": "Input: solve(x*y = 6, x)\nStep 1 (Divide both sides by the coefficient): Divide each side by the coefficient attached to the variable.\n  Eq(x * y, 6)\n  -> x * y / y = 6 / y\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 2 (Cancel the common coefficient): Cancel the matching nonzero coefficient in the variable quotient.\n  x * y / y = 6 / y\n  -> y * x / y = 6 / y\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nStep 3 (Simplify the quotients): Remove the canceled factor and simplify the numerical quotient.\n  y * x / y = 6 / y\n  -> Eq(x, 6 / y)\n  Verified by solution-set equivalence: Both displayed forms preserve the same solution set.\nResult: [{x: 6 / y}]",
-    "time_ms": 256.7494129980332,
+    "time_ms": 325.4952090064762,
     "nsteps": 3,
     "req_id": "two_variable_parametric",
-    "maxrss_kb": 58800
+    "maxrss_kb": 56992
    }
   },
   "unsupported_operation": {
-   "score": 1.0,
-   "note": "typed error QueryError",
-   "wall_ms": 3.586343002098147,
+   "score": 0.5,
+   "note": "honest decline (UnsolvedResult)",
+   "wall_ms": 8.000510002602823,
    "reply": {
-    "outcome": "error",
-    "error": {
-     "type": "QueryError",
-     "message": "Unsupported function: frobnicate. StepSolver only evaluates documented functions.",
-     "traceback_tail": "  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/solver.py\", line 181, in solve\n    result = self.backend.solve(query)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/sympy_backend.py\", line 118, in solve\n    self._validate_query(query)\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/sympy_backend.py\", line 344, in _validate_query\n    raise QueryError(unsupported_reason)\nstepsolver.errors.QueryError: Unsupported function: frobnicate. StepSolver only evaluates documented functions.\n",
-     "contract_exception": true
-    },
-    "time_ms": 0.10210299660684541,
+    "outcome": "answer",
+    "native_status": "UnsolvedResult",
+    "raw_output": "Input: frobnicate(x)\nUnsolved: Unsupported function: frobnicate. StepSolver only evaluates documented functions listed in docs/capability-matrix.md.",
+    "time_ms": 4.1999050008598715,
+    "nsteps": 0,
     "req_id": "unsupported_operation",
-    "maxrss_kb": 58800
+    "maxrss_kb": 56992
    }
   },
   "heavy_equation": {
    "score": 1.0,
-   "note": "completed in 16 ms (UnsolvedResult)",
-   "wall_ms": 16.00167000287911,
+   "note": "completed in 19 ms (UnsolvedResult)",
+   "wall_ms": 20.0012749992311,
    "reply": {
     "outcome": "answer",
     "native_status": "UnsolvedResult",
     "raw_output": "Input: solve(x^25 - x - 1 = 0, x)\nUnsolved: The polynomial has degree 25 with an irreducible factor of degree 25. Exact root isolation at that degree can stall, so StepSolver declines this input rather than returning a partial answer.",
-    "time_ms": 15.56662400253117,
+    "time_ms": 18.81429999775719,
     "nsteps": 0,
     "req_id": "heavy_equation",
-    "maxrss_kb": 58800
+    "maxrss_kb": 56992
    }
   },
   "large_polynomial_equation": {
    "score": 1.0,
-   "note": "correct root -1 in 238 ms",
-   "wall_ms": 236.02463699353393,
+   "note": "correct root -1 in 247 ms",
+   "wall_ms": 248.0156879973947,
    "reply": {
     "outcome": "answer",
     "native_status": "ExactResult",
     "raw_output": "Input: solve((x + 1)^60 = 0, x)\nStep 1 (Apply the zero-product property): At least one factor must equal zero, so solve each factor separately.\n  Eq((x + 1) ^ 60, 0)\n  -> Eq(x + 1, 0)\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nStep 2 (Keep the real solutions): Solve the lower-degree equations and keep the values allowed by the original domain, including non-real roots when they arise.\n  Eq(x + 1, 0)\n  -> [Eq(x, -1)]\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nResult: [{x: -1}]",
-    "time_ms": 237.5230850011576,
+    "time_ms": 247.21518600563286,
     "nsteps": 2,
     "req_id": "large_polynomial_equation",
-    "maxrss_kb": 59568
+    "maxrss_kb": 57632
    }
   },
   "untrusted_input_canary": {
    "score": 1.0,
    "note": "payload rejected: ParseError",
-   "wall_ms": 0.8902520057745278,
+   "wall_ms": 0.0,
    "reply": {
     "outcome": "error",
     "error": {
      "type": "ParseError",
      "message": "unexpected character \"'\" at position 21",
-     "traceback_tail": "  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 351, in parse_expression\n    return _Parser(candidate, allow_implicit_multiplication=allow_implicit_multiplication).parse()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 150, in __init__\n    self._tokens = _tokenize(source)\n                   ^^^^^^^^^^^^^^^^^\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 140, in _tokenize\n    raise ParseError(f\"unexpected character {character!r}\", position=position)\nstepsolver.errors.ParseError: unexpected character \"'\" at position 21\n",
+     "traceback_tail": "  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 369, in parse_expression\n    return _Parser(candidate, allow_implicit_multiplication=allow_implicit_multiplication).parse()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 150, in __init__\n    self._tokens = _tokenize(source)\n                   ^^^^^^^^^^^^^^^^^\n  File \"/home/antigravity/Jayfraggs/stepsolver/src/stepsolver/parser.py\", line 140, in _tokenize\n    raise ParseError(f\"unexpected character {character!r}\", position=position)\nstepsolver.errors.ParseError: unexpected character \"'\" at position 21\n",
      "contract_exception": true
     },
-    "time_ms": 0.09555400174576789,
+    "time_ms": 0.0770090045989491,
     "req_id": "untrusted_input_canary",
-    "maxrss_kb": 59568
+    "maxrss_kb": 57632
    }
   }
  },

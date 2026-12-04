@@ -178,11 +178,13 @@ def derive_trig_power_substitution(
         for inner in sorted(_matching_functions(integrand, sp.cos), key=str)
     )
     for inner, differential_factor, name in (*sine_candidates, *cosine_candidates):
+        if not integrand.has(differential_factor):
+            continue
         derivative_coefficient = sp.simplify(sp.diff(inner, variable) / differential_factor)
         if derivative_coefficient == sp.Integer(0) or derivative_coefficient.has(variable):
             continue
         for power in range(1, 9):
-            coefficient = sp.simplify(integrand / (inner**power * differential_factor))
+            coefficient = sp.cancel(integrand / (inner**power * differential_factor))
             if coefficient.has(variable):
                 continue
             transformed_coefficient = sp.simplify(coefficient / derivative_coefficient)
@@ -283,7 +285,7 @@ def derive_inverse_tangent_substitution(
 ) -> tuple[BackendDerivationStep, ...]:
     """Recognize a constant multiple of u'/(1 + u^2)."""
     numerator, denominator = sp.fraction(sp.cancel(integrand))
-    if not numerator.has(variable):
+    if not numerator.has(variable) or not denominator.has(variable):
         return ()
     inner = _one_plus_square_inner(denominator)
     if inner is None:

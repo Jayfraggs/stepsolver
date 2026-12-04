@@ -51,7 +51,7 @@ def test_matrix_latex() -> None:
     """Matrix results should render with a bmatrix environment."""
     result = Solver().solve("inverse(matrix([[1,2],[3,4]]))")
     assert isinstance(result, ExactResult)
-    expected = r"\begin{bmatrix}-2 & 1 \\ \frac{3}{2} & \frac{-1}{2}\end{bmatrix}"
+    expected = r"\begin{bmatrix}-2 & 1 \\ \frac{3}{2} & -\frac{1}{2}\end{bmatrix}"
     assert format_latex_value(result.value) == expected
 
 

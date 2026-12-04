@@ -5,7 +5,7 @@ StepSolver (`stepsolver`) is a pure-Python symbolic and numerical mathematics en
 ## Runtime Characteristics
 
 - **Dependencies:** Python `>=3.12,<3.15` and `sympy (>=1.14,<2.0)`. Zero network calls, zero `eval`/`exec`, and zero web framework imports inside `src/stepsolver`.
-- **Import & cold-start budget:** Importing `stepsolver` lazily defers heavy derivation modules (`methods`, `scenes`, `learning`, `benchmark`, graphing renderers) until called. Measured offline cold-start import latency on Python 3.12 (`core_suite` benchmark): ~750 ms (`import_ms`) including initial SymPy loading, and ~75 ms for the first `Solver().solve(...)` call. Subsequent warm calls run cleanly in ~1–56 ms median depending on operation category.
+- **Import & cold-start budget:** Importing `stepsolver` lazily defers SymPy and heavy derivation modules (`methods`, `scenes`, `learning`, `benchmark`, graphing renderers) until called (~60 ms `import stepsolver` without loading SymPy; SymPy loads on first `Solver()`/`solve` use). Warm calls run in ~10–160 ms median across expression categories.
 - **Deterministic output:** All derivation rules, practice generators (when given explicit `seed`), JSON payload dictionaries (`to_payload()`), and compact SVG/JSON scene exports are deterministic. Non-finite floats (`NaN`, `+/-Infinity`) are serialized as tagged JSON objects (`{"tagged": "nonfinite", "value": "..."}`) rather than non-standard JSON literals, and zero SymPy objects appear inside serialized payloads.
 - **Global state & caches:** No global mutable solver singleton is kept; each `Solver()` instance holds its configured `SymbolicBackend`. Internal verification LRU caches (`solution_set`) are explicitly clearable via:
 

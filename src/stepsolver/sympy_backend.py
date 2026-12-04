@@ -43,6 +43,9 @@ from stepsolver.derivation.matrix_decompositions import (
     nullspace_steps,
     solve_matrix_equation,
 )
+from stepsolver.derivation.series_convergence import (
+    test_series_convergence as evaluate_series_convergence,
+)
 from stepsolver.derivation.sums import find_undefined_summation
 from stepsolver.domain_rules import (
     has_nonzero_imaginary_part,
@@ -51,7 +54,7 @@ from stepsolver.domain_rules import (
     normalize_real_powers_query,
     real_output_violation_finding,
 )
-from stepsolver.errors import BackendError, QueryError
+from stepsolver.errors import BackendError, NonHolomorphicError, QueryError, SignUndecidableError
 from stepsolver.results import (
     DivergenceKind,
     DivergentResult,
@@ -161,6 +164,20 @@ class SympyBackend:
                 else ReasonCode.UNSUPPORTED_ARGUMENT
             )
             return UnsolvedResult(query=query, reason=reason, reason_code=code, steps=())
+        except NonHolomorphicError as error:
+            return UnsolvedResult(
+                query=query,
+                reason=str(error).strip() or "Expression is not complex-differentiable.",
+                reason_code=ReasonCode.NON_HOLOMORPHIC,
+                steps=(),
+            )
+        except SignUndecidableError as error:
+            return UnsolvedResult(
+                query=query,
+                reason=str(error).strip() or "Could not certify the constant sign.",
+                reason_code=ReasonCode.SIGN_UNDECIDABLE,
+                steps=(),
+            )
         except (
             BackendError,
             ValueError,
@@ -196,6 +213,15 @@ class SympyBackend:
                 reason=reasons[divergence],
                 steps=detailed_steps,
             )
+        if (
+            query.operation is Operation.SUM
+            and isinstance(backend_value, sp.Basic)
+            and backend_value.has(sp.Sum)
+        ):
+            sum_classification = self._classify_unevaluated_infinite_sum(query, backend_value)
+            if sum_classification is not None:
+                return sum_classification
+
         special_result = self._classify_special_value(query, backend_value, detailed_steps)
         if special_result is not None:
             return special_result
@@ -218,6 +244,9 @@ class SympyBackend:
             )
         non_exact_reason = self._non_exact_reason(backend_value)
         if non_exact_reason is not None:
+            sum_classification = self._classify_unevaluated_infinite_sum(query, backend_value)
+            if sum_classification is not None:
+                return sum_classification
             return UnsolvedResult(
                 query=query,
                 reason=non_exact_reason,
@@ -247,6 +276,27 @@ class SympyBackend:
         backend_value: object,
     ) -> SolutionStep | None:
         """Return one honest verified step when no detailed template matched."""
+        if (
+            query.operation is Operation.SOLVE
+            and backend_value == []
+            and len(query.arguments) >= 1
+            and isinstance(query.arguments[0], Relation)
+        ):
+            eq_rel = query.arguments[0]
+            return SolutionStep(
+                rule="Inspect equation range and domain",
+                before=eq_rel,
+                after=OpaqueExpression(text="No solution"),
+                explanation=(
+                    "Comparing the range of both sides shows they can never match on the requested "
+                    "domain, so the solution set is empty."
+                ),
+                verification=Verification(
+                    method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                    detail="No value in the domain satisfies the equation.",
+                ),
+                focus=eq_rel,
+            )
         rule, explanation, before = self._generic_step_description(query)
         try:
             verification = self._verifier.verify_result(query, backend_value)
@@ -264,13 +314,21 @@ class SympyBackend:
                 f"{detail} The stated exclusions keep every original denominator nonzero, so the "
                 "antiderivative is valid on each remaining real interval."
             )
+        after = self._converter.step_expression(backend_value)
+        is_unchanged = before == after
         return SolutionStep(
-            rule=rule,
+            rule="Confirm the expression is in simplest form" if is_unchanged else rule,
             before=before,
-            after=self._converter.step_expression(backend_value),
-            explanation=explanation,
+            after=after,
+            explanation=(
+                "Verify that no further reduction applies in exact arithmetic."
+                if is_unchanged
+                else explanation
+            ),
             verification=Verification(method=verification.method, detail=detail),
             introduced_constraints=constraints,
+            kind="analysis" if is_unchanged else None,
+            focus=before if is_unchanged else None,
         )
 
     @staticmethod
@@ -344,12 +402,33 @@ class SympyBackend:
                 ),
                 query_expression(query),
             )
+        if operation is Operation.LIMIT:
+            return (
+                "Evaluate the limiting behavior",
+                "Apply continuity, asymptotic dominance, and limit laws to evaluate the limit.",
+                query_expression(query),
+            )
+        if operation is Operation.SUM:
+            return (
+                "Evaluate the finite or infinite sum",
+                "Apply closed-form summation formulas and verify equivalence with the summand.",
+                query_expression(query),
+            )
+        if operation is Operation.PRODUCT:
+            return (
+                "Evaluate the indexed product",
+                "Multiply or telescope the indexed factors to obtain the exact product.",
+                query_expression(query),
+            )
+        if operation is Operation.SOLVE:
+            return (
+                "Solve the equation symbolically",
+                "Isolate the unknown over the requested domain and verify each candidate root.",
+                query.arguments[0],
+            )
         return (
-            "Check exact equivalence",
-            (
-                "This exact value was computed and verified for mathematical equivalence "
-                "before display."
-            ),
+            "Simplify the expression exactly",
+            "Reduce the expression using exact algebraic and function rules.",
             query_expression(query),
         )
 
@@ -853,14 +932,21 @@ class SympyBackend:
         denominator: Expression,
     ) -> tuple[SolutionStep, ...]:
         """Show the denominator collapsing to zero, then the undefined conclusion."""
+        whole = query_expression(query)
+        zero_num = Number(value=Fraction(0))
+        is_literal_zero = isinstance(denominator, Number) and denominator.value == 0
         return (
             SolutionStep(
                 rule="Simplify the denominator",
-                before=denominator,
-                after=Number(value=Fraction(0)),
+                before=whole if is_literal_zero else denominator,
+                after=whole if is_literal_zero else zero_num,
                 explanation=(
-                    "Collect and cancel terms inside the denominator. Every remaining term "
-                    "cancels, so the denominator reduces to exactly zero."
+                    "Inspect the zero denominator in the expression."
+                    if is_literal_zero
+                    else (
+                        "Collect and cancel terms inside the denominator. Every remaining term "
+                        "cancels, so the denominator reduces to exactly zero."
+                    )
                 ),
                 verification=Verification(
                     method=VerificationMethod.EXACT_ARITHMETIC,
@@ -872,14 +958,16 @@ class SympyBackend:
                         expression=Relation(
                             operator=RelationOperator.EQUAL,
                             left=denominator,
-                            right=Number(value=Fraction(0)),
+                            right=zero_num,
                         ),
                     ),
                 ),
+                kind="analysis",
+                focus=denominator,
             ),
             SolutionStep(
                 rule="Conclude the expression is undefined",
-                before=query_expression(query),
+                before=whole,
                 after=OpaqueExpression(text="undefined"),
                 explanation=(
                     "Division by zero has no value, so the whole expression is undefined. "
@@ -1017,6 +1105,72 @@ class SympyBackend:
             return DivergenceKind.NONFINITE
         return self._displayed_divergence_kind(detailed_steps)
 
+    def _classify_unevaluated_infinite_sum(
+        self,
+        query: Query,
+        backend_value: object,
+    ) -> SolveResult | None:
+        """Classify an unevaluated infinite sum via the convergence test suite."""
+        if (
+            query.operation is not Operation.SUM
+            or len(query.arguments) != _BOUNDED_OPERATION_ARITY
+            or not contains_unevaluated_operation(backend_value)
+        ):
+            return None
+        expr_node, var_node, lower_node, upper_node = query.arguments
+        if not isinstance(var_node, Symbol):
+            return None
+        upper_sym = self._converter.to_sympy(upper_node)
+        lower_sym = self._converter.to_sympy(lower_node)
+        var_sym = self._converter.to_sympy(var_node)
+        if (
+            upper_sym != sp.oo
+            or not isinstance(var_sym, sp.Symbol)
+            or lower_sym.is_integer is not True
+            or not lower_sym.is_number
+        ):
+            return None
+        start_idx = int(str(lower_sym))
+        decision, winner, _, _ = evaluate_series_convergence(
+            expr_node, var=var_node.name, start_index=start_idx
+        )
+        term_sym = self._converter.to_sympy(expr_node)
+        if decision == "diverges":
+            kind = self._divergent_tail_kind(term_sym, var_sym, start_idx)
+            reason = winner.summary or self._divergence_reasons(Operation.SUM)[kind]
+            return DivergentResult(query=query, kind=kind, reason=reason, steps=winner.steps)
+        if decision == "converges":
+            return UnsolvedResult(
+                query=query,
+                reason=f"No closed-form sum was found, though the series converges: {winner.summary}",
+                reason_code=ReasonCode.NO_CLOSED_FORM,
+                steps=winner.steps,
+            )
+        return None
+
+    @staticmethod
+    def _divergent_tail_kind(
+        term_sym: sp.Basic,
+        var_sym: sp.Symbol,
+        start_idx: int,
+    ) -> DivergenceKind:
+        if term_sym.has(sp.sin, sp.cos) or (-sp.Integer(1)) ** var_sym in term_sym.atoms(sp.Pow):
+            return DivergenceKind.NONFINITE
+        samples: list[float] = []
+        tail_base = max(start_idx, 20)
+        for offset in range(8):
+            val = term_sym.xreplace({var_sym: sp.Integer(tail_base + offset)})
+            try:
+                num_v = float(str(sp.N(val, 15)))
+            except (TypeError, ValueError):
+                return DivergenceKind.NONFINITE
+            samples.append(num_v)
+        if all(v > 0 for v in samples):
+            return DivergenceKind.POSITIVE_INFINITY
+        if all(v < 0 for v in samples):
+            return DivergenceKind.NEGATIVE_INFINITY
+        return DivergenceKind.NONFINITE
+
     def _integral_divergence_kind(
         self,
         backend_value: object,
@@ -1085,6 +1239,8 @@ class SympyBackend:
                     method=VerificationMethod.EXACT_ARITHMETIC,
                     detail="Singularity or indeterminate sentinel was intercepted before output.",
                 ),
+                kind="analysis",
+                focus=target,
             ),
             SolutionStep(
                 rule="Conclude the expression is undefined",
@@ -1105,17 +1261,29 @@ class SympyBackend:
         self,
         query: Query,
         backend_value: object,
-        detailed_steps: tuple[SolutionStep, ...],
+        detailed_steps: tuple[SolutionStep, ...] = (),
     ) -> SolveResult | None:
-        """Classify special backend sentinels (zoo, nan, oo, AccumBounds) into typed results."""
+        """Classify special backend sentinels (zoo, nan, oo, AccumBounds, unevaluated leaks)."""
         if not isinstance(backend_value, sp.Basic):
             return None
         accum_cls = getattr(sp, "AccumBounds")
+        has_accum = backend_value.has(accum_cls)
+        if has_accum:
+            steps = (
+                detailed_steps
+                if len(detailed_steps) >= 2
+                else self._special_value_steps(query, "bounded oscillation")
+            )
+            return DivergentResult(
+                query=query,
+                kind=DivergenceKind.NONFINITE,
+                reason="The expression oscillates without settling on a single finite value.",
+                steps=steps,
+            )
         has_nan = backend_value == sp.nan or backend_value.has(sp.nan)
         has_zoo = backend_value == sp.zoo or backend_value.has(sp.zoo)
         has_oo = backend_value in {sp.oo, -sp.oo} or backend_value.has(sp.oo, -sp.oo)
-        has_accum = backend_value.has(accum_cls)
-        if has_nan or has_accum:
+        if has_nan:
             steps = (
                 detailed_steps
                 if len(detailed_steps) >= 2
@@ -1154,6 +1322,23 @@ class SympyBackend:
                 reason="Expression diverges at a logarithmic or reciprocal singularity.",
                 reason_code=ReasonCode.POLE,
                 steps=steps,
+            )
+        leak_classes: tuple[type[sp.Basic], ...] = (
+            sp.Piecewise,
+            sp.Integral,
+            sp.Sum,
+            sp.Limit,
+            sp.Dummy,
+            getattr(sp, "RootOf"),
+            getattr(sp, "ImageSet"),
+            getattr(sp, "ConditionSet"),
+        )
+        if backend_value.has(*leak_classes):
+            return UnsolvedResult(
+                query=query,
+                reason="StepSolver could not evaluate this expression to a closed form.",
+                reason_code=ReasonCode.NO_CLOSED_FORM,
+                steps=(),
             )
         return None
 

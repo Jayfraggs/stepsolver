@@ -32,6 +32,7 @@ from stepsolver.ast import (
     UnaryExpression,
     UnaryOperator,
 )
+from stepsolver.certified import certified_constant_sign, certified_is_zero
 from stepsolver.errors import BackendError, QueryError
 from stepsolver.formatter import format_expression
 from stepsolver.results import (
@@ -42,7 +43,6 @@ from stepsolver.results import (
     Verification,
     VerificationMethod,
 )
-from stepsolver.sympy_equivalence import expressions_equivalent
 from stepsolver.sympy_support import query_expression, substitute
 
 if TYPE_CHECKING:
@@ -418,26 +418,7 @@ def _eval_mp_at_dps(sym_expr: sp.Basic, dps: int) -> float | complex | None:
 
 def is_definitely_zero(sym_expr: sp.Basic) -> bool | None:
     """Decide whether a constant SymPy expression is zero, nonzero, or undecidable."""
-    if sym_expr == sp.Integer(0):
-        return True
-    if isinstance(sym_expr, (sp.Integer, sp.Rational)):
-        return False
-    if sym_expr.free_symbols:
-        return True if expressions_equivalent(sym_expr, sp.Integer(0)) else None
-    for dps in _PRECISION_LADDER:
-        val = _eval_mp_at_dps(sym_expr, dps)
-        if val is None:
-            break
-        tol = float(_TEN) ** (-(dps // _PAIR_ARITY))
-        if abs(val) > tol:
-            return False
-    try:
-        if expressions_equivalent(sym_expr, sp.Integer(0)):
-            return True
-    except (BackendError, QueryError, TypeError, ValueError):
-        pass
-    eq = sym_expr.equals(sp.Integer(0))
-    return eq if eq in {True, False} else None
+    return certified_is_zero(sym_expr)
 
 
 def exact_integer_value(sym_expr: sp.Basic) -> int | None:
@@ -502,6 +483,8 @@ def _pole_steps(
                 method=VerificationMethod.EXACT_ARITHMETIC,
                 detail="Isolated the critical subexpression prior to evaluation.",
             ),
+            kind="analysis",
+            focus=subexpression,
         ),
         SolutionStep(
             rule=spec.rule,
@@ -1081,6 +1064,8 @@ def _real_domain_steps(
                 detail=f"Checked domain constraint: {info.requirement_label}.",
             ),
             notes=(StepNote(label="Real-domain requirement", expression=info.cause),),
+            kind="analysis",
+            focus=subexpression,
         ),
         SolutionStep(
             rule="Evaluate the argument against the domain",
@@ -1124,21 +1109,7 @@ def _real_domain_steps(
 
 def _real_sign_cmp(sym_expr: sp.Basic) -> int | None:
     """Return -1 (< 0), 0 (== 0), 1 (> 0), or None if undecidable."""
-    if is_definitely_zero(sym_expr) is True:
-        return 0
-    for dps in _PRECISION_LADDER:
-        val = _eval_mp_at_dps(sym_expr, dps)
-        if val is None:
-            break
-        tol = float(_TEN) ** (-(dps // _PAIR_ARITY))
-        if abs(mp.im(val)) > tol:
-            return None
-        re_v = mp.re(val)
-        if re_v > tol:
-            return 1
-        if re_v < -tol:
-            return -1
-    return None
+    return certified_constant_sign(sym_expr)
 
 
 def _exact_rational_ast_exponent(expr: Expression, converter: SympyConverter) -> Fraction | None:

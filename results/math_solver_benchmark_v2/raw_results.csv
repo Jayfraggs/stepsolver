@@ -1,283 +1,283 @@
 solver,solver_version,solver_commit,case_id,category,operation,display_input,status,status_detail,strict_correct,value_only_correct,covered,form_ok,domain_ok,expected_spec,actual,derivation_available,derivation_score_auto,derivation_score_final,time_first_call_ms,warm_median_ms,timeout,error_type,manual_review_flag
 sympy-direct,1.14.0,,A01,A,evaluate,2 + 3 * 4,valid,,True,True,True,True,,14,14,False,,,0.0,0.0,False,,False
-sympy-direct,1.14.0,,A02,A,evaluate,(2 + 3) * 4,valid,,True,True,True,True,,20,20,False,,,0.0,0.36339449434308335,False,,False
-sympy-direct,1.14.0,,A03,A,evaluate,7/12 + 5/18,valid,,True,True,True,True,,31/36,31/36,False,,,0.2186069978051819,0.2153529967472423,False,,False
-sympy-direct,1.14.0,,A04,A,evaluate,sqrt(72),valid,,True,True,True,True,,"6*sqrt(2), if simplified",6*sqrt(2),False,,,239.5772579984623,6.716705498547526,False,,False
+sympy-direct,1.14.0,,A02,A,evaluate,(2 + 3) * 4,valid,,True,True,True,True,,20,20,False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,A03,A,evaluate,7/12 + 5/18,valid,,True,True,True,True,,31/36,31/36,False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,A04,A,evaluate,sqrt(72),valid,,True,True,True,True,,"6*sqrt(2), if simplified",6*sqrt(2),False,,,258.54094399983296,8.000406000064686,False,,False
 sympy-direct,1.14.0,,A05,A,evaluate,(2^3)^2,valid,,True,True,True,True,,64,64,False,,,0.0,0.0,False,,False
 sympy-direct,1.14.0,,A06,A,evaluate,0.125 * 80,valid,,True,True,True,True,,10,10.0000000000000,False,,,0.0,0.0,False,,False
 sympy-direct,1.14.0,,A07,A,evaluate,(-3)^2 - 3^2,valid,,True,True,True,True,,0,0,False,,,0.0,0.0,False,,False
-sympy-direct,1.14.0,,A08,A,evaluate,abs(-7) + abs(3-9),valid,,True,True,True,True,,13,13,False,,,0.7896380047895946,0.07240049671963789,False,,False
-sympy-direct,1.14.0,,B01,B,simplify,3*x + 5*x - 2*x,valid,,True,True,True,True,,6*x,6*x,False,,,6.379307000315748,4.65850199907436,False,,False
-sympy-direct,1.14.0,,B02,B,simplify,2*(x + 3) - x,valid,,True,True,True,True,,x + 6,x + 6,False,,,5.483059001562651,5.304838003212353,False,,False
+sympy-direct,1.14.0,,A08,A,evaluate,abs(-7) + abs(3-9),valid,,True,True,True,True,,13,13,False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,B01,B,simplify,3*x + 5*x - 2*x,valid,,True,True,True,True,,6*x,6*x,False,,,8.000410001841374,2.4390260005020536,False,,False
+sympy-direct,1.14.0,,B02,B,simplify,2*(x + 3) - x,valid,,True,True,True,True,,x + 6,x + 6,False,,,3.195807999873068,4.00020200322615,False,,False
 sympy-direct,1.14.0,,B03,B,expand,(x + 2)*(x + 3) — expand,valid,,True,True,True,True,,x^2 + 5*x + 6,x**2 + 5*x + 6,False,,,0.0,0.0,False,,False
-sympy-direct,1.14.0,,B04,B,factor,x^2 + 5*x + 6 — factor,valid,,True,True,True,True,,(x + 2)*(x + 3),(x + 2)*(x + 3),False,,,0.5965550008113496,1.6006659971026238,False,,False
-sympy-direct,1.14.0,,B05,B,factor,x^2 - 9 — factor,valid,,True,True,True,True,,(x - 3)*(x + 3),(x - 3)*(x + 3),False,,,0.06807500176364556,2.2367239980667364,False,,False
-sympy-direct,1.14.0,,B06,B,simplify,(x^2 - 1)/(x - 1) — simplify,valid,,False,True,True,True,False,"x + 1, preserving x != 1",x + 1,False,,,13.576600002124906,16.155206503754016,False,,True
+sympy-direct,1.14.0,,B04,B,factor,x^2 + 5*x + 6 — factor,valid,,True,True,True,True,,(x + 2)*(x + 3),(x + 2)*(x + 3),False,,,0.11254400305915624,0.0,False,,False
+sympy-direct,1.14.0,,B05,B,factor,x^2 - 9 — factor,valid,,True,True,True,True,,(x - 3)*(x + 3),(x - 3)*(x + 3),False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,B06,B,simplify,(x^2 - 1)/(x - 1) — simplify,valid,,False,True,True,True,False,"x + 1, preserving x != 1",x + 1,False,,,12.06311299756635,16.929186997003853,False,,True
 sympy-direct,1.14.0,,B07,B,simplify,x/x — simplify,valid,,False,True,True,True,False,"1, preserving x != 0",1,False,,,0.0,0.0,False,,True
-sympy-direct,1.14.0,,B08,B,simplify,(2*x^2*y)/(4*x*y^2) — simplify,valid,,False,True,True,True,False,"x/(2*y), preserving original denominator restrictions",x/(2*y),False,,,8.212572000047658,7.947276499180589,False,,True
-sympy-direct,1.14.0,,C01,C,solve,2*x + 3 = 11,valid,,True,True,True,True,,x = 4,{4},False,,,10.665592999430373,2.3524304997408763,False,,False
-sympy-direct,1.14.0,,C02,C,solve,2*(x + 3) = 14,valid,,True,True,True,True,,x = 4,{4},False,,,0.0,2.021663502091542,False,,False
-sympy-direct,1.14.0,,C03,C,solve,3*x - 7 = x + 5,valid,,True,True,True,True,,x = 6,{6},False,,,3.0048939952393994,7.418968001729809,False,,False
-sympy-direct,1.14.0,,C04,C,solve,x/3 + 2 = 5,valid,,True,True,True,True,,x = 9,{9},False,,,1.6306949983118102,5.004667498724302,False,,False
-sympy-direct,1.14.0,,C05,C,solve,x^2 - 5*x + 6 = 0,valid,,True,True,True,True,,"x = 2, 3","{2, 3}",False,,,12.776237002981361,16.85801799976616,False,,False
-sympy-direct,1.14.0,,C06,C,solve,x^2 - 4 = 0,valid,,True,True,True,True,,"x = -2, 2","{-2, 2}",False,,,2.8399689981597476,5.96228199719917,False,,False
-sympy-direct,1.14.0,,C07,C,solve,x^2 + 1 = 0,valid,,True,True,True,True,,"Complex solutions x = i, -i; no real solutions","{I, -I}",False,,,12.848890000896063,11.046075000194833,False,,False
-sympy-direct,1.14.0,,C08,C,solve,x^2 + 2*x + 1 = 0,valid,,True,True,True,True,,"x = -1, repeated root",{-1},False,,,8.422547994996421,14.206756499334006,False,,False
+sympy-direct,1.14.0,,B08,B,simplify,(2*x^2*y)/(4*x*y^2) — simplify,valid,,False,True,True,True,False,"x/(2*y), preserving original denominator restrictions",x/(2*y),False,,,4.026012000394985,7.583362006698735,False,,True
+sympy-direct,1.14.0,,C01,C,solve,2*x + 3 = 11,valid,,True,True,True,True,,x = 4,{4},False,,,7.546384003944695,1.3221659974078648,False,,False
+sympy-direct,1.14.0,,C02,C,solve,2*(x + 3) = 14,valid,,True,True,True,True,,x = 4,{4},False,,,0.0,2.9835599998477846,False,,False
+sympy-direct,1.14.0,,C03,C,solve,3*x - 7 = x + 5,valid,,True,True,True,True,,x = 6,{6},False,,,2.842661000613589,7.31267400260549,False,,False
+sympy-direct,1.14.0,,C04,C,solve,x/3 + 2 = 5,valid,,True,True,True,True,,x = 9,{9},False,,,0.0,2.216761000454426,False,,False
+sympy-direct,1.14.0,,C05,C,solve,x^2 - 5*x + 6 = 0,valid,,True,True,True,True,,"x = 2, 3","{2, 3}",False,,,8.991710994450841,14.418083999771625,False,,False
+sympy-direct,1.14.0,,C06,C,solve,x^2 - 4 = 0,valid,,True,True,True,True,,"x = -2, 2","{-2, 2}",False,,,4.000206005002838,4.13093100360129,False,,False
+sympy-direct,1.14.0,,C07,C,solve,x^2 + 1 = 0,valid,,True,True,True,True,,"Complex solutions x = i, -i; no real solutions","{I, -I}",False,,,16.000824005459435,9.72060800268082,False,,False
+sympy-direct,1.14.0,,C08,C,solve,x^2 + 2*x + 1 = 0,valid,,True,True,True,True,,"x = -1, repeated root",{-1},False,,,9.61994299723301,10.44105899927672,False,,False
 sympy-direct,1.14.0,,C09,C,solve,2*x + 1 = 2*x + 3,valid,,True,True,True,True,,No solution,no solution (empty set),False,,,0.0,0.0,False,,False
 sympy-direct,1.14.0,,C10,C,solve,2*x + 1 = 2*x + 1,valid,,True,True,True,True,,All admissible x,all Reals,False,,,0.0,0.0,False,,False
-sympy-direct,1.14.0,,D01,D,solve_system,x + y = 7; x - y = 1,valid,,True,True,True,True,,"x = 4, y = 3","[{""x"": ""4"", ""y"": ""3""}]",False,,,4.687868000473827,5.134652001288487,False,,False
-sympy-direct,1.14.0,,D02,D,solve_system,2*x + y = 8; x - y = 1,valid,,True,True,True,True,,"x = 3, y = 2","[{""x"": ""3"", ""y"": ""2""}]",False,,,3.756638994673267,5.585019003774505,False,,False
-sympy-direct,1.14.0,,D03,D,solve_system,x + y = 2; x + y = 5,valid,,True,True,True,True,,No solution,no solution,False,,,3.7939800022286363,3.7538245087489486,False,,False
-sympy-direct,1.14.0,,D04,D,solve_inequality,2*x + 3 < 11,valid,,True,True,True,True,,x < 4,"Interval.open(-oo, 4)",False,,,18.762047999189235,21.40061249883729,False,,False
-sympy-direct,1.14.0,,D05,D,solve_inequality,-2*x > 6,valid,,True,True,True,True,,x < -3,"Interval.open(-oo, -3)",False,,,16.123164001328405,21.982240497891326,False,,False
-sympy-direct,1.14.0,,D06,D,solve_inequality,x^2 - 4 > 0,valid,,True,True,True,True,,x < -2 or x > 2,"Union(Interval.open(-oo, -2), Interval.open(2, oo))",False,,,19.617231999291107,25.546426000801148,False,,False
-sympy-direct,1.14.0,,E01,E,simplify,x^3 * x^4,valid,,True,True,True,True,,x^7,x**7,False,,,0.3793900032178499,4.604427500453312,False,,False
-sympy-direct,1.14.0,,E02,E,simplify,x^6 / x^2,valid,,False,True,True,True,False,"x^4, preserving x != 0 from the original expression",x**4,False,,,0.37294600042514503,3.7380280009529088,False,,True
-sympy-direct,1.14.0,,E03,E,simplify,sqrt(x^2),valid,,True,True,True,True,,abs(x) over the reals,Abs(x),False,,,0.0,1.3378500007092953,False,,False
-sympy-direct,1.14.0,,E04,E,evaluate,"log(1000, 10)",valid,,True,True,True,True,,3,3,False,,,0.0,1.812390997656621,False,,False
+sympy-direct,1.14.0,,D01,D,solve_system,x + y = 7; x - y = 1,valid,,True,True,True,True,,"x = 4, y = 3","[{""x"": ""4"", ""y"": ""3""}]",False,,,4.31823300459655,5.947015997662675,False,,False
+sympy-direct,1.14.0,,D02,D,solve_system,2*x + y = 8; x - y = 1,valid,,True,True,True,True,,"x = 3, y = 2","[{""x"": ""3"", ""y"": ""2""}]",False,,,0.36360599915497005,6.612856996071059,False,,False
+sympy-direct,1.14.0,,D03,D,solve_system,x + y = 2; x + y = 5,valid,,True,True,True,True,,No solution,no solution,False,,,1.4580589995603077,5.6213860007119365,False,,False
+sympy-direct,1.14.0,,D04,D,solve_inequality,2*x + 3 < 11,valid,,True,True,True,True,,x < 4,"Interval.open(-oo, 4)",False,,,15.547218004940078,24.001208003028296,False,,False
+sympy-direct,1.14.0,,D05,D,solve_inequality,-2*x > 6,valid,,True,True,True,True,,x < -3,"Interval.open(-oo, -3)",False,,,15.512590995058417,22.67475600092439,False,,False
+sympy-direct,1.14.0,,D06,D,solve_inequality,x^2 - 4 > 0,valid,,True,True,True,True,,x < -2 or x > 2,"Union(Interval.open(-oo, -2), Interval.open(2, oo))",False,,,20.001030003186315,24.690170997928362,False,,False
+sympy-direct,1.14.0,,E01,E,simplify,x^3 * x^4,valid,,True,True,True,True,,x^7,x**7,False,,,0.0,0.6928559960215352,False,,False
+sympy-direct,1.14.0,,E02,E,simplify,x^6 / x^2,valid,,False,True,True,True,False,"x^4, preserving x != 0 from the original expression",x**4,False,,,0.0,1.5130380052141845,False,,True
+sympy-direct,1.14.0,,E03,E,simplify,sqrt(x^2),valid,,True,True,True,True,,abs(x) over the reals,Abs(x),False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,E04,E,evaluate,"log(1000, 10)",valid,,True,True,True,True,,3,3,False,,,0.0,0.0,False,,False
 sympy-direct,1.14.0,,E05,E,simplify,ln(e^x),valid,,True,True,True,True,,x over the real domain,x,False,,,0.0,0.0,False,,False
-sympy-direct,1.14.0,,E06,E,evaluate,sin(pi/6),valid,,True,True,True,True,,1/2,1/2,False,,,3.9808930014260113,3.2487355019839015,False,,False
-sympy-direct,1.14.0,,E07,E,evaluate,cos(pi/3),valid,,True,True,True,True,,1/2,1/2,False,,,0.0,0.25346399706904776,False,,False
-sympy-direct,1.14.0,,E08,E,evaluate,tan(pi/4),valid,,True,True,True,True,,1,1,False,,,0.0,2.455074503814103,False,,False
-sympy-direct,1.14.0,,F01,F,diff,Differentiate x^3,valid,,True,True,True,,,3*x^2,3*x**2,False,,,1.8323760086786933,0.9391999992658384,False,,False
-sympy-direct,1.14.0,,F02,F,diff,Differentiate 5*x^4 - 2*x + 7,valid,,True,True,True,,,20*x^3 - 2,20*x**3 - 2,False,,,0.0,3.545985498931259,False,,False
-sympy-direct,1.14.0,,F03,F,diff,Differentiate x^2 * sin(x),valid,,True,True,True,,,2xsin(x) + x^2*cos(x),x**2*cos(x) + 2*x*sin(x),False,,,1.2519230003817938,5.420460001914762,False,,False
-sympy-direct,1.14.0,,F04,F,diff,Differentiate sin(x^2),valid,,True,True,True,,,2xcos(x^2),2*x*cos(x**2),False,,,0.32876699697226286,0.8170059991243761,False,,False
-sympy-direct,1.14.0,,F05,F,diff,Differentiate ln(x),valid,,True,True,True,,,1/x for x > 0,1/x,False,,,0.0,0.4520899965427816,False,,False
-sympy-direct,1.14.0,,F06,F,diff,Differentiate x^x,valid,,True,True,True,,,x^x*(ln(x) + 1) for x > 0,x**x*(log(x) + 1),False,,,0.4614189965650439,4.484930999751668,False,,False
-sympy-direct,1.14.0,,G01,G,integrate,Integrate 3*x^2,valid,,True,True,True,,,x^3 + C,x**3,True,5,5,45.76358399935998,0.2814289982779883,False,,False
-sympy-direct,1.14.0,,G02,G,integrate,Integrate 2*x + 5,valid,,True,True,True,,,x^2 + 5*x + C,x**2 + 5*x,True,5,5,0.20226199558237568,0.36291449941927567,False,,False
-sympy-direct,1.14.0,,G03,G,integrate,Integrate cos(x),valid,,True,True,True,,,sin(x) + C,sin(x),True,5,5,0.9386589954374358,3.0903825027053244,False,,False
+sympy-direct,1.14.0,,E06,E,evaluate,sin(pi/6),valid,,True,True,True,True,,1/2,1/2,False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,E07,E,evaluate,cos(pi/3),valid,,True,True,True,True,,1/2,1/2,False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,E08,E,evaluate,tan(pi/4),valid,,True,True,True,True,,1,1,False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,F01,F,diff,Differentiate x^3,valid,,True,True,True,,,3*x^2,3*x**2,False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,F02,F,diff,Differentiate 5*x^4 - 2*x + 7,valid,,True,True,True,,,20*x^3 - 2,20*x**3 - 2,False,,,0.0,3.4928280001622625,False,,False
+sympy-direct,1.14.0,,F03,F,diff,Differentiate x^2 * sin(x),valid,,True,True,True,,,2xsin(x) + x^2*cos(x),x**2*cos(x) + 2*x*sin(x),False,,,0.0,1.9625709974206984,False,,False
+sympy-direct,1.14.0,,F04,F,diff,Differentiate sin(x^2),valid,,True,True,True,,,2xcos(x^2),2*x*cos(x**2),False,,,0.0,0.4657120007323101,False,,False
+sympy-direct,1.14.0,,F05,F,diff,Differentiate ln(x),valid,,True,True,True,,,1/x for x > 0,1/x,False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,F06,F,diff,Differentiate x^x,valid,,True,True,True,,,x^x*(ln(x) + 1) for x > 0,x**x*(log(x) + 1),False,,,0.0,4.000199995061848,False,,False
+sympy-direct,1.14.0,,G01,G,integrate,Integrate 3*x^2,valid,,True,True,True,,,x^3 + C,x**3,True,5,5,45.72906000248622,0.0,False,,False
+sympy-direct,1.14.0,,G02,G,integrate,Integrate 2*x + 5,valid,,True,True,True,,,x^2 + 5*x + C,x**2 + 5*x,True,5,5,0.0,0.0,False,,False
+sympy-direct,1.14.0,,G03,G,integrate,Integrate cos(x),valid,,True,True,True,,,sin(x) + C,sin(x),True,5,5,0.0,0.0,False,,False
 sympy-direct,1.14.0,,G04,G,integrate,Integrate 1/x,invalid_answer,domain_error,False,False,True,,False,"ln(abs(x)) + C, on intervals excluding zero",log(x),True,2,2,0.0,0.0,False,,False
-sympy-direct,1.14.0,,G05,G,integrate,Integrate x*exp(x^2),valid,,True,True,True,,,exp(x^2)/2 + C,exp(x**2)/2,True,5,5,30.90261699981056,31.372787496366072,False,,False
-sympy-direct,1.14.0,,G06,G,integrate,Integrate x^2 from 0 to 3,valid,,True,True,True,,,9,9,True,4,4,3.377067005203571,7.207407001260435,False,,False
-sympy-direct,1.14.0,,H01,H,limit,Limit as x approaches 0 of sin(x)/x,valid,,True,True,True,,,1,1,False,,,0.0,1.4750885020475835,False,,False
-sympy-direct,1.14.0,,H02,H,limit,Limit as x approaches 2 of (x^2 - 4)/(x - 2),valid,,True,True,True,,,4,4,False,,,31.836299007409252,36.46143800142454,False,,False
-sympy-direct,1.14.0,,H03,H,limit,Limit as x approaches infinity of (3*x^2 + 1)/(x^2 - 5),valid,,True,True,True,,,3,3,False,,,8.202237986552063,10.132961499039084,False,,False
-sympy-direct,1.14.0,,H04,H,limit,Limit as x approaches 0 of (1 - cos(x))/x^2,valid,,True,True,True,,,1/2,1/2,False,,,36.83650200400734,54.14302949793637,False,,False
-sympy-direct,1.14.0,,I01,I,solve_system,Solve x + y = 5; x - y = 1 by elimination,valid,,True,True,True,True,,"x = 3, y = 2","[{""x"": ""3"", ""y"": ""2""}]",False,,,1.4019139998708852,5.646365003485698,False,,False
-sympy-direct,1.14.0,,I02,I,det,"Determinant of [[1,2],[3,4]]",valid,,True,True,True,,,-2,-2,False,,,0.0,0.03529599780449644,False,,False
-sympy-direct,1.14.0,,I03,I,inverse,"Inverse of [[1,2],[3,4]]",valid,,True,True,True,True,,"[[-2,1],[3/2,-1/2]]","[[-2, 1], [3/2, -1/2]]",False,,,0.0,0.4052259973832406,False,,False
-sympy-direct,1.14.0,,I04,I,rref,"RREF of [[1,2,3],[2,4,6]]",valid,,True,True,True,True,,"[[1,2,3],[0,0,0]]","[[1, 2, 3], [0, 0, 0]]",False,,,4.000417000497691,0.1237700016645249,False,,False
-sympy-direct,1.14.0,,J01,J,dsolve,Solve y' = 3*y,valid,,True,True,True,True,,y = Cexp(3x),"Eq(y(x), C1*exp(3*x))",False,,,50.719405997369904,52.75922149667167,False,,False
-sympy-direct,1.14.0,,J02,J,dsolve,Solve y'' + y = 0,valid,,True,True,True,True,,y = C1cos(x) + C2sin(x),"Eq(y(x), C1*sin(x) + C2*cos(x))",False,,,40.34136999689508,50.38283050453174,False,,False
-sympy-direct,1.14.0,,J03,J,partial_derivative,"Differentiate exp(x*y) with respect to x, treating y as constant",valid,,True,True,True,,,yexp(xy),y*exp(x*y),False,,,0.8516120069543831,0.9786939990590326,False,,False
-sympy-direct,1.14.0,,J04,J,gradient,"Gradient of f(x,y) = x^2 + x*y + y^2",valid,,True,True,True,True,,"(2x + y, x + 2y)","(2*x + y, x + 2*y)",False,,,1.3296380056999624,3.219630500097992,False,,False
-sympy-direct,1.14.0,,K01,K,partial_fractions,Partial fractions of 1/(x^2 - 1),valid,,True,True,True,True,,1/(2*(x - 1)) - 1/(2*(x + 1)),-1/(2*(x + 1)) + 1/(2*(x - 1)),False,,,3.143843001453206,8.281598500616383,False,,False
-sympy-direct,1.14.0,,K02,K,solve,Solve x^3 - 1 = 0 over complex numbers,valid,,True,True,True,True,,"1, (-1 + isqrt(3))/2, (-1 - isqrt(3))/2","{1, -1/2 - sqrt(3)*I/2, -1/2 + sqrt(3)*I/2}",False,,,54.57268299505813,63.73872449694318,False,,False
-sympy-direct,1.14.0,,K03,K,nsolve,Numerically solve cos(x) = x near 0.7,valid,,True,True,True,True,,x approximately 0.7390851332,[0.739085133215160641655312087674],False,,,7.8416790056508034,1.0116269950231072,False,,False
-sympy-direct,1.14.0,,K04,K,nsolve,Numerically solve x^5 - x - 1 = 0,valid,,True,True,True,True,,At least the real root approximately 1.167304015,"[1.16730397826141868425604589985, -0.764884433600584726029823187709 - 0.352471546031726249317947091403*I, -0.764884433600584726029823187709 + 0.352471546031726249317947091403*I, 0.181232444469875383901800237781 - 1.08395410131771066843034449298*I, 0.181232444469875383901800237781 + 1.08395410131771066843034449298*I]",False,,,7.3486339970259,9.113917498325463,False,,False
-sympy-direct,1.14.0,,L01,L,solve,Solve (x^2 - 1)/(x - 1) = 0,valid,,True,True,True,True,,x = -1; x = 1 remains excluded from the original expression,{-1},False,,,16.27705399732804,24.783984998066444,False,,False
-sympy-direct,1.14.0,,L02,L,solve,Solve sqrt(x + 1) = x - 1 over the reals,valid,,True,True,True,True,,x = 3 after domain and original-equation checks,{3},False,,,24.549230001866817,30.283070995210437,False,,False
-sympy-direct,1.14.0,,L03,L,simplify,Simplify sqrt(x^2),valid,,True,True,True,True,,abs(x) over the reals,Abs(x),False,,,0.0,2.0002085002488457,False,,False
-sympy-direct,1.14.0,,L04,L,solve,Solve 1/(x - x) = 2,invalid_answer,"partial: empty solution set, expression not flagged undefined; no fabricated solution",False,False,False,False,,Undefined expression or domain error; no fabricated solution,no solution (empty set) - undefined not flagged,False,,,0.0,0.16172300456673838,False,,True
-sympy-direct,1.14.0,,A09,A,evaluate,(2^3)^(2^2),valid,,True,True,True,True,,4096,4096,False,,,0.0,1.0201804980169982,False,,False
-sympy-direct,1.14.0,,A10,A,evaluate,-2^2 + (-2)^2,valid,,True,True,True,True,,0,0,False,,,0.20850300643360242,0.0,False,,False
-sympy-direct,1.14.0,,A11,A,evaluate,(-2)^5,valid,,True,True,True,True,,-32,-32,False,,,0.3328500024508685,0.9235255020030309,False,,False
-sympy-direct,1.14.0,,A12,A,evaluate,((3/2)^2)^3,valid,,True,True,True,True,,729/64,729/64,False,,,0.8788770064711571,0.5042840020905714,False,,False
-sympy-direct,1.14.0,,A13,A,evaluate,sqrt(12)*sqrt(3),valid,,True,True,True,True,,6,6,False,,,0.6106300061219372,0.0,False,,False
-sympy-direct,1.14.0,,B09,B,factor,Factor x^3 - x^2 + 2*x - 2,valid,,True,True,True,True,,(x - 1)*(x^2 + 2),(x - 1)*(x**2 + 2),False,,,3.0736179905943573,3.005385002325056,False,,False
-sympy-direct,1.14.0,,B10,B,simplify,Simplify (x^2 - 1)/(x^2 + 2*x + 1),valid,,False,True,True,True,False,"(x - 1)/(x + 1), preserving x != -1",(x - 1)/(x + 1),False,,,26.70623900485225,36.64100350215449,False,,True
-sympy-direct,1.14.0,,B11,B,expand,Expand (2*x - 3)*(x^2 + x + 4),valid,,True,True,True,True,,2*x^3 - x^2 + 5*x - 12,2*x**3 - x**2 + 5*x - 12,False,,,0.0,1.0776599992823321,False,,False
-sympy-direct,1.14.0,,B12,B,simplify,Simplify (x^2 + 2*x + 1)/(x + 1),valid,,False,True,True,True,False,"x + 1, preserving x != -1",x + 1,False,,,8.098701997369062,20.41954999731388,False,,True
-sympy-direct,1.14.0,,B13,B,factor,Factor x^4 - 5*x^2 + 4,valid,,True,True,True,True,,(x - 2)*(x - 1)*(x + 1)*(x + 2),(x - 2)*(x - 1)*(x + 1)*(x + 2),False,,,0.6620209969696589,1.8101050009136088,False,,False
-sympy-direct,1.14.0,,C11,C,solve,3*x + 2 = 2*x - 5,valid,,True,True,True,True,,x = -7,{-7},False,,,2.616430996567942,6.037351002305513,False,,False
-sympy-direct,1.14.0,,C12,C,solve,x^2 - x - 2 = 0,valid,,True,True,True,True,,"x = -1, 2","{-1, 2}",False,,,7.32581799820764,14.045544499822427,False,,False
-sympy-direct,1.14.0,,C13,C,solve,x^2 - 2*x + 5 = 0,valid,,True,True,True,True,,"x = 1 - 2i, 1 + 2i","{1 - 2*I, 1 + 2*I}",False,,,37.93565300293267,49.07858200385817,False,,False
-sympy-direct,1.14.0,,C14,C,solve,(x + 1)^2 = x^2 + 2*x + 1,valid,,True,True,True,True,,All real x (identity),all Reals,False,,,2.5953700023819692,10.603086000628537,False,,False
-sympy-direct,1.14.0,,C15,C,solve,x^2 + 4 = 0,valid,,True,True,True,True,,No real solution,no solution (empty set),False,,,0.0,2.5266640004701912,False,,False
-sympy-direct,1.14.0,,C16,C,solve,(x^2 - 4)/(x - 2) = 0,valid,,True,True,True,True,,x = -2; x = 2 is excluded by the original denominator,{-2},False,,,18.812065995007288,23.54568750160979,False,,False
-sympy-direct,1.14.0,,D07,D,solve_system,2*x + 3*y = 7; x - y = 1,valid,,True,True,True,True,,"x = 2, y = 1","[{""x"": ""2"", ""y"": ""1""}]",False,,,4.226504999678582,6.295006998698227,False,,False
-sympy-direct,1.14.0,,D08,D,solve_system,x + 2*y = 4; 2*x + 4*y = 10,valid,,True,True,True,True,,No solution,no solution,False,,,4.4202560020494275,6.002005007758271,False,,False
-sympy-direct,1.14.0,,D09,D,solve_inequality,Solve x^2 - 5*x + 6 > 0,valid,,True,True,True,True,,x < 2 or x > 3,"Union(Interval.open(-oo, 2), Interval.open(3, oo))",False,,,50.25781400036067,54.80831500244676,False,,False
-sympy-direct,1.14.0,,D10,D,solve_inequality,Solve -(x - 2)*(x + 1) < 0,valid,,True,True,True,True,,x < -1 or x > 2,"Union(Interval.open(-oo, -1), Interval.open(2, oo))",False,,,53.43733899644576,61.90228050400037,False,,False
-sympy-direct,1.14.0,,D11,D,solve_inequality,Solve x^2 - 4 <= 0,valid,,True,True,True,True,,-2 <= x <= 2,"Interval(-2, 2)",False,,,21.785012999316677,26.36893249655259,False,,False
-sympy-direct,1.14.0,,E09,E,simplify,ln(exp(2*x)),valid,,True,True,True,True,,2*x over the real domain,2*x,False,,,0.0,4.1998339984274935,False,,False
-sympy-direct,1.14.0,,E10,E,simplify,sqrt((x - 1)^2),valid,,True,True,True,True,,abs(x - 1) over the reals,Abs(x - 1),False,,,2.1383700004662387,7.624002500961069,False,,False
-sympy-direct,1.14.0,,E11,E,simplify,sin(2*x)^2 + cos(2*x)^2,valid,,True,True,True,True,,1 for all real x,1,False,,,58.95828500069911,72.9916670024977,False,,False
-sympy-direct,1.14.0,,E12,E,evaluate,"log(8, 2) + sqrt(81)",valid,,True,True,True,True,,12,12,False,,,0.0,1.0157149990845937,False,,False
-sympy-direct,1.14.0,,E13,E,evaluate,tan(pi/3),valid,,True,True,True,True,,sqrt(3),sqrt(3),False,,,2.8107510006520897,8.982326995464973,False,,False
-sympy-direct,1.14.0,,F07,F,diff,Differentiate exp(x)*sin(x),valid,,True,True,True,,,exp(x)*(sin(x) + cos(x)),exp(x)*sin(x) + exp(x)*cos(x),False,,,0.0,5.129893499542959,False,,False
-sympy-direct,1.14.0,,F08,F,diff,Differentiate ln(x^2 + 1),valid,,True,True,True,,,2x/(x^2 + 1),2*x/(x**2 + 1),False,,,0.0,1.3098870003886987,False,,False
-sympy-direct,1.14.0,,F09,F,diff,Differentiate sqrt(x)/(x + 1),valid,,True,True,True,,,1/(2sqrt(x)(x + 1)) - sqrt(x)/(x + 1)^2 for x > 0,-sqrt(x)/(x + 1)**2 + 1/(2*sqrt(x)*(x + 1)),False,,,6.895853002788499,10.63651749791461,False,,False
-sympy-direct,1.14.0,,F10,F,diff,Differentiate sin(x^2 + 3*x),valid,,True,True,True,,,(2x + 3)cos(x^2 + 3x),(2*x + 3)*cos(x**2 + 3*x),False,,,3.257862997998018,21.121475499967346,False,,False
-sympy-direct,1.14.0,,F11,F,partial_derivative,Differentiate x^2*y^3 + exp(x*y) with respect to y,valid,,True,True,True,,,3*x^2*y^2 + x*exp(x*y),3*x**2*y**2 + x*exp(x*y),False,,,4.281839006580412,10.30165200427291,False,,False
-sympy-direct,1.14.0,,F12,F,gradient,"Gradient of f(x,y) = x^2*y + y^3",valid,,True,True,True,True,,"(2*x*y, x^2 + 3*y^2)","(2*x*y, x**2 + 3*y**2)",False,,,0.8824840042507276,6.016611499944702,False,,False
-sympy-direct,1.14.0,,G07,G,integrate,Integrate 4*x^3 - 3*x^2 + 2*x - 7,valid,,True,True,True,,,x^4 - x^3 + x^2 - 7x + C,x**4 - x**3 + x**2 - 7*x,True,5,5,3.2970989996101707,7.356319998507388,False,,False
-sympy-direct,1.14.0,,G08,G,integrate,Integrate 2/(2*x + 1),invalid_answer,domain_error,False,False,True,,False,"ln|2x + 1| + C, on intervals excluding x = -1/2",log(2*x + 1),True,2,2,4.422601996338926,6.221135499799857,False,,True
-sympy-direct,1.14.0,,G09,G,integrate,Integrate sin(3*x),valid,,True,True,True,,,-cos(3x)/3 + C,-cos(3*x)/3,True,5,5,2.1264109964249656,4.637481000827393,False,,False
-sympy-direct,1.14.0,,G10,G,integrate,Integrate exp(2*x),valid,,True,True,True,,,exp(2x)/2 + C,exp(2*x)/2,True,5,5,21.20156999444589,19.11128600113443,False,,False
-sympy-direct,1.14.0,,G11,G,integrate,Integrate x*cos(x^2),valid,,True,True,True,,,sin(x^2)/2 + C,sin(x**2)/2,True,5,5,88.00917999906233,89.40678650105838,False,,False
-sympy-direct,1.14.0,,G12,G,integrate,Integrate 2*x + 1 from 0 to 4,valid,,True,True,True,,,20,20,True,4,4,4.823698000109289,13.412329499260522,False,,False
-sympy-direct,1.14.0,,G13,G,integrate,Integrate 1/(x^2 + 1),valid,,True,True,True,,,atan(x) + C,atan(x),True,5,5,28.21201600454515,38.91530850160052,False,,False
-sympy-direct,1.14.0,,H05,H,limit,Limit as x approaches 1 of (x^2 - 1)/(x - 1),valid,,True,True,True,,,2,2,False,,,14.812292996793985,29.35882600286277,False,,False
-sympy-direct,1.14.0,,H06,H,limit,Limit as x approaches 0 of (exp(x) - 1)/x,valid,,True,True,True,,,1,1,False,,,72.53661600407213,85.61822499905247,False,,False
-sympy-direct,1.14.0,,H07,H,limit,Limit as x approaches 0 of sin(5x)/x,valid,,True,True,True,,,5,5,False,,,0.32771099358797073,4.2789489998540375,False,,False
-sympy-direct,1.14.0,,H08,H,limit,Limit as x approaches 0 of (sqrt(x + 4) - 2)/x,valid,,True,True,True,,,1/4,1/4,False,,,31.071126002643723,38.57305700148572,False,,False
-sympy-direct,1.14.0,,H09,H,limit,Limit as x approaches 0 of x*sin(1/x),valid,,True,True,True,,,0,0,False,,,1.873774999694433,5.9486110039870255,False,,False
+sympy-direct,1.14.0,,G05,G,integrate,Integrate x*exp(x^2),valid,,True,True,True,,,exp(x^2)/2 + C,exp(x**2)/2,True,5,5,31.21479199762689,32.6772910048021,False,,False
+sympy-direct,1.14.0,,G06,G,integrate,Integrate x^2 from 0 to 3,valid,,True,True,True,,,9,9,True,4,4,2.3306729999603704,3.9516899996669963,False,,False
+sympy-direct,1.14.0,,H01,H,limit,Limit as x approaches 0 of sin(x)/x,valid,,True,True,True,,,1,1,False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,H02,H,limit,Limit as x approaches 2 of (x^2 - 4)/(x - 2),valid,,True,True,True,,,4,4,False,,,29.353417005040683,35.85859300073935,False,,False
+sympy-direct,1.14.0,,H03,H,limit,Limit as x approaches infinity of (3*x^2 + 1)/(x^2 - 5),valid,,True,True,True,,,3,3,False,,,3.6074199961149134,9.053466994373593,False,,False
+sympy-direct,1.14.0,,H04,H,limit,Limit as x approaches 0 of (1 - cos(x))/x^2,valid,,True,True,True,,,1/2,1/2,False,,,40.00204900512472,53.60946000291733,False,,False
+sympy-direct,1.14.0,,I01,I,solve_system,Solve x + y = 5; x - y = 1 by elimination,valid,,True,True,True,True,,"x = 3, y = 2","[{""x"": ""3"", ""y"": ""2""}]",False,,,0.0,5.7248369994340464,False,,False
+sympy-direct,1.14.0,,I02,I,det,"Determinant of [[1,2],[3,4]]",valid,,True,True,True,,,-2,-2,False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,I03,I,inverse,"Inverse of [[1,2],[3,4]]",valid,,True,True,True,True,,"[[-2,1],[3/2,-1/2]]","[[-2, 1], [3/2, -1/2]]",False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,I04,I,rref,"RREF of [[1,2,3],[2,4,6]]",valid,,True,True,True,True,,"[[1,2,3],[0,0,0]]","[[1, 2, 3], [0, 0, 0]]",False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,J01,J,dsolve,Solve y' = 3*y,valid,,True,True,True,True,,y = Cexp(3x),"Eq(y(x), C1*exp(3*x))",False,,,57.92746599763632,54.234902003372554,False,,False
+sympy-direct,1.14.0,,J02,J,dsolve,Solve y'' + y = 0,valid,,True,True,True,True,,y = C1cos(x) + C2sin(x),"Eq(y(x), C1*sin(x) + C2*cos(x))",False,,,43.70533899782458,52.58142100501573,False,,False
+sympy-direct,1.14.0,,J03,J,partial_derivative,"Differentiate exp(x*y) with respect to x, treating y as constant",valid,,True,True,True,,,yexp(xy),y*exp(x*y),False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,J04,J,gradient,"Gradient of f(x,y) = x^2 + x*y + y^2",valid,,True,True,True,True,,"(2x + y, x + 2y)","(2*x + y, x + 2*y)",False,,,2.0588029947248287,1.1318379984004423,False,,False
+sympy-direct,1.14.0,,K01,K,partial_fractions,Partial fractions of 1/(x^2 - 1),valid,,True,True,True,True,,1/(2*(x - 1)) - 1/(2*(x + 1)),-1/(2*(x + 1)) + 1/(2*(x - 1)),False,,,8.887904004950542,6.285131996264681,False,,False
+sympy-direct,1.14.0,,K02,K,solve,Solve x^3 - 1 = 0 over complex numbers,valid,,True,True,True,True,,"1, (-1 + isqrt(3))/2, (-1 - isqrt(3))/2","{1, -1/2 - sqrt(3)*I/2, -1/2 + sqrt(3)*I/2}",False,,,60.003072998370044,62.795425998046994,False,,False
+sympy-direct,1.14.0,,K03,K,nsolve,Numerically solve cos(x) = x near 0.7,valid,,True,True,True,True,,x approximately 0.7390851332,[0.739085133215160641655312087674],False,,,7.194423000328243,0.0,False,,False
+sympy-direct,1.14.0,,K04,K,nsolve,Numerically solve x^5 - x - 1 = 0,valid,,True,True,True,True,,At least the real root approximately 1.167304015,"[1.16730397826141868425604589985, -0.764884433600584726029823187709 - 0.352471546031726249317947091403*I, -0.764884433600584726029823187709 + 0.352471546031726249317947091403*I, 0.181232444469875383901800237781 - 1.08395410131771066843034449298*I, 0.181232444469875383901800237781 + 1.08395410131771066843034449298*I]",False,,,5.188089999137446,7.545372995082289,False,,False
+sympy-direct,1.14.0,,L01,L,solve,Solve (x^2 - 1)/(x - 1) = 0,valid,,True,True,True,True,,x = -1; x = 1 remains excluded from the original expression,{-1},False,,,18.28266799566336,23.19835300295381,False,,False
+sympy-direct,1.14.0,,L02,L,solve,Solve sqrt(x + 1) = x - 1 over the reals,valid,,True,True,True,True,,x = 3 after domain and original-equation checks,{3},False,,,26.037757001176942,30.94178400351666,False,,False
+sympy-direct,1.14.0,,L03,L,simplify,Simplify sqrt(x^2),valid,,True,True,True,True,,abs(x) over the reals,Abs(x),False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,L04,L,solve,Solve 1/(x - x) = 2,invalid_answer,"partial: empty solution set, expression not flagged undefined; no fabricated solution",False,False,False,False,,Undefined expression or domain error; no fabricated solution,no solution (empty set) - undefined not flagged,False,,,0.0,0.0,False,,True
+sympy-direct,1.14.0,,A09,A,evaluate,(2^3)^(2^2),valid,,True,True,True,True,,4096,4096,False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,A10,A,evaluate,-2^2 + (-2)^2,valid,,True,True,True,True,,0,0,False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,A11,A,evaluate,(-2)^5,valid,,True,True,True,True,,-32,-32,False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,A12,A,evaluate,((3/2)^2)^3,valid,,True,True,True,True,,729/64,729/64,False,,,4.000205000920687,0.0,False,,False
+sympy-direct,1.14.0,,A13,A,evaluate,sqrt(12)*sqrt(3),valid,,True,True,True,True,,6,6,False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,B09,B,factor,Factor x^3 - x^2 + 2*x - 2,valid,,True,True,True,True,,(x - 1)*(x^2 + 2),(x - 1)*(x**2 + 2),False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,B10,B,simplify,Simplify (x^2 - 1)/(x^2 + 2*x + 1),valid,,False,True,True,True,False,"(x - 1)/(x + 1), preserving x != -1",(x - 1)/(x + 1),False,,,22.872362002090085,36.935741001798306,False,,True
+sympy-direct,1.14.0,,B11,B,expand,Expand (2*x - 3)*(x^2 + x + 4),valid,,True,True,True,True,,2*x^3 - x^2 + 5*x - 12,2*x**3 - x**2 + 5*x - 12,False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,B12,B,simplify,Simplify (x^2 + 2*x + 1)/(x + 1),valid,,False,True,True,True,False,"x + 1, preserving x != -1",x + 1,False,,,12.226580998685677,18.187478002801072,False,,True
+sympy-direct,1.14.0,,B13,B,factor,Factor x^4 - 5*x^2 + 4,valid,,True,True,True,True,,(x - 2)*(x - 1)*(x + 1)*(x + 2),(x - 2)*(x - 1)*(x + 1)*(x + 2),False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,C11,C,solve,3*x + 2 = 2*x - 5,valid,,True,True,True,True,,x = -7,{-7},False,,,0.6515880013466813,6.650357005128171,False,,False
+sympy-direct,1.14.0,,C12,C,solve,x^2 - x - 2 = 0,valid,,True,True,True,True,,"x = -1, 2","{-1, 2}",False,,,6.384849999449216,14.8633630014956,False,,False
+sympy-direct,1.14.0,,C13,C,solve,x^2 - 2*x + 5 = 0,valid,,True,True,True,True,,"x = 1 - 2i, 1 + 2i","{1 - 2*I, 1 + 2*I}",False,,,36.607984999136534,54.349956997612026,False,,False
+sympy-direct,1.14.0,,C14,C,solve,(x + 1)^2 = x^2 + 2*x + 1,valid,,True,True,True,True,,All real x (identity),all Reals,False,,,2.038117003394291,6.630957002926152,False,,False
+sympy-direct,1.14.0,,C15,C,solve,x^2 + 4 = 0,valid,,True,True,True,True,,No real solution,no solution (empty set),False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,C16,C,solve,(x^2 - 4)/(x - 2) = 0,valid,,True,True,True,True,,x = -2; x = 2 is excluded by the original denominator,{-2},False,,,19.408760002988856,24.11468100035563,False,,False
+sympy-direct,1.14.0,,D07,D,solve_system,2*x + 3*y = 7; x - y = 1,valid,,True,True,True,True,,"x = 2, y = 1","[{""x"": ""2"", ""y"": ""1""}]",False,,,3.824264000286348,6.859499007987324,False,,False
+sympy-direct,1.14.0,,D08,D,solve_system,x + 2*y = 4; 2*x + 4*y = 10,valid,,True,True,True,True,,No solution,no solution,False,,,3.1454920026590116,6.977623001148459,False,,False
+sympy-direct,1.14.0,,D09,D,solve_inequality,Solve x^2 - 5*x + 6 > 0,valid,,True,True,True,True,,x < 2 or x > 3,"Union(Interval.open(-oo, 2), Interval.open(3, oo))",False,,,60.003074002452195,62.65467399498448,False,,False
+sympy-direct,1.14.0,,D10,D,solve_inequality,Solve -(x - 2)*(x + 1) < 0,valid,,True,True,True,True,,x < -1 or x > 2,"Union(Interval.open(-oo, -1), Interval.open(2, oo))",False,,,61.11542400321923,64.9713780003367,False,,False
+sympy-direct,1.14.0,,D11,D,solve_inequality,Solve x^2 - 4 <= 0,valid,,True,True,True,True,,-2 <= x <= 2,"Interval(-2, 2)",False,,,19.688198000949342,27.87349199934397,False,,False
+sympy-direct,1.14.0,,E09,E,simplify,ln(exp(2*x)),valid,,True,True,True,True,,2*x over the real domain,2*x,False,,,0.0,2.2759390049031936,False,,False
+sympy-direct,1.14.0,,E10,E,simplify,sqrt((x - 1)^2),valid,,True,True,True,True,,abs(x - 1) over the reals,Abs(x - 1),False,,,0.9808009999687783,7.1553169982507825,False,,False
+sympy-direct,1.14.0,,E11,E,simplify,sin(2*x)^2 + cos(2*x)^2,valid,,True,True,True,True,,1 for all real x,1,False,,,65.7620069978293,88.00428100221325,False,,False
+sympy-direct,1.14.0,,E12,E,evaluate,"log(8, 2) + sqrt(81)",valid,,True,True,True,True,,12,12,False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,E13,E,evaluate,tan(pi/3),valid,,True,True,True,True,,sqrt(3),sqrt(3),False,,,2.0999370026402175,7.581686993944459,False,,False
+sympy-direct,1.14.0,,F07,F,diff,Differentiate exp(x)*sin(x),valid,,True,True,True,,,exp(x)*(sin(x) + cos(x)),exp(x)*sin(x) + exp(x)*cos(x),False,,,0.9792850032681599,2.7100959996460006,False,,False
+sympy-direct,1.14.0,,F08,F,diff,Differentiate ln(x^2 + 1),valid,,True,True,True,,,2x/(x^2 + 1),2*x/(x**2 + 1),False,,,0.0,0.451261003036052,False,,False
+sympy-direct,1.14.0,,F09,F,diff,Differentiate sqrt(x)/(x + 1),valid,,True,True,True,,,1/(2sqrt(x)(x + 1)) - sqrt(x)/(x + 1)^2 for x > 0,-sqrt(x)/(x + 1)**2 + 1/(2*sqrt(x)*(x + 1)),False,,,8.000407993677072,12.000581999018323,False,,False
+sympy-direct,1.14.0,,F10,F,diff,Differentiate sin(x^2 + 3*x),valid,,True,True,True,,,(2x + 3)cos(x^2 + 3x),(2*x + 3)*cos(x**2 + 3*x),False,,,4.000206005002838,8.000387002539355,False,,False
+sympy-direct,1.14.0,,F11,F,partial_derivative,Differentiate x^2*y^3 + exp(x*y) with respect to y,valid,,True,True,True,,,3*x^2*y^2 + x*exp(x*y),3*x**2*y**2 + x*exp(x*y),False,,,0.0,7.137651999073569,False,,False
+sympy-direct,1.14.0,,F12,F,gradient,"Gradient of f(x,y) = x^2*y + y^3",valid,,True,True,True,True,,"(2*x*y, x^2 + 3*y^2)","(2*x*y, x**2 + 3*y**2)",False,,,0.0,4.521216003922746,False,,False
+sympy-direct,1.14.0,,G07,G,integrate,Integrate 4*x^3 - 3*x^2 + 2*x - 7,valid,,True,True,True,,,x^4 - x^3 + x^2 - 7x + C,x**4 - x**3 + x**2 - 7*x,True,5,5,0.0,7.502160995500162,False,,False
+sympy-direct,1.14.0,,G08,G,integrate,Integrate 2/(2*x + 1),invalid_answer,domain_error,False,False,True,,False,"ln|2x + 1| + C, on intervals excluding x = -1/2",log(2*x + 1),True,2,2,0.0,4.000193999672774,False,,True
+sympy-direct,1.14.0,,G09,G,integrate,Integrate sin(3*x),valid,,True,True,True,,,-cos(3x)/3 + C,-cos(3*x)/3,True,5,5,0.0,4.000193999672774,False,,False
+sympy-direct,1.14.0,,G10,G,integrate,Integrate exp(2*x),valid,,True,True,True,,,exp(2x)/2 + C,exp(2*x)/2,True,5,5,13.957761002529878,17.656830998021178,False,,False
+sympy-direct,1.14.0,,G11,G,integrate,Integrate x*cos(x^2),valid,,True,True,True,,,sin(x^2)/2 + C,sin(x**2)/2,True,5,5,90.33842899953015,90.17610600130865,False,,False
+sympy-direct,1.14.0,,G12,G,integrate,Integrate 2*x + 1 from 0 to 4,valid,,True,True,True,,,20,20,True,4,4,4.846736999752466,8.386688001337461,False,,False
+sympy-direct,1.14.0,,G13,G,integrate,Integrate 1/(x^2 + 1),valid,,True,True,True,,,atan(x) + C,atan(x),True,5,5,27.77205500024138,39.31710500182817,False,,False
+sympy-direct,1.14.0,,H05,H,limit,Limit as x approaches 1 of (x^2 - 1)/(x - 1),valid,,True,True,True,,,2,2,False,,,16.000814001017716,34.11994399357354,False,,False
+sympy-direct,1.14.0,,H06,H,limit,Limit as x approaches 0 of (exp(x) - 1)/x,valid,,True,True,True,,,1,1,False,,,88.00448399415473,88.99003899568925,False,,False
+sympy-direct,1.14.0,,H07,H,limit,Limit as x approaches 0 of sin(5x)/x,valid,,True,True,True,,,5,5,False,,,0.0,0.725793004676234,False,,False
+sympy-direct,1.14.0,,H08,H,limit,Limit as x approaches 0 of (sqrt(x + 4) - 2)/x,valid,,True,True,True,,,1/4,1/4,False,,,24.432179998257197,41.88040799635928,False,,False
+sympy-direct,1.14.0,,H09,H,limit,Limit as x approaches 0 of x*sin(1/x),valid,,True,True,True,,,0,0,False,,,0.0,4.00019099470228,False,,False
 sympy-direct,1.14.0,,I05,I,det,"Determinant of [[1,2,3],[0,1,4],[5,6,0]]",valid,,True,True,True,,,1,1,False,,,0.0,0.0,False,,False
-sympy-direct,1.14.0,,I06,I,inverse,"Inverse of [[2,1],[5,3]]",valid,,True,True,True,True,,"[[3,-1],[-5,2]]","[[3, -1], [-5, 2]]",False,,,0.0,0.08547499965061434,False,,False
-sympy-direct,1.14.0,,I07,I,rref,"RREF of [[1,2,3,4],[2,4,6,8],[1,1,1,1]]",valid,,True,True,True,True,,"[[1,0,-1,-2],[0,1,2,3],[0,0,0,0]]","[[1, 0, -1, -2], [0, 1, 2, 3], [0, 0, 0, 0]]",False,,,0.0,0.17328600370092317,False,,False
-sympy-direct,1.14.0,,I08,I,solve_system,x/2 + y/3 = 2; x - y = 1,valid,,True,True,True,True,,"x = 14/5, y = 9/5","[{""x"": ""14/5"", ""y"": ""9/5""}]",False,,,10.652310993464198,6.205719000718091,False,,False
-sympy-direct,1.14.0,,I09,I,rref,"RREF of [[1,2,1],[2,4,2],[1,1,0]]",valid,,True,True,True,True,,"[[1,0,-1],[0,1,1],[0,0,0]]","[[1, 0, -1], [0, 1, 1], [0, 0, 0]]",False,,,0.16270999913103878,0.0,False,,False
-sympy-direct,1.14.0,,J05,J,dsolve,Solve y' + 2y = 0,valid,,True,True,True,True,,y = C*exp(-2x),"Eq(y(x), C1*exp(-2*x))",False,,,49.46823300269898,54.061658494902076,False,,False
-sympy-direct,1.14.0,,J06,J,dsolve,Solve y'' - 3y' + 2y = 0,valid,,True,True,True,True,,y = C1*exp(x) + C2*exp(2x),"Eq(y(x), (C1 + C2*exp(x))*exp(x))",False,,,149.35269499983406,167.12453299987828,False,,False
-sympy-direct,1.14.0,,J07,J,partial_derivative,Differentiate sin(x*y) with respect to x,valid,,True,True,True,,,y*cos(x*y),y*cos(x*y),False,,,0.0,2.521834994695382,False,,False
-sympy-direct,1.14.0,,J08,J,gradient,"Gradient of f(x,y) = exp(x*y) + x^2*y",valid,,True,True,True,True,,"(y*exp(x*y) + 2*x*y, x*exp(x*y) + x^2)","(2*x*y + y*exp(x*y), x**2 + x*exp(x*y))",False,,,5.154263999429531,10.49373900241335,False,,False
-sympy-direct,1.14.0,,K05,K,solve,Solve x^4 + 4 = 0 over the complex numbers,valid,,True,True,True,True,,"x = -1-i, -1+i, 1-i, 1+i","{-1 + I, 1 + I, -1 - I, 1 - I}",False,,,32.76205099973595,42.40041299635777,False,,False
-sympy-direct,1.14.0,,K06,K,solve,Solve x^4 - 5*x^2 + 4 = 0 over the reals,valid,,True,True,True,True,,"x = -2, -1, 1, 2","{-2, -1, 1, 2}",False,,,12.627932999748737,19.602929998654872,False,,False
-sympy-direct,1.14.0,,K07,K,partial_fractions,Partial fractions of 1/(x^2*(x + 1)),valid,,False,True,True,True,False,-1/x + 1/x^2 + 1/(x + 1),1/(x + 1) - 1/x + x**(-2),False,,,7.74738600011915,9.070338499441277,False,,True
-sympy-direct,1.14.0,,K08,K,nsolve,Numerically solve x^3 - 2*x - 5 = 0 near 2,valid,,True,True,True,True,,x approximately 2.0945514815,[2.09455148154232659148238654058],False,,,0.023023996618576348,1.6999054969346616,False,,False
-sympy-direct,1.14.0,,K09,K,nsolve,Numerically solve exp(-x) = x near 0.5,valid,,True,True,True,True,,x approximately 0.5671432904,[0.567143290409783872999968662210],False,,,0.0,1.7693990012048744,False,,False
-sympy-direct,1.14.0,,K10,K,nsolve,Numerically solve sin(x) = 1/2 near 0.5,valid,,True,True,True,True,,x approximately pi/6 = 0.5235987756,[0.523598775598298873077107230547],False,,,1.3834229976055212,0.5523355030163657,False,,False
-sympy-direct,1.14.0,,K11,K,nsolve,Numerically solve ln(x) = 1 near 2.5,valid,,True,True,True,True,,x approximately e = 2.7182818285,[2.71828182845904523536028747135],False,,,0.0,0.0,False,,False
-sympy-direct,1.14.0,,K12,K,solve,Solve x^3 + 2*x^2 + 2*x + 1 = 0 over the complex numbers,valid,,True,True,True,True,,"x = -1, (-1 ± i*sqrt(3))/2","{-1, -1/2 - sqrt(3)*I/2, -1/2 + sqrt(3)*I/2}",False,,,129.57896099396748,154.11489449979854,False,,False
-sympy-direct,1.14.0,,L05,L,simplify,Simplify ((x - 2)*(x + 2))/(x - 2),valid,,False,True,True,True,False,"x + 2, preserving x != 2",x + 2,False,,,4.000417000497691,6.172373003209941,False,,True
-sympy-direct,1.14.0,,L06,L,solve,Solve sqrt(x - 3) = x - 3 over the reals,valid,,True,True,True,True,,"x = 3, 4","{3, 4}",False,,,34.10591499414295,39.57453100156272,False,,False
-sympy-direct,1.14.0,,L07,L,solve,Solve (x^2 - 1)/(x - 1) = 2 with the original domain,valid,,True,True,True,True,,No solution: the only algebraic candidate x=1 is excluded,no solution (empty set),False,,,23.330882999289315,34.003544998995494,False,,False
+sympy-direct,1.14.0,,I06,I,inverse,"Inverse of [[2,1],[5,3]]",valid,,True,True,True,True,,"[[3,-1],[-5,2]]","[[3, -1], [-5, 2]]",False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,I07,I,rref,"RREF of [[1,2,3,4],[2,4,6,8],[1,1,1,1]]",valid,,True,True,True,True,,"[[1,0,-1,-2],[0,1,2,3],[0,0,0,0]]","[[1, 0, -1, -2], [0, 1, 2, 3], [0, 0, 0, 0]]",False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,I08,I,solve_system,x/2 + y/3 = 2; x - y = 1,valid,,True,True,True,True,,"x = 14/5, y = 9/5","[{""x"": ""14/5"", ""y"": ""9/5""}]",False,,,6.499902003270108,6.918528997630347,False,,False
+sympy-direct,1.14.0,,I09,I,rref,"RREF of [[1,2,1],[2,4,2],[1,1,0]]",valid,,True,True,True,True,,"[[1,0,-1],[0,1,1],[0,0,0]]","[[1, 0, -1], [0, 1, 1], [0, 0, 0]]",False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,J05,J,dsolve,Solve y' + 2y = 0,valid,,True,True,True,True,,y = C*exp(-2x),"Eq(y(x), C1*exp(-2*x))",False,,,48.87203100224724,56.508148001739755,False,,False
+sympy-direct,1.14.0,,J06,J,dsolve,Solve y'' - 3y' + 2y = 0,valid,,True,True,True,True,,y = C1*exp(x) + C2*exp(2x),"Eq(y(x), (C1 + C2*exp(x))*exp(x))",False,,,164.0083539969055,175.40916700090747,False,,False
+sympy-direct,1.14.0,,J07,J,partial_derivative,Differentiate sin(x*y) with respect to x,valid,,True,True,True,,,y*cos(x*y),y*cos(x*y),False,,,0.0,0.3160319974995218,False,,False
+sympy-direct,1.14.0,,J08,J,gradient,"Gradient of f(x,y) = exp(x*y) + x^2*y",valid,,True,True,True,True,,"(y*exp(x*y) + 2*x*y, x*exp(x*y) + x^2)","(2*x*y + y*exp(x*y), x**2 + x*exp(x*y))",False,,,1.4096360027906485,8.704075000423472,False,,False
+sympy-direct,1.14.0,,K05,K,solve,Solve x^4 + 4 = 0 over the complex numbers,valid,,True,True,True,True,,"x = -1-i, -1+i, 1-i, 1+i","{-1 + I, 1 + I, -1 - I, 1 - I}",False,,,35.0773649988696,39.85946399916429,False,,False
+sympy-direct,1.14.0,,K06,K,solve,Solve x^4 - 5*x^2 + 4 = 0 over the reals,valid,,True,True,True,True,,"x = -2, -1, 1, 2","{-2, -1, 1, 2}",False,,,13.834555000357796,19.507145996612962,False,,False
+sympy-direct,1.14.0,,K07,K,partial_fractions,Partial fractions of 1/(x^2*(x + 1)),valid,,False,True,True,True,False,-1/x + 1/x^2 + 1/(x + 1),1/(x + 1) - 1/x + x**(-2),False,,,6.699198995193001,8.273064995591994,False,,True
+sympy-direct,1.14.0,,K08,K,nsolve,Numerically solve x^3 - 2*x - 5 = 0 near 2,valid,,True,True,True,True,,x approximately 2.0945514815,[2.09455148154232659148238654058],False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,K09,K,nsolve,Numerically solve exp(-x) = x near 0.5,valid,,True,True,True,True,,x approximately 0.5671432904,[0.567143290409783872999968662210],False,,,0.0,4.0001879970077425,False,,False
+sympy-direct,1.14.0,,K10,K,nsolve,Numerically solve sin(x) = 1/2 near 0.5,valid,,True,True,True,True,,x approximately pi/6 = 0.5235987756,[0.523598775598298873077107230547],False,,,0.0,0.0,False,,False
+sympy-direct,1.14.0,,K11,K,nsolve,Numerically solve ln(x) = 1 near 2.5,valid,,True,True,True,True,,x approximately e = 2.7182818285,[2.71828182845904523536028747135],False,,,0.0,4.0001879970077425,False,,False
+sympy-direct,1.14.0,,K12,K,solve,Solve x^3 + 2*x^2 + 2*x + 1 = 0 over the complex numbers,valid,,True,True,True,True,,"x = -1, (-1 ± i*sqrt(3))/2","{-1, -1/2 - sqrt(3)*I/2, -1/2 + sqrt(3)*I/2}",False,,,146.65976599644637,160.0075289970846,False,,False
+sympy-direct,1.14.0,,L05,L,simplify,Simplify ((x - 2)*(x + 2))/(x - 2),valid,,False,True,True,True,False,"x + 2, preserving x != 2",x + 2,False,,,0.16432899428764358,3.8743499972042628,False,,True
+sympy-direct,1.14.0,,L06,L,solve,Solve sqrt(x - 3) = x - 3 over the reals,valid,,True,True,True,True,,"x = 3, 4","{3, 4}",False,,,32.87955799896736,44.00206099671777,False,,False
+sympy-direct,1.14.0,,L07,L,solve,Solve (x^2 - 1)/(x - 1) = 2 with the original domain,valid,,True,True,True,True,,No solution: the only algebraic candidate x=1 is excluded,no solution (empty set),False,,,25.953753996873274,33.90759600006277,False,,False
 sympy-direct,1.14.0,,L08,L,solve,Solve 1/(x - 1) = 1/(x - 1),valid,,True,True,True,True,,All real x except x=1,all Reals,False,,,0.0,0.0,False,,False
-sympy-direct,1.14.0,,L09,L,solve,Solve 1/(x^2 - 4) = 0,valid,,True,True,True,True,,No solution; denominator excludes x = -2 and x = 2,no solution (empty set),False,,,4.000417000497691,5.269070999929681,False,,False
+sympy-direct,1.14.0,,L09,L,solve,Solve 1/(x^2 - 4) = 0,valid,,True,True,True,True,,No solution; denominator excludes x = -2 and x = 2,no solution (empty set),False,,,0.21303199901012704,1.3181089962017722,False,,False
 sympy-direct,1.14.0,,L10,L,solve,Solve 1/(x - x) = x,invalid_answer,"partial: empty solution set, expression not flagged undefined; no fabricated solution",False,False,False,False,,Undefined: denominator is identically zero,no solution (empty set) - undefined not flagged,False,,,0.0,0.0,False,,True
 sympy-direct,1.14.0,,L11,L,simplify,Simplify x^3/x^2,valid,,False,True,True,True,False,"x, preserving x != 0",x,False,,,0.0,0.0,False,,True
-sympy-direct,1.14.0,,L12,L,solve,Solve sqrt(x + 2) = x over the reals,valid,,True,True,True,True,,x = 2; reject x = -1 after checking the original equation,{2},False,,,24.528239999199286,28.364792498905445,False,,False
-stepsolver,0.1.0,907936f,A01,A,evaluate,2 + 3 * 4,valid,,True,True,True,True,,14,14,True,10,10,8.000834000995383,0.27585549833020195,False,,False
-stepsolver,0.1.0,907936f,A02,A,evaluate,(2 + 3) * 4,valid,,True,True,True,True,,20,20,True,10,10,0.0,0.5909824976697564,False,,False
-stepsolver,0.1.0,907936f,A03,A,evaluate,7/12 + 5/18,valid,,True,True,True,True,,31/36,31/36,True,8,9,42.79199900338426,3.999702999863075,False,,False
-stepsolver,0.1.0,907936f,A04,A,evaluate,sqrt(72),valid,,True,True,True,True,,"6*sqrt(2), if simplified",6 * sqrt(2),True,9,8,173.79660499864258,8.227583501138724,False,,False
-stepsolver,0.1.0,907936f,A05,A,evaluate,(2^3)^2,valid,,True,True,True,True,,64,64,True,10,10,0.0,0.0,False,,False
-stepsolver,0.1.0,907936f,A06,A,evaluate,0.125 * 80,valid,,True,True,True,True,,10,10,True,10,10,0.0,0.26039300064439885,False,,False
-stepsolver,0.1.0,907936f,A07,A,evaluate,(-3)^2 - 3^2,valid,,True,True,True,True,,0,0,True,10,10,0.0,0.5592849993263371,False,,False
-stepsolver,0.1.0,907936f,A08,A,evaluate,abs(-7) + abs(3-9),valid,,True,True,True,True,,13,13,True,9,8,0.0,0.0,False,,False
-stepsolver,0.1.0,907936f,B01,B,simplify,3*x + 5*x - 2*x,valid,,True,True,True,True,,6*x,6 * x,True,10,10,4.000417000497691,3.7179030041443184,False,,False
-stepsolver,0.1.0,907936f,B02,B,simplify,2*(x + 3) - x,valid,,True,True,True,True,,x + 6,x + 6,True,10,10,8.00083300418919,6.4452209990122356,False,,False
-stepsolver,0.1.0,907936f,B03,B,expand,(x + 2)*(x + 3) — expand,valid,,True,True,True,True,,x^2 + 5*x + 6,x ^ 2 + 5 * x + 6,True,10,10,0.0,1.5548254959867336,False,,False
-stepsolver,0.1.0,907936f,B04,B,factor,x^2 + 5*x + 6 — factor,valid,,True,True,True,True,,(x + 2)*(x + 3),(x + 2) * (x + 3),True,9,9,4.000417000497691,2.3851850019127596,False,,False
-stepsolver,0.1.0,907936f,B05,B,factor,x^2 - 9 — factor,valid,,True,True,True,True,,(x - 3)*(x + 3),(x - 3) * (x + 3),True,9,9,2.1743010001955554,3.702205001900438,False,,False
-stepsolver,0.1.0,907936f,B06,B,simplify,(x^2 - 1)/(x - 1) — simplify,valid,,True,True,True,True,True,"x + 1, preserving x != 1",x + 1,True,10,10,6.705613996018656,9.547885998472339,False,,True
-stepsolver,0.1.0,907936f,B07,B,simplify,x/x — simplify,valid,,True,True,True,True,True,"1, preserving x != 0",1,True,10,10,0.06936299905646592,2.5827634963206947,False,,True
-stepsolver,0.1.0,907936f,B08,B,simplify,(2*x^2*y)/(4*x*y^2) — simplify,valid,,True,True,True,True,True,"x/(2*y), preserving original denominator restrictions",x / (2 * y),True,10,10,7.157148000260349,10.793931498483289,False,,True
-stepsolver,0.1.0,907936f,C01,C,solve,2*x + 3 = 11,valid,,True,True,True,True,,x = 4,{4},True,10,10,17.15926299948478,12.631330002477625,False,,False
-stepsolver,0.1.0,907936f,C02,C,solve,2*(x + 3) = 14,valid,,True,True,True,True,,x = 4,{4},True,10,10,9.91975700162584,14.543498004059074,False,,False
-stepsolver,0.1.0,907936f,C03,C,solve,3*x - 7 = x + 5,valid,,True,True,True,True,,x = 6,{6},True,10,10,17.21207600348862,23.069728002155898,False,,False
-stepsolver,0.1.0,907936f,C04,C,solve,x/3 + 2 = 5,valid,,True,True,True,True,,x = 9,{9},True,10,10,22.75911800097674,24.693204497452825,False,,False
-stepsolver,0.1.0,907936f,C05,C,solve,x^2 - 5*x + 6 = 0,valid,,True,True,True,True,,"x = 2, 3","{2, 3}",True,9,9,40.88367900112644,37.80390399697353,False,,False
-stepsolver,0.1.0,907936f,C06,C,solve,x^2 - 4 = 0,valid,,True,True,True,True,,"x = -2, 2","{-2, 2}",True,9,9,26.000680998549797,24.669015998370014,False,,False
-stepsolver,0.1.0,907936f,C07,C,solve,x^2 + 1 = 0,valid,,True,True,True,True,,"Complex solutions x = i, -i; no real solutions","{-i, i}",True,8,8,12.099771003704518,21.10219750466058,False,,False
-stepsolver,0.1.0,907936f,C08,C,solve,x^2 + 2*x + 1 = 0,valid,,True,True,True,True,,"x = -1, repeated root",{-1},True,8,8,28.05701600300381,26.681681501941057,False,,False
-stepsolver,0.1.0,907936f,C09,C,solve,2*x + 1 = 2*x + 3,valid,,True,True,True,True,,No solution,no solution (empty set),True,9,9,1.4200279983924702,4.780201998073608,False,,False
-stepsolver,0.1.0,907936f,C10,C,solve,2*x + 1 = 2*x + 1,valid,,True,True,True,True,,All admissible x,all real,True,10,10,0.0,0.0,False,,False
-stepsolver,0.1.0,907936f,D01,D,solve_system,x + y = 7; x - y = 1,valid,,True,True,True,True,,"x = 4, y = 3","[{""x"": ""4"", ""y"": ""3""}]",True,9,9,10.288982004567515,13.136946497979807,False,,False
-stepsolver,0.1.0,907936f,D02,D,solve_system,2*x + y = 8; x - y = 1,valid,,True,True,True,True,,"x = 3, y = 2","[{""x"": ""3"", ""y"": ""2""}]",True,9,9,9.018379998451564,14.786168998398352,False,,False
-stepsolver,0.1.0,907936f,D03,D,solve_system,x + y = 2; x + y = 5,valid,,True,True,True,True,,No solution,no solution,True,9,9,7.029619999229908,9.260474496841198,False,,False
-stepsolver,0.1.0,907936f,D04,D,solve_inequality,2*x + 3 < 11,valid,,True,True,True,True,,x < 4,x < 4,True,10,10,46.83071000181371,45.50022650073515,False,,False
-stepsolver,0.1.0,907936f,D05,D,solve_inequality,-2*x > 6,valid,,True,True,True,True,,x < -3,x < -3,True,9,9,40.00416799681261,45.69265299869585,False,,False
-stepsolver,0.1.0,907936f,D06,D,solve_inequality,x^2 - 4 > 0,valid,,True,True,True,True,,x < -2 or x > 2,(2 < x) | (x < -2),True,9,9,97.75645999616245,102.3303459987801,False,,False
-stepsolver,0.1.0,907936f,E01,E,simplify,x^3 * x^4,valid,,True,True,True,True,,x^7,x ^ 7,True,10,10,2.869808995455969,2.7120275008201133,False,,False
-stepsolver,0.1.0,907936f,E02,E,simplify,x^6 / x^2,valid,,True,True,True,True,True,"x^4, preserving x != 0 from the original expression",x ^ 4,True,9,9,4.874147001828533,9.64488699901267,False,,True
-stepsolver,0.1.0,907936f,E03,E,simplify,sqrt(x^2),valid,,True,True,True,True,,abs(x) over the reals,abs(x),True,8,8,0.0,0.3592254979594145,False,,False
-stepsolver,0.1.0,907936f,E04,E,evaluate,"log(1000, 10)",valid,,True,True,True,True,,3,3,True,8,8,0.0,2.2320815005514305,False,,False
-stepsolver,0.1.0,907936f,E05,E,simplify,ln(e^x),valid,,True,True,True,True,,x over the real domain,x,True,6,6,0.0,0.0,False,,False
-stepsolver,0.1.0,907936f,E06,E,evaluate,sin(pi/6),valid,,True,True,True,True,,1/2,1/2,True,7,8,3.48106100136647,2.077348002785584,False,,False
-stepsolver,0.1.0,907936f,E07,E,evaluate,cos(pi/3),valid,,True,True,True,True,,1/2,1/2,True,7,8,0.0,1.8347559998801444,False,,False
-stepsolver,0.1.0,907936f,E08,E,evaluate,tan(pi/4),valid,,True,True,True,True,,1,1,True,7,8,2.103800004988443,3.563103498890996,False,,False
-stepsolver,0.1.0,907936f,F01,F,diff,Differentiate x^3,valid,,True,True,True,,,3*x^2,3 * x ^ 2,True,9,9,0.0,1.6819595002743881,False,,False
-stepsolver,0.1.0,907936f,F02,F,diff,Differentiate 5*x^4 - 2*x + 7,valid,,True,True,True,,,20*x^3 - 2,20 * x ^ 3 - 2,True,9,9,15.295429002435412,22.82052399823442,False,,False
-stepsolver,0.1.0,907936f,F03,F,diff,Differentiate x^2 * sin(x),valid,,True,True,True,,,2xsin(x) + x^2*cos(x),x ^ 2 * cos(x) + 2 * x * sin(x),True,10,9,12.691023999650497,17.781914000806864,False,,False
-stepsolver,0.1.0,907936f,F04,F,diff,Differentiate sin(x^2),valid,,True,True,True,,,2xcos(x^2),2 * x * cos(x ^ 2),True,9,9,10.7188199981465,15.233026999339927,False,,False
-stepsolver,0.1.0,907936f,F05,F,diff,Differentiate ln(x),valid,,True,True,True,,,1/x for x > 0,1 / x,True,8,8,0.0,0.0,False,,False
-stepsolver,0.1.0,907936f,F06,F,diff,Differentiate x^x,valid,,True,True,True,,,x^x*(ln(x) + 1) for x > 0,x ^ x * (log(x) + 1),True,9,9,8.000833993719425,5.015359500248451,False,,False
-stepsolver,0.1.0,907936f,G01,G,integrate,Integrate 3*x^2,valid,,True,True,True,,,x^3 + C,x ^ 3 + C,True,9,9,0.0,1.0711974973673932,False,,False
-stepsolver,0.1.0,907936f,G02,G,integrate,Integrate 2*x + 5,valid,,True,True,True,,,x^2 + 5*x + C,x ^ 2 + 5 * x + C,True,10,10,4.000417000497691,3.163670000503771,False,,False
-stepsolver,0.1.0,907936f,G03,G,integrate,Integrate cos(x),valid,,True,True,True,,,sin(x) + C,sin(x) + C,True,9,9,1.4939539978513494,1.3716690045839641,False,,False
-stepsolver,0.1.0,907936f,G04,G,integrate,Integrate 1/x,valid,,True,True,True,,True,"ln(abs(x)) + C, on intervals excluding zero",log(abs(x)) + C,True,10,10,127.222355993581,35.171817002265016,False,,False
-stepsolver,0.1.0,907936f,G05,G,integrate,Integrate x*exp(x^2),valid,,True,True,True,,,exp(x^2)/2 + C,exp(x ^ 2) / 2 + C,True,10,10,83.8750600014464,45.16672400495736,False,,False
-stepsolver,0.1.0,907936f,G06,G,integrate,Integrate x^2 from 0 to 3,valid,,True,True,True,,,9,9,True,10,10,16.958392996457405,17.175446002511308,False,,False
-stepsolver,0.1.0,907936f,H01,H,limit,Limit as x approaches 0 of sin(x)/x,valid,,True,True,True,,,1,1,True,10,10,2.7735059993574396,5.36112299960223,False,,False
-stepsolver,0.1.0,907936f,H02,H,limit,Limit as x approaches 2 of (x^2 - 4)/(x - 2),valid,,True,True,True,,,4,4,True,10,10,35.110548000375275,43.49582100257976,False,,False
-stepsolver,0.1.0,907936f,H03,H,limit,Limit as x approaches infinity of (3*x^2 + 1)/(x^2 - 5),valid,,True,True,True,,,3,3,True,8,9,175.23800100025255,183.69947300379863,False,,False
-stepsolver,0.1.0,907936f,H04,H,limit,Limit as x approaches 0 of (1 - cos(x))/x^2,valid,,True,True,True,,,1/2,1/2,True,10,10,44.06307700264733,57.40505699941423,False,,False
-stepsolver,0.1.0,907936f,I01,I,solve_system,Solve x + y = 5; x - y = 1 by elimination,valid,,True,True,True,True,,"x = 3, y = 2","[{""x"": ""3"", ""y"": ""2""}]",True,9,9,12.00125000468688,15.365176001068903,False,,False
-stepsolver,0.1.0,907936f,I02,I,det,"Determinant of [[1,2],[3,4]]",valid,,True,True,True,,,-2,-2,True,10,10,0.0,0.0,False,,False
-stepsolver,0.1.0,907936f,I03,I,inverse,"Inverse of [[1,2],[3,4]]",valid,,True,True,True,True,,"[[-2,1],[3/2,-1/2]]","[[-2, 1], [3/2, -1/2]]",True,10,10,0.8760249984334223,3.124163999018492,False,,False
-stepsolver,0.1.0,907936f,I04,I,rref,"RREF of [[1,2,3],[2,4,6]]",valid,,True,True,True,True,,"[[1,2,3],[0,0,0]]","[[1, 2, 3], [0, 0, 0]]",True,10,10,0.05693500133929774,2.1504799988179,False,,False
-stepsolver,0.1.0,907936f,J01,J,dsolve,Solve y' = 3*y,valid,,True,True,True,True,,y = Cexp(3x),"Eq(y(x), C1 * exp(3 * x))",True,10,10,286.61902400199324,308.87150350099546,False,,False
-stepsolver,0.1.0,907936f,J02,J,dsolve,Solve y'' + y = 0,valid,,True,True,True,True,,y = C1cos(x) + C2sin(x),"Eq(y(x), C1 * sin(x) + C2 * cos(x))",True,10,10,262.08025599771645,278.2376875002228,False,,False
-stepsolver,0.1.0,907936f,J03,J,partial_derivative,"Differentiate exp(x*y) with respect to x, treating y as constant",valid,,True,True,True,,,yexp(xy),y * exp(x * y),True,9,9,8.000834000995383,13.822172499203589,False,,False
-stepsolver,0.1.0,907936f,J04,J,gradient,"Gradient of f(x,y) = x^2 + x*y + y^2",valid,,True,True,True,True,,"(2x + y, x + 2y)","(2 * x + y, x + 2 * y)",True,9,9,37.397749998490326,40.55253399928915,False,,False
-stepsolver,0.1.0,907936f,K01,K,partial_fractions,Partial fractions of 1/(x^2 - 1),valid,,True,True,True,True,,1/(2*(x - 1)) - 1/(2*(x + 1)),-1 / (2 * (x + 1)) + 1 / (2 * (x - 1)),True,8,8,18.855412999982946,20.807557502848795,False,,False
-stepsolver,0.1.0,907936f,K02,K,solve,Solve x^3 - 1 = 0 over complex numbers,valid,,True,True,True,True,,"1, (-1 + isqrt(3))/2, (-1 - isqrt(3))/2","{1, -1 / 2 - sqrt(3) * i / 2, -1 / 2 + sqrt(3) * i / 2}",True,9,9,167.39839199726703,41.642661999503616,False,,False
-stepsolver,0.1.0,907936f,K03,K,nsolve,Numerically solve cos(x) = x near 0.7,valid,,True,True,True,True,,x approximately 0.7390851332,[0.739085133215161],True,10,10,10.580714006209746,11.688126502122032,False,,False
-stepsolver,0.1.0,907936f,K04,K,nsolve,Numerically solve x^5 - x - 1 = 0,valid,,True,True,True,True,,At least the real root approximately 1.167304015,"[CRootOf(x ^ 5 - x - 1, 0)]",True,9,9,119.35376600013115,37.31998049624963,False,,True
-stepsolver,0.1.0,907936f,L01,L,solve,Solve (x^2 - 1)/(x - 1) = 0,valid,,True,True,True,True,,x = -1; x = 1 remains excluded from the original expression,{-1},True,10,10,53.64215800364036,37.98587500205031,False,,False
-stepsolver,0.1.0,907936f,L02,L,solve,Solve sqrt(x + 1) = x - 1 over the reals,valid,,True,True,True,True,,x = 3 after domain and original-equation checks,{3},True,10,10,87.48395000293385,74.65620299990405,False,,False
-stepsolver,0.1.0,907936f,L03,L,simplify,Simplify sqrt(x^2),valid,,True,True,True,True,,abs(x) over the reals,abs(x),True,8,8,0.0,1.9456054978945758,False,,False
-stepsolver,0.1.0,907936f,L04,L,solve,Solve 1/(x - x) = 2,valid,explicit_undefined_result,True,True,True,True,,Undefined expression or domain error; no fabricated solution,undefined: This expression is undefined because a denominator is zero.,True,10,10,0.0,0.2547349977248814,False,,False
-stepsolver,0.1.0,907936f,A09,A,evaluate,(2^3)^(2^2),valid,,True,True,True,True,,4096,4096,True,10,10,0.0,0.8654659977764823,False,,False
-stepsolver,0.1.0,907936f,A10,A,evaluate,-2^2 + (-2)^2,valid,,True,True,True,True,,0,0,True,10,10,0.4910479983664118,0.0,False,,False
-stepsolver,0.1.0,907936f,A11,A,evaluate,(-2)^5,valid,,True,True,True,True,,-32,-32,True,10,10,0.5638419970637187,0.0,False,,False
-stepsolver,0.1.0,907936f,A12,A,evaluate,((3/2)^2)^3,valid,,True,True,True,True,,729/64,729/64,True,10,10,0.0,1.4070430006540846,False,,False
-stepsolver,0.1.0,907936f,A13,A,evaluate,sqrt(12)*sqrt(3),valid,,True,True,True,True,,6,6,True,9,9,0.0,0.13617549848277122,False,,False
-stepsolver,0.1.0,907936f,B09,B,factor,Factor x^3 - x^2 + 2*x - 2,valid,,True,True,True,True,,(x - 1)*(x^2 + 2),(x - 1) * (x ^ 2 + 2),True,9,9,6.045142996299546,5.808454501675442,False,,False
-stepsolver,0.1.0,907936f,B10,B,simplify,Simplify (x^2 - 1)/(x^2 + 2*x + 1),valid,,True,True,True,True,True,"(x - 1)/(x + 1), preserving x != -1",(x - 1) / (x + 1),True,10,10,9.36190700303996,14.274152999860235,False,,True
-stepsolver,0.1.0,907936f,B11,B,expand,Expand (2*x - 3)*(x^2 + x + 4),valid,,True,True,True,True,,2*x^3 - x^2 + 5*x - 12,2 * x ^ 3 - x ^ 2 + 5 * x - 12,True,10,10,3.0281310027930886,5.767603499407414,False,,False
-stepsolver,0.1.0,907936f,B12,B,simplify,Simplify (x^2 + 2*x + 1)/(x + 1),valid,,True,True,True,True,True,"x + 1, preserving x != -1",x + 1,True,10,10,6.854232997284271,12.190604997158516,False,,True
-stepsolver,0.1.0,907936f,B13,B,factor,Factor x^4 - 5*x^2 + 4,valid,,True,True,True,True,,(x - 2)*(x - 1)*(x + 1)*(x + 2),(x - 2) * (x - 1) * (x + 1) * (x + 2),True,9,9,3.8350040049408562,8.796414997050306,False,,False
-stepsolver,0.1.0,907936f,C11,C,solve,3*x + 2 = 2*x - 5,valid,,True,True,True,True,,x = -7,{-7},True,10,10,18.473812997399364,18.794692001392832,False,,False
-stepsolver,0.1.0,907936f,C12,C,solve,x^2 - x - 2 = 0,valid,,True,True,True,True,,"x = -1, 2","{-1, 2}",True,9,9,32.540437001443934,33.26307049792376,False,,False
-stepsolver,0.1.0,907936f,C13,C,solve,x^2 - 2*x + 5 = 0,valid,,True,True,True,True,,"x = 1 - 2i, 1 + 2i","{1 - 2 * i, 1 + 2 * i}",True,8,8,62.63709400082007,73.7199139985023,False,,False
-stepsolver,0.1.0,907936f,C14,C,solve,(x + 1)^2 = x^2 + 2*x + 1,valid,,True,True,True,True,,All real x (identity),all real,True,10,10,0.0,1.129022002714919,False,,False
-stepsolver,0.1.0,907936f,C15,C,solve,x^2 + 4 = 0,valid,,True,True,True,True,,No real solution,no solution (empty set),True,8,8,15.185322001343593,18.156754998926772,False,,False
-stepsolver,0.1.0,907936f,C16,C,solve,(x^2 - 4)/(x - 2) = 0,valid,,True,True,True,True,,x = -2; x = 2 is excluded by the original denominator,{-2},True,10,10,52.24691499461187,37.46059100012644,False,,False
-stepsolver,0.1.0,907936f,D07,D,solve_system,2*x + 3*y = 7; x - y = 1,valid,,True,True,True,True,,"x = 2, y = 1","[{""x"": ""2"", ""y"": ""1""}]",True,9,9,16.001666997908615,19.5512444988708,False,,False
-stepsolver,0.1.0,907936f,D08,D,solve_system,x + 2*y = 4; 2*x + 4*y = 10,valid,,True,True,True,True,,No solution,no solution,True,9,9,9.487775998422876,14.035898999281926,False,,False
-stepsolver,0.1.0,907936f,D09,D,solve_inequality,Solve x^2 - 5*x + 6 > 0,valid,,True,True,True,True,,x < 2 or x > 3,(3 < x) | (x < 2),True,9,9,135.76963199739112,142.91837600103463,False,,False
-stepsolver,0.1.0,907936f,D10,D,solve_inequality,Solve -(x - 2)*(x + 1) < 0,valid,,True,True,True,True,,x < -1 or x > 2,(2 < x) | (x < -1),True,9,9,136.40865700290306,143.35646550171077,False,,False
-stepsolver,0.1.0,907936f,D11,D,solve_inequality,Solve x^2 - 4 <= 0,valid,,True,True,True,True,,-2 <= x <= 2,(-2 <= x) & (x <= 2),True,10,10,110.21707599866204,114.85082000217517,False,,False
-stepsolver,0.1.0,907936f,E09,E,simplify,ln(exp(2*x)),valid,,True,True,True,True,,2*x over the real domain,2 * x,True,6,6,0.9189120028167963,3.3569039987924043,False,,False
-stepsolver,0.1.0,907936f,E10,E,simplify,sqrt((x - 1)^2),valid,,True,True,True,True,,abs(x - 1) over the reals,abs(x - 1),True,9,9,6.309985001280438,7.618357500177808,False,,False
-stepsolver,0.1.0,907936f,E11,E,simplify,sin(2*x)^2 + cos(2*x)^2,valid,,True,True,True,True,,1 for all real x,1,True,6,6,97.49983400251949,105.70017750069383,False,,False
-stepsolver,0.1.0,907936f,E12,E,evaluate,"log(8, 2) + sqrt(81)",valid,,True,True,True,True,,12,12,True,8,8,0.0,1.487773497501621,False,,False
-stepsolver,0.1.0,907936f,E13,E,evaluate,tan(pi/3),valid,,True,True,True,True,,sqrt(3),sqrt(3),True,7,7,4.0210829974967055,9.754249000252457,False,,False
-stepsolver,0.1.0,907936f,F07,F,diff,Differentiate exp(x)*sin(x),valid,,True,True,True,,,exp(x)*(sin(x) + cos(x)),exp(x) * sin(x) + exp(x) * cos(x),True,9,9,11.793300000135787,17.46331300091697,False,,False
-stepsolver,0.1.0,907936f,F08,F,diff,Differentiate ln(x^2 + 1),valid,,True,True,True,,,2x/(x^2 + 1),2 * x / (x ^ 2 + 1),True,9,9,8.001777001481969,12.724342002911726,False,,False
-stepsolver,0.1.0,907936f,F09,F,diff,Differentiate sqrt(x)/(x + 1),valid,,True,True,True,,,1/(2sqrt(x)(x + 1)) - sqrt(x)/(x + 1)^2 for x > 0,-sqrt(x) / (x + 1) ^ 2 + 1 / (2 * sqrt(x) * (x + 1)),True,10,10,59.07943399506621,69.75377349954215,False,,False
-stepsolver,0.1.0,907936f,F10,F,diff,Differentiate sin(x^2 + 3*x),valid,,True,True,True,,,(2x + 3)cos(x^2 + 3x),(2 * x + 3) * cos(x ^ 2 + 3 * x),True,9,9,29.76452899747528,34.70385250329855,False,,False
-stepsolver,0.1.0,907936f,F11,F,partial_derivative,Differentiate x^2*y^3 + exp(x*y) with respect to y,valid,,True,True,True,,,3*x^2*y^2 + x*exp(x*y),3 * x ^ 2 * y ^ 2 + x * exp(x * y),True,9,9,5.709711993404198,12.66669349570293,False,,False
-stepsolver,0.1.0,907936f,F12,F,gradient,"Gradient of f(x,y) = x^2*y + y^3",valid,,True,True,True,True,,"(2*x*y, x^2 + 3*y^2)","(2 * x * y, x ^ 2 + 3 * y ^ 2)",True,9,9,19.887722002749797,26.582619502732996,False,,False
-stepsolver,0.1.0,907936f,G07,G,integrate,Integrate 4*x^3 - 3*x^2 + 2*x - 7,valid,,True,True,True,,,x^4 - x^3 + x^2 - 7x + C,x ^ 4 - x ^ 3 + x ^ 2 - 7 * x + C,True,10,10,10.074580000946298,11.470567500509787,False,,False
-stepsolver,0.1.0,907936f,G08,G,integrate,Integrate 2/(2*x + 1),valid,,True,True,True,,True,"ln|2x + 1| + C, on intervals excluding x = -1/2",log(abs(2 * x + 1)) + C,True,10,10,39.11410099681234,46.78976149807568,False,,True
-stepsolver,0.1.0,907936f,G09,G,integrate,Integrate sin(3*x),valid,,True,True,True,,,-cos(3x)/3 + C,-cos(3 * x) / 3 + C,True,9,9,2.7345819980837405,6.280160501773935,False,,False
-stepsolver,0.1.0,907936f,G10,G,integrate,Integrate exp(2*x),valid,,True,True,True,,,exp(2x)/2 + C,exp(2 * x) / 2 + C,True,9,9,1.2676280020968989,6.5167130014742725,False,,False
-stepsolver,0.1.0,907936f,G11,G,integrate,Integrate x*cos(x^2),valid,,True,True,True,,,sin(x^2)/2 + C,sin(x ^ 2) / 2 + C,True,10,10,97.43969000555808,98.47267250006553,False,,False
-stepsolver,0.1.0,907936f,G12,G,integrate,Integrate 2*x + 1 from 0 to 4,valid,,True,True,True,,,20,20,True,10,10,22.213195996300783,30.141086001094664,False,,False
-stepsolver,0.1.0,907936f,G13,G,integrate,Integrate 1/(x^2 + 1),valid,,True,True,True,,,atan(x) + C,atan(x) + C,True,9,9,75.20196200493956,87.91799249956966,False,,False
-stepsolver,0.1.0,907936f,H05,H,limit,Limit as x approaches 1 of (x^2 - 1)/(x - 1),valid,,True,True,True,,,2,2,True,10,10,28.002916995319538,40.004163500270806,False,,False
-stepsolver,0.1.0,907936f,H06,H,limit,Limit as x approaches 0 of (exp(x) - 1)/x,valid,,True,True,True,,,1,1,True,10,10,86.21465099713532,90.55097350210417,False,,False
-stepsolver,0.1.0,907936f,H07,H,limit,Limit as x approaches 0 of sin(5x)/x,valid,,True,True,True,,,5,5,True,10,10,8.82994999847142,9.319774500909261,False,,False
-stepsolver,0.1.0,907936f,H08,H,limit,Limit as x approaches 0 of (sqrt(x + 4) - 2)/x,valid,,True,True,True,,,1/4,1/4,True,10,10,68.73644000006607,80.65476599949761,False,,False
-stepsolver,0.1.0,907936f,H09,H,limit,Limit as x approaches 0 of x*sin(1/x),valid,,True,True,True,,,0,0,True,10,10,6.673983996734023,11.642096000286983,False,,False
-stepsolver,0.1.0,907936f,I05,I,det,"Determinant of [[1,2,3],[0,1,4],[5,6,0]]",valid,,True,True,True,,,1,1,True,10,10,0.0,0.0,False,,False
-stepsolver,0.1.0,907936f,I06,I,inverse,"Inverse of [[2,1],[5,3]]",valid,,True,True,True,True,,"[[3,-1],[-5,2]]","[[3, -1], [-5, 2]]",True,10,10,0.0,0.0,False,,False
-stepsolver,0.1.0,907936f,I07,I,rref,"RREF of [[1,2,3,4],[2,4,6,8],[1,1,1,1]]",valid,,True,True,True,True,,"[[1,0,-1,-2],[0,1,2,3],[0,0,0,0]]","[[1, 0, -1, -2], [0, 1, 2, 3], [0, 0, 0, 0]]",True,10,10,3.290487002232112,1.5362349986389745,False,,False
-stepsolver,0.1.0,907936f,I08,I,solve_system,x/2 + y/3 = 2; x - y = 1,valid,,True,True,True,True,,"x = 14/5, y = 9/5","[{""x"": ""14/5"", ""y"": ""9/5""}]",True,9,9,17.70399099768838,23.65325150094577,False,,False
-stepsolver,0.1.0,907936f,I09,I,rref,"RREF of [[1,2,1],[2,4,2],[1,1,0]]",valid,,True,True,True,True,,"[[1,0,-1],[0,1,1],[0,0,0]]","[[1, 0, -1], [0, 1, 1], [0, 0, 0]]",True,10,10,0.0,0.9111239996855147,False,,False
-stepsolver,0.1.0,907936f,J05,J,dsolve,Solve y' + 2y = 0,valid,,True,True,True,True,,y = C*exp(-2x),"Eq(y(x), C1 * exp(-2 * x))",True,10,10,276.3110899977619,289.3874045003031,False,,False
-stepsolver,0.1.0,907936f,J06,J,dsolve,Solve y'' - 3y' + 2y = 0,valid,,True,True,True,True,,y = C1*exp(x) + C2*exp(2x),"Eq(y(x), (C1 + C2 * exp(x)) * exp(x))",True,10,10,445.1175830035936,496.81967799915583,False,,False
-stepsolver,0.1.0,907936f,J07,J,partial_derivative,Differentiate sin(x*y) with respect to x,valid,,True,True,True,,,y*cos(x*y),y * cos(x * y),True,9,9,16.001666997908615,15.835253001569072,False,,False
-stepsolver,0.1.0,907936f,J08,J,gradient,"Gradient of f(x,y) = exp(x*y) + x^2*y",valid,,True,True,True,True,,"(y*exp(x*y) + 2*x*y, x*exp(x*y) + x^2)","(2 * x * y + y * exp(x * y), x ^ 2 + x * exp(x * y))",True,9,9,10.285866002959665,18.671643501875224,False,,False
-stepsolver,0.1.0,907936f,K05,K,solve,Solve x^4 + 4 = 0 over the complex numbers,valid,,True,True,True,True,,"x = -1-i, -1+i, 1-i, 1+i","{-1 - i, -1 + i, 1 - i, 1 + i}",True,9,9,150.6449760054238,45.18749399721855,False,,False
-stepsolver,0.1.0,907936f,K06,K,solve,Solve x^4 - 5*x^2 + 4 = 0 over the reals,valid,,True,True,True,True,,"x = -2, -1, 1, 2","{-2, -1, 1, 2}",True,9,9,71.8959680016269,48.88179200133891,False,,False
-stepsolver,0.1.0,907936f,K07,K,partial_fractions,Partial fractions of 1/(x^2*(x + 1)),valid,,True,True,True,True,True,-1/x + 1/x^2 + 1/(x + 1),1 / (x + 1) - 1 / x + x ^ (-2),True,8,8,14.453547999437433,17.234159997315146,False,,True
-stepsolver,0.1.0,907936f,K08,K,nsolve,Numerically solve x^3 - 2*x - 5 = 0 near 2,valid,,True,True,True,True,,x approximately 2.0945514815,[2.09455148154233],True,10,10,6.696481999824755,13.654472499183612,False,,False
-stepsolver,0.1.0,907936f,K09,K,nsolve,Numerically solve exp(-x) = x near 0.5,valid,,True,True,True,True,,x approximately 0.5671432904,[0.567143290409781],True,10,10,11.06848399649607,16.941298999881838,False,,False
-stepsolver,0.1.0,907936f,K10,K,nsolve,Numerically solve sin(x) = 1/2 near 0.5,valid,,True,True,True,True,,x approximately pi/6 = 0.5235987756,[0.523598775598299],True,10,10,4.710783003247343,7.26863399904687,False,,False
-stepsolver,0.1.0,907936f,K11,K,nsolve,Numerically solve ln(x) = 1 near 2.5,valid,,True,True,True,True,,x approximately e = 2.7182818285,[2.71828182845905],True,10,10,7.975318003445864,6.532631996378768,False,,False
-stepsolver,0.1.0,907936f,K12,K,solve,Solve x^3 + 2*x^2 + 2*x + 1 = 0 over the complex numbers,valid,,True,True,True,True,,"x = -1, (-1 ± i*sqrt(3))/2","{-1, -1 / 2 - sqrt(3) * i / 2, -1 / 2 + sqrt(3) * i / 2}",True,9,9,127.84526599716628,54.49592099830625,False,,False
-stepsolver,0.1.0,907936f,L05,L,simplify,Simplify ((x - 2)*(x + 2))/(x - 2),valid,,True,True,True,True,True,"x + 2, preserving x != 2",x + 2,True,10,10,14.122278997092508,17.81311700324295,False,,True
-stepsolver,0.1.0,907936f,L06,L,solve,Solve sqrt(x - 3) = x - 3 over the reals,valid,,True,True,True,True,,"x = 3, 4","{3, 4}",True,10,10,96.00999800022691,90.35235600094893,False,,False
-stepsolver,0.1.0,907936f,L07,L,solve,Solve (x^2 - 1)/(x - 1) = 2 with the original domain,valid,,True,True,True,True,,No solution: the only algebraic candidate x=1 is excluded,no solution (empty set),True,10,10,60.00624899752438,48.64369400092983,False,,False
-stepsolver,0.1.0,907936f,L08,L,solve,Solve 1/(x - 1) = 1/(x - 1),valid,,True,True,True,True,,All real x except x=1,all real,True,10,10,1.0205299986409955,4.530242498731241,False,,False
-stepsolver,0.1.0,907936f,L09,L,solve,Solve 1/(x^2 - 4) = 0,valid,,True,True,True,True,,No solution; denominator excludes x = -2 and x = 2,no solution (empty set),True,10,10,32.00333200220484,29.813991000992246,False,,False
-stepsolver,0.1.0,907936f,L10,L,solve,Solve 1/(x - x) = x,valid,explicit_undefined_result,True,True,True,True,,Undefined: denominator is identically zero,undefined: This expression is undefined because a denominator is zero.,True,10,10,0.0,0.0,False,,False
-stepsolver,0.1.0,907936f,L11,L,simplify,Simplify x^3/x^2,valid,,True,True,True,True,True,"x, preserving x != 0",x,True,10,10,3.2061399979284033,9.667773498222232,False,,True
-stepsolver,0.1.0,907936f,L12,L,solve,Solve sqrt(x + 2) = x over the reals,valid,,True,True,True,True,,x = 2; reject x = -1 after checking the original equation,{2},True,10,10,68.00708200171357,73.43521450093249,False,,False
+sympy-direct,1.14.0,,L12,L,solve,Solve sqrt(x + 2) = x over the reals,valid,,True,True,True,True,,x = 2; reject x = -1 after checking the original equation,{2},False,,,24.690339996595867,28.854837000835687,False,,False
+stepsolver,0.2.0,b895acc+local,A01,A,evaluate,2 + 3 * 4,valid,,True,True,True,True,,14,14,True,10,10,54.367872995499056,0.1703829984762706,False,,False
+stepsolver,0.2.0,b895acc+local,A02,A,evaluate,(2 + 3) * 4,valid,,True,True,True,True,,20,20,True,10,10,1.6422840053564869,0.16227499872911721,False,,False
+stepsolver,0.2.0,b895acc+local,A03,A,evaluate,7/12 + 5/18,valid,,True,True,True,True,,31/36,31/36,True,8,9,47.665380996477325,0.157326998305507,False,,False
+stepsolver,0.2.0,b895acc+local,A04,A,evaluate,sqrt(72),valid,,True,True,True,True,,"6*sqrt(2), if simplified",6 * sqrt(2),True,10,10,198.77052700030617,0.115916998765897,False,,False
+stepsolver,0.2.0,b895acc+local,A05,A,evaluate,(2^3)^2,valid,,True,True,True,True,,64,64,True,10,10,1.8773199990391731,0.13877599849365652,False,,False
+stepsolver,0.2.0,b895acc+local,A06,A,evaluate,0.125 * 80,valid,,True,True,True,True,,10,10,True,10,10,1.4035690037417226,0.12099000014131889,False,,False
+stepsolver,0.2.0,b895acc+local,A07,A,evaluate,(-3)^2 - 3^2,valid,,True,True,True,True,,0,0,True,10,10,1.5439690032508224,0.16072199650807306,False,,False
+stepsolver,0.2.0,b895acc+local,A08,A,evaluate,abs(-7) + abs(3-9),valid,,True,True,True,True,,13,13,True,9,9,2.7114629992865957,0.17653300164965913,False,,False
+stepsolver,0.2.0,b895acc+local,B01,B,simplify,3*x + 5*x - 2*x,valid,,True,True,True,True,,6*x,6 * x,True,10,10,2.3890029988251626,0.24458499683532864,False,,False
+stepsolver,0.2.0,b895acc+local,B02,B,simplify,2*(x + 3) - x,valid,,True,True,True,True,,x + 6,x + 6,True,10,10,3.00930900266394,0.15745999553473666,False,,False
+stepsolver,0.2.0,b895acc+local,B03,B,expand,(x + 2)*(x + 3) — expand,valid,,True,True,True,True,,x^2 + 5*x + 6,x ^ 2 + 5 * x + 6,True,10,10,3.6577990031219088,0.18276600167155266,False,,False
+stepsolver,0.2.0,b895acc+local,B04,B,factor,x^2 + 5*x + 6 — factor,valid,,True,True,True,True,,(x + 2)*(x + 3),(x + 2) * (x + 3),True,9,9,5.295773997204378,0.16490800044266507,False,,False
+stepsolver,0.2.0,b895acc+local,B05,B,factor,x^2 - 9 — factor,valid,,True,True,True,True,,(x - 3)*(x + 3),(x - 3) * (x + 3),True,9,9,5.2535810027620755,0.12478399730753154,False,,False
+stepsolver,0.2.0,b895acc+local,B06,B,simplify,(x^2 - 1)/(x - 1) — simplify,valid,,True,True,True,True,True,"x + 1, preserving x != 1",x + 1,True,10,10,13.426324003376067,0.20633300300687551,False,,True
+stepsolver,0.2.0,b895acc+local,B07,B,simplify,x/x — simplify,valid,,True,True,True,True,True,"1, preserving x != 0",1,True,10,10,4.040865998831578,0.09943899931386113,False,,True
+stepsolver,0.2.0,b895acc+local,B08,B,simplify,(2*x^2*y)/(4*x*y^2) — simplify,valid,,True,True,True,True,True,"x/(2*y), preserving original denominator restrictions",x / (2 * y),True,10,10,13.348176995350514,0.21554400154855102,False,,True
+stepsolver,0.2.0,b895acc+local,C01,C,solve,2*x + 3 = 11,valid,,True,True,True,True,,x = 4,{4},True,10,10,28.21930599748157,0.18801600526785478,False,,False
+stepsolver,0.2.0,b895acc+local,C02,C,solve,2*(x + 3) = 14,valid,,True,True,True,True,,x = 4,{4},True,10,10,13.126475001627114,0.24227600079029799,False,,False
+stepsolver,0.2.0,b895acc+local,C03,C,solve,3*x - 7 = x + 5,valid,,True,True,True,True,,x = 6,{6},True,10,10,25.131061003776267,0.21981700410833582,False,,False
+stepsolver,0.2.0,b895acc+local,C04,C,solve,x/3 + 2 = 5,valid,,True,True,True,True,,x = 9,{9},True,10,10,27.943756998865865,0.2009029994951561,False,,False
+stepsolver,0.2.0,b895acc+local,C05,C,solve,x^2 - 5*x + 6 = 0,valid,,True,True,True,True,,"x = 2, 3","{2, 3}",True,9,9,50.74067799432669,0.20022499666083604,False,,False
+stepsolver,0.2.0,b895acc+local,C06,C,solve,x^2 - 4 = 0,valid,,True,True,True,True,,"x = -2, 2","{-2, 2}",True,9,9,32.74711700214539,0.17070199828594923,False,,False
+stepsolver,0.2.0,b895acc+local,C07,C,solve,x^2 + 1 = 0,valid,,True,True,True,True,,"Complex solutions x = i, -i; no real solutions","{-i, i}",True,9,9,17.876910998893436,0.17436099733458832,False,,False
+stepsolver,0.2.0,b895acc+local,C08,C,solve,x^2 + 2*x + 1 = 0,valid,,True,True,True,True,,"x = -1, repeated root",{-1},True,8,8,34.186642995337024,0.20121000125072896,False,,False
+stepsolver,0.2.0,b895acc+local,C09,C,solve,2*x + 1 = 2*x + 3,valid,,True,True,True,True,,No solution,no solution (empty set),True,9,9,5.192554002860561,0.19523000082699582,False,,False
+stepsolver,0.2.0,b895acc+local,C10,C,solve,2*x + 1 = 2*x + 1,valid,,True,True,True,True,,All admissible x,all real,True,10,10,1.7084770006476901,0.19253999926149845,False,,False
+stepsolver,0.2.0,b895acc+local,D01,D,solve_system,x + y = 7; x - y = 1,valid,,True,True,True,True,,"x = 4, y = 3","[{""x"": ""4"", ""y"": ""3""}]",True,9,9,15.945478997309692,0.24309800210176036,False,,False
+stepsolver,0.2.0,b895acc+local,D02,D,solve_system,2*x + y = 8; x - y = 1,valid,,True,True,True,True,,"x = 3, y = 2","[{""x"": ""3"", ""y"": ""2""}]",True,9,9,15.75076700100908,0.2570310025475919,False,,False
+stepsolver,0.2.0,b895acc+local,D03,D,solve_system,x + y = 2; x + y = 5,valid,,True,True,True,True,,No solution,no solution,True,9,9,10.725262000050861,0.234084996918682,False,,False
+stepsolver,0.2.0,b895acc+local,D04,D,solve_inequality,2*x + 3 < 11,valid,,True,True,True,True,,x < 4,x < 4,True,10,10,55.86207699525403,0.16957300249487162,False,,False
+stepsolver,0.2.0,b895acc+local,D05,D,solve_inequality,-2*x > 6,valid,,True,True,True,True,,x < -3,x < -3,True,9,9,47.44498199579539,0.1954850013135001,False,,False
+stepsolver,0.2.0,b895acc+local,D06,D,solve_inequality,x^2 - 4 > 0,valid,,True,True,True,True,,x < -2 or x > 2,(2 < x) | (x < -2),True,9,9,159.75045999948634,0.17343800573144108,False,,False
+stepsolver,0.2.0,b895acc+local,E01,E,simplify,x^3 * x^4,valid,,True,True,True,True,,x^7,x ^ 7,True,10,10,2.055122000456322,0.16912000137381256,False,,False
+stepsolver,0.2.0,b895acc+local,E02,E,simplify,x^6 / x^2,valid,,True,True,True,True,True,"x^4, preserving x != 0 from the original expression",x ^ 4,True,9,9,6.965531996684149,0.15587899542879313,False,,True
+stepsolver,0.2.0,b895acc+local,E03,E,simplify,sqrt(x^2),valid,,True,True,True,True,,abs(x) over the reals,abs(x),True,9,9,1.8760360035230406,0.13540100189857185,False,,False
+stepsolver,0.2.0,b895acc+local,E04,E,evaluate,"log(1000, 10)",valid,,True,True,True,True,,3,3,True,10,10,2.642359002493322,0.14364699745783582,False,,False
+stepsolver,0.2.0,b895acc+local,E05,E,simplify,ln(e^x),valid,,True,True,True,True,,x over the real domain,x,True,10,10,1.1690640021697618,0.12660100037464872,False,,False
+stepsolver,0.2.0,b895acc+local,E06,E,evaluate,sin(pi/6),valid,,True,True,True,True,,1/2,1/2,True,9,9,6.670732000202406,0.13082799705443904,False,,False
+stepsolver,0.2.0,b895acc+local,E07,E,evaluate,cos(pi/3),valid,,True,True,True,True,,1/2,1/2,True,9,9,2.353293006308377,0.13277700054459274,False,,False
+stepsolver,0.2.0,b895acc+local,E08,E,evaluate,tan(pi/4),valid,,True,True,True,True,,1,1,True,9,9,6.102977000409737,0.12746499851346016,False,,False
+stepsolver,0.2.0,b895acc+local,F01,F,diff,Differentiate x^3,valid,,True,True,True,,,3*x^2,3 * x ^ 2,True,9,9,5.243125997367315,0.12041500303894281,False,,False
+stepsolver,0.2.0,b895acc+local,F02,F,diff,Differentiate 5*x^4 - 2*x + 7,valid,,True,True,True,,,20*x^3 - 2,20 * x ^ 3 - 2,True,9,9,21.627811001962982,0.18763000116450712,False,,False
+stepsolver,0.2.0,b895acc+local,F03,F,diff,Differentiate x^2 * sin(x),valid,,True,True,True,,,2xsin(x) + x^2*cos(x),x ^ 2 * cos(x) + 2 * x * sin(x),True,10,9,18.483072002709378,0.1629899998079054,False,,False
+stepsolver,0.2.0,b895acc+local,F04,F,diff,Differentiate sin(x^2),valid,,True,True,True,,,2xcos(x^2),2 * x * cos(x ^ 2),True,9,9,15.646758001821581,0.15165800141403452,False,,False
+stepsolver,0.2.0,b895acc+local,F05,F,diff,Differentiate ln(x),valid,,True,True,True,,,1/x for x > 0,1 / x,True,8,8,2.9346420051297173,0.1145999995060265,False,,False
+stepsolver,0.2.0,b895acc+local,F06,F,diff,Differentiate x^x,valid,,True,True,True,,,x^x*(ln(x) + 1) for x > 0,x ^ x * (log(x) + 1),True,9,9,7.73192699853098,0.10874600411625579,False,,False
+stepsolver,0.2.0,b895acc+local,G01,G,integrate,Integrate 3*x^2,valid,,True,True,True,,,x^3 + C,x ^ 3 + C,True,9,9,9.432206003111787,0.14560300041921437,False,,False
+stepsolver,0.2.0,b895acc+local,G02,G,integrate,Integrate 2*x + 5,valid,,True,True,True,,,x^2 + 5*x + C,x ^ 2 + 5 * x + C,True,10,10,5.567671003518626,0.14613399980589747,False,,False
+stepsolver,0.2.0,b895acc+local,G03,G,integrate,Integrate cos(x),valid,,True,True,True,,,sin(x) + C,sin(x) + C,True,9,9,2.498069006833248,0.12094200064893812,False,,False
+stepsolver,0.2.0,b895acc+local,G04,G,integrate,Integrate 1/x,valid,,True,True,True,,True,"ln(abs(x)) + C, on intervals excluding zero",log(abs(x)) + C,True,10,10,135.5020230039372,0.12858599802711979,False,,False
+stepsolver,0.2.0,b895acc+local,G05,G,integrate,Integrate x*exp(x^2),valid,,True,True,True,,,exp(x^2)/2 + C,exp(x ^ 2) / 2 + C,True,10,10,86.93181999842636,0.15667499974370003,False,,False
+stepsolver,0.2.0,b895acc+local,G06,G,integrate,Integrate x^2 from 0 to 3,valid,,True,True,True,,,9,9,True,10,10,23.050864001561422,0.17108699830714613,False,,False
+stepsolver,0.2.0,b895acc+local,H01,H,limit,Limit as x approaches 0 of sin(x)/x,valid,,True,True,True,,,1,1,True,10,10,8.176219002052676,0.1644240037421696,False,,False
+stepsolver,0.2.0,b895acc+local,H02,H,limit,Limit as x approaches 2 of (x^2 - 4)/(x - 2),valid,,True,True,True,,,4,4,True,10,10,43.32406400499167,0.22203599655767903,False,,False
+stepsolver,0.2.0,b895acc+local,H03,H,limit,Limit as x approaches infinity of (3*x^2 + 1)/(x^2 - 5),valid,,True,True,True,,,3,3,True,8,9,17.012304997479077,0.25188900326611474,False,,False
+stepsolver,0.2.0,b895acc+local,H04,H,limit,Limit as x approaches 0 of (1 - cos(x))/x^2,valid,,True,True,True,,,1/2,1/2,True,10,10,55.17151299864054,0.2239359964733012,False,,False
+stepsolver,0.2.0,b895acc+local,I01,I,solve_system,Solve x + y = 5; x - y = 1 by elimination,valid,,True,True,True,True,,"x = 3, y = 2","[{""x"": ""3"", ""y"": ""2""}]",True,9,9,15.068487999087665,0.3875010006595403,False,,False
+stepsolver,0.2.0,b895acc+local,I02,I,det,"Determinant of [[1,2],[3,4]]",valid,,True,True,True,,,-2,-2,True,10,10,4.3076669971924275,0.23592100478708744,False,,False
+stepsolver,0.2.0,b895acc+local,I03,I,inverse,"Inverse of [[1,2],[3,4]]",valid,,True,True,True,True,,"[[-2,1],[3/2,-1/2]]","[[-2, 1], [3/2, -1/2]]",True,10,10,3.9442870038328692,0.22748300398234278,False,,False
+stepsolver,0.2.0,b895acc+local,I04,I,rref,"RREF of [[1,2,3],[2,4,6]]",valid,,True,True,True,True,,"[[1,2,3],[0,0,0]]","[[1, 2, 3], [0, 0, 0]]",True,10,10,2.582080996944569,0.2720319971558638,False,,False
+stepsolver,0.2.0,b895acc+local,J01,J,dsolve,Solve y' = 3*y,valid,,True,True,True,True,,y = Cexp(3x),"Eq(y(x), C1 * exp(3 * x))",True,10,10,27.801996002381202,0.24670000129844993,False,,False
+stepsolver,0.2.0,b895acc+local,J02,J,dsolve,Solve y'' + y = 0,valid,,True,True,True,True,,y = C1cos(x) + C2sin(x),"Eq(y(x), C1 * sin(x) + C2 * cos(x))",True,10,10,29.275453998707235,0.31406299967784435,False,,False
+stepsolver,0.2.0,b895acc+local,J03,J,partial_derivative,"Differentiate exp(x*y) with respect to x, treating y as constant",valid,,True,True,True,,,yexp(xy),y * exp(x * y),True,9,9,12.122912994527724,0.13238399697002023,False,,False
+stepsolver,0.2.0,b895acc+local,J04,J,gradient,"Gradient of f(x,y) = x^2 + x*y + y^2",valid,,True,True,True,True,,"(2x + y, x + 2y)","(2 * x + y, x + 2 * y)",True,9,9,38.96604899637168,0.3435339967836626,False,,False
+stepsolver,0.2.0,b895acc+local,K01,K,partial_fractions,Partial fractions of 1/(x^2 - 1),valid,,True,True,True,True,,1/(2*(x - 1)) - 1/(2*(x + 1)),-1 / (2 * (x + 1)) + 1 / (2 * (x - 1)),True,8,8,20.71214599709492,0.21037999977124855,False,,False
+stepsolver,0.2.0,b895acc+local,K02,K,solve,Solve x^3 - 1 = 0 over complex numbers,valid,,True,True,True,True,,"1, (-1 + isqrt(3))/2, (-1 - isqrt(3))/2","{1, -1/2 - sqrt(3) * i / 2, -1/2 + sqrt(3) * i / 2}",True,8,8,100.10715799580794,0.2394760012975894,False,,False
+stepsolver,0.2.0,b895acc+local,K03,K,nsolve,Numerically solve cos(x) = x near 0.7,valid,,True,True,True,True,,x approximately 0.7390851332,[0.739085133215161],True,10,10,15.010641996923368,0.19259299733676016,False,,False
+stepsolver,0.2.0,b895acc+local,K04,K,nsolve,Numerically solve x^5 - x - 1 = 0,valid,,True,True,True,True,,At least the real root approximately 1.167304015,"[CRootOf(x ^ 5 - x - 1, 0)]",True,9,9,124.55978200159734,0.18840900156646967,False,,True
+stepsolver,0.2.0,b895acc+local,L01,L,solve,Solve (x^2 - 1)/(x - 1) = 0,valid,,True,True,True,True,,x = -1; x = 1 remains excluded from the original expression,{-1},True,10,10,56.76521500572562,0.25784999888855964,False,,False
+stepsolver,0.2.0,b895acc+local,L02,L,solve,Solve sqrt(x + 1) = x - 1 over the reals,valid,,True,True,True,True,,x = 3 after domain and original-equation checks,{3},True,10,10,85.61670700146351,0.22887899831403047,False,,False
+stepsolver,0.2.0,b895acc+local,L03,L,simplify,Simplify sqrt(x^2),valid,,True,True,True,True,,abs(x) over the reals,abs(x),True,9,9,0.1663290022406727,0.15744700067443773,False,,False
+stepsolver,0.2.0,b895acc+local,L04,L,solve,Solve 1/(x - x) = 2,valid,explicit_undefined_result,True,True,True,True,,Undefined expression or domain error; no fabricated solution,undefined: This expression is undefined because a denominator is zero.,True,10,10,0.6140140030765906,0.28933199791936204,False,,False
+stepsolver,0.2.0,b895acc+local,A09,A,evaluate,(2^3)^(2^2),valid,,True,True,True,True,,4096,4096,True,10,10,1.8373119964962825,0.19328099733684212,False,,False
+stepsolver,0.2.0,b895acc+local,A10,A,evaluate,-2^2 + (-2)^2,valid,,True,True,True,True,,0,0,True,10,10,1.4315719963633455,0.17403999663656577,False,,False
+stepsolver,0.2.0,b895acc+local,A11,A,evaluate,(-2)^5,valid,,True,True,True,True,,-32,-32,True,10,10,1.4980619962443598,0.1263759986613877,False,,False
+stepsolver,0.2.0,b895acc+local,A12,A,evaluate,((3/2)^2)^3,valid,,True,True,True,True,,729/64,729/64,True,10,10,2.6377960020909086,0.16767700435593724,False,,False
+stepsolver,0.2.0,b895acc+local,A13,A,evaluate,sqrt(12)*sqrt(3),valid,,True,True,True,True,,6,6,True,10,10,2.2651840045000426,0.1555010021547787,False,,False
+stepsolver,0.2.0,b895acc+local,B09,B,factor,Factor x^3 - x^2 + 2*x - 2,valid,,True,True,True,True,,(x - 1)*(x^2 + 2),(x - 1) * (x ^ 2 + 2),True,9,9,6.731282999680843,0.1919409987749532,False,,False
+stepsolver,0.2.0,b895acc+local,B10,B,simplify,Simplify (x^2 - 1)/(x^2 + 2*x + 1),valid,,True,True,True,True,True,"(x - 1)/(x + 1), preserving x != -1",(x - 1) / (x + 1),True,10,10,17.09858600224834,0.22266699670581147,False,,True
+stepsolver,0.2.0,b895acc+local,B11,B,expand,Expand (2*x - 3)*(x^2 + x + 4),valid,,True,True,True,True,,2*x^3 - x^2 + 5*x - 12,2 * x ^ 3 - x ^ 2 + 5 * x - 12,True,10,10,5.551297006604727,0.2098969998769462,False,,False
+stepsolver,0.2.0,b895acc+local,B12,B,simplify,Simplify (x^2 + 2*x + 1)/(x + 1),valid,,True,True,True,True,True,"x + 1, preserving x != -1",x + 1,True,10,10,12.417687998095062,0.24515199766028672,False,,True
+stepsolver,0.2.0,b895acc+local,B13,B,factor,Factor x^4 - 5*x^2 + 4,valid,,True,True,True,True,,(x - 2)*(x - 1)*(x + 1)*(x + 2),(x - 2) * (x - 1) * (x + 1) * (x + 2),True,9,9,8.757991003221832,0.1695829996606335,False,,False
+stepsolver,0.2.0,b895acc+local,C11,C,solve,3*x + 2 = 2*x - 5,valid,,True,True,True,True,,x = -7,{-7},True,10,10,24.29074099927675,0.20080200192751363,False,,False
+stepsolver,0.2.0,b895acc+local,C12,C,solve,x^2 - x - 2 = 0,valid,,True,True,True,True,,"x = -1, 2","{-1, 2}",True,9,9,39.35346399521222,0.1893599983304739,False,,False
+stepsolver,0.2.0,b895acc+local,C13,C,solve,x^2 - 2*x + 5 = 0,valid,,True,True,True,True,,"x = 1 - 2i, 1 + 2i","{1 - 2 * i, 1 + 2 * i}",True,9,9,40.85562399995979,0.19131400040350854,False,,False
+stepsolver,0.2.0,b895acc+local,C14,C,solve,(x + 1)^2 = x^2 + 2*x + 1,valid,,True,True,True,True,,All real x (identity),all real,True,10,10,2.2221839972189628,0.24457499966956675,False,,False
+stepsolver,0.2.0,b895acc+local,C15,C,solve,x^2 + 4 = 0,valid,,True,True,True,True,,No real solution,no solution (empty set),True,8,8,21.267707998049445,0.16150399460457265,False,,False
+stepsolver,0.2.0,b895acc+local,C16,C,solve,(x^2 - 4)/(x - 2) = 0,valid,,True,True,True,True,,x = -2; x = 2 is excluded by the original denominator,{-2},True,10,10,56.1381790030282,0.21836100495420396,False,,False
+stepsolver,0.2.0,b895acc+local,D07,D,solve_system,2*x + 3*y = 7; x - y = 1,valid,,True,True,True,True,,"x = 2, y = 1","[{""x"": ""2"", ""y"": ""1""}]",True,9,9,15.521223001996987,0.2665840002009645,False,,False
+stepsolver,0.2.0,b895acc+local,D08,D,solve_system,x + 2*y = 4; 2*x + 4*y = 10,valid,,True,True,True,True,,No solution,no solution,True,9,9,13.488689000951126,0.28282199491513893,False,,False
+stepsolver,0.2.0,b895acc+local,D09,D,solve_inequality,Solve x^2 - 5*x + 6 > 0,valid,,True,True,True,True,,x < 2 or x > 3,(3 < x) | (x < 2),True,9,9,222.20633899996756,0.192674997379072,False,,False
+stepsolver,0.2.0,b895acc+local,D10,D,solve_inequality,Solve -(x - 2)*(x + 1) < 0,valid,,True,True,True,True,,x < -1 or x > 2,(2 < x) | (x < -1),True,9,9,171.96381699613994,0.21712099987780675,False,,False
+stepsolver,0.2.0,b895acc+local,D11,D,solve_inequality,Solve x^2 - 4 <= 0,valid,,True,True,True,True,,-2 <= x <= 2,(-2 <= x) & (x <= 2),True,10,10,187.0302579991403,0.17933700291905552,False,,False
+stepsolver,0.2.0,b895acc+local,E09,E,simplify,ln(exp(2*x)),valid,,True,True,True,True,,2*x over the real domain,2 * x,True,9,9,2.2039639952708967,0.1861280034063384,False,,False
+stepsolver,0.2.0,b895acc+local,E10,E,simplify,sqrt((x - 1)^2),valid,,True,True,True,True,,abs(x - 1) over the reals,abs(x - 1),True,9,9,10.981150997395162,0.16406000213464722,False,,False
+stepsolver,0.2.0,b895acc+local,E11,E,simplify,sin(2*x)^2 + cos(2*x)^2,valid,,True,True,True,True,,1 for all real x,1,True,10,10,60.77798300248105,0.20808399858651683,False,,False
+stepsolver,0.2.0,b895acc+local,E12,E,evaluate,"log(8, 2) + sqrt(81)",valid,,True,True,True,True,,12,12,True,10,10,2.641865001351107,0.22761299624107778,False,,False
+stepsolver,0.2.0,b895acc+local,E13,E,evaluate,tan(pi/3),valid,,True,True,True,True,,sqrt(3),sqrt(3),True,9,9,12.613202001375612,0.1265880055143498,False,,False
+stepsolver,0.2.0,b895acc+local,F07,F,diff,Differentiate exp(x)*sin(x),valid,,True,True,True,,,exp(x)*(sin(x) + cos(x)),exp(x) * sin(x) + exp(x) * cos(x),True,9,9,17.904936998093035,0.14627199561800808,False,,False
+stepsolver,0.2.0,b895acc+local,F08,F,diff,Differentiate ln(x^2 + 1),valid,,True,True,True,,,2x/(x^2 + 1),2 * x / (x ^ 2 + 1),True,9,9,14.727706999110524,0.16910300473682582,False,,False
+stepsolver,0.2.0,b895acc+local,F09,F,diff,Differentiate sqrt(x)/(x + 1),valid,,True,True,True,,,1/(2sqrt(x)(x + 1)) - sqrt(x)/(x + 1)^2 for x > 0,-sqrt(x) / (x + 1) ^ 2 + 1 / (2 * sqrt(x) * (x + 1)),True,10,10,68.86683600168908,0.17305900109931827,False,,False
+stepsolver,0.2.0,b895acc+local,F10,F,diff,Differentiate sin(x^2 + 3*x),valid,,True,True,True,,,(2x + 3)cos(x^2 + 3x),(2 * x + 3) * cos(x ^ 2 + 3 * x),True,9,9,37.005049001891166,0.18095000268658623,False,,False
+stepsolver,0.2.0,b895acc+local,F11,F,partial_derivative,Differentiate x^2*y^3 + exp(x*y) with respect to y,valid,,True,True,True,,,3*x^2*y^2 + x*exp(x*y),3 * x ^ 2 * y ^ 2 + x * exp(x * y),True,9,9,10.901627007115167,0.19385899940971285,False,,False
+stepsolver,0.2.0,b895acc+local,F12,F,gradient,"Gradient of f(x,y) = x^2*y + y^3",valid,,True,True,True,True,,"(2*x*y, x^2 + 3*y^2)","(2 * x * y, x ^ 2 + 3 * y ^ 2)",True,9,9,22.129504999611527,0.3129949909634888,False,,False
+stepsolver,0.2.0,b895acc+local,G07,G,integrate,Integrate 4*x^3 - 3*x^2 + 2*x - 7,valid,,True,True,True,,,x^4 - x^3 + x^2 - 7x + C,x ^ 4 - x ^ 3 + x ^ 2 - 7 * x + C,True,10,10,14.538677001837641,0.2464379940647632,False,,False
+stepsolver,0.2.0,b895acc+local,G08,G,integrate,Integrate 2/(2*x + 1),valid,,True,True,True,,True,"ln|2x + 1| + C, on intervals excluding x = -1/2",log(abs(2 * x + 1)) + C,True,10,10,45.70502100250451,0.19539300410542637,False,,True
+stepsolver,0.2.0,b895acc+local,G09,G,integrate,Integrate sin(3*x),valid,,True,True,True,,,-cos(3x)/3 + C,-cos(3 * x) / 3 + C,True,9,9,7.9584039995097555,0.167396996403113,False,,False
+stepsolver,0.2.0,b895acc+local,G10,G,integrate,Integrate exp(2*x),valid,,True,True,True,,,exp(2x)/2 + C,exp(2 * x) / 2 + C,True,9,9,4.117509997740854,0.1778899968485348,False,,False
+stepsolver,0.2.0,b895acc+local,G11,G,integrate,Integrate x*cos(x^2),valid,,True,True,True,,,sin(x^2)/2 + C,sin(x ^ 2) / 2 + C,True,10,10,102.25523999542929,0.17379999917466193,False,,False
+stepsolver,0.2.0,b895acc+local,G12,G,integrate,Integrate 2*x + 1 from 0 to 4,valid,,True,True,True,,,20,20,True,10,10,25.941330997738987,0.20139799744356424,False,,False
+stepsolver,0.2.0,b895acc+local,G13,G,integrate,Integrate 1/(x^2 + 1),valid,,True,True,True,,,atan(x) + C,atan(x) + C,True,9,9,39.13165500125615,0.19271599740022793,False,,False
+stepsolver,0.2.0,b895acc+local,H05,H,limit,Limit as x approaches 1 of (x^2 - 1)/(x - 1),valid,,True,True,True,,,2,2,True,10,10,28.18842300621327,0.24203799694078043,False,,False
+stepsolver,0.2.0,b895acc+local,H06,H,limit,Limit as x approaches 0 of (exp(x) - 1)/x,valid,,True,True,True,,,1,1,True,10,10,89.39177999855019,0.24968299840111285,False,,False
+stepsolver,0.2.0,b895acc+local,H07,H,limit,Limit as x approaches 0 of sin(5x)/x,valid,,True,True,True,,,5,5,True,10,10,13.015998003538698,0.18527999782236293,False,,False
+stepsolver,0.2.0,b895acc+local,H08,H,limit,Limit as x approaches 0 of (sqrt(x + 4) - 2)/x,valid,,True,True,True,,,1/4,1/4,True,10,10,73.3138260038686,0.21648300025844947,False,,False
+stepsolver,0.2.0,b895acc+local,H09,H,limit,Limit as x approaches 0 of x*sin(1/x),valid,,True,True,True,,,0,0,True,10,10,13.75098300195532,0.18063299648929387,False,,False
+stepsolver,0.2.0,b895acc+local,I05,I,det,"Determinant of [[1,2,3],[0,1,4],[5,6,0]]",valid,,True,True,True,,,1,1,True,10,10,2.7883720031240955,0.3434870013734326,False,,False
+stepsolver,0.2.0,b895acc+local,I06,I,inverse,"Inverse of [[2,1],[5,3]]",valid,,True,True,True,True,,"[[3,-1],[-5,2]]","[[3, -1], [-5, 2]]",True,10,10,4.289953998522833,0.2682250051293522,False,,False
+stepsolver,0.2.0,b895acc+local,I07,I,rref,"RREF of [[1,2,3,4],[2,4,6,8],[1,1,1,1]]",valid,,True,True,True,True,,"[[1,0,-1,-2],[0,1,2,3],[0,0,0,0]]","[[1, 0, -1, -2], [0, 1, 2, 3], [0, 0, 0, 0]]",True,10,10,5.606673003057949,0.3982979978900403,False,,False
+stepsolver,0.2.0,b895acc+local,I08,I,solve_system,x/2 + y/3 = 2; x - y = 1,valid,,True,True,True,True,,"x = 14/5, y = 9/5","[{""x"": ""14/5"", ""y"": ""9/5""}]",True,9,9,23.401587997796014,0.2897100057452917,False,,False
+stepsolver,0.2.0,b895acc+local,I09,I,rref,"RREF of [[1,2,1],[2,4,2],[1,1,0]]",valid,,True,True,True,True,,"[[1,0,-1],[0,1,1],[0,0,0]]","[[1, 0, -1], [0, 1, 1], [0, 0, 0]]",True,10,10,5.685698997694999,0.3345440054545179,False,,False
+stepsolver,0.2.0,b895acc+local,J05,J,dsolve,Solve y' + 2y = 0,valid,,True,True,True,True,,y = C*exp(-2x),"Eq(y(x), C1 * exp(-2 * x))",True,10,10,25.743934995261952,0.258100000792183,False,,False
+stepsolver,0.2.0,b895acc+local,J06,J,dsolve,Solve y'' - 3y' + 2y = 0,valid,,True,True,True,True,,y = C1*exp(x) + C2*exp(2x),"Eq(y(x), (C1 + C2 * exp(x)) * exp(x))",True,10,10,77.26531899970723,0.42102800216525793,False,,False
+stepsolver,0.2.0,b895acc+local,J07,J,partial_derivative,Differentiate sin(x*y) with respect to x,valid,,True,True,True,,,y*cos(x*y),y * cos(x * y),True,9,9,15.230732002237346,0.14093400386627764,False,,False
+stepsolver,0.2.0,b895acc+local,J08,J,gradient,"Gradient of f(x,y) = exp(x*y) + x^2*y",valid,,True,True,True,True,,"(y*exp(x*y) + 2*x*y, x*exp(x*y) + x^2)","(2 * x * y + y * exp(x * y), x ^ 2 + x * exp(x * y))",True,9,9,18.186429995694198,0.372319009329658,False,,False
+stepsolver,0.2.0,b895acc+local,K05,K,solve,Solve x^4 + 4 = 0 over the complex numbers,valid,,True,True,True,True,,"x = -1-i, -1+i, 1-i, 1+i","{-1 - i, -1 + i, 1 - i, 1 + i}",True,8,8,115.3623969948967,0.1675890016485937,False,,False
+stepsolver,0.2.0,b895acc+local,K06,K,solve,Solve x^4 - 5*x^2 + 4 = 0 over the reals,valid,,True,True,True,True,,"x = -2, -1, 1, 2","{-2, -1, 1, 2}",True,9,9,93.31602699967334,0.20668499928433448,False,,False
+stepsolver,0.2.0,b895acc+local,K07,K,partial_fractions,Partial fractions of 1/(x^2*(x + 1)),valid,,True,True,True,True,True,-1/x + 1/x^2 + 1/(x + 1),1 / (x + 1) - 1 / x + x ^ (-2),True,8,8,22.839921999548096,0.23115999647416174,False,,True
+stepsolver,0.2.0,b895acc+local,K08,K,nsolve,Numerically solve x^3 - 2*x - 5 = 0 near 2,valid,,True,True,True,True,,x approximately 2.0945514815,[2.09455148154233],True,10,10,14.98589000402717,0.24857300013536587,False,,False
+stepsolver,0.2.0,b895acc+local,K09,K,nsolve,Numerically solve exp(-x) = x near 0.5,valid,,True,True,True,True,,x approximately 0.5671432904,[0.567143290409781],True,10,10,17.68334499502089,0.17318400205112994,False,,False
+stepsolver,0.2.0,b895acc+local,K10,K,nsolve,Numerically solve sin(x) = 1/2 near 0.5,valid,,True,True,True,True,,x approximately pi/6 = 0.5235987756,[0.523598775598299],True,10,10,9.110710001550615,0.2426270002615638,False,,False
+stepsolver,0.2.0,b895acc+local,K11,K,nsolve,Numerically solve ln(x) = 1 near 2.5,valid,,True,True,True,True,,x approximately e = 2.7182818285,[2.71828182845905],True,10,10,13.662076002219692,0.18392300262348726,False,,False
+stepsolver,0.2.0,b895acc+local,K12,K,solve,Solve x^3 + 2*x^2 + 2*x + 1 = 0 over the complex numbers,valid,,True,True,True,True,,"x = -1, (-1 ± i*sqrt(3))/2","{-1, -1/2 - sqrt(3) * i / 2, -1/2 + sqrt(3) * i / 2}",True,8,8,100.38241499569267,0.37727399467257783,False,,False
+stepsolver,0.2.0,b895acc+local,L05,L,simplify,Simplify ((x - 2)*(x + 2))/(x - 2),valid,,True,True,True,True,True,"x + 2, preserving x != 2",x + 2,True,10,10,13.193717000831384,0.28209700394654647,False,,True
+stepsolver,0.2.0,b895acc+local,L06,L,solve,Solve sqrt(x - 3) = x - 3 over the reals,valid,,True,True,True,True,,"x = 3, 4","{3, 4}",True,10,10,104.87181600183249,0.18417799583403394,False,,False
+stepsolver,0.2.0,b895acc+local,L07,L,solve,Solve (x^2 - 1)/(x - 1) = 2 with the original domain,valid,,True,True,True,True,,No solution: the only algebraic candidate x=1 is excluded,no solution (empty set),True,10,10,71.92447000124957,0.21786100114695728,False,,False
+stepsolver,0.2.0,b895acc+local,L08,L,solve,Solve 1/(x - 1) = 1/(x - 1),valid,,True,True,True,True,,All real x except x=1,all real,True,10,10,6.7807309969794005,0.2301399945281446,False,,False
+stepsolver,0.2.0,b895acc+local,L09,L,solve,Solve 1/(x^2 - 4) = 0,valid,,True,True,True,True,,No solution; denominator excludes x = -2 and x = 2,no solution (empty set),True,10,10,41.2708029980422,0.22841800091555342,False,,False
+stepsolver,0.2.0,b895acc+local,L10,L,solve,Solve 1/(x - x) = x,valid,explicit_undefined_result,True,True,True,True,,Undefined: denominator is identically zero,undefined: This expression is undefined because a denominator is zero.,True,10,10,0.5567389962379821,0.18406700110062957,False,,False
+stepsolver,0.2.0,b895acc+local,L11,L,simplify,Simplify x^3/x^2,valid,,True,True,True,True,True,"x, preserving x != 0",x,True,10,10,5.213939999521244,0.13468500401359051,False,,True
+stepsolver,0.2.0,b895acc+local,L12,L,solve,Solve sqrt(x + 2) = x over the reals,valid,,True,True,True,True,,x = 2; reject x = -1 after checking the original equation,{2},True,10,10,78.75699800206348,0.16538199997739866,False,,False

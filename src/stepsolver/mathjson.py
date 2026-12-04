@@ -23,6 +23,7 @@ from stepsolver.ast import (
 )
 from stepsolver.errors import QueryError
 from stepsolver.formatter import format_expression
+from stepsolver.functions import MATHJSON_FUNCTION_HEADS
 
 type JsonValue = bool | int | float | str | list[JsonValue] | dict[str, JsonValue] | None
 
@@ -34,25 +35,7 @@ _CONSTANTS: dict[str, ConstantName] = {
     "PositiveInfinity": ConstantName.INFINITY,
     "Infinity": ConstantName.INFINITY,
 }
-_FUNCTIONS: dict[str, str] = {
-    "Sin": "sin",
-    "Cos": "cos",
-    "Tan": "tan",
-    "Arcsin": "asin",
-    "Arccos": "acos",
-    "Arctan": "atan",
-    "Sinh": "sinh",
-    "Cosh": "cosh",
-    "Tanh": "tanh",
-    "Arsinh": "asinh",
-    "Exp": "exp",
-    "Ln": "log",
-    "Log": "log",
-    "Sqrt": "sqrt",
-    "Root": "root",
-    "Abs": "abs",
-    "Gamma": "gamma",
-}
+_FUNCTIONS: dict[str, str] = dict(MATHJSON_FUNCTION_HEADS)
 _RELATIONS: dict[str, RelationOperator] = {
     "Equal": RelationOperator.EQUAL,
     "NotEqual": RelationOperator.NOT_EQUAL,

@@ -24,6 +24,14 @@ class BackendError(StepSolverError):
     """Raised when the symbolic backend violates its typed contract."""
 
 
+class SignUndecidableError(BackendError):
+    """Raised when a constant expression's sign cannot be certified."""
+
+
+class NonHolomorphicError(BackendError):
+    """Raised when complex differentiation is requested for a non-holomorphic expression."""
+
+
 class LimitCategory(Enum):
     """Protocol layer whose declared bound was exceeded."""
 

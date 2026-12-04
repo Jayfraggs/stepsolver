@@ -3,7 +3,7 @@
 import re
 from collections.abc import Callable, Sequence
 from fractions import Fraction
-from typing import assert_never
+from typing import assert_never, cast
 
 import sympy as sp
 
@@ -26,7 +26,13 @@ from stepsolver.ast import (
     UnaryExpression,
     UnaryOperator,
 )
+from stepsolver.complex_rules import evaluate_constant_arg
 from stepsolver.errors import BackendError, ParseError, QueryError
+from stepsolver.functions import (
+    FUNCTION_SPECS,
+    SUPPORTED_EXPRESSION_FUNCTION_NAMES,
+    resolve_function_spec,
+)
 from stepsolver.parser import parse_expression
 from stepsolver.results import (
     BooleanValue,
@@ -48,58 +54,49 @@ _INTEGER_PATTERN = re.compile(r"^-?[0-9]+$")
 _RATIONAL_PATTERN = re.compile(r"^-?[0-9]+/[0-9]+$")
 _DECIMAL_PATTERN = re.compile(r"^-?[0-9]+\.[0-9]+$")
 
-_UNARY_FUNCTIONS: dict[str, Callable[[sp.Basic], sp.Basic]] = {
-    "sin": sp.sin,
-    "cos": sp.cos,
-    "tan": sp.tan,
-    "sec": sp.sec,
-    "csc": sp.csc,
-    "cot": sp.cot,
-    "asin": sp.asin,
-    "acos": sp.acos,
-    "atan": sp.atan,
-    "asec": sp.asec,
-    "acsc": sp.acsc,
-    "acot": sp.acot,
-    "sinh": sp.sinh,
-    "cosh": sp.cosh,
-    "tanh": sp.tanh,
-    "sech": sp.sech,
-    "csch": sp.csch,
-    "coth": sp.coth,
-    "asinh": sp.asinh,
-    "acosh": sp.acosh,
-    "atanh": sp.atanh,
-    "acoth": sp.acoth,
-    "asech": sp.asech,
-    "acsch": sp.acsch,
-    "exp": sp.exp,
-    "ln": sp.log,
-    "sqrt": sp.sqrt,
-    "abs": sp.Abs,
-    "factorial": sp.factorial,
-    "gamma": sp.gamma,
-    "erf": sp.erf,
-}
 
-_SUPPORTED_FUNCTION_NAMES: frozenset[str] = frozenset(
+def _permutations_sympy(n_val: sp.Basic, k_val: sp.Basic) -> sp.Basic:
+    """Evaluate permutations P(n, k) symbolically or with combinatorial boundary 0."""
+    if isinstance(n_val, sp.Integer) and isinstance(k_val, sp.Integer) and int(n_val) >= 0:
+        k_int = int(k_val)
+        if k_int < 0 or k_int > int(n_val):
+            return sp.Integer(0)
+    return sp.ff(n_val, k_val)
+
+
+def _sympy_callable(sympy_name: str) -> Callable[[sp.Basic], sp.Basic]:
+    return cast("Callable[[sp.Basic], sp.Basic]", getattr(sp, sympy_name))
+
+
+_UNARY_FUNCTIONS: dict[str, Callable[[sp.Basic], sp.Basic]] = {
+    name_or_alias: _sympy_callable(spec.sympy_name)
+    for spec in FUNCTION_SPECS
+    if spec.arity == (1,) and hasattr(sp, spec.sympy_name)
+    for name_or_alias in (spec.name, *spec.aliases)
+    if name_or_alias not in {"factorial", "sqrt", "abs", "Abs"}
+}
+# Ensure core unary names remain available in _UNARY_FUNCTIONS too
+
+
+def _arg_sympy(value: sp.Basic) -> sp.Basic:
+    if not value.free_symbols:
+        computed = evaluate_constant_arg(value)
+        if computed is not None:
+            return computed
+    return sp.arg(value)
+
+
+_UNARY_FUNCTIONS.update(
     {
-        *_UNARY_FUNCTIONS,
-        "log",
-        "root",
-        Operation.DIFFERENTIATE.value,
-        "Derivative",
-        "matrix",
-        "transpose",
-        "trace",
-        "inverse",
-        "det",
-        "rank",
-        "rref",
-        "nullspace",
-        "lu",
+        "sqrt": sp.sqrt,
+        "abs": sp.Abs,
+        "Abs": sp.Abs,
+        "factorial": sp.factorial,
+        "arg": _arg_sympy,
     }
 )
+
+_SUPPORTED_FUNCTION_NAMES: frozenset[str] = SUPPORTED_EXPRESSION_FUNCTION_NAMES
 
 # Calculus operations may use an abstract function such as f(x).  Single-letter
 # names keep that support explicit instead of accepting arbitrary user-supplied
@@ -122,10 +119,6 @@ _FUNCTION_ALIAS_HINTS: dict[str, tuple[str, ...]] = {
     "arctanh": ("atanh",),
     "cosec": ("csc",),
     "lg": ("log",),
-    "ncr": ("combinations",),
-    "choose": ("combinations",),
-    "npr": ("permutations",),
-    "sgn": ("sign", "abs"),
 }
 
 
@@ -228,14 +221,23 @@ def unsupported_function_name(
 class SympyConverter:
     """Translate between the public mathematical model and backend-native values."""
 
-    def to_sympy(self, expression: Expression) -> sp.Basic:
+    def to_sympy(
+        self,
+        expression: Expression,
+        *,
+        complex_symbols: bool = False,
+    ) -> sp.Basic:
         """Convert one public AST expression to its SymPy equivalent."""
         if isinstance(expression, Number):
             return sp.Rational(expression.value.numerator, expression.value.denominator)
         if isinstance(expression, ApproximateNumber):
             return sp.Float(expression.text)
         if isinstance(expression, Symbol):
-            return sp.Symbol(expression.name, real=True)
+            return (
+                sp.Symbol(expression.name)
+                if complex_symbols
+                else sp.Symbol(expression.name, real=True)
+            )
         if isinstance(expression, Constant):
             constants: dict[ConstantName, sp.Expr] = {
                 ConstantName.PI: sp.pi,
@@ -245,7 +247,7 @@ class SympyConverter:
             }
             return constants[expression.name]
         if isinstance(expression, UnaryExpression):
-            operand = self.to_sympy(expression.operand)
+            operand = self.to_sympy(expression.operand, complex_symbols=complex_symbols)
             if expression.operator is UnaryOperator.POSITIVE:
                 return operand
             if expression.operator is UnaryOperator.NEGATIVE:
@@ -254,8 +256,8 @@ class SympyConverter:
                 return sp.factorial(operand)
             assert_never(expression.operator)
         if isinstance(expression, BinaryExpression):
-            left = self.to_sympy(expression.left)
-            right = self.to_sympy(expression.right)
+            left = self.to_sympy(expression.left, complex_symbols=complex_symbols)
+            right = self.to_sympy(expression.right, complex_symbols=complex_symbols)
             if expression.operator is BinaryOperator.ADD:
                 return left + right
             if expression.operator is BinaryOperator.SUBTRACT:
@@ -268,10 +270,10 @@ class SympyConverter:
                 return left**right
             assert_never(expression.operator)
         if isinstance(expression, FunctionCall):
-            return self.function_to_sympy(expression)
+            return self.function_to_sympy(expression, complex_symbols=complex_symbols)
         if isinstance(expression, Relation):
-            left = self.to_sympy(expression.left)
-            right = self.to_sympy(expression.right)
+            left = self.to_sympy(expression.left, complex_symbols=complex_symbols)
+            right = self.to_sympy(expression.right, complex_symbols=complex_symbols)
             if expression.operator is RelationOperator.EQUAL:
                 return sp.Eq(left, right, evaluate=False)
             if expression.operator is RelationOperator.NOT_EQUAL:
@@ -287,17 +289,33 @@ class SympyConverter:
             raise BackendError("a sequence is only valid where an operation expects one")
         raise BackendError("opaque expressions cannot be sent back to the symbolic backend")
 
-    def function_to_sympy(self, expression: FunctionCall) -> sp.Basic:
+    def function_to_sympy(
+        self,
+        expression: FunctionCall,
+        *,
+        complex_symbols: bool = False,
+    ) -> sp.Basic:
         """Convert a public function call to a supported SymPy function."""
         name = str(expression.name)
         if name in {Operation.DIFFERENTIATE.value, "Derivative"}:
             return self._derivative_to_sympy(expression, name)
-        arguments = tuple(self.to_sympy(argument) for argument in expression.arguments)
+        arguments = tuple(
+            self.to_sympy(argument, complex_symbols=complex_symbols)
+            for argument in expression.arguments
+        )
+        spec = resolve_function_spec(name)
+        if spec is not None and len(arguments) not in spec.arity:
+            expected = " or ".join(str(count) for count in spec.arity)
+            raise QueryError(f"{name} expects {expected} argument(s)")
         unary = _UNARY_FUNCTIONS.get(name)
         if unary is not None:
             if len(arguments) != 1:
                 raise QueryError(f"{name} expects one argument")
             return unary(arguments[0])
+        if name in {"binomial", "combinations", "nCr", "ncr", "choose"}:
+            return sp.binomial(arguments[0], arguments[1])
+        if name in {"permutations", "nPr", "npr"}:
+            return _permutations_sympy(arguments[0], arguments[1])
         if name == "log":
             if len(arguments) not in {1, 2}:
                 raise QueryError("log expects one or two arguments")
@@ -483,46 +501,92 @@ class SympyConverter:
                 left=self.from_sympy(base),
                 right=Number(value=Fraction(int(exponent.p), int(exponent.q))),
             )
-        functions: dict[object, str] = {
-            sp.sin: "sin",
-            sp.cos: "cos",
-            sp.tan: "tan",
-            sp.sec: "sec",
-            sp.csc: "csc",
-            sp.cot: "cot",
-            sp.asin: "asin",
-            sp.acos: "acos",
-            sp.atan: "atan",
-            sp.asec: "asec",
-            sp.acsc: "acsc",
-            sp.acot: "acot",
-            sp.sinh: "sinh",
-            sp.cosh: "cosh",
-            sp.tanh: "tanh",
-            sp.sech: "sech",
-            sp.csch: "csch",
-            sp.coth: "coth",
-            sp.asinh: "asinh",
-            sp.acosh: "acosh",
-            sp.atanh: "atanh",
-            sp.acoth: "acoth",
-            sp.asech: "asech",
-            sp.acsch: "acsch",
-            sp.exp: "exp",
-            sp.gamma: "gamma",
-            sp.erf: "erf",
-        }
-        function_name = functions.get(value.func)
-        if function_name is not None and len(value.args) == 1:
-            return FunctionCall(
-                name=Identifier(function_name),
-                arguments=(self.from_sympy(value.args[0]),),
-            )
+        unary_reverse: dict[object, str] = {}
+        binary_reverse: dict[object, str] = {}
+        for spec in FUNCTION_SPECS:
+            if spec.name in {"factorial", "abs", "log", "sqrt", "root"}:
+                continue
+            for rev_name in spec.reverse_sympy_names:
+                sym_cls = getattr(sp, rev_name, None)
+                if sym_cls is None:
+                    continue
+                if spec.arity == (1,):
+                    unary_reverse[sym_cls] = spec.name
+                elif spec.arity == (2,):
+                    binary_reverse[sym_cls] = spec.name
+        if len(value.args) == 1:
+            function_name = unary_reverse.get(value.func)
+            if function_name is not None:
+                return FunctionCall(
+                    name=Identifier(function_name),
+                    arguments=(self.from_sympy(value.args[0]),),
+                )
+        if len(value.args) == 2:
+            binary_name = binary_reverse.get(value.func)
+            if binary_name is not None:
+                return FunctionCall(
+                    name=Identifier(binary_name),
+                    arguments=(
+                        self.from_sympy(value.args[0]),
+                        self.from_sympy(value.args[1]),
+                    ),
+                )
         return None
+
+    def _order_sympy_add_terms(self, value: sp.Add) -> tuple[sp.Basic, ...]:
+        """Return canonical ordered terms for SymPy Add (ascending series, real-before-i)."""
+        order_cls = getattr(sp, "Order")
+        order_terms = [t for t in value.args if t.func == order_cls]
+        non_order = [t for t in value.args if t.func != order_cls]
+        if order_terms:
+            order_term = order_terms[0]
+            var: sp.Symbol | None = None
+            point: sp.Basic = sp.Integer(0)
+            if isinstance(order_term, sp.Order) and len(order_term.args) >= 2:
+                arg1 = cast("object", order_term.args[1])
+                if isinstance(arg1, tuple):
+                    arg1_t = cast("tuple[object, object]", arg1)
+                    if (
+                        len(arg1_t) == 2
+                        and isinstance(arg1_t[0], sp.Symbol)
+                        and isinstance(arg1_t[1], sp.Basic)
+                    ):
+                        var = arg1_t[0]
+                        point = arg1_t[1]
+            if var is None and order_term.args:
+                syms = list(order_term.args[0].free_symbols)
+                if len(syms) == 1:
+                    var = syms[0]
+            if var is not None:
+                shift = sp.Symbol("__series_t__")
+                offset = var - point
+
+                def _series_deg(term: sp.Basic) -> tuple[int, str]:
+                    sub = term.subs(offset, shift)
+                    if not sub.has(var):
+                        deg = sp.Poly(sub, shift).degree() if sub.has(shift) else 0
+                        return (int(deg), str(term))
+                    deg2 = sp.Poly(term, var).degree() if term.is_polynomial(var) else 0
+                    return (int(deg2), str(term))
+
+                ordered_non = sorted(non_order, key=_series_deg)
+                return tuple([*ordered_non, *order_terms])
+        if value.has(sp.I) and not value.free_symbols:
+            real_terms = [t for t in non_order if not t.has(sp.I)]
+            imag_terms = [t for t in non_order if t.has(sp.I)]
+            if real_terms and imag_terms:
+                return tuple([*real_terms, *imag_terms])
+        return tuple(value.as_ordered_terms())
 
     def from_sympy(self, value: sp.Basic) -> Expression:
         """Convert a SymPy scalar to the closest public AST expression."""
         integration_constant = sp.Symbol("C")
+        order_cls = getattr(sp, "Order")
+        if value.func == order_cls and value.args:
+            return FunctionCall(
+                name=Identifier("O"),
+                arguments=(self.from_sympy(value.args[0]),),
+            )
         if value.func == sp.factorial and len(value.args) == 1:
             return UnaryExpression(
                 operator=UnaryOperator.FACTORIAL,
@@ -555,10 +619,23 @@ class SympyConverter:
                     left=expression,
                     right=Symbol(name=Identifier("C")),
                 )
+        if isinstance(value, sp.Add) and (
+            value.has(order_cls) or (value.has(sp.I) and not value.free_symbols)
+        ):
+            ordered = self._order_sympy_add_terms(value)
+            if ordered:
+                expr_ast = self.from_sympy(ordered[0])
+                for term in ordered[1:]:
+                    expr_ast = BinaryExpression(
+                        operator=BinaryOperator.ADD,
+                        left=expr_ast,
+                        right=self.from_sympy(term),
+                    )
+                return expr_ast
         simple = self._simple_from_sympy(value)
         if simple is not None:
             return simple
-        text = re.sub(r"\bI\b", "i", str(value)).replace("**", "^")
+        text = re.sub(r"\bAbs\(", "abs(", re.sub(r"\bI\b", "i", str(value))).replace("**", "^")
         if (
             _INTEGER_PATTERN.fullmatch(text) is not None
             or _RATIONAL_PATTERN.fullmatch(text) is not None

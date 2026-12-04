@@ -3,9 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict
-from importlib import metadata
 
-from stepsolver.isolated import DEFAULT_ISOLATED_LIMITS
 from stepsolver.schemas import SCHEMA_VERSION
 
 _FALLBACK_ENGINE_VERSION = "0.2.0"
@@ -27,14 +25,14 @@ _CAPABILITY_FEATURES: dict[str, bool] = {
     "log": True,
     "ln_exp": True,
     "trig": True,
-    "trig_reciprocal": False,
+    "trig_reciprocal": True,
     "trig_inverse": True,
-    "hyperbolic": False,
-    "hyperbolic_inverse": False,
+    "hyperbolic": True,
+    "hyperbolic_inverse": True,
     "degrees": False,
     "dms": False,
     "function_def": False,
-    "sign": False,
+    "sign": True,
     "list": False,
     "subscript": True,
     "sequence": False,
@@ -49,7 +47,7 @@ _CAPABILITY_FEATURES: dict[str, bool] = {
     "ode": True,
     "combinatorics": True,
     "complex": True,
-    "conjugate": False,
+    "conjugate": True,
     "matrix": True,
     "determinant": True,
 }
@@ -57,6 +55,8 @@ _CAPABILITY_FEATURES: dict[str, bool] = {
 
 def get_engine_version() -> str:
     """Return the installed StepSolver distribution version or source checkout fallback."""
+    from importlib import metadata
+
     try:
         return metadata.version("stepsolver")
     except metadata.PackageNotFoundError:
@@ -65,6 +65,8 @@ def get_engine_version() -> str:
 
 def capabilities() -> dict[str, object]:
     """Return schema version, engine version, resource limits, and feature flags."""
+    from stepsolver.isolated import DEFAULT_ISOLATED_LIMITS
+
     return {
         "schema_version": SCHEMA_VERSION,
         "engine_version": get_engine_version(),

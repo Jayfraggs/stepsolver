@@ -21,6 +21,7 @@ from stepsolver.ast import (
     RelationOperator,
     SequenceExpression,
 )
+from stepsolver.derivation.sign import derive_sign_case_split_steps
 from stepsolver.results import SolutionStep, StepNote, Verification, VerificationMethod
 from stepsolver.sympy_conversion import SympyConverter
 from stepsolver.sympy_support import query_expression
@@ -93,17 +94,25 @@ class SympyEquationStepBuilder:
     # Differential equations ----------------------------------------------------------
 
     def _ode_steps(self, query: Query, backend_value: sp.Basic) -> tuple[SolutionStep, ...]:
+        from stepsolver.ode_classifier import cached_checkodesol, lookup_classified_ode
+
         equation = self._converter.to_sympy(query.arguments[0])
         function = self._converter.to_sympy(query.arguments[1])
         if not isinstance(equation, sp.Equality) or not isinstance(backend_value, sp.Equality):
             return ()
-        verified, residual = sp.checkodesol(equation, backend_value, function)
-        if verified is not True:
+        verified, residual = cached_checkodesol(equation, backend_value, function)
+        if not verified or not isinstance(residual, sp.Basic):
             return ()
-        order = sp.ode_order(equation.lhs - equation.rhs, function)
+        classified = lookup_classified_ode(equation, function)
+        if classified is not None:
+            order = classified.order
+            hint_label = classified.hint
+        else:
+            order = sp.ode_order(equation.lhs - equation.rhs, function)
+            hints = sp.classify_ode(equation, function)
+            hint_label = hints[0] if hints else ""
         constants = self._constants(backend_value)
-        hints = sp.classify_ode(equation, function)
-        if order < 1 or len(constants) != order or not hints:
+        if order < 1 or len(constants) != order or not hint_label:
             return ()
         solution = self._converter.step_expression(backend_value)
         return (
@@ -127,7 +136,7 @@ class SympyEquationStepBuilder:
                 before=query.arguments[0],
                 after=solution,
                 explanation=(
-                    f"The equation is classified as '{hints[0]}', and that method gives a "
+                    f"The equation is classified as '{hint_label}', and that method gives a "
                     f"solution family with {order} arbitrary constant(s). The individual "
                     "integration steps of that method are not expanded here; the next step "
                     "checks the family independently."
@@ -234,23 +243,46 @@ class SympyEquationStepBuilder:
 
     # Inequalities --------------------------------------------------------------------
 
+    def _try_sign_inequality_steps(
+        self,
+        original: Relation,
+        variable: sp.Symbol,
+        difference: sp.Basic,
+        backend_value: sp.Basic,
+    ) -> tuple[SolutionStep, ...]:
+        if not difference.has(sp.sign):
+            return ()
+        ineq_sym = self._converter.to_sympy(original)
+        if not isinstance(ineq_sym, sp.Rel):
+            return ()
+        return derive_sign_case_split_steps(
+            ineq_sym,
+            variable,
+            converter=self._converter,
+            is_equation=False,
+            source_before=original,
+            result_ast=self._converter.step_expression(backend_value),
+        )
+
     def _inequality_steps(self, query: Query, backend_value: sp.Basic) -> tuple[SolutionStep, ...]:
         parsed = self._inequality_expression(query)
         if parsed is None:
             return ()
         original, variable, difference = parsed
-        operator = original.operator.value
+        sign_steps = self._try_sign_inequality_steps(
+            original, variable, difference, backend_value
+        )
+        if sign_steps:
+            return sign_steps
         chart = self._sign_chart(difference, variable)
-        if chart is None:
+        backend_set = self._backend_solution_set(backend_value)
+        if chart is None or backend_set is None:
             return ()
         zeros, poles = chart
         boundaries = sorted(
             set(zeros) | set(poles),
             key=lambda root: float(str(sp.N(root, 15))),
         )
-        backend_set = self._backend_solution_set(backend_value)
-        if backend_set is None:
-            return ()
         reduced = Relation(
             operator=original.operator,
             left=self._converter.from_sympy(difference),
@@ -268,15 +300,19 @@ class SympyEquationStepBuilder:
         )
         if not boundaries:
             return self._constant_sign_inequality_steps(
-                operator,
+                original.operator.value,
                 difference,
                 variable,
                 backend_set=backend_set,
                 reduced=reduced,
                 move_step=move_step,
             )
-        tested = self._test_intervals(operator, difference, variable, boundaries)
-        solution_set = self._inequality_solution_set(operator, tested, zeros, poles)
+        tested = self._test_intervals(
+            original.operator.value, difference, variable, boundaries
+        )
+        solution_set = self._inequality_solution_set(
+            original.operator.value, tested, zeros, poles
+        )
         if solution_set is None or solution_set != backend_set:
             return ()
         boundary = SequenceExpression(
@@ -324,7 +360,7 @@ class SympyEquationStepBuilder:
                     "intervals where the inequality is true"
                     + (
                         "."
-                        if operator in {"<", ">"}
+                        if original.operator.value in {"<", ">"}
                         else ", together with the zeros that are not excluded by a pole."
                     )
                 ),

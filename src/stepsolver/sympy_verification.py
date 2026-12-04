@@ -8,10 +8,12 @@ from stepsolver.ast import (
 )
 from stepsolver.domain_rules import verify_antiderivative_on_real_intervals
 from stepsolver.errors import BackendError
+from stepsolver.integrals_table import positive_param_assumptions
 from stepsolver.results import (
     Verification,
     VerificationMethod,
 )
+from stepsolver.sign_rules import differentiate_with_sign
 from stepsolver.sympy_conversion import SympyConverter
 from stepsolver.sympy_equivalence import expressions_equivalent
 from stepsolver.sympy_support import (
@@ -54,10 +56,12 @@ class SympyVerifier:
                 if len(query.arguments) == 3
                 else 1
             )
-            expected = sp.diff(
-                self._converter.to_sympy(query.arguments[0]),
-                self._converter.to_sympy(query.arguments[1]),
-                order,
+            expr = self._converter.to_sympy(query.arguments[0])
+            var = self._converter.to_sympy(query.arguments[1])
+            expected = (
+                differentiate_with_sign(expr, var, order)
+                if isinstance(var, sp.Symbol)
+                else sp.diff(expr, var, order)
             )
             if not expressions_equivalent(expected, backend_value):
                 raise BackendError("the derivative result failed symbolic verification")
@@ -112,6 +116,21 @@ class SympyVerifier:
                 )
         derivative = sp.diff(backend_value, variable)
         if not expressions_equivalent(derivative, integrand):
+            if (
+                isinstance(variable, sp.Symbol)
+                and (integrand.free_symbols - {variable})
+                and expressions_equivalent(
+                    sp.diff(positive_param_assumptions(backend_value, variable), variable),
+                    positive_param_assumptions(integrand, variable),
+                )
+            ):
+                return Verification(
+                    method=VerificationMethod.DIFFERENTIATION,
+                    detail=(
+                        "Differentiating the result recovers the integrand under the stated "
+                        "positive parameter assumptions."
+                    ),
+                )
             if not (
                 isinstance(variable, sp.Symbol)
                 and variable.is_real is True

@@ -939,7 +939,7 @@ def test_rational_equation_reducing_to_cubic_has_human_steps(solver: Solver) -> 
     )
     assert format_latex_expression(result.steps[3].after) == r"x \approx 2.079596"
     assert format_latex_expression(result.steps[3].notes[-1].expression).startswith(
-        r"x = \frac{-1}{3} + \sqrt[3]"
+        r"x = -\frac{1}{3} + \sqrt[3]"
     )
     assert "sqrt[3]" not in format_ascii(result)
 

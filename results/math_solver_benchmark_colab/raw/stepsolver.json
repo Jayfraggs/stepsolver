@@ -2,40 +2,40 @@
  "solver": "stepsolver",
  "cold_start": [
   {
-   "spawn_to_ready_ms": 792.0829270005925,
-   "first_solve_wall_ms": 72.00753800134407,
-   "first_solve_inner_ms": 70.11160300316988,
+   "spawn_to_ready_ms": 904.0387380009633,
+   "first_solve_wall_ms": 151.50890199583955,
+   "first_solve_inner_ms": 146.06098100193776,
    "status": "ok"
   },
   {
-   "spawn_to_ready_ms": 800.0837569998112,
-   "first_solve_wall_ms": 72.00753700453788,
-   "first_solve_inner_ms": 71.22641300520627,
+   "spawn_to_ready_ms": 797.12498599838,
+   "first_solve_wall_ms": 128.83577100001276,
+   "first_solve_inner_ms": 121.67626799782738,
    "status": "ok"
   },
   {
-   "spawn_to_ready_ms": 796.0833289980656,
-   "first_solve_wall_ms": 72.00753699726192,
-   "first_solve_inner_ms": 70.76439099910203,
+   "spawn_to_ready_ms": 772.3966379999183,
+   "first_solve_wall_ms": 120.2695610045339,
+   "first_solve_inner_ms": 111.64576699957252,
    "status": "ok"
   },
   {
-   "spawn_to_ready_ms": 800.083738999092,
-   "first_solve_wall_ms": 72.00753600045573,
-   "first_solve_inner_ms": 71.13098099944182,
+   "spawn_to_ready_ms": 793.8436699987506,
+   "first_solve_wall_ms": 123.41520599875366,
+   "first_solve_inner_ms": 114.37754500366282,
    "status": "ok"
   },
   {
-   "spawn_to_ready_ms": 789.2550309989019,
-   "first_solve_wall_ms": 80.00837200233946,
-   "first_solve_inner_ms": 78.22413899702951,
+   "spawn_to_ready_ms": 778.5920870010159,
+   "first_solve_wall_ms": 130.5925339984242,
+   "first_solve_inner_ms": 121.25934600044275,
    "status": "ok"
   }
  ],
  "rows": {
   "A01": {
    "case_id": "A01",
-   "wall_ms": 9.778204999747686,
+   "wall_ms": 55.63516500114929,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -45,7 +45,7 @@
     "input_sent": [
      "simplify(2 + 3 * 4)"
     ],
-    "time_ms": 8.001063004485331,
+    "time_ms": 52.00396599684609,
     "steps": [
      {
       "rule": "Evaluate the arithmetic",
@@ -73,14 +73,20 @@
      "text": "14"
     },
     "req_id": "A01",
-    "maxrss_kb": 57012
+    "maxrss_kb": 54568
    },
    "hash": "e038ae2f1fe6e742",
    "warm_times_ms": [
-    0.6762109987903386,
-    0.6484419936896302
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "e038ae2f1fe6e742",
+    "e038ae2f1fe6e742",
+    "e038ae2f1fe6e742",
     "e038ae2f1fe6e742",
     "e038ae2f1fe6e742"
    ],
@@ -88,7 +94,7 @@
   },
   "A02": {
    "case_id": "A02",
-   "wall_ms": 4.000418004579842,
+   "wall_ms": 2.669086003152188,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -98,7 +104,7 @@
     "input_sent": [
      "simplify((2 + 3) * 4)"
     ],
-    "time_ms": 0.8595670005888678,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Evaluate the arithmetic",
@@ -126,14 +132,20 @@
      "text": "20"
     },
     "req_id": "A02",
-    "maxrss_kb": 57012
+    "maxrss_kb": 54568
    },
    "hash": "1e8e4d532ea66657",
    "warm_times_ms": [
-    0.6098099984228611,
-    0.5810660004499368
+    0.0,
+    0.0,
+    0.0,
+    4.000299995823298,
+    0.0
    ],
    "repeat_hashes": [
+    "1e8e4d532ea66657",
+    "1e8e4d532ea66657",
+    "1e8e4d532ea66657",
     "1e8e4d532ea66657",
     "1e8e4d532ea66657"
    ],
@@ -141,7 +153,7 @@
   },
   "A03": {
    "case_id": "A03",
-   "wall_ms": 44.004604998917785,
+   "wall_ms": 51.97022199718049,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -151,7 +163,7 @@
     "input_sent": [
      "simplify(7/12 + 5/18)"
     ],
-    "time_ms": 43.55595500237541,
+    "time_ms": 49.91161100042518,
     "steps": [
      {
       "rule": "Use a common denominator",
@@ -179,14 +191,20 @@
      "text": "31/36"
     },
     "req_id": "A03",
-    "maxrss_kb": 58292
+    "maxrss_kb": 56232
    },
    "hash": "7f81bf5c3f9d7ece",
    "warm_times_ms": [
-    2.996581999468617,
-    3.1018609952297993
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "7f81bf5c3f9d7ece",
+    "7f81bf5c3f9d7ece",
+    "7f81bf5c3f9d7ece",
     "7f81bf5c3f9d7ece",
     "7f81bf5c3f9d7ece"
    ],
@@ -194,7 +212,7 @@
   },
   "A04": {
    "case_id": "A04",
-   "wall_ms": 176.01841999567114,
+   "wall_ms": 206.54538700182457,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -204,11 +222,11 @@
     "input_sent": [
      "simplify(sqrt(72))"
     ],
-    "time_ms": 177.52539600041928,
+    "time_ms": 200.44890900317114,
     "steps": [
      {
-      "rule": "Apply algebraic identities",
-      "description": "Use the applicable function identities, then simplify the arithmetic.",
+      "rule": "Simplify function expressions using standard identities",
+      "description": "Apply the matching function definition or identity and reduce exact terms.",
       "before": "sqrt(72)",
       "after": "6 * sqrt(2)",
       "notes": [],
@@ -224,7 +242,7 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: simplify(sqrt(72))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  sqrt(72)\n  -> 6 * sqrt(2)\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 6 * sqrt(2)",
+    "raw_output": "Input: simplify(sqrt(72))\nStep 1 (Simplify function expressions using standard identities): Apply the matching function definition or identity and reduce exact terms.\n  sqrt(72)\n  -> 6 * sqrt(2)\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 6 * sqrt(2)",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -232,22 +250,28 @@
      "text": "6 * sqrt(2)"
     },
     "req_id": "A04",
-    "maxrss_kb": 60084
+    "maxrss_kb": 58152
    },
-   "hash": "82685aabd19fbbd5",
+   "hash": "bf4651442ab3e815",
    "warm_times_ms": [
-    8.775964000960812,
-    8.669952003401704
+    0.0,
+    4.000299995823298,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
-    "82685aabd19fbbd5",
-    "82685aabd19fbbd5"
+    "bf4651442ab3e815",
+    "bf4651442ab3e815",
+    "bf4651442ab3e815",
+    "bf4651442ab3e815",
+    "bf4651442ab3e815"
    ],
    "repeatable": true
   },
   "A05": {
    "case_id": "A05",
-   "wall_ms": 4.000419001386035,
+   "wall_ms": 2.770635997876525,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -257,7 +281,7 @@
     "input_sent": [
      "simplify((2^3)^2)"
     ],
-    "time_ms": 0.9613160000299104,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Evaluate the arithmetic",
@@ -285,14 +309,20 @@
      "text": "64"
     },
     "req_id": "A05",
-    "maxrss_kb": 60084
+    "maxrss_kb": 58152
    },
    "hash": "daf1f926f0dd0169",
    "warm_times_ms": [
-    1.2837339963880368,
-    1.1608570057433099
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "daf1f926f0dd0169",
+    "daf1f926f0dd0169",
+    "daf1f926f0dd0169",
     "daf1f926f0dd0169",
     "daf1f926f0dd0169"
    ],
@@ -300,7 +330,7 @@
   },
   "A06": {
    "case_id": "A06",
-   "wall_ms": 0.0,
+   "wall_ms": 1.8547740037320182,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -310,7 +340,7 @@
     "input_sent": [
      "simplify(0.125 * 80)"
     ],
-    "time_ms": 0.5664310010615736,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Evaluate the arithmetic",
@@ -338,14 +368,20 @@
      "text": "10"
     },
     "req_id": "A06",
-    "maxrss_kb": 60084
+    "maxrss_kb": 58152
    },
    "hash": "95106cc77d5577aa",
    "warm_times_ms": [
-    0.5238500016275793,
-    0.5744689988205209
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "95106cc77d5577aa",
+    "95106cc77d5577aa",
+    "95106cc77d5577aa",
     "95106cc77d5577aa",
     "95106cc77d5577aa"
    ],
@@ -353,7 +389,7 @@
   },
   "A07": {
    "case_id": "A07",
-   "wall_ms": 0.0,
+   "wall_ms": 2.8586929984157905,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -363,7 +399,7 @@
     "input_sent": [
      "simplify((-3)^2 - 3^2)"
     ],
-    "time_ms": 0.6544759962707758,
+    "time_ms": 4.0003039975999855,
     "steps": [
      {
       "rule": "Evaluate the arithmetic",
@@ -391,14 +427,20 @@
      "text": "0"
     },
     "req_id": "A07",
-    "maxrss_kb": 60084
+    "maxrss_kb": 58152
    },
    "hash": "c16ed7da09ff9af8",
    "warm_times_ms": [
-    1.0730729991337284,
-    1.2245379984960891
+    0.0,
+    4.0002989990171045,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "c16ed7da09ff9af8",
+    "c16ed7da09ff9af8",
+    "c16ed7da09ff9af8",
     "c16ed7da09ff9af8",
     "c16ed7da09ff9af8"
    ],
@@ -406,7 +448,7 @@
   },
   "A08": {
    "case_id": "A08",
-   "wall_ms": 4.0004179973038845,
+   "wall_ms": 3.365229997143615,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -416,15 +458,15 @@
     "input_sent": [
      "simplify(abs(-7) + abs(3-9))"
     ],
-    "time_ms": 1.1113559958175756,
+    "time_ms": 0.0,
     "steps": [
      {
-      "rule": "Apply algebraic identities",
-      "description": "Use the applicable function identities, then simplify the arithmetic.",
+      "rule": "Apply real square and absolute-value identity |x|^2 = x^2",
+      "description": "Over real numbers, sqrt(x^2) = |x| and |x|^2 = x^2, so the terms cancel.",
       "before": "abs(-7) + abs(3 - 9)",
       "after": "13",
       "notes": [],
-      "verification": "symbolic equivalence: Simplifying the difference between both expressions gives zero.",
+      "verification": "symbolic equivalence: Verified real absolute-value/square identity.",
       "constraints": []
      }
     ],
@@ -436,7 +478,7 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: simplify(abs(-7) + abs(3-9))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  abs(-7) + abs(3 - 9)\n  -> 13\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 13",
+    "raw_output": "Input: simplify(abs(-7) + abs(3-9))\nStep 1 (Apply real square and absolute-value identity |x|^2 = x^2): Over real numbers, sqrt(x^2) = |x| and |x|^2 = x^2, so the terms cancel.\n  abs(-7) + abs(3 - 9)\n  -> 13\n  Verified by symbolic equivalence: Verified real absolute-value/square identity.\nResult: 13",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -444,22 +486,28 @@
      "text": "13"
     },
     "req_id": "A08",
-    "maxrss_kb": 60084
+    "maxrss_kb": 58152
    },
-   "hash": "68130d8ab1faaa8e",
+   "hash": "32722a4044b41c44",
    "warm_times_ms": [
-    1.2582609997480176,
-    1.3433620042633265
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.27083599707111716
    ],
    "repeat_hashes": [
-    "68130d8ab1faaa8e",
-    "68130d8ab1faaa8e"
+    "32722a4044b41c44",
+    "32722a4044b41c44",
+    "32722a4044b41c44",
+    "32722a4044b41c44",
+    "32722a4044b41c44"
    ],
    "repeatable": true
   },
   "B01": {
    "case_id": "B01",
-   "wall_ms": 4.000419001386035,
+   "wall_ms": 4.196845999103971,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -469,7 +517,7 @@
     "input_sent": [
      "simplify(3*x + 5*x - 2*x)"
     ],
-    "time_ms": 6.421110003429931,
+    "time_ms": 4.000305001682136,
     "steps": [
      {
       "rule": "Combine like terms",
@@ -497,14 +545,20 @@
      "text": "6 * x"
     },
     "req_id": "B01",
-    "maxrss_kb": 60084
+    "maxrss_kb": 58152
    },
    "hash": "86c85e2b6509a723",
    "warm_times_ms": [
-    6.761240998457652,
-    7.302862002688926
+    0.21155300055397674,
+    0.2165080004488118,
+    0.17003800167003646,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "86c85e2b6509a723",
+    "86c85e2b6509a723",
+    "86c85e2b6509a723",
     "86c85e2b6509a723",
     "86c85e2b6509a723"
    ],
@@ -512,7 +566,7 @@
   },
   "B02": {
    "case_id": "B02",
-   "wall_ms": 8.00083699868992,
+   "wall_ms": 3.9685009978711605,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -522,7 +576,7 @@
     "input_sent": [
      "simplify(2*(x + 3) - x)"
     ],
-    "time_ms": 8.047483002883382,
+    "time_ms": 4.000305001682136,
     "steps": [
      {
       "rule": "Expand and combine like terms",
@@ -550,14 +604,20 @@
      "text": "x + 6"
     },
     "req_id": "B02",
-    "maxrss_kb": 60084
+    "maxrss_kb": 58152
    },
    "hash": "a220cfa626b12127",
    "warm_times_ms": [
-    9.699563997855876,
-    9.707193996291608
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "a220cfa626b12127",
+    "a220cfa626b12127",
+    "a220cfa626b12127",
     "a220cfa626b12127",
     "a220cfa626b12127"
    ],
@@ -565,7 +625,7 @@
   },
   "B03": {
    "case_id": "B03",
-   "wall_ms": 0.0,
+   "wall_ms": 4.418891003297176,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -575,7 +635,7 @@
     "input_sent": [
      "expand((x + 2)*(x + 3))"
     ],
-    "time_ms": 2.8389069993863814,
+    "time_ms": 4.000304994406179,
     "steps": [
      {
       "rule": "Apply the distributive property",
@@ -603,14 +663,20 @@
      "text": "x ^ 2 + 5 * x + 6"
     },
     "req_id": "B03",
-    "maxrss_kb": 60212
+    "maxrss_kb": 58280
    },
    "hash": "018fe94bf1edd65a",
    "warm_times_ms": [
-    4.107151995413005,
-    4.035978003230412
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "018fe94bf1edd65a",
+    "018fe94bf1edd65a",
+    "018fe94bf1edd65a",
     "018fe94bf1edd65a",
     "018fe94bf1edd65a"
    ],
@@ -618,7 +684,7 @@
   },
   "B04": {
    "case_id": "B04",
-   "wall_ms": 4.000418994110078,
+   "wall_ms": 6.063890999939758,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -628,7 +694,7 @@
     "input_sent": [
      "factor(x^2 + 5*x + 6)"
     ],
-    "time_ms": 4.594185003952589,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Factor the expression",
@@ -656,14 +722,20 @@
      "text": "(x + 2) * (x + 3)"
     },
     "req_id": "B04",
-    "maxrss_kb": 60212
+    "maxrss_kb": 58280
    },
    "hash": "a823c6c3354d135d",
    "warm_times_ms": [
-    6.156242001452483,
-    6.021433997375425
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "a823c6c3354d135d",
+    "a823c6c3354d135d",
+    "a823c6c3354d135d",
     "a823c6c3354d135d",
     "a823c6c3354d135d"
    ],
@@ -671,7 +743,7 @@
   },
   "B05": {
    "case_id": "B05",
-   "wall_ms": 4.000419001386035,
+   "wall_ms": 5.852918999153189,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -681,7 +753,7 @@
     "input_sent": [
      "factor(x^2 - 9)"
     ],
-    "time_ms": 4.158659001404885,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Factor the expression",
@@ -709,14 +781,20 @@
      "text": "(x - 3) * (x + 3)"
     },
     "req_id": "B05",
-    "maxrss_kb": 60212
+    "maxrss_kb": 58280
    },
    "hash": "4c70bffaa22688f0",
    "warm_times_ms": [
-    5.621855998469982,
-    5.536538999876939
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "4c70bffaa22688f0",
+    "4c70bffaa22688f0",
+    "4c70bffaa22688f0",
     "4c70bffaa22688f0",
     "4c70bffaa22688f0"
    ],
@@ -724,7 +802,7 @@
   },
   "B06": {
    "case_id": "B06",
-   "wall_ms": 12.001255003269762,
+   "wall_ms": 13.66350099851843,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -734,7 +812,7 @@
     "input_sent": [
      "simplify((x^2 - 1)/(x - 1))"
     ],
-    "time_ms": 12.295726002776064,
+    "time_ms": 6.30588700005319,
     "steps": [
      {
       "rule": "Cancel common factors",
@@ -769,14 +847,20 @@
      "text": "x + 1"
     },
     "req_id": "B06",
-    "maxrss_kb": 60212
+    "maxrss_kb": 58280
    },
    "hash": "d06bbdd6fed638ab",
    "warm_times_ms": [
-    12.082077999366447,
-    12.317016997258179
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "d06bbdd6fed638ab",
+    "d06bbdd6fed638ab",
+    "d06bbdd6fed638ab",
     "d06bbdd6fed638ab",
     "d06bbdd6fed638ab"
    ],
@@ -784,7 +868,7 @@
   },
   "B07": {
    "case_id": "B07",
-   "wall_ms": 4.000419001386035,
+   "wall_ms": 4.802008996193763,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -794,7 +878,7 @@
     "input_sent": [
      "simplify(x/x)"
     ],
-    "time_ms": 4.225017997669056,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Cancel common factors",
@@ -829,14 +913,20 @@
      "text": "1"
     },
     "req_id": "B07",
-    "maxrss_kb": 60212
+    "maxrss_kb": 58280
    },
    "hash": "d88db1a966f5bb6d",
    "warm_times_ms": [
-    4.92442499671597,
-    4.806855999049731
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "d88db1a966f5bb6d",
+    "d88db1a966f5bb6d",
+    "d88db1a966f5bb6d",
     "d88db1a966f5bb6d",
     "d88db1a966f5bb6d"
    ],
@@ -844,7 +934,7 @@
   },
   "B08": {
    "case_id": "B08",
-   "wall_ms": 12.001256000075955,
+   "wall_ms": 17.786274001991842,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -854,7 +944,7 @@
     "input_sent": [
      "simplify((2*x^2*y)/(4*x*y^2))"
     ],
-    "time_ms": 9.555661003105342,
+    "time_ms": 8.551863000320736,
     "steps": [
      {
       "rule": "Cancel common factors",
@@ -894,14 +984,20 @@
      "text": "x / (2 * y)"
     },
     "req_id": "B08",
-    "maxrss_kb": 60212
+    "maxrss_kb": 58408
    },
    "hash": "caf476b5983e6bcc",
    "warm_times_ms": [
-    11.696050001773983,
-    11.485079005069565
+    0.0,
+    0.0,
+    0.0,
+    4.000300003099255,
+    0.0
    ],
    "repeat_hashes": [
+    "caf476b5983e6bcc",
+    "caf476b5983e6bcc",
+    "caf476b5983e6bcc",
     "caf476b5983e6bcc",
     "caf476b5983e6bcc"
    ],
@@ -909,7 +1005,7 @@
   },
   "C01": {
    "case_id": "C01",
-   "wall_ms": 20.002092998765875,
+   "wall_ms": 34.37243100052001,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -919,7 +1015,7 @@
     "input_sent": [
      "solve(2*x + 3 = 11, x)"
     ],
-    "time_ms": 20.86880099523114,
+    "time_ms": 27.008604993170593,
     "steps": [
      {
       "rule": "Subtract the constant from both sides",
@@ -994,14 +1090,20 @@
      ]
     },
     "req_id": "C01",
-    "maxrss_kb": 60340
+    "maxrss_kb": 58664
    },
    "hash": "214947097f8a8fe1",
    "warm_times_ms": [
-    16.51648299593944,
-    16.590740000538062
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "214947097f8a8fe1",
+    "214947097f8a8fe1",
+    "214947097f8a8fe1",
     "214947097f8a8fe1",
     "214947097f8a8fe1"
    ],
@@ -1009,7 +1111,7 @@
   },
   "C02": {
    "case_id": "C02",
-   "wall_ms": 12.001257004158106,
+   "wall_ms": 12.95825200213585,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1019,7 +1121,7 @@
     "input_sent": [
      "solve(2*(x + 3) = 14, x)"
     ],
-    "time_ms": 11.14486299775308,
+    "time_ms": 4.166821003309451,
     "steps": [
      {
       "rule": "Subtract the constant from both sides",
@@ -1094,14 +1196,20 @@
      ]
     },
     "req_id": "C02",
-    "maxrss_kb": 60340
+    "maxrss_kb": 58664
    },
    "hash": "33ea4ce6e1e7e186",
    "warm_times_ms": [
-    18.35441600269405,
-    16.658240005199332
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "33ea4ce6e1e7e186",
+    "33ea4ce6e1e7e186",
+    "33ea4ce6e1e7e186",
     "33ea4ce6e1e7e186",
     "33ea4ce6e1e7e186"
    ],
@@ -1109,7 +1217,7 @@
   },
   "C03": {
    "case_id": "C03",
-   "wall_ms": 24.00251099606976,
+   "wall_ms": 26.271581002220046,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1119,7 +1227,7 @@
     "input_sent": [
      "solve(3*x - 7 = x + 5, x)"
     ],
-    "time_ms": 23.879180000221822,
+    "time_ms": 20.001525001134723,
     "steps": [
      {
       "rule": "Subtract the variable term from both sides",
@@ -1221,14 +1329,20 @@
      ]
     },
     "req_id": "C03",
-    "maxrss_kb": 60340
+    "maxrss_kb": 58664
    },
    "hash": "a3a25de96f0a9fdf",
    "warm_times_ms": [
-    24.717881002288777,
-    25.076193000131752
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.19386100029805675
    ],
    "repeat_hashes": [
+    "a3a25de96f0a9fdf",
+    "a3a25de96f0a9fdf",
+    "a3a25de96f0a9fdf",
     "a3a25de96f0a9fdf",
     "a3a25de96f0a9fdf"
    ],
@@ -1236,7 +1350,7 @@
   },
   "C04": {
    "case_id": "C04",
-   "wall_ms": 24.00251200015191,
+   "wall_ms": 31.477038995944895,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1246,7 +1360,7 @@
     "input_sent": [
      "solve(x/3 + 2 = 5, x)"
     ],
-    "time_ms": 24.526964996766765,
+    "time_ms": 22.17737700266298,
     "steps": [
      {
       "rule": "Multiply both sides by the denominator",
@@ -1321,14 +1435,20 @@
      ]
     },
     "req_id": "C04",
-    "maxrss_kb": 60468
+    "maxrss_kb": 58792
    },
    "hash": "49e9ed66a5e05514",
    "warm_times_ms": [
-    27.881643000000622,
-    27.24995499738725
+    0.24214800214394927,
+    0.17644399486016482,
+    0.23589899501530454,
+    0.19986000552307814,
+    0.0
    ],
    "repeat_hashes": [
+    "49e9ed66a5e05514",
+    "49e9ed66a5e05514",
+    "49e9ed66a5e05514",
     "49e9ed66a5e05514",
     "49e9ed66a5e05514"
    ],
@@ -1336,7 +1456,7 @@
   },
   "C05": {
    "case_id": "C05",
-   "wall_ms": 48.00502400030382,
+   "wall_ms": 50.59234899817966,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1346,7 +1466,7 @@
     "input_sent": [
      "solve(x^2 - 5*x + 6 = 0, x)"
     ],
-    "time_ms": 44.99207700428087,
+    "time_ms": 41.116631000477355,
     "steps": [
      {
       "rule": "Factor the quadratic",
@@ -1395,14 +1515,20 @@
      ]
     },
     "req_id": "C05",
-    "maxrss_kb": 60724
+    "maxrss_kb": 58920
    },
    "hash": "dfd2c26e5a4fbe5e",
    "warm_times_ms": [
-    38.97309100284474,
-    37.4702549961512
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "dfd2c26e5a4fbe5e",
+    "dfd2c26e5a4fbe5e",
+    "dfd2c26e5a4fbe5e",
     "dfd2c26e5a4fbe5e",
     "dfd2c26e5a4fbe5e"
    ],
@@ -1410,7 +1536,7 @@
   },
   "C06": {
    "case_id": "C06",
-   "wall_ms": 28.002929997455794,
+   "wall_ms": 35.050721002335194,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1420,7 +1546,7 @@
     "input_sent": [
      "solve(x^2 - 4 = 0, x)"
     ],
-    "time_ms": 28.239364000910427,
+    "time_ms": 28.245900000911206,
     "steps": [
      {
       "rule": "Factor the quadratic",
@@ -1469,14 +1595,20 @@
      ]
     },
     "req_id": "C06",
-    "maxrss_kb": 60724
+    "maxrss_kb": 58920
    },
    "hash": "0dc74341b495b49a",
    "warm_times_ms": [
-    26.83351099403808,
-    27.306941999995615
+    0.0,
+    0.0,
+    0.0,
+    0.2611879972391762,
+    0.18782999541144818
    ],
    "repeat_hashes": [
+    "0dc74341b495b49a",
+    "0dc74341b495b49a",
+    "0dc74341b495b49a",
     "0dc74341b495b49a",
     "0dc74341b495b49a"
    ],
@@ -1484,7 +1616,7 @@
   },
   "C07": {
    "case_id": "C07",
-   "wall_ms": 20.002093006041832,
+   "wall_ms": 19.81981299468316,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1494,36 +1626,33 @@
     "input_sent": [
      "solve(x^2 + 1 = 0, x)"
     ],
-    "time_ms": 17.20641700376291,
+    "time_ms": 12.2547860009945,
     "steps": [
      {
-      "rule": "Apply the quadratic formula",
-      "description": "Identify a, b, and c, calculate the discriminant, then substitute into the quadratic formula.",
+      "rule": "Calculate the discriminant",
+      "description": "Compute the discriminant to determine the type of roots.",
       "before": "Eq(x ^ 2 + 1, 0)",
-      "after": "quadratic_solutions(x, -2 * i, 2 * i, 2)",
+      "after": "Eq(delta, -4)",
       "notes": [
        [
-        "Quadratic formula",
-        "quadratic_solutions(x, -b - sqrt(-4 * a * c + b ^ 2), -b + sqrt(-4 * a * c + b ^ 2), 2 * a)"
+        "Discriminant rule",
+        "Eq(delta, -4 * a * c + b ^ 2)"
        ],
        [
-        "Coefficient a",
-        "a = 1"
-       ],
-       [
-        "Coefficient b",
-        "b = 0"
-       ],
-       [
-        "Coefficient c",
-        "c = 1"
-       ],
-       [
-        "Discriminant",
-        "delta = -4"
+        "Coefficients",
+        "[Eq(a, 1), Eq(b, 0), Eq(c, 1)]"
        ]
       ],
-      "verification": "solution-set equivalence: The displayed quadratic-formula roots were substituted into the equation and each gave zero.",
+      "verification": "exact arithmetic: The discriminant was evaluated from the exact coefficients.",
+      "constraints": []
+     },
+     {
+      "rule": "Conclude there are no real solutions",
+      "description": "A negative discriminant means the quadratic has no roots in the real number system.",
+      "before": "Eq(delta, -4)",
+      "after": "[]",
+      "notes": [],
+      "verification": "solution-set equivalence: Solving over the real numbers produces the empty set.",
       "constraints": []
      }
     ],
@@ -1535,7 +1664,7 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: solve(x^2 + 1 = 0, x)\nStep 1 (Apply the quadratic formula): Identify a, b, and c, calculate the discriminant, then substitute into the quadratic formula.\n  Eq(x ^ 2 + 1, 0)\n  -> quadratic_solutions(x, -2 * i, 2 * i, 2)\n  Verified by solution-set equivalence: The displayed quadratic-formula roots were substituted into the equation and each gave zero.\n  Quadratic formula: quadratic_solutions(x, -b - sqrt(-4 * a * c + b ^ 2), -b + sqrt(-4 * a * c + b ^ 2), 2 * a)\n  Coefficient a: a = 1\n  Coefficient b: b = 0\n  Coefficient c: c = 1\n  Discriminant: delta = -4\nResult: [{x: -i}, {x: i}]",
+    "raw_output": "Input: solve(x^2 + 1 = 0, x)\nStep 1 (Calculate the discriminant): Compute the discriminant to determine the type of roots.\n  Eq(x ^ 2 + 1, 0)\n  -> Eq(delta, -4)\n  Verified by exact arithmetic: The discriminant was evaluated from the exact coefficients.\n  Discriminant rule: Eq(delta, -4 * a * c + b ^ 2)\n  Coefficients: [Eq(a, 1), Eq(b, 0), Eq(c, 1)]\nStep 2 (Conclude there are no real solutions): A negative discriminant means the quadratic has no roots in the real number system.\n  Eq(delta, -4)\n  -> []\n  Verified by solution-set equivalence: Solving over the real numbers produces the empty set.\nResult: [{x: -i}, {x: i}]",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -1546,22 +1675,28 @@
      ]
     },
     "req_id": "C07",
-    "maxrss_kb": 60724
+    "maxrss_kb": 58920
    },
-   "hash": "f9c4481b7af3f8f2",
+   "hash": "9cb3e25b460244be",
    "warm_times_ms": [
-    22.519826001371257,
-    22.805838998465333
+    0.19474399596219882,
+    0.5353369997465052,
+    0.29647599876625463,
+    0.22046499361749738,
+    0.28538899641716853
    ],
    "repeat_hashes": [
-    "f9c4481b7af3f8f2",
-    "f9c4481b7af3f8f2"
+    "9cb3e25b460244be",
+    "9cb3e25b460244be",
+    "9cb3e25b460244be",
+    "9cb3e25b460244be",
+    "9cb3e25b460244be"
    ],
    "repeatable": true
   },
   "C08": {
    "case_id": "C08",
-   "wall_ms": 32.00334799475968,
+   "wall_ms": 37.01301499677356,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1571,7 +1706,7 @@
     "input_sent": [
      "solve(x^2 + 2*x + 1 = 0, x)"
     ],
-    "time_ms": 30.855954995786306,
+    "time_ms": 29.33902000222588,
     "steps": [
      {
       "rule": "Factor the quadratic",
@@ -1619,14 +1754,20 @@
      ]
     },
     "req_id": "C08",
-    "maxrss_kb": 60724
+    "maxrss_kb": 59048
    },
    "hash": "efc3d77eb690c619",
    "warm_times_ms": [
-    30.180185996869113,
-    30.672585002321284
+    0.22399100271286443,
+    0.20522100385278463,
+    0.0,
+    0.0,
+    4.000300003099255
    ],
    "repeat_hashes": [
+    "efc3d77eb690c619",
+    "efc3d77eb690c619",
+    "efc3d77eb690c619",
     "efc3d77eb690c619",
     "efc3d77eb690c619"
    ],
@@ -1634,7 +1775,7 @@
   },
   "C09": {
    "case_id": "C09",
-   "wall_ms": 4.000419001386035,
+   "wall_ms": 6.138684999314137,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1644,7 +1785,7 @@
     "input_sent": [
      "solve(2*x + 1 = 2*x + 3, x)"
     ],
-    "time_ms": 4.394478004542179,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Simplify the equation",
@@ -1680,14 +1821,20 @@
      "kind": "empty"
     },
     "req_id": "C09",
-    "maxrss_kb": 60724
+    "maxrss_kb": 59048
    },
    "hash": "526dabae3e9f9ef9",
    "warm_times_ms": [
-    5.612305998511147,
-    5.410805999417789
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "526dabae3e9f9ef9",
+    "526dabae3e9f9ef9",
+    "526dabae3e9f9ef9",
     "526dabae3e9f9ef9",
     "526dabae3e9f9ef9"
    ],
@@ -1695,7 +1842,7 @@
   },
   "C10": {
    "case_id": "C10",
-   "wall_ms": 0.0,
+   "wall_ms": 2.3110339971026406,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1705,7 +1852,7 @@
     "input_sent": [
      "solve(2*x + 1 = 2*x + 1, x)"
     ],
-    "time_ms": 1.1816620026365854,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Subtract matching sides",
@@ -1743,14 +1890,20 @@
      "exclusions": []
     },
     "req_id": "C10",
-    "maxrss_kb": 60724
+    "maxrss_kb": 59048
    },
    "hash": "7b85648e0eb644c7",
    "warm_times_ms": [
-    1.6722660002415068,
-    1.5632330032531172
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "7b85648e0eb644c7",
+    "7b85648e0eb644c7",
+    "7b85648e0eb644c7",
     "7b85648e0eb644c7",
     "7b85648e0eb644c7"
    ],
@@ -1758,7 +1911,7 @@
   },
   "D01": {
    "case_id": "D01",
-   "wall_ms": 16.00167500146199,
+   "wall_ms": 17.400949996954296,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1768,7 +1921,7 @@
     "input_sent": [
      "solve([x + y = 7, x - y = 1], [x, y])"
     ],
-    "time_ms": 13.464440002280753,
+    "time_ms": 12.000916998658795,
     "steps": [
      {
       "rule": "Eliminate x",
@@ -1833,14 +1986,20 @@
      ]
     },
     "req_id": "D01",
-    "maxrss_kb": 60852
+    "maxrss_kb": 59176
    },
    "hash": "ab3bdbe1cd5667a2",
    "warm_times_ms": [
-    17.739458999130875,
-    17.217681001056917
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "ab3bdbe1cd5667a2",
+    "ab3bdbe1cd5667a2",
+    "ab3bdbe1cd5667a2",
     "ab3bdbe1cd5667a2",
     "ab3bdbe1cd5667a2"
    ],
@@ -1848,7 +2007,7 @@
   },
   "D02": {
    "case_id": "D02",
-   "wall_ms": 16.00167399737984,
+   "wall_ms": 16.618718997051474,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1858,7 +2017,7 @@
     "input_sent": [
      "solve([2*x + y = 8, x - y = 1], [x, y])"
     ],
-    "time_ms": 13.698041999305133,
+    "time_ms": 8.09142899379367,
     "steps": [
      {
       "rule": "Eliminate x",
@@ -1923,14 +2082,20 @@
      ]
     },
     "req_id": "D02",
-    "maxrss_kb": 60852
+    "maxrss_kb": 59176
    },
    "hash": "84120e155c857404",
    "warm_times_ms": [
-    18.930177997390274,
-    18.941983005788643
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "84120e155c857404",
+    "84120e155c857404",
+    "84120e155c857404",
     "84120e155c857404",
     "84120e155c857404"
    ],
@@ -1938,7 +2103,7 @@
   },
   "D03": {
    "case_id": "D03",
-   "wall_ms": 8.00083699868992,
+   "wall_ms": 11.375362999388017,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -1948,7 +2113,7 @@
     "input_sent": [
      "solve([x + y = 2, x + y = 5], [x, y])"
     ],
-    "time_ms": 9.03848899906734,
+    "time_ms": 4.000305001682136,
     "steps": [
      {
       "rule": "Eliminate x",
@@ -1993,14 +2158,20 @@
      "kind": "empty"
     },
     "req_id": "D03",
-    "maxrss_kb": 60852
+    "maxrss_kb": 59176
    },
    "hash": "e6bc325a0971f3f4",
    "warm_times_ms": [
-    12.308780998864677,
-    12.159825004346203
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "e6bc325a0971f3f4",
+    "e6bc325a0971f3f4",
+    "e6bc325a0971f3f4",
     "e6bc325a0971f3f4",
     "e6bc325a0971f3f4"
    ],
@@ -2008,7 +2179,7 @@
   },
   "D04": {
    "case_id": "D04",
-   "wall_ms": 52.00544200488366,
+   "wall_ms": 61.50705899926834,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2018,7 +2189,7 @@
     "input_sent": [
      "solve_inequality(2*x + 3 < 11, x)"
     ],
-    "time_ms": 51.422022996121086,
+    "time_ms": 53.37203499948373,
     "steps": [
      {
       "rule": "Move every term to one side",
@@ -2070,7 +2241,7 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: solve_inequality(2*x + 3 < 11, x)\nStep 1 (Move every term to one side): Subtract the right side from both sides so the sign is compared with zero.\n  solve_inequality(2 * x + 3 < 11, x)\n  -> 2 * (x - 4) < 0\n  Verified by solution-set equivalence: Subtracting the same quantity from both sides keeps the solution set.\nStep 2 (Find the boundary points): A polynomial can change sign only where it equals zero, so solve the polynomial equal to zero.\n  2 * (x - 4) < 0\n  -> [4]\n  Verified by substitution: Substituting each boundary point makes the expression exactly zero.\n  Zero at 4: 0\nStep 3 (Test one point in each interval): Pick a point inside every interval between boundary points and keep the intervals where the inequality is true.\n  [4]\n  -> x < 4\n  Verified by solution-set equivalence: The kept intervals form the same set as the backend solution.\n  Holds on Interval.open(-oo, 4) (test x = 3): -2\n  Fails on Interval.open(4, oo) (test x = 5): 2\nResult: x < 4",
+    "raw_output": "Input: solve_inequality(2*x + 3 < 11, x)\nStep 1 (Move every term to one side): Subtract the right side from both sides so the sign is compared with zero.\n  solve_inequality(2 * x + 3 < 11, x)\n  -> 2 * (x - 4) < 0\n  Verified by solution-set equivalence: Subtracting the same quantity from both sides keeps the solution set.\nStep 2 (Find the boundary points): A polynomial can change sign only where it equals zero, so solve the polynomial equal to zero.\n  2 * (x - 4) < 0\n  -> [4]\n  Verified by substitution: Substituting each boundary point makes the expression exactly zero.\n  Zero at 4: 0\nStep 3 (Test one point in each interval): Pick a point inside every interval between boundary points and keep the intervals where the inequality is true.\n  [4]\n  -> x < 4\n  Verified by solution-set equivalence: The kept intervals form the same set as the backend solution.\n  Holds on Interval.open(-oo, 4) (test x = 3): -2\n  Fails on Interval.open(4, oo) (test x = 5): 2\nResult: x < 4\nSolution set: (-oo, 4)",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -2078,22 +2249,28 @@
      "text": "x < 4"
     },
     "req_id": "D04",
-    "maxrss_kb": 60980
+    "maxrss_kb": 59304
    },
-   "hash": "6d618d5c8aa9f85d",
+   "hash": "15d5cbe733b9a783",
    "warm_times_ms": [
-    47.93825499655213,
-    47.29907800356159
+    4.000300003099255,
+    0.0,
+    0.0,
+    4.0002989990171045,
+    0.0
    ],
    "repeat_hashes": [
-    "6d618d5c8aa9f85d",
-    "6d618d5c8aa9f85d"
+    "15d5cbe733b9a783",
+    "15d5cbe733b9a783",
+    "15d5cbe733b9a783",
+    "15d5cbe733b9a783",
+    "15d5cbe733b9a783"
    ],
    "repeatable": true
   },
   "D05": {
    "case_id": "D05",
-   "wall_ms": 44.004604998917785,
+   "wall_ms": 50.18339999514865,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2103,7 +2280,7 @@
     "input_sent": [
      "solve_inequality(-2*x > 6, x)"
     ],
-    "time_ms": 43.376534995331895,
+    "time_ms": 43.713958002626896,
     "steps": [
      {
       "rule": "Move every term to one side",
@@ -2155,7 +2332,7 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: solve_inequality(-2*x > 6, x)\nStep 1 (Move every term to one side): Subtract the right side from both sides so the sign is compared with zero.\n  solve_inequality(-2 * x > 6, x)\n  -> 2 * (-x - 3) > 0\n  Verified by solution-set equivalence: Subtracting the same quantity from both sides keeps the solution set.\nStep 2 (Find the boundary points): A polynomial can change sign only where it equals zero, so solve the polynomial equal to zero.\n  2 * (-x - 3) > 0\n  -> [-3]\n  Verified by substitution: Substituting each boundary point makes the expression exactly zero.\n  Zero at -3: 0\nStep 3 (Test one point in each interval): Pick a point inside every interval between boundary points and keep the intervals where the inequality is true.\n  [-3]\n  -> x < -3\n  Verified by solution-set equivalence: The kept intervals form the same set as the backend solution.\n  Holds on Interval.open(-oo, -3) (test x = -4): 2\n  Fails on Interval.open(-3, oo) (test x = -2): -2\nResult: x < -3",
+    "raw_output": "Input: solve_inequality(-2*x > 6, x)\nStep 1 (Move every term to one side): Subtract the right side from both sides so the sign is compared with zero.\n  solve_inequality(-2 * x > 6, x)\n  -> 2 * (-x - 3) > 0\n  Verified by solution-set equivalence: Subtracting the same quantity from both sides keeps the solution set.\nStep 2 (Find the boundary points): A polynomial can change sign only where it equals zero, so solve the polynomial equal to zero.\n  2 * (-x - 3) > 0\n  -> [-3]\n  Verified by substitution: Substituting each boundary point makes the expression exactly zero.\n  Zero at -3: 0\nStep 3 (Test one point in each interval): Pick a point inside every interval between boundary points and keep the intervals where the inequality is true.\n  [-3]\n  -> x < -3\n  Verified by solution-set equivalence: The kept intervals form the same set as the backend solution.\n  Holds on Interval.open(-oo, -3) (test x = -4): 2\n  Fails on Interval.open(-3, oo) (test x = -2): -2\nResult: x < -3\nSolution set: (-oo, -3)",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -2163,22 +2340,28 @@
      "text": "x < -3"
     },
     "req_id": "D05",
-    "maxrss_kb": 60980
+    "maxrss_kb": 59432
    },
-   "hash": "c60b6e412f4f95e3",
+   "hash": "46a9b369c9db356c",
    "warm_times_ms": [
-    49.264348002907354,
-    51.28506400069455
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
-    "c60b6e412f4f95e3",
-    "c60b6e412f4f95e3"
+    "46a9b369c9db356c",
+    "46a9b369c9db356c",
+    "46a9b369c9db356c",
+    "46a9b369c9db356c",
+    "46a9b369c9db356c"
    ],
    "repeatable": true
   },
   "D06": {
    "case_id": "D06",
-   "wall_ms": 104.01088200160302,
+   "wall_ms": 177.20695299794897,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2188,7 +2371,7 @@
     "input_sent": [
      "solve_inequality(x^2 - 4 > 0, x)"
     ],
-    "time_ms": 101.09047200239729,
+    "time_ms": 169.05235299782362,
     "steps": [
      {
       "rule": "Move every term to one side",
@@ -2248,7 +2431,7 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: solve_inequality(x^2 - 4 > 0, x)\nStep 1 (Move every term to one side): Subtract the right side from both sides so the sign is compared with zero.\n  solve_inequality(x ^ 2 - 4 > 0, x)\n  -> x ^ 2 - 4 > 0\n  Verified by solution-set equivalence: Subtracting the same quantity from both sides keeps the solution set.\nStep 2 (Find the boundary points): A polynomial can change sign only where it equals zero, so solve the polynomial equal to zero.\n  x ^ 2 - 4 > 0\n  -> [-2, 2]\n  Verified by substitution: Substituting each boundary point makes the expression exactly zero.\n  Zero at -2: 0\n  Zero at 2: 0\nStep 3 (Test one point in each interval): Pick a point inside every interval between boundary points and keep the intervals where the inequality is true.\n  [-2, 2]\n  -> (2 < x) | (x < -2)\n  Verified by solution-set equivalence: The kept intervals form the same set as the backend solution.\n  Holds on Interval.open(-oo, -2) (test x = -3): 5\n  Fails on Interval.open(-2, 2) (test x = 0): -4\n  Holds on Interval.open(2, oo) (test x = 3): 5\nResult: (2 < x) | (x < -2)",
+    "raw_output": "Input: solve_inequality(x^2 - 4 > 0, x)\nStep 1 (Move every term to one side): Subtract the right side from both sides so the sign is compared with zero.\n  solve_inequality(x ^ 2 - 4 > 0, x)\n  -> x ^ 2 - 4 > 0\n  Verified by solution-set equivalence: Subtracting the same quantity from both sides keeps the solution set.\nStep 2 (Find the boundary points): A polynomial can change sign only where it equals zero, so solve the polynomial equal to zero.\n  x ^ 2 - 4 > 0\n  -> [-2, 2]\n  Verified by substitution: Substituting each boundary point makes the expression exactly zero.\n  Zero at -2: 0\n  Zero at 2: 0\nStep 3 (Test one point in each interval): Pick a point inside every interval between boundary points and keep the intervals where the inequality is true.\n  [-2, 2]\n  -> (2 < x) | (x < -2)\n  Verified by solution-set equivalence: The kept intervals form the same set as the backend solution.\n  Holds on Interval.open(-oo, -2) (test x = -3): 5\n  Fails on Interval.open(-2, 2) (test x = 0): -4\n  Holds on Interval.open(2, oo) (test x = 3): 5\nResult: (2 < x) | (x < -2)\nSolution set: (-oo, -2) U (2, oo)",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -2256,22 +2439,28 @@
      "text": "(2 < x) | (x < -2)"
     },
     "req_id": "D06",
-    "maxrss_kb": 61108
+    "maxrss_kb": 59688
    },
-   "hash": "a63a8967c77f1e2e",
+   "hash": "0a104fdc02adac5b",
    "warm_times_ms": [
-    106.24242899939418,
-    105.5395959992893
+    0.0,
+    0.17030900198733434,
+    0.16650400357320905,
+    0.16699599655112252,
+    0.0
    ],
    "repeat_hashes": [
-    "a63a8967c77f1e2e",
-    "a63a8967c77f1e2e"
+    "0a104fdc02adac5b",
+    "0a104fdc02adac5b",
+    "0a104fdc02adac5b",
+    "0a104fdc02adac5b",
+    "0a104fdc02adac5b"
    ],
    "repeatable": true
   },
   "E01": {
    "case_id": "E01",
-   "wall_ms": 4.000418994110078,
+   "wall_ms": 2.8154520041425712,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2281,7 +2470,7 @@
     "input_sent": [
      "simplify(x^3 * x^4)"
     ],
-    "time_ms": 4.195667999738362,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Combine powers with the same base",
@@ -2309,14 +2498,20 @@
      "text": "x ^ 7"
     },
     "req_id": "E01",
-    "maxrss_kb": 61108
+    "maxrss_kb": 59688
    },
    "hash": "07392692f5b05278",
    "warm_times_ms": [
-    7.062632997985929,
-    6.954413998755626
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "07392692f5b05278",
+    "07392692f5b05278",
+    "07392692f5b05278",
     "07392692f5b05278",
     "07392692f5b05278"
    ],
@@ -2324,7 +2519,7 @@
   },
   "E02": {
    "case_id": "E02",
-   "wall_ms": 8.000837005965877,
+   "wall_ms": 7.937148999189958,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2334,7 +2529,7 @@
     "input_sent": [
      "simplify(x^6 / x^2)"
     ],
-    "time_ms": 8.599305001553148,
+    "time_ms": 4.069760994752869,
     "steps": [
      {
       "rule": "Cancel common factors",
@@ -2369,14 +2564,20 @@
      "text": "x ^ 4"
     },
     "req_id": "E02",
-    "maxrss_kb": 61236
+    "maxrss_kb": 59688
    },
    "hash": "ae9649e90de2235c",
    "warm_times_ms": [
-    12.596059001225512,
-    13.04169200011529
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "ae9649e90de2235c",
+    "ae9649e90de2235c",
+    "ae9649e90de2235c",
     "ae9649e90de2235c",
     "ae9649e90de2235c"
    ],
@@ -2384,7 +2585,7 @@
   },
   "E03": {
    "case_id": "E03",
-   "wall_ms": 4.000418994110078,
+   "wall_ms": 2.7705760003300384,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2394,15 +2595,15 @@
     "input_sent": [
      "simplify(sqrt(x^2))"
     ],
-    "time_ms": 1.2317590008024126,
+    "time_ms": 0.0,
     "steps": [
      {
-      "rule": "Apply algebraic identities",
-      "description": "Use the applicable function identities, then simplify the arithmetic.",
+      "rule": "Apply real square and absolute-value identity |x|^2 = x^2",
+      "description": "Over real numbers, sqrt(x^2) = |x| and |x|^2 = x^2, so the terms cancel.",
       "before": "sqrt(x ^ 2)",
       "after": "abs(x)",
       "notes": [],
-      "verification": "symbolic equivalence: Simplifying the difference between both expressions gives zero.",
+      "verification": "symbolic equivalence: Verified real absolute-value/square identity.",
       "constraints": []
      }
     ],
@@ -2414,7 +2615,7 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: simplify(sqrt(x^2))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  sqrt(x ^ 2)\n  -> abs(x)\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: abs(x)",
+    "raw_output": "Input: simplify(sqrt(x^2))\nStep 1 (Apply real square and absolute-value identity |x|^2 = x^2): Over real numbers, sqrt(x^2) = |x| and |x|^2 = x^2, so the terms cancel.\n  sqrt(x ^ 2)\n  -> abs(x)\n  Verified by symbolic equivalence: Verified real absolute-value/square identity.\nResult: abs(x)",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -2422,22 +2623,28 @@
      "text": "abs(x)"
     },
     "req_id": "E03",
-    "maxrss_kb": 61236
+    "maxrss_kb": 59688
    },
-   "hash": "792fcbc4a19d573e",
+   "hash": "41d2e873d4444963",
    "warm_times_ms": [
-    2.0749389950651675,
-    1.88628400064772
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
-    "792fcbc4a19d573e",
-    "792fcbc4a19d573e"
+    "41d2e873d4444963",
+    "41d2e873d4444963",
+    "41d2e873d4444963",
+    "41d2e873d4444963",
+    "41d2e873d4444963"
    ],
    "repeatable": true
   },
   "E04": {
    "case_id": "E04",
-   "wall_ms": 0.0,
+   "wall_ms": 3.5201009959564544,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2447,11 +2654,11 @@
     "input_sent": [
      "simplify(log(1000, 10))"
     ],
-    "time_ms": 1.3244759975350462,
+    "time_ms": 0.0,
     "steps": [
      {
-      "rule": "Apply algebraic identities",
-      "description": "Use the applicable function identities, then simplify the arithmetic.",
+      "rule": "Simplify function expressions using standard identities",
+      "description": "Apply the matching function definition or identity and reduce exact terms.",
       "before": "log(1000, 10)",
       "after": "3",
       "notes": [],
@@ -2467,7 +2674,7 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: simplify(log(1000, 10))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  log(1000, 10)\n  -> 3\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 3",
+    "raw_output": "Input: simplify(log(1000, 10))\nStep 1 (Simplify function expressions using standard identities): Apply the matching function definition or identity and reduce exact terms.\n  log(1000, 10)\n  -> 3\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 3",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -2475,22 +2682,28 @@
      "text": "3"
     },
     "req_id": "E04",
-    "maxrss_kb": 61236
+    "maxrss_kb": 59688
    },
-   "hash": "fa96d592de56be01",
+   "hash": "359dc6c520f75477",
    "warm_times_ms": [
-    2.1244110030238517,
-    2.6262519968440756
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
-    "fa96d592de56be01",
-    "fa96d592de56be01"
+    "359dc6c520f75477",
+    "359dc6c520f75477",
+    "359dc6c520f75477",
+    "359dc6c520f75477",
+    "359dc6c520f75477"
    ],
    "repeatable": true
   },
   "E05": {
    "case_id": "E05",
-   "wall_ms": 0.0,
+   "wall_ms": 2.2203170010470785,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2500,11 +2713,11 @@
     "input_sent": [
      "simplify(ln(e^x))"
     ],
-    "time_ms": 0.6364779983414337,
+    "time_ms": 8.000604997505434,
     "steps": [
      {
-      "rule": "Apply algebraic identities",
-      "description": "Use the applicable function identities, then simplify the arithmetic.",
+      "rule": "Simplify function expressions using standard identities",
+      "description": "Apply the matching function definition or identity and reduce exact terms.",
       "before": "log(e ^ x)",
       "after": "x",
       "notes": [],
@@ -2520,7 +2733,7 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: simplify(ln(e^x))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  log(e ^ x)\n  -> x\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x",
+    "raw_output": "Input: simplify(ln(e^x))\nStep 1 (Simplify function expressions using standard identities): Apply the matching function definition or identity and reduce exact terms.\n  log(e ^ x)\n  -> x\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: x",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -2528,22 +2741,28 @@
      "text": "x"
     },
     "req_id": "E05",
-    "maxrss_kb": 61236
+    "maxrss_kb": 59688
    },
-   "hash": "f7d230072c110ec3",
+   "hash": "c1992d9206d3c5e7",
    "warm_times_ms": [
-    0.9816870006034151,
-    0.9461399968131445
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
-    "f7d230072c110ec3",
-    "f7d230072c110ec3"
+    "c1992d9206d3c5e7",
+    "c1992d9206d3c5e7",
+    "c1992d9206d3c5e7",
+    "c1992d9206d3c5e7",
+    "c1992d9206d3c5e7"
    ],
    "repeatable": true
   },
   "E06": {
    "case_id": "E06",
-   "wall_ms": 8.000837005965877,
+   "wall_ms": 8.628237999801058,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2553,15 +2772,15 @@
     "input_sent": [
      "simplify(sin(pi/6))"
     ],
-    "time_ms": 4.569193995848764,
+    "time_ms": 1.6950790013652295,
     "steps": [
      {
-      "rule": "Apply algebraic identities",
-      "description": "Use the applicable function identities, then simplify the arithmetic.",
+      "rule": "Apply fundamental Pythagorean or hyperbolic identity",
+      "description": "Apply sin^2(x) + cos^2(x) = 1 or cosh^2(x) - sinh^2(x) = 1 to simplify.",
       "before": "sin(pi / 6)",
       "after": "1/2",
       "notes": [],
-      "verification": "symbolic equivalence: Simplifying the difference between both expressions gives zero.",
+      "verification": "symbolic equivalence: Verified fundamental trigonometric/hyperbolic identity.",
       "constraints": []
      }
     ],
@@ -2573,7 +2792,7 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: simplify(sin(pi/6))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  sin(pi / 6)\n  -> 1/2\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 1/2",
+    "raw_output": "Input: simplify(sin(pi/6))\nStep 1 (Apply fundamental Pythagorean or hyperbolic identity): Apply sin^2(x) + cos^2(x) = 1 or cosh^2(x) - sinh^2(x) = 1 to simplify.\n  sin(pi / 6)\n  -> 1/2\n  Verified by symbolic equivalence: Verified fundamental trigonometric/hyperbolic identity.\nResult: 1/2",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -2581,22 +2800,28 @@
      "text": "1/2"
     },
     "req_id": "E06",
-    "maxrss_kb": 61236
+    "maxrss_kb": 59688
    },
-   "hash": "bfb30b060f295d19",
+   "hash": "b8849a436b453031",
    "warm_times_ms": [
-    5.970537000393961,
-    5.585785998846404
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
-    "bfb30b060f295d19",
-    "bfb30b060f295d19"
+    "b8849a436b453031",
+    "b8849a436b453031",
+    "b8849a436b453031",
+    "b8849a436b453031",
+    "b8849a436b453031"
    ],
    "repeatable": true
   },
   "E07": {
    "case_id": "E07",
-   "wall_ms": 0.0,
+   "wall_ms": 3.3516719995532185,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2606,15 +2831,15 @@
     "input_sent": [
      "simplify(cos(pi/3))"
     ],
-    "time_ms": 1.3445939985103905,
+    "time_ms": 0.0,
     "steps": [
      {
-      "rule": "Apply algebraic identities",
-      "description": "Use the applicable function identities, then simplify the arithmetic.",
+      "rule": "Apply fundamental Pythagorean or hyperbolic identity",
+      "description": "Apply sin^2(x) + cos^2(x) = 1 or cosh^2(x) - sinh^2(x) = 1 to simplify.",
       "before": "cos(pi / 3)",
       "after": "1/2",
       "notes": [],
-      "verification": "symbolic equivalence: Simplifying the difference between both expressions gives zero.",
+      "verification": "symbolic equivalence: Verified fundamental trigonometric/hyperbolic identity.",
       "constraints": []
      }
     ],
@@ -2626,7 +2851,7 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: simplify(cos(pi/3))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  cos(pi / 3)\n  -> 1/2\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 1/2",
+    "raw_output": "Input: simplify(cos(pi/3))\nStep 1 (Apply fundamental Pythagorean or hyperbolic identity): Apply sin^2(x) + cos^2(x) = 1 or cosh^2(x) - sinh^2(x) = 1 to simplify.\n  cos(pi / 3)\n  -> 1/2\n  Verified by symbolic equivalence: Verified fundamental trigonometric/hyperbolic identity.\nResult: 1/2",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -2634,22 +2859,28 @@
      "text": "1/2"
     },
     "req_id": "E07",
-    "maxrss_kb": 61236
+    "maxrss_kb": 59688
    },
-   "hash": "81cbdae13b2554fb",
+   "hash": "e6326171ced2e85e",
    "warm_times_ms": [
-    3.5710059964912944,
-    3.632606996688992
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
-    "81cbdae13b2554fb",
-    "81cbdae13b2554fb"
+    "e6326171ced2e85e",
+    "e6326171ced2e85e",
+    "e6326171ced2e85e",
+    "e6326171ced2e85e",
+    "e6326171ced2e85e"
    ],
    "repeatable": true
   },
   "E08": {
    "case_id": "E08",
-   "wall_ms": 4.0004179973038845,
+   "wall_ms": 7.292698006494902,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2659,15 +2890,15 @@
     "input_sent": [
      "simplify(tan(pi/4))"
     ],
-    "time_ms": 3.255994997743983,
+    "time_ms": 0.5036000002291985,
     "steps": [
      {
-      "rule": "Apply algebraic identities",
-      "description": "Use the applicable function identities, then simplify the arithmetic.",
+      "rule": "Apply fundamental Pythagorean or hyperbolic identity",
+      "description": "Apply sin^2(x) + cos^2(x) = 1 or cosh^2(x) - sinh^2(x) = 1 to simplify.",
       "before": "tan(pi / 4)",
       "after": "1",
       "notes": [],
-      "verification": "symbolic equivalence: Simplifying the difference between both expressions gives zero.",
+      "verification": "symbolic equivalence: Verified fundamental trigonometric/hyperbolic identity.",
       "constraints": []
      }
     ],
@@ -2679,7 +2910,7 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: simplify(tan(pi/4))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  tan(pi / 4)\n  -> 1\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: 1",
+    "raw_output": "Input: simplify(tan(pi/4))\nStep 1 (Apply fundamental Pythagorean or hyperbolic identity): Apply sin^2(x) + cos^2(x) = 1 or cosh^2(x) - sinh^2(x) = 1 to simplify.\n  tan(pi / 4)\n  -> 1\n  Verified by symbolic equivalence: Verified fundamental trigonometric/hyperbolic identity.\nResult: 1",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -2687,22 +2918,28 @@
      "text": "1"
     },
     "req_id": "E08",
-    "maxrss_kb": 61236
+    "maxrss_kb": 59688
    },
-   "hash": "a1077a6e62accfc8",
+   "hash": "4a7625466edf6b66",
    "warm_times_ms": [
-    4.301362001569942,
-    4.3906809951295145
+    0.0,
+    0.0,
+    0.0630999929853715,
+    0.21132200345164165,
+    0.13993200263939798
    ],
    "repeat_hashes": [
-    "a1077a6e62accfc8",
-    "a1077a6e62accfc8"
+    "4a7625466edf6b66",
+    "4a7625466edf6b66",
+    "4a7625466edf6b66",
+    "4a7625466edf6b66",
+    "4a7625466edf6b66"
    ],
    "repeatable": true
   },
   "F01": {
    "case_id": "F01",
-   "wall_ms": 4.000419001386035,
+   "wall_ms": 6.755770999006927,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2712,7 +2949,7 @@
     "input_sent": [
      "diff(x^3, x)"
     ],
-    "time_ms": 3.4452830004738644,
+    "time_ms": 4.000302003987599,
     "steps": [
      {
       "rule": "Use the power rule",
@@ -2745,14 +2982,20 @@
      "text": "3 * x ^ 2"
     },
     "req_id": "F01",
-    "maxrss_kb": 61236
+    "maxrss_kb": 59688
    },
    "hash": "274ea96b00fd71d2",
    "warm_times_ms": [
-    7.294204995559994,
-    6.2553300012950785
+    0.0,
+    0.0,
+    4.0002989990171045,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "274ea96b00fd71d2",
+    "274ea96b00fd71d2",
+    "274ea96b00fd71d2",
     "274ea96b00fd71d2",
     "274ea96b00fd71d2"
    ],
@@ -2760,7 +3003,7 @@
   },
   "F02": {
    "case_id": "F02",
-   "wall_ms": 20.002092998765875,
+   "wall_ms": 24.755590995482635,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2770,7 +3013,7 @@
     "input_sent": [
      "diff(5*x^4 - 2*x + 7, x)"
     ],
-    "time_ms": 19.39342599507654,
+    "time_ms": 15.907148997939657,
     "steps": [
      {
       "rule": "Differentiate term by term",
@@ -2815,14 +3058,20 @@
      "text": "20 * x ^ 3 - 2"
     },
     "req_id": "F02",
-    "maxrss_kb": 61364
+    "maxrss_kb": 59816
    },
    "hash": "a34dd595b6994c92",
    "warm_times_ms": [
-    25.42152800015174,
-    25.297554006101564
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "a34dd595b6994c92",
+    "a34dd595b6994c92",
+    "a34dd595b6994c92",
     "a34dd595b6994c92",
     "a34dd595b6994c92"
    ],
@@ -2830,7 +3079,7 @@
   },
   "F03": {
    "case_id": "F03",
-   "wall_ms": 16.00167500146199,
+   "wall_ms": 21.245730997179635,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2840,7 +3089,7 @@
     "input_sent": [
      "diff(x^2 * sin(x), x)"
     ],
-    "time_ms": 15.881841994996648,
+    "time_ms": 13.061821002338547,
     "steps": [
      {
       "rule": "Apply the product rule",
@@ -2890,14 +3139,20 @@
      "text": "x ^ 2 * cos(x) + 2 * x * sin(x)"
     },
     "req_id": "F03",
-    "maxrss_kb": 61364
+    "maxrss_kb": 59816
    },
    "hash": "0ea97fcd054e1579",
    "warm_times_ms": [
-    20.589050000126008,
-    19.889568000508007
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "0ea97fcd054e1579",
+    "0ea97fcd054e1579",
+    "0ea97fcd054e1579",
     "0ea97fcd054e1579",
     "0ea97fcd054e1579"
    ],
@@ -2905,7 +3160,7 @@
   },
   "F04": {
    "case_id": "F04",
-   "wall_ms": 16.00167399737984,
+   "wall_ms": 17.364259001624305,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2915,7 +3170,7 @@
     "input_sent": [
      "diff(sin(x^2), x)"
     ],
-    "time_ms": 12.940616994455922,
+    "time_ms": 10.772497997095343,
     "steps": [
      {
       "rule": "Apply the chain rule",
@@ -2952,14 +3207,20 @@
      "text": "2 * x * cos(x ^ 2)"
     },
     "req_id": "F04",
-    "maxrss_kb": 61364
+    "maxrss_kb": 59816
    },
    "hash": "57ccd6b75734bae4",
    "warm_times_ms": [
-    18.5074339970015,
-    17.669748995103873
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "57ccd6b75734bae4",
+    "57ccd6b75734bae4",
+    "57ccd6b75734bae4",
     "57ccd6b75734bae4",
     "57ccd6b75734bae4"
    ],
@@ -2967,7 +3228,7 @@
   },
   "F05": {
    "case_id": "F05",
-   "wall_ms": 0.0,
+   "wall_ms": 4.648624999390449,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -2977,7 +3238,7 @@
     "input_sent": [
      "diff(ln(x), x)"
     ],
-    "time_ms": 2.2054699948057532,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Differentiate the logarithm",
@@ -3017,14 +3278,20 @@
      "text": "1 / x"
     },
     "req_id": "F05",
-    "maxrss_kb": 61364
+    "maxrss_kb": 59816
    },
    "hash": "1fd56f4426850a9f",
    "warm_times_ms": [
-    2.932335002697073,
-    2.7129329973831773
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "1fd56f4426850a9f",
+    "1fd56f4426850a9f",
+    "1fd56f4426850a9f",
     "1fd56f4426850a9f",
     "1fd56f4426850a9f"
    ],
@@ -3032,7 +3299,7 @@
   },
   "F06": {
    "case_id": "F06",
-   "wall_ms": 8.00083699868992,
+   "wall_ms": 10.249623002891894,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3042,7 +3309,7 @@
     "input_sent": [
      "diff(x^x, x)"
     ],
-    "time_ms": 7.000060999416746,
+    "time_ms": 1.9425749997026287,
     "steps": [
      {
       "rule": "Use logarithmic differentiation",
@@ -3082,14 +3349,20 @@
      "text": "x ^ x * (log(x) + 1)"
     },
     "req_id": "F06",
-    "maxrss_kb": 61364
+    "maxrss_kb": 59816
    },
    "hash": "d1315078f57590b2",
    "warm_times_ms": [
-    9.483120004006196,
-    9.248684997146484
+    0.0,
+    0.11364099918864667,
+    0.12465700274333358,
+    0.19323699962114915,
+    0.4445510057848878
    ],
    "repeat_hashes": [
+    "d1315078f57590b2",
+    "d1315078f57590b2",
+    "d1315078f57590b2",
     "d1315078f57590b2",
     "d1315078f57590b2"
    ],
@@ -3097,7 +3370,7 @@
   },
   "G01": {
    "case_id": "G01",
-   "wall_ms": 4.000419001386035,
+   "wall_ms": 11.114537999674212,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3107,7 +3380,7 @@
     "input_sent": [
      "integrate(3*x^2, x)"
     ],
-    "time_ms": 3.4013159965979867,
+    "time_ms": 5.196823003643658,
     "steps": [
      {
       "rule": "Use the power rule",
@@ -3144,14 +3417,20 @@
      "text": "x ^ 3 + C"
     },
     "req_id": "G01",
-    "maxrss_kb": 61364
+    "maxrss_kb": 60200
    },
    "hash": "daf9acf24cc3b418",
    "warm_times_ms": [
-    4.933976000756957,
-    5.050959996879101
+    0.3936560024158098,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "daf9acf24cc3b418",
+    "daf9acf24cc3b418",
+    "daf9acf24cc3b418",
     "daf9acf24cc3b418",
     "daf9acf24cc3b418"
    ],
@@ -3159,7 +3438,7 @@
   },
   "G02": {
    "case_id": "G02",
-   "wall_ms": 8.000836001883727,
+   "wall_ms": 7.6138229997013696,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3169,7 +3448,7 @@
     "input_sent": [
      "integrate(2*x + 5, x)"
     ],
-    "time_ms": 5.423538001195993,
+    "time_ms": 0.5796010009362362,
     "steps": [
      {
       "rule": "Split the integral across the sum",
@@ -3220,14 +3499,20 @@
      "text": "x ^ 2 + 5 * x + C"
     },
     "req_id": "G02",
-    "maxrss_kb": 61364
+    "maxrss_kb": 60200
    },
    "hash": "501def9d32fd2d6d",
    "warm_times_ms": [
-    6.571724996319972,
-    6.472123001003638
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "501def9d32fd2d6d",
+    "501def9d32fd2d6d",
+    "501def9d32fd2d6d",
     "501def9d32fd2d6d",
     "501def9d32fd2d6d"
    ],
@@ -3235,7 +3520,7 @@
   },
   "G03": {
    "case_id": "G03",
-   "wall_ms": 4.000419001386035,
+   "wall_ms": 3.381618000275921,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3245,7 +3530,7 @@
     "input_sent": [
      "integrate(cos(x), x)"
     ],
-    "time_ms": 2.1055890028947033,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Use the cosine antiderivative",
@@ -3278,14 +3563,20 @@
      "text": "sin(x) + C"
     },
     "req_id": "G03",
-    "maxrss_kb": 61364
+    "maxrss_kb": 60200
    },
    "hash": "71c7fb861ff77247",
    "warm_times_ms": [
-    4.643183005100582,
-    4.3926860016654246
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "71c7fb861ff77247",
+    "71c7fb861ff77247",
+    "71c7fb861ff77247",
     "71c7fb861ff77247",
     "71c7fb861ff77247"
    ],
@@ -3293,7 +3584,7 @@
   },
   "G04": {
    "case_id": "G04",
-   "wall_ms": 148.015487997327,
+   "wall_ms": 138.03654399816878,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3303,7 +3594,7 @@
     "input_sent": [
      "integrate(1/x, x)"
     ],
-    "time_ms": 148.65683599782642,
+    "time_ms": 130.27442000020528,
     "steps": [
      {
       "rule": "Substitute the linear denominator",
@@ -3317,7 +3608,7 @@
        ],
        [
         "Differentiate the substitution",
-        "differential(u) = 1 * differential(x)"
+        "differential(u) = differential(x)"
        ]
       ],
       "verification": "substitution: Replacing the denominator and its differential recovers the original integrand.",
@@ -3371,7 +3662,7 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: integrate(1/x, x)\nStep 1 (Substitute the linear denominator): The denominator is linear, so its derivative is a constant. Use the denominator as the new variable.\n  integrate(1 / x, x)\n  -> integrate(1 / u, u)\n  Verified by substitution: Replacing the denominator and its differential recovers the original integrand.\n  Choose the substitution: Eq(u, x)\n  Differentiate the substitution: differential(u) = 1 * differential(x)\n  Domain constraint: x != 0 (The denominator cannot equal zero.)\nStep 2 (Use the logarithmic rule for nonzero inputs): The reciprocal integrates to the natural logarithm of the absolute value. The absolute value keeps the antiderivative real on both sides of the excluded value.\n  integrate(1 / u, u)\n  -> log(abs(u)) + C\n  Verified by differentiation: Differentiating log(abs(u)) gives 1/u wherever u is nonzero.\n  Rule for nonzero inputs: integrate(1 / u, u) = log(abs(u)) + C\n  The logarithm is defined away from zero: u != 0\nStep 3 (Substitute back): Replace the temporary variable with the original linear denominator. The result is valid on each interval where that denominator is nonzero.\n  log(abs(u)) + C\n  -> log(abs(x)) + C\n  Verified by substitution: Direct substitution gives an antiderivative equivalent to the exact result.\n  Replace the temporary variable: Eq(u, x)\nResult: log(abs(x)) + C",
+    "raw_output": "Input: integrate(1/x, x)\nStep 1 (Substitute the linear denominator): The denominator is linear, so its derivative is a constant. Use the denominator as the new variable.\n  integrate(1 / x, x)\n  -> integrate(1 / u, u)\n  Verified by substitution: Replacing the denominator and its differential recovers the original integrand.\n  Choose the substitution: Eq(u, x)\n  Differentiate the substitution: differential(u) = differential(x)\n  Domain constraint: x != 0 (The denominator cannot equal zero.)\nStep 2 (Use the logarithmic rule for nonzero inputs): The reciprocal integrates to the natural logarithm of the absolute value. The absolute value keeps the antiderivative real on both sides of the excluded value.\n  integrate(1 / u, u)\n  -> log(abs(u)) + C\n  Verified by differentiation: Differentiating log(abs(u)) gives 1/u wherever u is nonzero.\n  Rule for nonzero inputs: integrate(1 / u, u) = log(abs(u)) + C\n  The logarithm is defined away from zero: u != 0\nStep 3 (Substitute back): Replace the temporary variable with the original linear denominator. The result is valid on each interval where that denominator is nonzero.\n  log(abs(u)) + C\n  -> log(abs(x)) + C\n  Verified by substitution: Direct substitution gives an antiderivative equivalent to the exact result.\n  Replace the temporary variable: Eq(u, x)\nResult: log(abs(x)) + C",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -3379,22 +3670,28 @@
      "text": "log(abs(x)) + C"
     },
     "req_id": "G04",
-    "maxrss_kb": 62644
+    "maxrss_kb": 61352
    },
-   "hash": "63893ec4732bb875",
+   "hash": "da190f7593818778",
    "warm_times_ms": [
-    38.51629699784098,
-    37.93263000261504
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
-    "63893ec4732bb875",
-    "63893ec4732bb875"
+    "da190f7593818778",
+    "da190f7593818778",
+    "da190f7593818778",
+    "da190f7593818778",
+    "da190f7593818778"
    ],
    "repeatable": true
   },
   "G05": {
    "case_id": "G05",
-   "wall_ms": 84.00879100372549,
+   "wall_ms": 95.87720499985153,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3404,7 +3701,7 @@
     "input_sent": [
      "integrate(x*exp(x^2), x)"
     ],
-    "time_ms": 84.2230530033703,
+    "time_ms": 86.22478500183206,
     "steps": [
      {
       "rule": "Substitute the inner function",
@@ -3459,14 +3756,20 @@
      "text": "exp(x ^ 2) / 2 + C"
     },
     "req_id": "G05",
-    "maxrss_kb": 63796
+    "maxrss_kb": 62632
    },
    "hash": "cad2e329d8233834",
    "warm_times_ms": [
-    48.81818800640758,
-    50.91907400492346
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "cad2e329d8233834",
+    "cad2e329d8233834",
+    "cad2e329d8233834",
     "cad2e329d8233834",
     "cad2e329d8233834"
    ],
@@ -3474,7 +3777,7 @@
   },
   "G06": {
    "case_id": "G06",
-   "wall_ms": 20.002092998765875,
+   "wall_ms": 28.197235995321535,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3484,7 +3787,7 @@
     "input_sent": [
      "integrate(x^2, x, 0, 3)"
     ],
-    "time_ms": 19.129418004013132,
+    "time_ms": 18.521056001191027,
     "steps": [
      {
       "rule": "Apply the Fundamental Theorem of Calculus",
@@ -3548,14 +3851,20 @@
      "text": "9"
     },
     "req_id": "G06",
-    "maxrss_kb": 63796
+    "maxrss_kb": 62760
    },
    "hash": "1c3757ec1a9ba082",
    "warm_times_ms": [
-    20.144841000728775,
-    20.36947099986719
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "1c3757ec1a9ba082",
+    "1c3757ec1a9ba082",
+    "1c3757ec1a9ba082",
     "1c3757ec1a9ba082",
     "1c3757ec1a9ba082"
    ],
@@ -3563,7 +3872,7 @@
   },
   "H01": {
    "case_id": "H01",
-   "wall_ms": 8.00083699868992,
+   "wall_ms": 10.381977001088671,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3573,11 +3882,11 @@
     "input_sent": [
      "limit(sin(x)/x, x, 0)"
     ],
-    "time_ms": 5.13813099678373,
+    "time_ms": 8.000604997505434,
     "steps": [
      {
       "rule": "Check direct substitution",
-      "description": "Substitute x = 0. Both the numerator and denominator become zero, so the limit has the indeterminate form 0/0.",
+      "description": "Evaluate the numerator and denominator as x -> 0. Both are zero, so the limit has the indeterminate form 0/0.",
       "before": "limit(sin(x) / x, x, 0)",
       "after": "0 / 0",
       "notes": [
@@ -3590,12 +3899,12 @@
         "evaluate_at_index(x, x, 0) = 0"
        ]
       ],
-      "verification": "exact arithmetic: Direct substitution gives zero in both parts of the quotient.",
+      "verification": "exact arithmetic: Direct evaluation yields the indeterminate form 0/0.",
       "constraints": []
      },
      {
       "rule": "Apply L'H\u00f4pital's rule",
-      "description": "Differentiate the numerator and denominator separately, then form their new quotient inside the limit.",
+      "description": "Differentiate the numerator and denominator separately, then simplify their new quotient inside the limit.",
       "before": "limit(sin(x) / x, x, 0)",
       "after": "limit(cos(x) / 1, x, 0)",
       "notes": [
@@ -3613,7 +3922,7 @@
      },
      {
       "rule": "Substitute into the transformed limit",
-      "description": "The transformed quotient is now defined at x = 0, so substitute the approach value and simplify.",
+      "description": "The transformed quotient is now defined as x -> 0, so substitute the limiting values and simplify.",
       "before": "limit(cos(x) / 1, x, 0)",
       "after": "1",
       "notes": [
@@ -3622,7 +3931,7 @@
         "limit(sin(x) / x, x, 0) = 1"
        ]
       ],
-      "verification": "exact arithmetic: Direct substitution in the differentiated quotient is defined.",
+      "verification": "exact arithmetic: Direct evaluation of the differentiated quotient is defined.",
       "constraints": []
      }
     ],
@@ -3634,7 +3943,7 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: limit(sin(x)/x, x, 0)\nStep 1 (Check direct substitution): Substitute x = 0. Both the numerator and denominator become zero, so the limit has the indeterminate form 0/0.\n  limit(sin(x) / x, x, 0)\n  -> 0 / 0\n  Verified by exact arithmetic: Direct substitution gives zero in both parts of the quotient.\n  Numerator: evaluate_at_index(sin(x), x, 0) = 0\n  Denominator: evaluate_at_index(x, x, 0) = 0\nStep 2 (Apply L'H\u00f4pital's rule): Differentiate the numerator and denominator separately, then form their new quotient inside the limit.\n  limit(sin(x) / x, x, 0)\n  -> limit(cos(x) / 1, x, 0)\n  Verified by differentiation: L'H\u00f4pital's rule preserves the limit because the quotient has the indeterminate form 0/0.\n  Differentiate the numerator: diff(sin(x), x) = cos(x)\n  Differentiate the denominator: diff(x, x) = 1\nStep 3 (Substitute into the transformed limit): The transformed quotient is now defined at x = 0, so substitute the approach value and simplify.\n  limit(cos(x) / 1, x, 0)\n  -> 1\n  Verified by exact arithmetic: Direct substitution in the differentiated quotient is defined.\n  Standard identity check: limit(sin(x) / x, x, 0) = 1\nResult: 1",
+    "raw_output": "Input: limit(sin(x)/x, x, 0)\nStep 1 (Check direct substitution): Evaluate the numerator and denominator as x -> 0. Both are zero, so the limit has the indeterminate form 0/0.\n  limit(sin(x) / x, x, 0)\n  -> 0 / 0\n  Verified by exact arithmetic: Direct evaluation yields the indeterminate form 0/0.\n  Numerator: evaluate_at_index(sin(x), x, 0) = 0\n  Denominator: evaluate_at_index(x, x, 0) = 0\nStep 2 (Apply L'H\u00f4pital's rule): Differentiate the numerator and denominator separately, then simplify their new quotient inside the limit.\n  limit(sin(x) / x, x, 0)\n  -> limit(cos(x) / 1, x, 0)\n  Verified by differentiation: L'H\u00f4pital's rule preserves the limit because the quotient has the indeterminate form 0/0.\n  Differentiate the numerator: diff(sin(x), x) = cos(x)\n  Differentiate the denominator: diff(x, x) = 1\nStep 3 (Substitute into the transformed limit): The transformed quotient is now defined as x -> 0, so substitute the limiting values and simplify.\n  limit(cos(x) / 1, x, 0)\n  -> 1\n  Verified by exact arithmetic: Direct evaluation of the differentiated quotient is defined.\n  Standard identity check: limit(sin(x) / x, x, 0) = 1\nResult: 1",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -3642,22 +3951,28 @@
      "text": "1"
     },
     "req_id": "H01",
-    "maxrss_kb": 63796
+    "maxrss_kb": 62760
    },
-   "hash": "184571b6f379320f",
+   "hash": "e8f9702609504519",
    "warm_times_ms": [
-    7.680785005504731,
-    6.27141899894923
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
-    "184571b6f379320f",
-    "184571b6f379320f"
+    "e8f9702609504519",
+    "e8f9702609504519",
+    "e8f9702609504519",
+    "e8f9702609504519",
+    "e8f9702609504519"
    ],
    "repeatable": true
   },
   "H02": {
    "case_id": "H02",
-   "wall_ms": 44.004604998917785,
+   "wall_ms": 51.990724001370836,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3667,7 +3982,7 @@
     "input_sent": [
      "limit((x^2 - 4)/(x - 2), x, 2)"
     ],
-    "time_ms": 41.53102700365707,
+    "time_ms": 45.066056001815014,
     "steps": [
      {
       "rule": "Factor and cancel the common factor",
@@ -3709,14 +4024,20 @@
      "text": "4"
     },
     "req_id": "H02",
-    "maxrss_kb": 63924
+    "maxrss_kb": 62760
    },
    "hash": "47091e8d32afc50f",
    "warm_times_ms": [
-    45.73302499920828,
-    44.27785000007134
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "47091e8d32afc50f",
+    "47091e8d32afc50f",
+    "47091e8d32afc50f",
     "47091e8d32afc50f",
     "47091e8d32afc50f"
    ],
@@ -3724,7 +4045,7 @@
   },
   "H03": {
    "case_id": "H03",
-   "wall_ms": 180.01883500255644,
+   "wall_ms": 21.96696199825965,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3734,7 +4055,7 @@
     "input_sent": [
      "limit((3*x^2 + 1)/(x^2 - 5), x, oo)"
     ],
-    "time_ms": 181.699638000282,
+    "time_ms": 15.420634998008609,
     "steps": [
      {
       "rule": "Compare the leading powers",
@@ -3767,14 +4088,20 @@
      "text": "3"
     },
     "req_id": "H03",
-    "maxrss_kb": 64052
+    "maxrss_kb": 62760
    },
    "hash": "edca26d0119baf2a",
    "warm_times_ms": [
-    190.32069900276838,
-    190.5439469992416
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "edca26d0119baf2a",
+    "edca26d0119baf2a",
+    "edca26d0119baf2a",
     "edca26d0119baf2a",
     "edca26d0119baf2a"
    ],
@@ -3782,7 +4109,7 @@
   },
   "H04": {
    "case_id": "H04",
-   "wall_ms": 52.005441997607704,
+   "wall_ms": 59.87884200294502,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3792,11 +4119,11 @@
     "input_sent": [
      "limit((1 - cos(x))/x^2, x, 0)"
     ],
-    "time_ms": 49.430027000198606,
+    "time_ms": 50.898440000310075,
     "steps": [
      {
       "rule": "Check direct substitution",
-      "description": "Substitute x = 0. Both the numerator and denominator become zero, so the limit has the indeterminate form 0/0.",
+      "description": "Evaluate the numerator and denominator as x -> 0. Both are zero, so the limit has the indeterminate form 0/0.",
       "before": "limit((1 - cos(x)) / x ^ 2, x, 0)",
       "after": "0 / 0",
       "notes": [
@@ -3809,12 +4136,12 @@
         "evaluate_at_index(x ^ 2, x, 0) = 0"
        ]
       ],
-      "verification": "exact arithmetic: Direct substitution gives zero in both parts of the quotient.",
+      "verification": "exact arithmetic: Direct evaluation yields the indeterminate form 0/0.",
       "constraints": []
      },
      {
       "rule": "Apply L'H\u00f4pital's rule",
-      "description": "Differentiate the numerator and denominator separately, then form their new quotient inside the limit.",
+      "description": "Differentiate the numerator and denominator separately, then simplify their new quotient inside the limit.",
       "before": "limit((1 - cos(x)) / x ^ 2, x, 0)",
       "after": "limit(sin(x) / (2 * x), x, 0)",
       "notes": [
@@ -3832,7 +4159,7 @@
      },
      {
       "rule": "Apply L'H\u00f4pital's rule again",
-      "description": "Direct substitution is still 0/0, so differentiate the new numerator and denominator once more.",
+      "description": "The transformed quotient still has the indeterminate form 0/0, so differentiate the numerator and denominator once more.",
       "before": "limit(sin(x) / (2 * x), x, 0)",
       "after": "limit(cos(x) / 2, x, 0)",
       "notes": [
@@ -3850,7 +4177,7 @@
      },
      {
       "rule": "Substitute into the transformed limit",
-      "description": "The transformed quotient is now defined at x = 0, so substitute the approach value and simplify.",
+      "description": "The transformed quotient is now defined as x -> 0, so substitute the limiting values and simplify.",
       "before": "limit(cos(x) / 2, x, 0)",
       "after": "1/2",
       "notes": [
@@ -3859,7 +4186,7 @@
         "limit((1 - cos(x)) / x ^ 2, x, 0) = 1/2"
        ]
       ],
-      "verification": "exact arithmetic: Direct substitution in the differentiated quotient is defined.",
+      "verification": "exact arithmetic: Direct evaluation of the differentiated quotient is defined.",
       "constraints": []
      }
     ],
@@ -3871,7 +4198,7 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: limit((1 - cos(x))/x^2, x, 0)\nStep 1 (Check direct substitution): Substitute x = 0. Both the numerator and denominator become zero, so the limit has the indeterminate form 0/0.\n  limit((1 - cos(x)) / x ^ 2, x, 0)\n  -> 0 / 0\n  Verified by exact arithmetic: Direct substitution gives zero in both parts of the quotient.\n  Numerator: evaluate_at_index(1 - cos(x), x, 0) = 0\n  Denominator: evaluate_at_index(x ^ 2, x, 0) = 0\nStep 2 (Apply L'H\u00f4pital's rule): Differentiate the numerator and denominator separately, then form their new quotient inside the limit.\n  limit((1 - cos(x)) / x ^ 2, x, 0)\n  -> limit(sin(x) / (2 * x), x, 0)\n  Verified by differentiation: L'H\u00f4pital's rule preserves the limit because the quotient has the indeterminate form 0/0.\n  Differentiate the numerator: diff(1 - cos(x), x) = sin(x)\n  Differentiate the denominator: diff(x ^ 2, x) = 2 * x\nStep 3 (Apply L'H\u00f4pital's rule again): Direct substitution is still 0/0, so differentiate the new numerator and denominator once more.\n  limit(sin(x) / (2 * x), x, 0)\n  -> limit(cos(x) / 2, x, 0)\n  Verified by differentiation: L'H\u00f4pital's rule preserves the limit because the quotient has the indeterminate form 0/0.\n  Differentiate the numerator: diff(sin(x), x) = cos(x)\n  Differentiate the denominator: diff(2 * x, x) = 2\nStep 4 (Substitute into the transformed limit): The transformed quotient is now defined at x = 0, so substitute the approach value and simplify.\n  limit(cos(x) / 2, x, 0)\n  -> 1/2\n  Verified by exact arithmetic: Direct substitution in the differentiated quotient is defined.\n  Standard identity check: limit((1 - cos(x)) / x ^ 2, x, 0) = 1/2\nResult: 1/2",
+    "raw_output": "Input: limit((1 - cos(x))/x^2, x, 0)\nStep 1 (Check direct substitution): Evaluate the numerator and denominator as x -> 0. Both are zero, so the limit has the indeterminate form 0/0.\n  limit((1 - cos(x)) / x ^ 2, x, 0)\n  -> 0 / 0\n  Verified by exact arithmetic: Direct evaluation yields the indeterminate form 0/0.\n  Numerator: evaluate_at_index(1 - cos(x), x, 0) = 0\n  Denominator: evaluate_at_index(x ^ 2, x, 0) = 0\nStep 2 (Apply L'H\u00f4pital's rule): Differentiate the numerator and denominator separately, then simplify their new quotient inside the limit.\n  limit((1 - cos(x)) / x ^ 2, x, 0)\n  -> limit(sin(x) / (2 * x), x, 0)\n  Verified by differentiation: L'H\u00f4pital's rule preserves the limit because the quotient has the indeterminate form 0/0.\n  Differentiate the numerator: diff(1 - cos(x), x) = sin(x)\n  Differentiate the denominator: diff(x ^ 2, x) = 2 * x\nStep 3 (Apply L'H\u00f4pital's rule again): The transformed quotient still has the indeterminate form 0/0, so differentiate the numerator and denominator once more.\n  limit(sin(x) / (2 * x), x, 0)\n  -> limit(cos(x) / 2, x, 0)\n  Verified by differentiation: L'H\u00f4pital's rule preserves the limit because the quotient has the indeterminate form 0/0.\n  Differentiate the numerator: diff(sin(x), x) = cos(x)\n  Differentiate the denominator: diff(2 * x, x) = 2\nStep 4 (Substitute into the transformed limit): The transformed quotient is now defined as x -> 0, so substitute the limiting values and simplify.\n  limit(cos(x) / 2, x, 0)\n  -> 1/2\n  Verified by exact arithmetic: Direct evaluation of the differentiated quotient is defined.\n  Standard identity check: limit((1 - cos(x)) / x ^ 2, x, 0) = 1/2\nResult: 1/2",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -3879,22 +4206,28 @@
      "text": "1/2"
     },
     "req_id": "H04",
-    "maxrss_kb": 64180
+    "maxrss_kb": 62888
    },
-   "hash": "0e13e2a27e9c8e35",
+   "hash": "039a1c73180ff4ca",
    "warm_times_ms": [
-    59.722525998950005,
-    60.4259230021853
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
-    "0e13e2a27e9c8e35",
-    "0e13e2a27e9c8e35"
+    "039a1c73180ff4ca",
+    "039a1c73180ff4ca",
+    "039a1c73180ff4ca",
+    "039a1c73180ff4ca",
+    "039a1c73180ff4ca"
    ],
    "repeatable": true
   },
   "I01": {
    "case_id": "I01",
-   "wall_ms": 12.001256000075955,
+   "wall_ms": 16.81742400251096,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3904,7 +4237,7 @@
     "input_sent": [
      "solve([x + y = 5, x - y = 1], [x, y])"
     ],
-    "time_ms": 12.681593994784635,
+    "time_ms": 8.083544998953585,
     "steps": [
      {
       "rule": "Eliminate x",
@@ -3969,14 +4302,20 @@
      ]
     },
     "req_id": "I01",
-    "maxrss_kb": 64180
+    "maxrss_kb": 62888
    },
    "hash": "4cfa75b83c18bad8",
    "warm_times_ms": [
-    17.11792399873957,
-    16.527136001968756
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "4cfa75b83c18bad8",
+    "4cfa75b83c18bad8",
+    "4cfa75b83c18bad8",
     "4cfa75b83c18bad8",
     "4cfa75b83c18bad8"
    ],
@@ -3984,7 +4323,7 @@
   },
   "I02": {
    "case_id": "I02",
-   "wall_ms": 4.000419001386035,
+   "wall_ms": 5.9157889991183765,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -3994,13 +4333,13 @@
     "input_sent": [
      "det(matrix([[1, 2], [3, 4]]))"
     ],
-    "time_ms": 1.3359810036490671,
+    "time_ms": 4.000302003987599,
     "steps": [
      {
       "rule": "Apply the 2 by 2 determinant formula",
       "description": "For a 2 by 2 matrix, multiply the main diagonal and subtract the product of the other diagonal.",
       "before": "det(matrix([[1, 2], [3, 4]]))",
-      "after": "1 * 4 - 2 * 3",
+      "after": "4 - 2 * 3",
       "notes": [
        [
         "Matrix",
@@ -4013,7 +4352,7 @@
      {
       "rule": "Evaluate the products and subtract",
       "description": "Multiply each diagonal pair and subtract the results exactly.",
-      "before": "1 * 4 - 2 * 3",
+      "before": "4 - 2 * 3",
       "after": "-2",
       "notes": [
        [
@@ -4037,7 +4376,7 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: det(matrix([[1, 2], [3, 4]]))\nStep 1 (Apply the 2 by 2 determinant formula): For a 2 by 2 matrix, multiply the main diagonal and subtract the product of the other diagonal.\n  det(matrix([[1, 2], [3, 4]]))\n  -> 1 * 4 - 2 * 3\n  Verified by symbolic equivalence: The formula a*d - b*c is the determinant of a 2 by 2 matrix.\n  Matrix: matrix([[1, 2], [3, 4]])\nStep 2 (Evaluate the products and subtract): Multiply each diagonal pair and subtract the results exactly.\n  1 * 4 - 2 * 3\n  -> -2\n  Verified by exact arithmetic: The evaluated formula equals the backend determinant.\n  Main diagonal product: 4\n  Other diagonal product: 6\nResult: -2",
+    "raw_output": "Input: det(matrix([[1, 2], [3, 4]]))\nStep 1 (Apply the 2 by 2 determinant formula): For a 2 by 2 matrix, multiply the main diagonal and subtract the product of the other diagonal.\n  det(matrix([[1, 2], [3, 4]]))\n  -> 4 - 2 * 3\n  Verified by symbolic equivalence: The formula a*d - b*c is the determinant of a 2 by 2 matrix.\n  Matrix: matrix([[1, 2], [3, 4]])\nStep 2 (Evaluate the products and subtract): Multiply each diagonal pair and subtract the results exactly.\n  4 - 2 * 3\n  -> -2\n  Verified by exact arithmetic: The evaluated formula equals the backend determinant.\n  Main diagonal product: 4\n  Other diagonal product: 6\nResult: -2",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -4045,22 +4384,28 @@
      "text": "-2"
     },
     "req_id": "I02",
-    "maxrss_kb": 64180
+    "maxrss_kb": 63016
    },
-   "hash": "e758021dd8390da6",
+   "hash": "0b56e47b41ce920d",
    "warm_times_ms": [
-    1.2729099980788305,
-    1.296873000683263
+    0.0,
+    4.000300003099255,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
-    "e758021dd8390da6",
-    "e758021dd8390da6"
+    "0b56e47b41ce920d",
+    "0b56e47b41ce920d",
+    "0b56e47b41ce920d",
+    "0b56e47b41ce920d",
+    "0b56e47b41ce920d"
    ],
    "repeatable": true
   },
   "I03": {
    "case_id": "I03",
-   "wall_ms": 4.0004179973038845,
+   "wall_ms": 5.791873998532537,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4070,7 +4415,7 @@
     "input_sent": [
      "inverse(matrix([[1, 2], [3, 4]]))"
     ],
-    "time_ms": 3.182927001034841,
+    "time_ms": 4.000303000793792,
     "steps": [
      {
       "rule": "Check that the matrix is invertible",
@@ -4149,14 +4494,20 @@
      ]
     },
     "req_id": "I03",
-    "maxrss_kb": 64180
+    "maxrss_kb": 63016
    },
    "hash": "15f95857c38a1c6e",
    "warm_times_ms": [
-    3.0977170026744716,
-    3.054804001294542
+    0.0,
+    0.0,
+    0.0,
+    0.2860950044123456,
+    0.21641000057570636
    ],
    "repeat_hashes": [
+    "15f95857c38a1c6e",
+    "15f95857c38a1c6e",
+    "15f95857c38a1c6e",
     "15f95857c38a1c6e",
     "15f95857c38a1c6e"
    ],
@@ -4164,7 +4515,7 @@
   },
   "I04": {
    "case_id": "I04",
-   "wall_ms": 4.000418004579842,
+   "wall_ms": 3.8208269979804754,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4174,7 +4525,7 @@
     "input_sent": [
      "rref(matrix([[1, 2, 3], [2, 4, 6]]))"
     ],
-    "time_ms": 2.2150220029288903,
+    "time_ms": 4.0003019967116416,
     "steps": [
      {
       "rule": "Eliminate an entry in the pivot column",
@@ -4232,14 +4583,20 @@
      ]
     },
     "req_id": "I04",
-    "maxrss_kb": 64180
+    "maxrss_kb": 63016
    },
    "hash": "072c83aeaa558979",
    "warm_times_ms": [
-    2.115476003382355,
-    1.9879169994965196
+    0.25350000214530155,
+    0.3182860018569045,
+    0.2572349985712208,
+    0.25070200354093686,
+    0.0
    ],
    "repeat_hashes": [
+    "072c83aeaa558979",
+    "072c83aeaa558979",
+    "072c83aeaa558979",
     "072c83aeaa558979",
     "072c83aeaa558979"
    ],
@@ -4247,7 +4604,7 @@
   },
   "J01": {
    "case_id": "J01",
-   "wall_ms": 292.0305549996556,
+   "wall_ms": 33.13482800149359,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4257,7 +4614,7 @@
     "input_sent": [
      "dsolve(diff(y(x), x) - 3*y(x) = 0, y(x))"
     ],
-    "time_ms": 292.85426000569714,
+    "time_ms": 28.002115002891514,
     "steps": [
      {
       "rule": "Identify the differential equation",
@@ -4322,14 +4679,20 @@
      "text": "Eq(y(x), C1 * exp(3 * x))"
     },
     "req_id": "J01",
-    "maxrss_kb": 64692
+    "maxrss_kb": 63144
    },
    "hash": "b2af818dc5a32b09",
    "warm_times_ms": [
-    298.97935500048334,
-    296.6325620000134
+    0.0,
+    0.0,
+    4.000299995823298,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "b2af818dc5a32b09",
+    "b2af818dc5a32b09",
+    "b2af818dc5a32b09",
     "b2af818dc5a32b09",
     "b2af818dc5a32b09"
    ],
@@ -4337,7 +4700,7 @@
   },
   "J02": {
    "case_id": "J02",
-   "wall_ms": 268.02804299950367,
+   "wall_ms": 32.57410600053845,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4347,7 +4710,7 @@
     "input_sent": [
      "dsolve(diff(y(x), x, 2) + y(x) = 0, y(x))"
     ],
-    "time_ms": 266.861134005012,
+    "time_ms": 26.00492799683707,
     "steps": [
      {
       "rule": "Identify the differential equation",
@@ -4412,14 +4775,20 @@
      "text": "Eq(y(x), C1 * sin(x) + C2 * cos(x))"
     },
     "req_id": "J02",
-    "maxrss_kb": 64948
+    "maxrss_kb": 63144
    },
    "hash": "d7662935741d8676",
    "warm_times_ms": [
-    278.522027998406,
-    285.1197959971614
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "d7662935741d8676",
+    "d7662935741d8676",
+    "d7662935741d8676",
     "d7662935741d8676",
     "d7662935741d8676"
    ],
@@ -4427,7 +4796,7 @@
   },
   "J03": {
    "case_id": "J03",
-   "wall_ms": 16.00167399737984,
+   "wall_ms": 14.053247003175784,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4437,7 +4806,7 @@
     "input_sent": [
      "diff(exp(x*y), x)"
     ],
-    "time_ms": 13.86004999949364,
+    "time_ms": 4.486496000026818,
     "steps": [
      {
       "rule": "Apply the chain rule",
@@ -4474,14 +4843,20 @@
      "text": "y * exp(x * y)"
     },
     "req_id": "J03",
-    "maxrss_kb": 65076
+    "maxrss_kb": 63144
    },
    "hash": "fdfa169555856520",
    "warm_times_ms": [
-    18.83552400249755,
-    13.330998001038097
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "fdfa169555856520",
+    "fdfa169555856520",
+    "fdfa169555856520",
     "fdfa169555856520",
     "fdfa169555856520"
    ],
@@ -4489,7 +4864,7 @@
   },
   "J04": {
    "case_id": "J04",
-   "wall_ms": 40.004185000725556,
+   "wall_ms": 43.395271997724194,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4500,7 +4875,7 @@
      "diff(x^2 + x*y + y^2, x)",
      "diff(x^2 + x*y + y^2, y)"
     ],
-    "time_ms": 39.680296009464655,
+    "time_ms": 35.33937700558454,
     "steps": [
      {
       "rule": "Differentiate term by term",
@@ -4581,14 +4956,20 @@
      ]
     },
     "req_id": "J04",
-    "maxrss_kb": 65204
+    "maxrss_kb": 63144
    },
    "hash": "97d706be965f6a9e",
    "warm_times_ms": [
-    53.52174400468357,
-    44.54287300177384
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "97d706be965f6a9e",
+    "97d706be965f6a9e",
+    "97d706be965f6a9e",
     "97d706be965f6a9e",
     "97d706be965f6a9e"
    ],
@@ -4596,7 +4977,7 @@
   },
   "K01": {
    "case_id": "K01",
-   "wall_ms": 20.002092998765875,
+   "wall_ms": 25.104246000410058,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4606,7 +4987,7 @@
     "input_sent": [
      "apart(1/(x^2 - 1), x)"
     ],
-    "time_ms": 18.60156800103141,
+    "time_ms": 16.991732001770288,
     "steps": [
      {
       "rule": "Decompose into partial fractions",
@@ -4646,14 +5027,20 @@
      "text": "-1 / (2 * (x + 1)) + 1 / (2 * (x - 1))"
     },
     "req_id": "K01",
-    "maxrss_kb": 65204
+    "maxrss_kb": 63272
    },
    "hash": "185a281bd0b5eee3",
    "warm_times_ms": [
-    21.653700998285785,
-    21.354320997488685
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "185a281bd0b5eee3",
+    "185a281bd0b5eee3",
+    "185a281bd0b5eee3",
     "185a281bd0b5eee3",
     "185a281bd0b5eee3"
    ],
@@ -4661,7 +5048,7 @@
   },
   "K02": {
    "case_id": "K02",
-   "wall_ms": 176.0184160011704,
+   "wall_ms": 100.17660899757175,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4671,33 +5058,15 @@
     "input_sent": [
      "solve(x^3 - 1 = 0, x)"
     ],
-    "time_ms": 173.80967899953248,
+    "time_ms": 93.26547000091523,
     "steps": [
      {
-      "rule": "Factor the polynomial",
-      "description": "Rewrite the polynomial as a product of lower-degree factors.",
-      "before": "Eq(x ^ 3 - 1, 0)",
-      "after": "Eq((x - 1) * (x ^ 2 + x + 1), 0)",
+      "rule": "Solve the equation symbolically",
+      "description": "Isolate the unknown over the requested domain and verify each candidate root.",
+      "before": "x ^ 3 - 1 = 0",
+      "after": "[{x: 1}, {x: -1/2 - sqrt(3)*I/2}, {x: -1/2 + sqrt(3)*I/2}]",
       "notes": [],
-      "verification": "solution-set equivalence: Both forms have the same solution set for the target variable.",
-      "constraints": []
-     },
-     {
-      "rule": "Apply the zero-product property",
-      "description": "At least one factor must equal zero, so solve each factor separately.",
-      "before": "Eq((x - 1) * (x ^ 2 + x + 1), 0)",
-      "after": "[Eq(x - 1, 0), Eq(x ^ 2 + x + 1, 0)]",
-      "notes": [],
-      "verification": "solution-set equivalence: Both forms have the same solution set for the target variable.",
-      "constraints": []
-     },
-     {
-      "rule": "List all solutions",
-      "description": "Solve the lower-degree equations and keep the values allowed by the original domain, including non-real roots when they arise.",
-      "before": "[Eq(x - 1, 0), Eq(x ^ 2 + x + 1, 0)]",
-      "after": "[Eq(x, 1), Eq(x, -1 / 2 - sqrt(3) * i / 2), Eq(x, -1 / 2 + sqrt(3) * i / 2)]",
-      "notes": [],
-      "verification": "solution-set equivalence: Both forms have the same solution set for the target variable.",
+      "verification": "backend identity: The exact operation completed and crossed the validated typed boundary.",
       "constraints": []
      }
     ],
@@ -4709,34 +5078,40 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: solve(x^3 - 1 = 0, x)\nStep 1 (Factor the polynomial): Rewrite the polynomial as a product of lower-degree factors.\n  Eq(x ^ 3 - 1, 0)\n  -> Eq((x - 1) * (x ^ 2 + x + 1), 0)\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nStep 2 (Apply the zero-product property): At least one factor must equal zero, so solve each factor separately.\n  Eq((x - 1) * (x ^ 2 + x + 1), 0)\n  -> [Eq(x - 1, 0), Eq(x ^ 2 + x + 1, 0)]\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nStep 3 (List all solutions): Solve the lower-degree equations and keep the values allowed by the original domain, including non-real roots when they arise.\n  [Eq(x - 1, 0), Eq(x ^ 2 + x + 1, 0)]\n  -> [Eq(x, 1), Eq(x, -1 / 2 - sqrt(3) * i / 2), Eq(x, -1 / 2 + sqrt(3) * i / 2)]\n  Verified by solution-set equivalence: Both forms have the same solution set for the target variable.\nResult: [{x: 1}, {x: -1 / 2 - sqrt(3) * i / 2}, {x: -1 / 2 + sqrt(3) * i / 2}]",
+    "raw_output": "Input: solve(x^3 - 1 = 0, x)\nStep 1 (Solve the equation symbolically): Isolate the unknown over the requested domain and verify each candidate root.\n  x ^ 3 - 1 = 0\n  -> [{x: 1}, {x: -1/2 - sqrt(3)*I/2}, {x: -1/2 + sqrt(3)*I/2}]\n  Verified by backend identity: The exact operation completed and crossed the validated typed boundary.\nResult: [{x: 1}, {x: -1/2 - sqrt(3) * i / 2}, {x: -1/2 + sqrt(3) * i / 2}]",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
      "kind": "solutions",
      "values": [
       "1",
-      "-1 / 2 - sqrt(3) * i / 2",
-      "-1 / 2 + sqrt(3) * i / 2"
+      "-1/2 - sqrt(3) * i / 2",
+      "-1/2 + sqrt(3) * i / 2"
      ]
     },
     "req_id": "K02",
-    "maxrss_kb": 65204
+    "maxrss_kb": 63272
    },
-   "hash": "e471d4ccf955af6d",
+   "hash": "e7ebb64d75073f25",
    "warm_times_ms": [
-    43.61062599491561,
-    45.336423005210236
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
-    "e471d4ccf955af6d",
-    "e471d4ccf955af6d"
+    "e7ebb64d75073f25",
+    "e7ebb64d75073f25",
+    "e7ebb64d75073f25",
+    "e7ebb64d75073f25",
+    "e7ebb64d75073f25"
    ],
    "repeatable": true
   },
   "K03": {
    "case_id": "K03",
-   "wall_ms": 12.001256000075955,
+   "wall_ms": 15.081823003129102,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4746,7 +5121,7 @@
     "input_sent": [
      "nsolve(cos(x) = x, x, 0.7)"
     ],
-    "time_ms": 12.625398005184252,
+    "time_ms": 8.366989997739438,
     "steps": [
      {
       "rule": "Form the residual equation",
@@ -4815,14 +5190,20 @@
      "converged": true
     },
     "req_id": "K03",
-    "maxrss_kb": 65204
+    "maxrss_kb": 63272
    },
    "hash": "4eb704f7ccf67057",
    "warm_times_ms": [
-    15.317458994104527,
-    14.44242500292603
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.16978399798972532
    ],
    "repeat_hashes": [
+    "4eb704f7ccf67057",
+    "4eb704f7ccf67057",
+    "4eb704f7ccf67057",
     "4eb704f7ccf67057",
     "4eb704f7ccf67057"
    ],
@@ -4830,7 +5211,7 @@
   },
   "K04": {
    "case_id": "K04",
-   "wall_ms": 116.01213800167898,
+   "wall_ms": 134.89759100048104,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4840,7 +5221,7 @@
     "input_sent": [
      "solve(x^5 - x - 1 = 0, x)"
     ],
-    "time_ms": 116.63037900143536,
+    "time_ms": 132.00989000324626,
     "steps": [
      {
       "rule": "Approximate the real roots",
@@ -4875,14 +5256,20 @@
      ]
     },
     "req_id": "K04",
-    "maxrss_kb": 65332
+    "maxrss_kb": 63528
    },
    "hash": "bd01b9a11e488e0d",
    "warm_times_ms": [
-    43.29560400219634,
-    40.73167100432329
+    0.18801599799189717,
+    0.18369000463280827,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "bd01b9a11e488e0d",
+    "bd01b9a11e488e0d",
+    "bd01b9a11e488e0d",
     "bd01b9a11e488e0d",
     "bd01b9a11e488e0d"
    ],
@@ -4890,7 +5277,7 @@
   },
   "L01": {
    "case_id": "L01",
-   "wall_ms": 56.005858998105396,
+   "wall_ms": 62.730985999223776,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -4900,7 +5287,7 @@
     "input_sent": [
      "solve((x^2 - 1)/(x - 1) = 0, x)"
     ],
-    "time_ms": 54.78951500117546,
+    "time_ms": 53.90895500022452,
     "steps": [
      {
       "rule": "Multiply both sides by the denominator",
@@ -4987,14 +5374,20 @@
      ]
     },
     "req_id": "L01",
-    "maxrss_kb": 65332
+    "maxrss_kb": 63528
    },
    "hash": "1c42b47b1b6b0ee5",
    "warm_times_ms": [
-    41.485084999294486,
-    40.79577400261769
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "1c42b47b1b6b0ee5",
+    "1c42b47b1b6b0ee5",
+    "1c42b47b1b6b0ee5",
     "1c42b47b1b6b0ee5",
     "1c42b47b1b6b0ee5"
    ],
@@ -5002,7 +5395,7 @@
   },
   "L02": {
    "case_id": "L02",
-   "wall_ms": 76.00795300095342,
+   "wall_ms": 87.8163340021274,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -5012,7 +5405,7 @@
     "input_sent": [
      "solve(sqrt(x + 1) = x - 1, x)"
     ],
-    "time_ms": 78.60196000547148,
+    "time_ms": 77.76142100192374,
     "steps": [
      {
       "rule": "Square both sides",
@@ -5103,14 +5496,20 @@
      ]
     },
     "req_id": "L02",
-    "maxrss_kb": 65332
+    "maxrss_kb": 63656
    },
    "hash": "9f4e69e807217a2f",
    "warm_times_ms": [
-    78.42289499967592,
-    78.21964399772696
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "9f4e69e807217a2f",
+    "9f4e69e807217a2f",
+    "9f4e69e807217a2f",
     "9f4e69e807217a2f",
     "9f4e69e807217a2f"
    ],
@@ -5118,7 +5517,7 @@
   },
   "L03": {
    "case_id": "L03",
-   "wall_ms": 0.0,
+   "wall_ms": 0.9480849985266104,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -5128,15 +5527,15 @@
     "input_sent": [
      "simplify(sqrt(x^2))"
     ],
-    "time_ms": 0.8209020015783608,
+    "time_ms": 0.0,
     "steps": [
      {
-      "rule": "Apply algebraic identities",
-      "description": "Use the applicable function identities, then simplify the arithmetic.",
+      "rule": "Apply real square and absolute-value identity |x|^2 = x^2",
+      "description": "Over real numbers, sqrt(x^2) = |x| and |x|^2 = x^2, so the terms cancel.",
       "before": "sqrt(x ^ 2)",
       "after": "abs(x)",
       "notes": [],
-      "verification": "symbolic equivalence: Simplifying the difference between both expressions gives zero.",
+      "verification": "symbolic equivalence: Verified real absolute-value/square identity.",
       "constraints": []
      }
     ],
@@ -5148,7 +5547,7 @@
      "composed_from": null,
      "opaque_steps": 0
     },
-    "raw_output": "Input: simplify(sqrt(x^2))\nStep 1 (Apply algebraic identities): Use the applicable function identities, then simplify the arithmetic.\n  sqrt(x ^ 2)\n  -> abs(x)\n  Verified by symbolic equivalence: Simplifying the difference between both expressions gives zero.\nResult: abs(x)",
+    "raw_output": "Input: simplify(sqrt(x^2))\nStep 1 (Apply real square and absolute-value identity |x|^2 = x^2): Over real numbers, sqrt(x^2) = |x| and |x|^2 = x^2, so the terms cancel.\n  sqrt(x ^ 2)\n  -> abs(x)\n  Verified by symbolic equivalence: Verified real absolute-value/square identity.\nResult: abs(x)",
     "outcome": "answer",
     "native_status": "ExactResult",
     "answer": {
@@ -5156,22 +5555,28 @@
      "text": "abs(x)"
     },
     "req_id": "L03",
-    "maxrss_kb": 65332
+    "maxrss_kb": 63656
    },
-   "hash": "792fcbc4a19d573e",
+   "hash": "41d2e873d4444963",
    "warm_times_ms": [
-    2.1541039968724363,
-    2.057484001852572
+    0.0,
+    0.13674799993168563,
+    0.13430700346361846,
+    0.12476000119931996,
+    0.12221100041642785
    ],
    "repeat_hashes": [
-    "792fcbc4a19d573e",
-    "792fcbc4a19d573e"
+    "41d2e873d4444963",
+    "41d2e873d4444963",
+    "41d2e873d4444963",
+    "41d2e873d4444963",
+    "41d2e873d4444963"
    ],
    "repeatable": true
   },
   "L04": {
    "case_id": "L04",
-   "wall_ms": 0.0,
+   "wall_ms": 1.3172199978725985,
    "transport": "ok",
    "reply": {
     "solver": "stepsolver",
@@ -5181,7 +5586,7 @@
     "input_sent": [
      "solve(1/(x - x) = 2, x)"
     ],
-    "time_ms": 0.4530909936875105,
+    "time_ms": 0.0,
     "steps": [
      {
       "rule": "Simplify the denominator",
@@ -5225,14 +5630,20 @@
      "reason": "This expression is undefined because a denominator is zero."
     },
     "req_id": "L04",
-    "maxrss_kb": 65332
+    "maxrss_kb": 63656
    },
    "hash": "f92fae1bf20f0b42",
    "warm_times_ms": [
-    0.5143460002727807,
-    0.5302770005073398
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "repeat_hashes": [
+    "f92fae1bf20f0b42",
+    "f92fae1bf20f0b42",
+    "f92fae1bf20f0b42",
     "f92fae1bf20f0b42",
     "f92fae1bf20f0b42"
    ],
@@ -5241,7 +5652,7 @@
  },
  "info": {
   "solver": "stepsolver",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "package": "stepsolver",
   "python": "3.12.16",
   "commit": null,
@@ -5291,14 +5702,14 @@
    "numeric"
   ],
   "req_id": null,
-  "maxrss_kb": 57012
+  "maxrss_kb": 54056
  },
- "maxrss_kb": 65332,
+ "maxrss_kb": 63656,
  "timeouts": 0,
  "crashes": 0,
  "protocol": {
-  "repeats": 2,
-  "timeout_s": 15.0,
+  "repeats": 5,
+  "timeout_s": 20.0,
   "cases_run": [
    "A01",
    "A02",
@@ -5374,6 +5785,6 @@
    "L04"
   ],
   "cpu_count": 2,
-  "started_unix": 1796069056.5073395
+  "started_unix": 1796402066.4988146
  }
 }

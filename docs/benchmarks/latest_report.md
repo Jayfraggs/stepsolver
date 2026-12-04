@@ -2,28 +2,28 @@
 
 - **Machine:** Python 3.12.16 on Linux (x86_64)
 - **Protocol:** seed=`2026`, repeats=`5`, offline_socket_guard=`True`
-- **Cold start:** import=`749.321` ms, first_call=`74.865` ms
+- **Cold start:** import=`737.863` ms, first_call=`135.343` ms
 
 ## Per-category metrics
 
 | Category | Strict | Equiv | Covered | Step Verif | Compl | Methods | RO med (ms) | Full med (ms) | Full p95 (ms) | Budget (ms) | Peak KB | Timeouts/Crashes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| algebra_equations | 2/2 (100%) | 100% | 100% | 100% | 100% | 7 | 4.77 | 6.32 | 12.14 | 500 (PASS) | 28.2 | 0/0 |
-| complex | 2/2 (100%) | 100% | 100% | 100% | 100% | 2 | 14.10 | 15.54 | 17.26 | 100 (PASS) | 33.0 | 0/0 |
-| functions | 1/1 (100%) | 100% | 100% | 100% | 100% | 1 | 4.25 | 4.80 | 5.03 | 500 (PASS) | 16.8 | 0/0 |
-| geometry | 1/1 (100%) | 100% | 100% | 100% | 100% | 1 | 0.09 | 0.15 | 0.16 | 500 (PASS) | 2.9 | 0/0 |
-| graph | 14/14 (100%) | 100% | 100% | 100% | 100% | 1 | 3.27 | 3.37 | 8.60 | 300 (PASS) | 48.6 | 0/0 |
-| inequalities | 1/1 (100%) | 100% | 100% | 100% | 100% | 3 | 55.08 | 55.77 | 56.32 | 500 (PASS) | 120.6 | 0/0 |
-| matrices_vectors | 1/1 (100%) | 100% | 100% | 100% | 100% | 2 | 0.48 | 1.35 | 1.38 | 500 (PASS) | 12.2 | 0/0 |
-| number_quantity | 2/2 (100%) | 100% | 100% | 100% | 100% | 2 | 0.47 | 0.77 | 1.15 | 100 (PASS) | 6.4 | 0/0 |
-| sequences_series_calculus | 2/2 (100%) | 100% | 100% | 100% | 100% | 4 | 40.60 | 41.99 | 83.52 | 750 (PASS) | 181.4 | 0/0 |
-| statistics | 2/2 (100%) | 100% | 100% | 100% | 100% | 3 | 34.82 | 35.42 | 76.25 | 500 (PASS) | 84.0 | 0/0 |
-| unsupported_probes | 1/1 (100%) | 100% | 100% | 100% | 100% | 1 | 0.82 | 0.93 | 1.09 | 500 (PASS) | 4.7 | 0/0 |
+| algebra_equations | 2/2 (100%) | 100% | 100% | 100% | 100% | 7 | 0.03 | 0.43 | 1.07 | 500 (PASS) | 3.4 | 0/0 |
+| complex | 2/2 (100%) | 100% | 100% | 100% | 100% | 3 | 0.04 | 0.28 | 0.38 | 100 (PASS) | 3.4 | 0/0 |
+| functions | 1/1 (100%) | 100% | 100% | 100% | 100% | 1 | 4.35 | 4.92 | 9.11 | 500 (PASS) | 16.8 | 0/0 |
+| geometry | 1/1 (100%) | 100% | 100% | 100% | 100% | 1 | 0.09 | 0.16 | 0.20 | 500 (PASS) | 2.9 | 0/0 |
+| graph | 14/14 (100%) | 100% | 100% | 100% | 100% | 1 | 3.34 | 3.34 | 14.45 | 300 (PASS) | 48.6 | 0/0 |
+| inequalities | 1/1 (100%) | 100% | 100% | 100% | 100% | 3 | 0.03 | 0.25 | 0.87 | 500 (PASS) | 3.4 | 0/0 |
+| matrices_vectors | 1/1 (100%) | 100% | 100% | 100% | 100% | 2 | 0.03 | 0.28 | 0.46 | 500 (PASS) | 3.2 | 0/0 |
+| number_quantity | 2/2 (100%) | 100% | 100% | 100% | 100% | 2 | 0.02 | 0.16 | 0.23 | 100 (PASS) | 2.9 | 0/0 |
+| sequences_series_calculus | 2/2 (100%) | 100% | 100% | 100% | 100% | 4 | 0.02 | 0.36 | 0.57 | 750 (PASS) | 2.4 | 0/0 |
+| statistics | 2/2 (100%) | 100% | 100% | 100% | 100% | 3 | 34.40 | 35.44 | 85.49 | 500 (PASS) | 84.8 | 0/0 |
+| unsupported_probes | 1/1 (100%) | 100% | 100% | 100% | 100% | 1 | 0.85 | 1.10 | 1.53 | 500 (PASS) | 4.6 | 0/0 |
 
 ## Graph first-render & interaction latency
 
-- First render median: `1.64 ms` (< 300 ms)
-- Resample/zoom median: `1.65 ms` (< 100 ms)
+- First render median: `1.62 ms` (< 300 ms)
+- Resample/zoom median: `1.63 ms` (< 100 ms)
 
 ## Unsupported categories / out-of-scope probes
 
