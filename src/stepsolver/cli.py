@@ -70,9 +70,15 @@ def _exit_code_for_result(result: SolveResult) -> int:
     return 1
 
 
-def _emit_error(code: str, message: str, *, as_json: bool) -> int:
+def _emit_error(
+    code: str,
+    message: str,
+    *,
+    as_json: bool,
+    position: int | None = None,
+) -> int:
     if as_json:
-        print(json.dumps(error_payload(code, message), allow_nan=False))
+        print(json.dumps(error_payload(code, message, position=position), allow_nan=False))
     else:
         print(f"Error: {message}", file=sys.stderr)
     return _ERROR_EXIT_CODE
@@ -86,6 +92,10 @@ def _error_code_for_exception(exc: Exception) -> str:
     if isinstance(exc, LimitError):
         return "limit_error"
     return "error"
+
+
+def _error_position_for_exception(exc: Exception) -> int | None:
+    return exc.position if isinstance(exc, ParseError) else None
 
 
 def _run_solve_like(
@@ -104,7 +114,12 @@ def _run_solve_like(
             else solver.solve(source, options=opts)
         )
     except (StepSolverError, ValueError) as exc:
-        return _emit_error(_error_code_for_exception(exc), str(exc), as_json=as_json)
+        return _emit_error(
+            _error_code_for_exception(exc),
+            str(exc),
+            as_json=as_json,
+            position=_error_position_for_exception(exc),
+        )
 
     if subcmd == "preview" or opts.mode == "RESULT_ONLY":
         prev = preview_payload(result)
@@ -150,7 +165,12 @@ def _run_graph(expression: str, svg_path: str | None, opts: SolveOptions, *, as_
         )
         svg = graph_scene_svg(scene) if svg_path is not None else None
     except (OSError, StepSolverError, ValueError) as exc:
-        return _emit_error(_error_code_for_exception(exc), str(exc), as_json=as_json)
+        return _emit_error(
+            _error_code_for_exception(exc),
+            str(exc),
+            as_json=as_json,
+            position=_error_position_for_exception(exc),
+        )
     if svg_path is not None and svg is not None:
         try:
             Path(svg_path).write_text(svg, encoding="utf-8")
@@ -167,7 +187,12 @@ def _run_convert(source: str, target_unit: str, opts: SolveOptions, *, as_json: 
     try:
         conv = Solver().convert(source, target_unit, options=opts)
     except (StepSolverError, ValueError) as exc:
-        return _emit_error(_error_code_for_exception(exc), str(exc), as_json=as_json)
+        return _emit_error(
+            _error_code_for_exception(exc),
+            str(exc),
+            as_json=as_json,
+            position=_error_position_for_exception(exc),
+        )
     if as_json:
         print(json.dumps(conv.to_payload(), allow_nan=False))
     else:
@@ -185,7 +210,12 @@ def _run_practice(args: argparse.Namespace, opts: SolveOptions) -> int:
             options=opts,
         )
     except (StepSolverError, TimeoutError, ValueError) as exc:
-        return _emit_error(_error_code_for_exception(exc), str(exc), as_json=as_json)
+        return _emit_error(
+            _error_code_for_exception(exc),
+            str(exc),
+            as_json=as_json,
+            position=_error_position_for_exception(exc),
+        )
     if as_json:
         print(json.dumps(prob.to_payload(), allow_nan=False))
     else:

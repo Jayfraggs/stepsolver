@@ -14,6 +14,7 @@ from stepsolver.ast import (
 from stepsolver.errors import BackendError, QueryError
 from stepsolver.sympy_conversion import SympyConverter
 from stepsolver.sympy_integrals import (
+    match_inverse_secant_integral,
     match_partial_fraction_antiderivative,
     match_reciprocal_linear_integral,
     match_sine_square_root_integral,
@@ -173,6 +174,9 @@ def _evaluate_indefinite_integral(
         reciprocal_linear = match_reciprocal_linear_integral(integrand, variable)
         if reciprocal_linear is not None:
             return reciprocal_linear.result
+        inverse_secant = match_inverse_secant_integral(integrand, variable)
+        if inverse_secant is not None:
+            return inverse_secant.result
         fast = _fast_antiderivative(integrand, variable)
         if fast is not None:
             return sp.Add(fast, integration_constant, evaluate=False)
@@ -320,6 +324,9 @@ def _solve_equations(
     domain: SolutionDomain | None = None,
 ) -> object:
     """Solve equations, respecting the requested ambient domain."""
+    items = (equations,) if isinstance(equations, sp.Basic) else tuple(equations)
+    if any(isinstance(item, sp.Rel) and not isinstance(item, sp.Equality) for item in items):
+        raise QueryError("unsupported operation: _solve_equations requires equality relations only")
     polynomial_target = _single_polynomial_target(equations, symbols)
     if polynomial_target is not None:
         factored = _solve_high_degree_polynomial(*polynomial_target)
@@ -429,6 +436,7 @@ class SympyExecutor:
                 )
             case Operation.DIFFERENTIATE:
                 expect_arity(query, 2, 3)
+                variable_symbol = expect_symbol(arguments[1], role="derivative variable")
                 order = (
                     expect_integer(arguments[2], role="derivative order")
                     if len(arguments) == 3
@@ -436,13 +444,14 @@ class SympyExecutor:
                 )
                 return sp.diff(
                     self._converter.to_sympy(arguments[0]),
-                    self._converter.to_sympy(arguments[1]),
+                    self._converter.to_sympy(variable_symbol),
                     order,
                 )
             case Operation.INTEGRATE:
                 expect_arity(query, 2, 4)
                 integrand = self._converter.to_sympy(arguments[0])
-                variable = self._converter.to_sympy(arguments[1])
+                variable_symbol = expect_symbol(arguments[1], role="integration variable")
+                variable = self._converter.to_sympy(variable_symbol)
                 if len(arguments) == 2:
                     return _evaluate_indefinite_integral(integrand, variable)
                 return _evaluate_definite_integral(
@@ -455,6 +464,7 @@ class SympyExecutor:
                 raise BackendError("contour integrals require the dedicated execution path")
             case Operation.LIMIT:
                 expect_arity(query, 3, 4)
+                variable_symbol = expect_symbol(arguments[1], role="limit variable")
                 direction = "+-"
                 if len(arguments) == 4:
                     direction_expression = arguments[3]
@@ -468,15 +478,16 @@ class SympyExecutor:
                         raise QueryError("limit direction must be left, right, or two_sided")
                 return sp.limit(
                     self._converter.to_sympy(arguments[0]),
-                    self._converter.to_sympy(arguments[1]),
+                    self._converter.to_sympy(variable_symbol),
                     self._converter.to_sympy(arguments[2]),
                     direction,
                 )
             case Operation.SERIES:
                 expect_arity(query, 4)
+                variable_symbol = expect_symbol(arguments[1], role="series variable")
                 return sp.series(
                     self._converter.to_sympy(arguments[0]),
-                    self._converter.to_sympy(arguments[1]),
+                    self._converter.to_sympy(variable_symbol),
                     self._converter.to_sympy(arguments[2]),
                     expect_integer(arguments[3], role="series order"),
                 )
@@ -484,10 +495,11 @@ class SympyExecutor:
                 return self._evaluate_sum(query)
             case Operation.PRODUCT:
                 expect_arity(query, 4)
+                variable_symbol = expect_symbol(arguments[1], role="product variable")
                 return sp.product(
                     self._converter.to_sympy(arguments[0]),
                     (
-                        self._converter.to_sympy(arguments[1]),
+                        self._converter.to_sympy(variable_symbol),
                         self._converter.to_sympy(arguments[2]),
                         self._converter.to_sympy(arguments[3]),
                     ),

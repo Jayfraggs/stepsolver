@@ -39,3 +39,11 @@ syntax table.
 | Graph engine core | demonstrated | `tests/test_graph_engine.py`; scene sampling, poles/holes, SVG/JSON export and CLI |
 | Benchmark & performance harness | demonstrated | `make bench`, `src/stepsolver/benchmark.py`, `tests/test_benchmark_part27.py`, [`docs/reports/part27.md`](reports/part27.md); deterministic JSONL suites (`benchmarks/core_suite.jsonl`, `benchmarks/v2_stress_141.jsonl`, `benchmarks/hard_adversarial_89.jsonl`), per-category accuracy/step-verification/RO-vs-full latency/`tracemalloc`/cold-vs-warm metrics, socket guard, CI regression gate, Photomath CSV template, and explicit unsupported probes (`transforms`, `integer_programming`, `statistics_inference_extras`) |
 | Public API, CLI & JSON contract | demonstrated | `stepsolver` (`__init__.py`, `api.py`, `cli.py`, `schemas.py`, `tests/test_part28_api_cli_schemas.py`, [`docs/embedding.md`](embedding.md), [`docs/schemas/`](schemas/), [`docs/reports/part28.md`](reports/part28.md)); `solve|explain|preview|analyze_function|graph|convert|practice|hint|check_step|format_latex|clear_caches`, `SolveOptions`, `to_payload()` (`schema_version=1`, SymPy/nonfinite stripped), CLI `solve|explain|preview|analyze|graph|convert|practice|bench` |
+
+
+## Programmatic Capability Matrix (`stepsolver.capabilities()`, v0.2.0)
+
+Call `stepsolver.capabilities()` (schema [`capabilities.schema.json`](schemas/capabilities.schema.json)) to inspect `schema_version`, `engine_version` (`0.2.0`), `DEFAULT_ISOLATED_LIMITS`, and the 41 boolean `features` flags enforced by executable test probes:
+
+- **Enabled (`true`) in `0.2.0`**: `arith`, `fraction`, `power`, `root`, `pi_e`, `infinity`, `abs`, `factorial`, `inequality`, `equation`, `system`, `log`, `ln_exp`, `trig`, `trig_inverse`, `subscript`, `limit`, `limit_one_sided`, `derivative`, `derivative_var`, `derivative_nth`, `integral`, `integral_definite`, `sum`, `ode`, `combinatorics`, `complex`, `matrix`, `determinant`.
+- **Disabled (`false`) in `0.2.0` (fail cleanly as `ParseError` or typed `UnsolvedResult`)**: `mixed_number`, `percent`, `degrees`, `dms`, `function_def`, `sign`, `list`, `sequence`, `conjugate`, plus canonical closed-form rewrites for `trig_reciprocal`, `hyperbolic`, and `hyperbolic_inverse`.

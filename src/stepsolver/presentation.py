@@ -134,6 +134,7 @@ class SolvePayload:
     reason: str | None
     steps: tuple[StepPayload, ...]
     reason_code: str | None = None
+    subexpression: str | None = None
     explanation_completeness: ExplanationCompleteness = ExplanationCompleteness.partial
     matrix_data: MatrixPayload | None = None
     scenes: tuple[dict[str, object], ...] = ()
@@ -326,7 +327,7 @@ def preview_payload(result: SolveResult) -> PreviewPayload:
             result_latex=r"\text{Undefined}",
             alternative_latex=None,
             reason=result.reason,
-            reason_code=None,
+            reason_code=getattr(result, "reason_code", None),
         )
     if isinstance(result, SingularMatrixResult):
         return PreviewPayload(
@@ -394,12 +395,15 @@ def solve_payload(result: SolveResult, *, include_scenes: bool = False) -> Solve
             explanation_completeness=completeness,
         )
     if isinstance(result, UndefinedResult):
+        subexpr = getattr(result, "subexpression", None)
         return SolvePayload(
             status="undefined",
             source=result.query.source,
             formatted_ascii=format_ascii(result),
             result_latex=r"\text{Undefined}",
             reason=result.reason,
+            reason_code=getattr(result, "reason_code", None),
+            subexpression=format_expression(subexpr) if subexpr is not None else None,
             steps=steps,
             explanation_completeness=completeness,
         )

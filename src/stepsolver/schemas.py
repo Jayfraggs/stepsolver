@@ -64,16 +64,20 @@ def error_payload(
     message: str,
     *,
     detail: str | None = None,
+    position: int | None = None,
 ) -> dict[str, object]:
     """Build a versioned structured error payload with stable machine-readable code."""
+    err: dict[str, object] = {
+        "code": code,
+        "message": message,
+        "detail": detail,
+    }
+    if position is not None:
+        err["position"] = position
     return {
         "schema_version": SCHEMA_VERSION,
         "ok": False,
-        "error": {
-            "code": code,
-            "message": message,
-            "detail": detail,
-        },
+        "error": err,
     }
 
 
@@ -111,6 +115,7 @@ JSON_SCHEMAS: dict[str, dict[str, object]] = {
             "result_latex": {"type": ["string", "null"]},
             "reason": {"type": ["string", "null"]},
             "reason_code": {"type": ["string", "null"]},
+            "subexpression": {"type": ["string", "null"]},
             "explanation_completeness": {
                 "type": "string",
                 "enum": ["complete", "partial", "answer_only", "not_requested"],
@@ -231,7 +236,24 @@ JSON_SCHEMAS: dict[str, dict[str, object]] = {
                     "code": {"type": "string"},
                     "message": {"type": "string"},
                     "detail": {"type": ["string", "null"]},
+                    "position": {"type": ["integer", "null"]},
                 },
+            },
+        },
+    ),
+    "capabilities": _schema_doc(
+        "StepSolver Capabilities",
+        ["schema_version", "engine_version", "limits", "features"],
+        {
+            "schema_version": {"type": "integer", "const": SCHEMA_VERSION},
+            "engine_version": {"type": "string"},
+            "limits": {
+                "type": "object",
+                "additionalProperties": {"type": "integer"},
+            },
+            "features": {
+                "type": "object",
+                "additionalProperties": {"type": "boolean"},
             },
         },
     ),

@@ -107,6 +107,65 @@ _SUPPORTED_FUNCTION_NAMES: frozenset[str] = frozenset(
 _ABSTRACT_FUNCTION_NAMES: frozenset[str] = frozenset("abcdfghjklmnopqrstuvwxyz")
 
 
+_FUNCTION_ALIAS_HINTS: dict[str, tuple[str, ...]] = {
+    "arcsin": ("asin",),
+    "arccos": ("acos",),
+    "arctan": ("atan",),
+    "arccsc": ("acsc",),
+    "arcsec": ("asec",),
+    "arccot": ("acot",),
+    "arsinh": ("asinh",),
+    "arcsinh": ("asinh",),
+    "arcosh": ("acosh",),
+    "arccosh": ("acosh",),
+    "artanh": ("atanh",),
+    "arctanh": ("atanh",),
+    "cosec": ("csc",),
+    "lg": ("log",),
+    "ncr": ("combinations",),
+    "choose": ("combinations",),
+    "npr": ("permutations",),
+    "sgn": ("sign", "abs"),
+}
+
+
+def _levenshtein(left: str, right: str) -> int:
+    if len(left) < len(right):
+        return _levenshtein(right, left)
+    previous = list(range(len(right) + 1))
+    for i, c1 in enumerate(left, 1):
+        current = [i]
+        for j, c2 in enumerate(right, 1):
+            cost = 0 if c1 == c2 else 1
+            current.append(min(current[-1] + 1, previous[j] + 1, previous[j - 1] + cost))
+        previous = current
+    return previous[-1]
+
+
+def suggest_supported_functions(name: str, *, limit: int = 3) -> tuple[str, ...]:
+    """Suggest supported function or operation names close to an unrecognized name."""
+    low = name.lower()
+    alias_hits = _FUNCTION_ALIAS_HINTS.get(low, ())
+    candidates = sorted(
+        {*_SUPPORTED_FUNCTION_NAMES, *(op.value for op in Operation)} - {"Derivative"}
+    )
+    scored: list[tuple[int, int, str]] = []
+    for cand in candidates:
+        cand_low = cand.lower()
+        dist = _levenshtein(low, cand_low)
+        prefix = 0 if (cand_low.startswith(low) or low.startswith(cand_low)) else 1
+        if dist <= 2 or prefix == 0:
+            scored.append((dist, prefix, cand))
+    scored.sort()
+    ordered: list[str] = []
+    for suggestion in (*alias_hits, *(item[2] for item in scored)):
+        if suggestion not in ordered:
+            ordered.append(suggestion)
+        if len(ordered) >= limit:
+            break
+    return tuple(ordered)
+
+
 def unsupported_function_name(
     expression: Expression,
     *,

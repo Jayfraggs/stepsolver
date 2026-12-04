@@ -1,6 +1,6 @@
 [project]
 name = "stepsolver"
-version = "0.1.0"
+version = "0.2.0"
 description = "Strictly typed step-by-step symbolic mathematics solver."
 readme = "README.md"
 license = "MIT"

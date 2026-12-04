@@ -17,6 +17,7 @@ from stepsolver.ast import (
     FunctionCall,
     Identifier,
     Number,
+    OpaqueExpression,
     Operation,
     Query,
     SequenceExpression,
@@ -95,6 +96,7 @@ from stepsolver.results import (
     ParametricSolutionSet,
     PolarComplexNumber,
     PolynomialDivisionResult,
+    ReasonCode,
     SequenceValue,
     SingularMatrixResult,
     SolutionSet,
@@ -126,6 +128,44 @@ if TYPE_CHECKING:
         StepCheckResult,
     )
 
+_MAX_INPUT_CHARS = 8_192
+_MAX_NESTING_DEPTH = 200
+
+
+def _exceeds_direct_limits(source: str) -> str | None:
+    """Return a user-readable reason if a non-empty string violates size or nesting caps."""
+    if not source.strip():
+        return None
+    if len(source) > _MAX_INPUT_CHARS:
+        return (
+            f"Input exceeds the {_MAX_INPUT_CHARS}-character complexity limit "
+            f"(got {len(source)} characters)."
+        )
+    depth = 0
+    for ch in source:
+        if ch in "([{":
+            depth += 1
+            if depth > _MAX_NESTING_DEPTH:
+                return f"Input exceeds the {_MAX_NESTING_DEPTH}-level nesting depth limit."
+        elif ch in ")]}":
+            depth = max(0, depth - 1)
+    return None
+
+
+def _limit_exceeded_result(source: str, reason: str) -> UnsolvedResult:
+    """Construct a typed UnsolvedResult when size or nesting limits are exceeded."""
+    query = Query(
+        operation=Operation.SIMPLIFY,
+        arguments=(OpaqueExpression(text=source[:120]),),
+        source=source,
+    )
+    return UnsolvedResult(
+        query=query,
+        reason=reason,
+        reason_code=ReasonCode.LIMIT_EXCEEDED,
+        steps=(),
+    )
+
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Solver:
@@ -146,7 +186,16 @@ class Solver:
         Omitting it preserves the documented per-operation default.
         """
         t0 = time.perf_counter()
-        query = parse(problem) if isinstance(problem, str) else problem
+        if isinstance(problem, str):
+            limit_reason = _exceeds_direct_limits(problem)
+            if limit_reason is not None:
+                return _limit_exceeded_result(problem, limit_reason)
+            try:
+                query = parse(problem)
+            except RecursionError:
+                return _limit_exceeded_result(problem, "Input exceeds the parser recursion limit.")
+        else:
+            query = problem
         eff_domain = (
             domain if domain is not None else (options.domain if options is not None else None)
         )
@@ -245,11 +294,18 @@ class Solver:
         if method is not None:
             from stepsolver.methods import MethodRegistry
 
-            query = (
-                parse(problem_or_result)
-                if isinstance(problem_or_result, str)
-                else problem_or_result
-            )
+            if isinstance(problem_or_result, str):
+                limit_reason = _exceeds_direct_limits(problem_or_result)
+                if limit_reason is not None:
+                    return _limit_exceeded_result(problem_or_result, limit_reason)
+                try:
+                    query = parse(problem_or_result)
+                except RecursionError:
+                    return _limit_exceeded_result(
+                        problem_or_result, "Input exceeds the parser recursion limit."
+                    )
+            else:
+                query = problem_or_result
             derivation = MethodRegistry.with_defaults().derive(query, method)
             return derivation.result
         return self.solve(problem_or_result, options=options)

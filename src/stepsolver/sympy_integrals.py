@@ -224,3 +224,83 @@ def match_sine_square_root_integral(
         piece_values=values,
         value=sp.simplify(sum(values, start=sp.Integer(0))),
     )
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class InverseSecantIntegral:
+    """Real-domain ``c / (u * sqrt(u^2 - k^2))`` antiderivative via ``asec(|u|/k)``."""
+
+    linear_factor: sp.Basic
+    radicand: sp.Basic
+    antiderivative: sp.Basic
+    result: sp.Basic
+
+
+_QUADRATIC_DEGREE = 2
+
+
+def _extract_linear_and_radicand(
+    denominator: sp.Basic,
+    variable: sp.Symbol,
+) -> tuple[sp.Poly, sp.Poly] | None:
+    """Split a denominator into a degree-1 linear factor and degree-2 square-root radicand."""
+    sqrt_factors: list[sp.Basic] = []
+    other_factors: list[sp.Basic] = []
+    for factor in denominator.as_ordered_factors():
+        if (
+            factor.func is sp.Pow
+            and len(factor.args) == _POWER_ARITY
+            and factor.args[1] == sp.Rational(1, 2)
+        ):
+            sqrt_factors.append(factor.args[0])
+        else:
+            other_factors.append(factor)
+    if len(sqrt_factors) != 1 or not other_factors:
+        return None
+    linear_part = other_factors[0] if len(other_factors) == 1 else sp.Mul(*other_factors)
+    try:
+        rad_poly = sp.Poly(sqrt_factors[0], variable)
+        lin_poly = sp.Poly(linear_part, variable)
+    except sp.PolynomialError:
+        return None
+    if rad_poly.degree() != _QUADRATIC_DEGREE or lin_poly.degree() != 1:
+        return None
+    return lin_poly, rad_poly
+
+
+def match_inverse_secant_integral(
+    integrand: sp.Basic,
+    variable: sp.Symbol,
+) -> InverseSecantIntegral | None:
+    """Match ``c / (linear * sqrt(quadratic))`` yielding ``asec(|u| / k) + C``."""
+    numerator, denominator = sp.fraction(sp.together(integrand))
+    if numerator.has(variable) or numerator.is_real is not True:
+        return None
+    extracted = _extract_linear_and_radicand(denominator, variable)
+    if extracted is None:
+        return None
+    lin_poly, rad_poly = extracted
+    a_coef, b_coef, c_coef = rad_poly.all_coeffs()
+    if a_coef.is_real is not True or a_coef.is_positive is not True:
+        return None
+    lin_slope = lin_poly.coeff_monomial(variable)
+    shift = sp.simplify(b_coef / (2 * a_coef))
+    k_sq = sp.simplify(shift * shift * a_coef - c_coef)
+    if (
+        sp.simplify(lin_poly.coeff_monomial(1) / lin_slope - shift) != sp.Integer(0)
+        or k_sq.is_real is not True
+        or k_sq.is_positive is not True
+    ):
+        return None
+    u_expr = sp.expand(sp.sqrt(a_coef) * (variable + shift))
+    k_expr = sp.sqrt(k_sq)
+    scale = sp.simplify(numerator / (lin_slope * k_expr))
+    antiderivative = sp.asec(sp.Abs(u_expr) / k_expr if k_expr != sp.Integer(1) else sp.Abs(u_expr))
+    if scale != sp.Integer(1):
+        antiderivative = sp.Mul(scale, antiderivative, evaluate=False)
+    return InverseSecantIntegral(
+        linear_factor=lin_poly.as_expr(),
+        radicand=rad_poly.as_expr(),
+        antiderivative=antiderivative,
+        result=sp.Add(antiderivative, sp.Symbol("C"), evaluate=False),
+    )

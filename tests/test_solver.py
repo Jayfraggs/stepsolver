@@ -205,9 +205,12 @@ def test_unknown_function_calls_are_rejected_before_verification(
     solver: Solver,
     query: str,
 ) -> None:
-    """An unrecognized call must not be echoed back as a checked exact answer."""
-    with pytest.raises(QueryError, match="frobnicate"):
-        solver.solve(query)
+    """An unrecognized call must return typed UnsolvedResult, never echo back as exact."""
+    result = solver.solve(query)
+    assert isinstance(result, UnsolvedResult)
+    assert result.reason_code == "unsupported_function"
+    assert "frobnicate" in result.reason
+    assert result.steps == ()
 
 
 def test_missing_target_variable_is_a_typed_query_error(solver: Solver) -> None:
@@ -1181,16 +1184,19 @@ def test_restricted_domain_identity_is_not_overclaimed(solver: Solver) -> None:
     assert "Result: all real numbers" not in format_ascii(result)
 
 
-@pytest.mark.parametrize("query", ["solve(x <= x,x)", "solve(x != x,x)"])
-def test_identical_relations_without_equality_stay_honestly_unsolved(
+@pytest.mark.parametrize(
+    ("query", "expected_fragment"),
+    [("solve(x <= x,x)", "all real numbers"), ("solve(x != x,x)", "No solution")],
+)
+def test_identical_relations_without_equality(
     solver: Solver,
     query: str,
+    expected_fragment: str,
 ) -> None:
-    """A relation comparing identical expressions is not the same case as an equation."""
+    """Identical non-equality relations resolve cleanly to all reals or no solution."""
     result = solver.solve(query)
-    assert isinstance(result, UnsolvedResult)
-    assert "truth set" in result.reason
-    assert "Result: all real numbers" not in format_ascii(result)
+    assert isinstance(result, ExactResult)
+    assert expected_fragment in format_ascii(result)
 
 
 def test_denominator_restrictions_are_explicit_and_filter_candidates(

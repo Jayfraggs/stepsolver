@@ -6,6 +6,7 @@ from stepsolver.ast import (
     Operation,
     Query,
 )
+from stepsolver.domain_rules import verify_antiderivative_on_real_intervals
 from stepsolver.errors import BackendError
 from stepsolver.results import (
     Verification,
@@ -67,31 +68,7 @@ class SympyVerifier:
         if operation is Operation.INTEGRATE and len(query.arguments) == 2:
             if not isinstance(backend_value, sp.Basic):
                 raise BackendError("antiderivative verification requires a scalar result")
-            variable = self._converter.to_sympy(query.arguments[1])
-            integrand = self._converter.to_sympy(query.arguments[0])
-            derivative = sp.diff(backend_value, variable)
-            if not expressions_equivalent(derivative, integrand):
-                if not (
-                    isinstance(variable, sp.Symbol)
-                    and variable.is_real is True
-                    and self._differentiates_away_from_real_poles(
-                        integrand,
-                        backend_value,
-                        variable,
-                    )
-                ):
-                    raise BackendError("the antiderivative failed differentiation verification")
-                return Verification(
-                    method=VerificationMethod.DIFFERENTIATION,
-                    detail=(
-                        "Differentiating the result recovers the integrand on every real "
-                        "interval separated by the excluded values."
-                    ),
-                )
-            return Verification(
-                method=VerificationMethod.DIFFERENTIATION,
-                detail="Differentiating the result recovered the original integrand.",
-            )
+            return self._verify_indefinite_integral(query, backend_value)
         if operation in {
             Operation.GCD,
             Operation.LCM,
@@ -108,6 +85,53 @@ class SympyVerifier:
         return Verification(
             method=VerificationMethod.BACKEND_IDENTITY,
             detail="The exact operation completed and crossed the validated typed boundary.",
+        )
+
+    def _verify_indefinite_integral(
+        self,
+        query: Query,
+        backend_value: sp.Basic,
+    ) -> Verification:
+        """Verify an antiderivative on certified real intervals or symbolically."""
+        variable = self._converter.to_sympy(query.arguments[1])
+        integrand = self._converter.to_sympy(query.arguments[0])
+        if isinstance(variable, sp.Symbol) and integrand.free_symbols <= {variable}:
+            interval_check = verify_antiderivative_on_real_intervals(
+                integrand,
+                backend_value,
+                variable,
+            )
+            if interval_check is not None:
+                return Verification(
+                    method=VerificationMethod.DIFFERENTIATION,
+                    detail=(
+                        f"Differentiating this antiderivative agrees with the integrand "
+                        f"across {interval_check.sample_count} certified sample points on "
+                        f"{interval_check.intervals_text}."
+                    ),
+                )
+        derivative = sp.diff(backend_value, variable)
+        if not expressions_equivalent(derivative, integrand):
+            if not (
+                isinstance(variable, sp.Symbol)
+                and variable.is_real is True
+                and self._differentiates_away_from_real_poles(
+                    integrand,
+                    backend_value,
+                    variable,
+                )
+            ):
+                raise BackendError("the antiderivative failed differentiation verification")
+            return Verification(
+                method=VerificationMethod.DIFFERENTIATION,
+                detail=(
+                    "Differentiating the result recovers the integrand on every real "
+                    "interval separated by the excluded values."
+                ),
+            )
+        return Verification(
+            method=VerificationMethod.DIFFERENTIATION,
+            detail="Differentiating the result recovered the original integrand.",
         )
 
     @staticmethod

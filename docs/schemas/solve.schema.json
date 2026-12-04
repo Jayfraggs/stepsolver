@@ -50,6 +50,12 @@
         "null"
       ]
     },
+    "subexpression": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "explanation_completeness": {
       "type": "string",
       "enum": [

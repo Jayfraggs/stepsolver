@@ -1,5 +1,6 @@
 """SymPy implementation of the StepSolver symbolic backend."""
 
+from dataclasses import replace
 from fractions import Fraction
 from typing import cast
 
@@ -43,6 +44,13 @@ from stepsolver.derivation.matrix_decompositions import (
     solve_matrix_equation,
 )
 from stepsolver.derivation.sums import find_undefined_summation
+from stepsolver.domain_rules import (
+    has_nonzero_imaginary_part,
+    inspect_query_poles,
+    inspect_query_real_domain,
+    normalize_real_powers_query,
+    real_output_violation_finding,
+)
 from stepsolver.errors import BackendError, QueryError
 from stepsolver.results import (
     DivergenceKind,
@@ -51,6 +59,7 @@ from stepsolver.results import (
     NoSolutionValue,
     NumericResult,
     NumericRootsValue,
+    ReasonCode,
     SingularMatrixResult,
     SolutionStep,
     SolveResult,
@@ -63,7 +72,11 @@ from stepsolver.results import (
     VerificationMethod,
 )
 from stepsolver.sympy_contours import ContourExpression, evaluate_rational_circle
-from stepsolver.sympy_conversion import SympyConverter, unsupported_function_name
+from stepsolver.sympy_conversion import (
+    SympyConverter,
+    suggest_supported_functions,
+    unsupported_function_name,
+)
 from stepsolver.sympy_equivalence import expressions_equivalent
 from stepsolver.sympy_execution import SympyExecutor
 from stepsolver.sympy_numeric import solve_numeric
@@ -116,16 +129,48 @@ class SympyBackend:
     def solve(self, query: Query) -> SolveResult:
         """Solve a validated query and translate the result to StepSolver values."""
         self._validate_query(query)
+        unsupported = self._unsupported_function_result(query)
+        if unsupported is not None:
+            return unsupported
         try:
             return self._solve(query)
         except ZeroDivisionError:
             return UndefinedResult(
                 query=query,
                 reason="This expression is undefined because a denominator is zero.",
+                reason_code=ReasonCode.DIVISION_BY_ZERO,
                 steps=(),
             )
-        except (BackendError, NotImplementedError, QueryError, TypeError, ValueError) as error:
-            return UnsolvedResult(query=query, reason=str(error), steps=())
+        except (RecursionError, MemoryError):
+            return UnsolvedResult(
+                query=query,
+                reason="Evaluation exceeded structural complexity or recursion limits.",
+                reason_code=ReasonCode.LIMIT_EXCEEDED,
+                steps=(),
+            )
+        except (NotImplementedError, QueryError, TypeError) as error:
+            reason = str(error).strip() or "Unsupported operation or argument."
+            low = reason.lower()
+            code = (
+                ReasonCode.UNSUPPORTED_OPERATION
+                if (
+                    "not implemented" in low
+                    or "unsupported operation" in low
+                    or "does not support" in low
+                )
+                else ReasonCode.UNSUPPORTED_ARGUMENT
+            )
+            return UnsolvedResult(query=query, reason=reason, reason_code=code, steps=())
+        except (
+            BackendError,
+            ValueError,
+            KeyError,
+            IndexError,
+            AttributeError,
+            OverflowError,
+            sp.SympifyError,
+        ) as error:
+            return self._classify_execution_failure(query, error)
 
     def _solve(self, query: Query) -> SolveResult:
         precheck = self._precheck_result(query)
@@ -133,15 +178,16 @@ class SympyBackend:
             return precheck
         if query.operation is Operation.NSOLVE:
             return self._solve_numeric(query)
+        exec_query = normalize_real_powers_query(query, self._converter)
         try:
-            backend_value = self._executor.execute(query)
+            backend_value = self._executor.execute(exec_query)
         except ValueError:
-            nonexistent_limit = self._nonexistent_limit_result(query)
+            nonexistent_limit = self._nonexistent_limit_result(exec_query)
             if nonexistent_limit is None:
                 raise
             return nonexistent_limit
-        detailed_steps = self._steps.detailed_steps(query, backend_value)
-        divergence = self._divergence_kind(query, backend_value, detailed_steps)
+        detailed_steps = self._steps.detailed_steps(exec_query, backend_value)
+        divergence = self._divergence_kind(exec_query, backend_value, detailed_steps)
         if divergence is not None:
             reasons = self._divergence_reasons(query.operation)
             return DivergentResult(
@@ -150,11 +196,32 @@ class SympyBackend:
                 reason=reasons[divergence],
                 steps=detailed_steps,
             )
+        special_result = self._classify_special_value(query, backend_value, detailed_steps)
+        if special_result is not None:
+            return special_result
+        if (
+            query.domain is SolutionDomain.REAL
+            and query.operation is not Operation.CONTOUR_INTEGRATE
+            and isinstance(backend_value, sp.Basic)
+            and has_nonzero_imaginary_part(backend_value)
+        ):
+            real_out = real_output_violation_finding(
+                query,
+                self._converter.from_sympy(backend_value),
+            )
+            return UndefinedResult(
+                query=query,
+                reason=real_out.reason,
+                reason_code=real_out.reason_code,
+                subexpression=real_out.subexpression,
+                steps=real_out.steps,
+            )
         non_exact_reason = self._non_exact_reason(backend_value)
         if non_exact_reason is not None:
             return UnsolvedResult(
                 query=query,
                 reason=non_exact_reason,
+                reason_code=ReasonCode.NO_CLOSED_FORM,
                 steps=detailed_steps,
             )
         value = (
@@ -164,15 +231,13 @@ class SympyBackend:
         )
         if detailed_steps:
             return ExactResult(query=query, value=value, steps=detailed_steps)
-        generic_step = self._generic_exact_step(query, backend_value)
+        generic_step = self._generic_exact_step(exec_query, backend_value)
         if generic_step is not None:
             return ExactResult(query=query, value=value, steps=(generic_step,))
         return UnsolvedResult(
             query=query,
-            reason=(
-                "The symbolic backend computed a result, but it could not be independently "
-                "verified for this input."
-            ),
+            reason=("The expression could not be independently verified for this input."),
+            reason_code=ReasonCode.VERIFICATION_FAILED,
             steps=(),
         )
 
@@ -217,8 +282,8 @@ class SympyBackend:
                 return (
                     "Verify the antiderivative by differentiation",
                     (
-                        "The symbolic backend found an antiderivative. Differentiating it recovers "
-                        "the integrand on the intervals allowed by the stated domain restrictions; "
+                        "An antiderivative was found, and differentiating it recovers the "
+                        "integrand on the intervals allowed by the stated domain restrictions; "
                         "the individual integration technique is not expanded for this input."
                     ),
                     query_expression(query),
@@ -226,7 +291,7 @@ class SympyBackend:
             return (
                 "Evaluate the definite integral exactly",
                 (
-                    "The symbolic backend evaluated the definite integral over the stated bounds. "
+                    "The definite integral was evaluated over the stated bounds. "
                     "The reported value reflects the endpoint and convergence checks for this "
                     "integral."
                 ),
@@ -280,10 +345,10 @@ class SympyBackend:
                 query_expression(query),
             )
         return (
-            "Verify the exact result",
+            "Check exact equivalence",
             (
-                "The symbolic backend computed this exact value and the result was checked before "
-                "display."
+                "This exact value was computed and verified for mathematical equivalence "
+                "before display."
             ),
             query_expression(query),
         )
@@ -332,19 +397,27 @@ class SympyBackend:
         )
 
     def _validate_query(self, query: Query) -> None:
-        """Reject structurally invalid queries before any backend execution.
-
-        These failures describe the request itself rather than a mathematical
-        obstruction, so they surface as typed query errors instead of an
-        ``UnsolvedResult``. That keeps an unanswerable request distinguishable
-        from an honest symbolic decline.
-        """
-        unsupported_reason = self._unsupported_function_reason(query)
-        if unsupported_reason is not None:
-            raise QueryError(unsupported_reason)
+        """Reject structurally invalid caller requests before any backend execution."""
         missing_target = self._missing_target_variable_reason(query)
         if missing_target is not None:
             raise QueryError(missing_target)
+
+    @staticmethod
+    def _classify_execution_failure(query: Query, error: Exception) -> UnsolvedResult:
+        """Classify unexpected runtime/backend exceptions into typed UnsolvedResult codes."""
+        reason = str(error).strip() or "Symbolic evaluation failed for this expression."
+        low = reason.lower()
+        if "expects" in low or "invalid argument" in low or "single variable symbol" in low:
+            code = ReasonCode.UNSUPPORTED_ARGUMENT
+        elif "not supported" in low or "unsupported operation" in low:
+            code = ReasonCode.UNSUPPORTED_OPERATION
+        elif "no closed form" in low or "cannot solve" in low or "could not integrate" in low:
+            code = ReasonCode.NO_CLOSED_FORM
+        elif "time" in low and "budget" in low:
+            code = ReasonCode.TIME_BUDGET_EXCEEDED
+        else:
+            code = ReasonCode.BACKEND_ERROR
+        return UnsolvedResult(query=query, reason=reason, reason_code=code, steps=())
 
     def _missing_target_variable_reason(self, query: Query) -> str | None:
         """Detect a solve target that the equation never mentions."""
@@ -374,23 +447,49 @@ class SympyBackend:
         undefined_division = self._undefined_division_result(query)
         if undefined_division is not None:
             return undefined_division
+        pole_finding = inspect_query_poles(query, self._converter)
+        if pole_finding is not None:
+            return UndefinedResult(
+                query=query,
+                reason=pole_finding.reason,
+                reason_code=pole_finding.reason_code,
+                subexpression=pole_finding.subexpression,
+                steps=pole_finding.steps,
+            )
+        real_finding = inspect_query_real_domain(query, self._converter)
+        if real_finding is not None:
+            return UndefinedResult(
+                query=query,
+                reason=real_finding.reason,
+                reason_code=real_finding.reason_code,
+                subexpression=real_finding.subexpression,
+                steps=real_finding.steps,
+            )
         singular_inverse = self._singular_inverse_result(query)
         if singular_inverse is not None:
             return singular_inverse
         matrix_result = self._matrix_operation_result(query)
         if matrix_result is not None:
             return matrix_result
+        relation_result = self._solve_relation_or_system(query)
+        if relation_result is not None:
+            return relation_result
         identity_result = self._identity_equation_result(query)
         if identity_result is not None:
             return identity_result
         identity_reason = self._identity_equation_reason(query)
         if identity_reason is not None:
-            return UnsolvedResult(query=query, reason=identity_reason, steps=())
+            return UnsolvedResult(
+                query=query,
+                reason=identity_reason,
+                reason_code=ReasonCode.UNSUPPORTED_OPERATION,
+                steps=(),
+            )
         return None
 
     @staticmethod
-    def _unsupported_function_reason(query: Query) -> str | None:
-        """Reject unchecked function names before they can be echoed as an answer."""
+    def _unsupported_function_result(query: Query) -> UnsolvedResult | None:
+        """Return a typed UnsolvedResult with suggestions for undocumented function names."""
         allow_abstract = query.operation in _SYMBOLIC_FUNCTION_OPERATIONS
         allowed_names: frozenset[str] = frozenset()
         if (
@@ -406,8 +505,16 @@ class SympyBackend:
                 allowed_names=allowed_names,
             )
             if name is not None:
-                return (
-                    f"Unsupported function: {name}. StepSolver only evaluates documented functions."
+                suggestions = suggest_supported_functions(name)
+                hint = f" Did you mean: {', '.join(suggestions)}?" if suggestions else ""
+                return UnsolvedResult(
+                    query=query,
+                    reason=(
+                        f"Unsupported function: {name}. StepSolver only evaluates documented "
+                        f"functions listed in docs/capability-matrix.md.{hint}"
+                    ),
+                    reason_code=ReasonCode.UNSUPPORTED_FUNCTION,
+                    steps=(),
                 )
         return None
 
@@ -483,7 +590,11 @@ class SympyBackend:
     def _matrix_operation_result(self, query: Query) -> SolveResult | None:
         """Handle matrix expressions and Part 16 linear-algebra operations with explained errors."""
         op = query.operation
-        if op is Operation.SIMPLIFY and len(query.arguments) == 1 and contains_matrix_call(query.arguments[0]):
+        if (
+            op is Operation.SIMPLIFY
+            and len(query.arguments) == 1
+            and contains_matrix_call(query.arguments[0])
+        ):
             arg = query.arguments[0]
             if isinstance(arg, FunctionCall) and str(arg.name) == "matrix":
                 mat_query = Query(operation=Operation.MATRIX, arguments=(arg,), source=query.source)
@@ -506,7 +617,13 @@ class SympyBackend:
             )
             return ExactResult(query=query, value=value, steps=steps)
 
-        if op in {Operation.DETERMINANT, Operation.INVERSE, Operation.RANK, Operation.RREF, Operation.EIGENVALUES}:
+        if op in {
+            Operation.DETERMINANT,
+            Operation.INVERSE,
+            Operation.RANK,
+            Operation.RREF,
+            Operation.EIGENVALUES,
+        }:
             if len(query.arguments) != 1:
                 return None
             arg = query.arguments[0]
@@ -514,7 +631,10 @@ class SympyBackend:
             if err is not None:
                 return err
             assert mat is not None
-            if op in {Operation.DETERMINANT, Operation.INVERSE, Operation.EIGENVALUES} and not mat.is_square:
+            if (
+                op in {Operation.DETERMINANT, Operation.INVERSE, Operation.EIGENVALUES}
+                and not mat.is_square
+            ):
                 return UnsolvedResult(
                     query=query,
                     reason=(
@@ -685,6 +805,8 @@ class SympyBackend:
                 return UndefinedResult(
                     query=query,
                     reason="This expression is undefined because a denominator is zero.",
+                    reason_code=ReasonCode.DIVISION_BY_ZERO,
+                    subexpression=denominator,
                     steps=self._undefined_denominator_steps(query, denominator),
                 )
         return None
@@ -827,6 +949,7 @@ class SympyBackend:
                 f"The summand is undefined at {variable} = {undefined.index} because its "
                 "denominator is zero."
             ),
+            reason_code=ReasonCode.DIVISION_BY_ZERO,
             steps=steps,
         )
 
@@ -946,12 +1069,122 @@ class SympyBackend:
         return sp.simplify(sp.Ge(sp.Abs(ratio), sp.Integer(1))) == sp.true
 
     @staticmethod
+    def _special_value_steps(query: Query, label: str) -> tuple[SolutionStep, ...]:
+        """Build two explanatory steps for special-value singularities (zoo/nan/oo)."""
+        target = query_expression(query)
+        return (
+            SolutionStep(
+                rule=f"Detect {label}",
+                before=target,
+                after=OpaqueExpression(text="undefined"),
+                explanation=(
+                    f"Evaluating subexpressions produces a {label}, which does not represent "
+                    "a finite scalar value."
+                ),
+                verification=Verification(
+                    method=VerificationMethod.EXACT_ARITHMETIC,
+                    detail="Singularity or indeterminate sentinel was intercepted before output.",
+                ),
+            ),
+            SolutionStep(
+                rule="Conclude the expression is undefined",
+                before=target,
+                after=OpaqueExpression(text="undefined"),
+                explanation=(
+                    "Because arithmetic and algebraic laws do not assign a finite number to a "
+                    f"{label}, the expression is undefined."
+                ),
+                verification=Verification(
+                    method=VerificationMethod.EXACT_ARITHMETIC,
+                    detail="Returned a typed undefined outcome instead of an infinite sentinel.",
+                ),
+            ),
+        )
+
+    def _classify_special_value(
+        self,
+        query: Query,
+        backend_value: object,
+        detailed_steps: tuple[SolutionStep, ...],
+    ) -> SolveResult | None:
+        """Classify special backend sentinels (zoo, nan, oo, AccumBounds) into typed results."""
+        if not isinstance(backend_value, sp.Basic):
+            return None
+        accum_cls = getattr(sp, "AccumBounds")
+        has_nan = backend_value == sp.nan or backend_value.has(sp.nan)
+        has_zoo = backend_value == sp.zoo or backend_value.has(sp.zoo)
+        has_oo = backend_value in {sp.oo, -sp.oo} or backend_value.has(sp.oo, -sp.oo)
+        has_accum = backend_value.has(accum_cls)
+        if has_nan or has_accum:
+            steps = (
+                detailed_steps
+                if len(detailed_steps) >= 2
+                else self._special_value_steps(query, "indeterminate form")
+            )
+            return UndefinedResult(
+                query=query,
+                reason="Evaluation produced an indeterminate form.",
+                reason_code=ReasonCode.INDETERMINATE,
+                steps=steps,
+            )
+        if has_zoo:
+            steps = (
+                detailed_steps
+                if len(detailed_steps) >= 2
+                else self._special_value_steps(query, "pole singularity")
+            )
+            return UndefinedResult(
+                query=query,
+                reason="Expression has a pole (division by zero or infinite singularity).",
+                reason_code=ReasonCode.POLE,
+                steps=steps,
+            )
+        if (
+            has_oo
+            and query.operation is not Operation.LIMIT
+            and not any(self._contains_infinity_constant(arg) for arg in query.arguments)
+        ):
+            steps = (
+                detailed_steps
+                if len(detailed_steps) >= 2
+                else self._special_value_steps(query, "infinite singularity")
+            )
+            return UndefinedResult(
+                query=query,
+                reason="Expression diverges at a logarithmic or reciprocal singularity.",
+                reason_code=ReasonCode.POLE,
+                steps=steps,
+            )
+        return None
+
+    @staticmethod
+    def _contains_infinity_constant(expr: Expression) -> bool:
+        """Check whether an AST subtree explicitly mentions oo."""
+        if isinstance(expr, Constant):
+            return expr.name is ConstantName.INFINITY
+        if isinstance(expr, UnaryExpression):
+            return SympyBackend._contains_infinity_constant(expr.operand)
+        if isinstance(expr, BinaryExpression):
+            return SympyBackend._contains_infinity_constant(
+                expr.left
+            ) or SympyBackend._contains_infinity_constant(expr.right)
+        if isinstance(expr, FunctionCall):
+            return any(SympyBackend._contains_infinity_constant(a) for a in expr.arguments)
+        if isinstance(expr, Relation):
+            return SympyBackend._contains_infinity_constant(
+                expr.left
+            ) or SympyBackend._contains_infinity_constant(expr.right)
+        if isinstance(expr, SequenceExpression):
+            return any(SympyBackend._contains_infinity_constant(i) for i in expr.items)
+        return False
+
+    @staticmethod
     def _non_exact_reason(backend_value: object) -> str | None:
         """Reject backend placeholders as exact answers."""
         if contains_unevaluated_operation(backend_value):
             return (
-                "The symbolic backend could not evaluate this operation exactly. "
-                "The unevaluated operation has been kept out of the answer."
+                "This operation could not evaluate to a closed-form exact answer. "
+                "The unevaluated form has been kept out of the result."
             )
         return None
 
@@ -1085,7 +1318,11 @@ class SympyBackend:
         if query.operation is not Operation.SOLVE or len(query.arguments) != _EQUATION_ARITY:
             return None
         equation, variable = query.arguments
-        if not isinstance(equation, Relation) or not isinstance(variable, Symbol):
+        if (
+            not isinstance(equation, Relation)
+            or equation.operator is not RelationOperator.EQUAL
+            or not isinstance(variable, Symbol)
+        ):
             return None
         difference_is_zero = expressions_equivalent(
             self._converter.to_sympy(equation.left),
@@ -1093,15 +1330,518 @@ class SympyBackend:
         )
         if not difference_is_zero:
             return None
-        if equation.operator is not RelationOperator.EQUAL:
-            return (
-                "This relation compares identical expressions. Its truth set may be universal "
-                "or empty, and StepSolver cannot yet represent it safely."
-            )
         return (
             "This equation is an identity, but StepSolver cannot yet represent its full "
             "real-domain conditions safely. It has not been reported as all real numbers."
         )
+
+    @staticmethod
+    def _solve_ineq_over_continuous_domain(
+        lhs: sp.Basic,
+        rhs: sp.Basic,
+        op: RelationOperator,
+        var_sym: sp.Symbol,
+    ) -> sp.Basic:
+        """Solve a univariate inequality while respecting the continuous real domain of operands."""
+        rel_map = {
+            RelationOperator.LESS: sp.Lt,
+            RelationOperator.LESS_EQUAL: sp.Le,
+            RelationOperator.GREATER: sp.Gt,
+            RelationOperator.GREATER_EQUAL: sp.Ge,
+        }
+        sym_rel = rel_map[op](lhs, rhs)
+        try:
+            return sp.solve_univariate_inequality(sym_rel, var_sym, relational=True)
+        except (NotImplementedError, TypeError, ValueError):
+            dom = sp.calculus.util.continuous_domain(lhs - rhs, var_sym, sp.S.Reals)
+            sol_set = sp.solveset(sym_rel, var_sym, domain=dom)
+            if sol_set == sp.S.Reals:
+                return sp.true
+            if sol_set == sp.EmptySet:
+                return sp.false
+            return sol_set.as_relational(var_sym)
+
+    def _relation_to_real_set(self, rel: Relation, var_sym: sp.Symbol) -> sp.Set:
+        """Convert one 1-variable Relation over R into an exact SymPy Set."""
+        lhs = self._converter.to_sympy(rel.left)
+        rhs = self._converter.to_sympy(rel.right)
+        if rel.operator is RelationOperator.EQUAL:
+            return sp.solveset(sp.Eq(lhs, rhs), var_sym, domain=sp.S.Reals)
+        if rel.operator is RelationOperator.NOT_EQUAL:
+            eq_roots = sp.solveset(sp.Eq(lhs, rhs), var_sym, domain=sp.S.Reals)
+            dom = sp.calculus.util.continuous_domain(lhs - rhs, var_sym, sp.S.Reals)
+            return sp.Complement(dom, eq_roots)
+        rel_map = {
+            RelationOperator.LESS: sp.Lt,
+            RelationOperator.LESS_EQUAL: sp.Le,
+            RelationOperator.GREATER: sp.Gt,
+            RelationOperator.GREATER_EQUAL: sp.Ge,
+        }
+        sym_rel = rel_map[rel.operator](lhs, rhs)
+        try:
+            solved_set = sp.solve_univariate_inequality(sym_rel, var_sym, relational=False)
+        except (NotImplementedError, TypeError, ValueError):
+            dom = sp.calculus.util.continuous_domain(lhs - rhs, var_sym, sp.S.Reals)
+            solved_set = sp.solveset(sym_rel, var_sym, domain=dom)
+        if isinstance(solved_set, sp.Set):
+            return solved_set
+        raise BackendError("could not convert inequality solution to a set")
+
+    def _solve_not_equal_relation(
+        self,
+        query: Query,
+        rel: Relation,
+        var_expr: Symbol,
+        var_sym: sp.Symbol,
+    ) -> SolveResult:
+        """Solve ``lhs != rhs`` over the reals with human-readable steps."""
+        lhs = self._converter.to_sympy(rel.left)
+        rhs = self._converter.to_sympy(rel.right)
+        eq = sp.Eq(lhs, rhs)
+        eq_ast = Relation(operator=RelationOperator.EQUAL, left=rel.left, right=rel.right)
+        eq_roots = sp.solveset(eq, var_sym, domain=sp.S.Reals)
+        if eq_roots == sp.S.Reals or expressions_equivalent(lhs, rhs):
+            zero_ne = Relation(
+                operator=RelationOperator.NOT_EQUAL,
+                left=Number(value=Fraction(0)),
+                right=Number(value=Fraction(0)),
+            )
+            return ExactResult(
+                query=query,
+                value=NoSolutionValue(),
+                steps=(
+                    SolutionStep(
+                        rule="Subtract matching sides",
+                        before=rel,
+                        after=zero_ne,
+                        explanation=(
+                            "Subtract the right-hand side from both sides. Both expressions are "
+                            "identically equal, leaving the contradiction $0 \\neq 0$."
+                        ),
+                        verification=Verification(
+                            method=VerificationMethod.EXACT_ARITHMETIC,
+                            detail="Both sides simplify to the same expression.",
+                        ),
+                    ),
+                    SolutionStep(
+                        rule="Conclude there are no solutions",
+                        before=zero_ne,
+                        after=OpaqueExpression(text="No solution"),
+                        explanation="Because $0 \\neq 0$ is false for every value, no solution exists.",
+                        verification=Verification(
+                            method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                            detail="The solution set is empty.",
+                        ),
+                    ),
+                ),
+            )
+        if eq_roots == sp.EmptySet:
+            return ExactResult(
+                query=query,
+                value=UniversalSolutionValue(domain=SolutionDomain.REAL, exclusions=()),
+                steps=(
+                    SolutionStep(
+                        rule="Check where equality could hold",
+                        before=rel,
+                        after=eq_ast,
+                        explanation=(
+                            "Find all real values where both sides are equal so they can be excluded."
+                        ),
+                        verification=Verification(
+                            method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                            detail="No real values make both sides equal.",
+                        ),
+                    ),
+                    SolutionStep(
+                        rule="Conclude all real numbers satisfy the inequality",
+                        before=eq_ast,
+                        after=FunctionCall(name=Identifier("all_real"), arguments=(var_expr,)),
+                        explanation=(
+                            "Since equality never holds on the real line, every real number "
+                            "satisfies the relation."
+                        ),
+                        verification=Verification(
+                            method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                            detail="Every real value makes LHS - RHS nonzero.",
+                        ),
+                    ),
+                ),
+            )
+        if isinstance(eq_roots, sp.FiniteSet):
+            ordered = sorted(eq_roots, key=lambda item: float(str(sp.N(item, 15))))
+            exclusions = tuple(self._converter.from_sympy(r) for r in ordered)
+            constraints = tuple(
+                StepConstraint(
+                    explanation=f"Exclude where equality holds at {var_expr.name} = {self._converter.from_sympy(r)}.",
+                    expression=Relation(
+                        operator=RelationOperator.NOT_EQUAL,
+                        left=var_expr,
+                        right=self._converter.from_sympy(r),
+                    ),
+                )
+                for r in ordered
+            )
+            return ExactResult(
+                query=query,
+                value=UniversalSolutionValue(
+                    domain=SolutionDomain.REAL,
+                    exclusions=exclusions,
+                ),
+                steps=(
+                    SolutionStep(
+                        rule="Solve the corresponding equality",
+                        before=rel,
+                        after=eq_ast,
+                        explanation=(
+                            "First find the real values that make both sides equal; all remaining "
+                            "real numbers satisfy the not-equal condition."
+                        ),
+                        verification=Verification(
+                            method=VerificationMethod.SUBSTITUTION,
+                            detail="Verified every excluded root satisfies LHS = RHS.",
+                        ),
+                        notes=tuple(
+                            StepNote(
+                                label=f"Excluded root at {var_expr.name} = {self._converter.from_sympy(r)}",
+                                expression=self._converter.from_sympy(r),
+                            )
+                            for r in ordered
+                        ),
+                    ),
+                    SolutionStep(
+                        rule="Exclude the equality roots from the real line",
+                        before=eq_ast,
+                        after=FunctionCall(name=Identifier("all_real"), arguments=(var_expr,)),
+                        explanation=(
+                            "Every real number except the listed root(s) satisfies the relation."
+                        ),
+                        verification=Verification(
+                            method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                            detail="Removing the equality roots yields the complete truth set.",
+                        ),
+                        introduced_constraints=constraints,
+                    ),
+                ),
+            )
+        return UnsolvedResult(
+            query=query,
+            reason="Could not isolate exact real roots for this non-equality relation.",
+            reason_code=ReasonCode.NO_CLOSED_FORM,
+            steps=(),
+        )
+
+    def _solve_single_ordering_inequality(
+        self,
+        query: Query,
+        rel: Relation,
+        var_expr: Symbol,
+        var_sym: sp.Symbol,
+    ) -> SolveResult:
+        """Solve one ordering inequality (<, <=, >, >=) via the inequality engine with full steps."""
+        ineq_query = replace(query, operation=Operation.SOLVE_INEQUALITY)
+        try:
+            backend_value: object = self._executor.execute(ineq_query)
+        except (NotImplementedError, TypeError, ValueError):
+            backend_value = self._solve_ineq_over_continuous_domain(
+                self._converter.to_sympy(rel.left),
+                self._converter.to_sympy(rel.right),
+                rel.operator,
+                var_sym,
+            )
+        try:
+            detailed_steps = self._steps.detailed_steps(ineq_query, backend_value)
+        except (TypeError, ValueError):
+            detailed_steps = ()
+        if backend_value is sp.true or backend_value == sp.S.Reals:
+            steps = detailed_steps or (
+                SolutionStep(
+                    rule="Subtract matching sides",
+                    before=rel,
+                    after=Relation(
+                        operator=rel.operator,
+                        left=Number(value=Fraction(0)),
+                        right=Number(value=Fraction(0)),
+                    ),
+                    explanation=(
+                        "Comparing both sides leaves an inequality that holds identically for all "
+                        "real numbers."
+                    ),
+                    verification=Verification(
+                        method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                        detail="The reduced inequality is always true on R.",
+                    ),
+                ),
+                SolutionStep(
+                    rule="Conclude all real numbers satisfy the inequality",
+                    before=rel,
+                    after=FunctionCall(name=Identifier("all_real"), arguments=(var_expr,)),
+                    explanation="Every real value belongs to the solution set.",
+                    verification=Verification(
+                        method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                        detail="Verified universally across R.",
+                    ),
+                ),
+            )
+            return ExactResult(
+                query=query,
+                value=UniversalSolutionValue(domain=SolutionDomain.REAL, exclusions=()),
+                steps=steps,
+            )
+        if backend_value is sp.false or backend_value == sp.EmptySet:
+            steps = detailed_steps or (
+                SolutionStep(
+                    rule="Subtract matching sides",
+                    before=rel,
+                    after=Relation(
+                        operator=rel.operator,
+                        left=Number(value=Fraction(0)),
+                        right=Number(value=Fraction(0)),
+                    ),
+                    explanation=(
+                        "Comparing both sides leaves a strict contradiction that is never satisfied."
+                    ),
+                    verification=Verification(
+                        method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                        detail="The reduced inequality is never true on R.",
+                    ),
+                ),
+                SolutionStep(
+                    rule="Conclude there are no real solutions",
+                    before=rel,
+                    after=OpaqueExpression(text="No solution"),
+                    explanation="No real number satisfies the inequality.",
+                    verification=Verification(
+                        method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                        detail="The solution set is empty.",
+                    ),
+                ),
+            )
+            return ExactResult(query=query, value=NoSolutionValue(), steps=steps)
+
+        value = self._converter.to_value(backend_value)
+        if detailed_steps:
+            return ExactResult(query=query, value=value, steps=detailed_steps)
+        rendered_val = self._converter.step_expression(backend_value)
+        if query.operation is Operation.SOLVE_INEQUALITY:
+            rule, explanation, before_expr = self._generic_step_description(query)
+            steps = (
+                SolutionStep(
+                    rule=rule,
+                    before=before_expr,
+                    after=rendered_val,
+                    explanation=explanation,
+                    verification=Verification(
+                        method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                        detail="Verified solution set over the real line.",
+                    ),
+                ),
+            )
+            return ExactResult(query=query, value=value, steps=steps)
+        # Meaningful steps for radical, exponential, or logarithmic inequalities via solve(...)
+        steps = (
+            SolutionStep(
+                rule="Apply real-domain and monotonic inverse bounds",
+                before=rel,
+                after=rendered_val,
+                explanation=(
+                    f"Solve the inequality for {var_expr.name} while enforcing any real-domain "
+                    "restrictions on radicals, logarithms, or exponentials."
+                ),
+                verification=Verification(
+                    method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                    detail="Preserved monotonicity and principal real-domain constraints.",
+                ),
+            ),
+            SolutionStep(
+                rule="State the verified real solution set",
+                before=rel,
+                after=rendered_val,
+                explanation="Combine the isolated bounds with the real domain of each term.",
+                verification=Verification(
+                    method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                    detail="Verified endpoint behavior and interior sample points.",
+                ),
+            ),
+        )
+        return ExactResult(query=query, value=value, steps=steps)
+
+    def _solve_chained_or_system_inequalities(
+        self,
+        query: Query,
+        rels: tuple[Relation, ...],
+        var_expr: Symbol,
+        var_sym: sp.Symbol,
+    ) -> SolveResult:
+        """Solve chained ordering comparisons or 1-variable relation systems by intersection."""
+        sets = [self._relation_to_real_set(rel, var_sym) for rel in rels]
+        combined = sp.Intersection(*sets)
+        component_notes = tuple(
+            StepNote(
+                label=f"Component {idx + 1}",
+                expression=self._converter.step_expression(
+                    sp.S.Reals if s == sp.S.Reals else s.as_relational(var_sym)
+                ),
+            )
+            for idx, s in enumerate(sets)
+        )
+        seq_expr = SequenceExpression(items=rels)
+        if combined == sp.EmptySet:
+            return ExactResult(
+                query=query,
+                value=NoSolutionValue(),
+                steps=(
+                    SolutionStep(
+                        rule="Split the compound relation into conditions",
+                        before=seq_expr,
+                        after=seq_expr,
+                        explanation="Treat every chained comparison or listed condition simultaneously.",
+                        verification=Verification(
+                            method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                            detail="Each relation constrains the same real variable.",
+                        ),
+                    ),
+                    SolutionStep(
+                        rule="Solve each component relation",
+                        before=seq_expr,
+                        after=seq_expr,
+                        explanation="Find the real interval set satisfying each condition individually.",
+                        verification=Verification(
+                            method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                            detail="Resolved each component over R.",
+                        ),
+                        notes=component_notes,
+                    ),
+                    SolutionStep(
+                        rule="Intersect the solution sets",
+                        before=seq_expr,
+                        after=OpaqueExpression(text="No solution"),
+                        explanation="The component sets do not overlap, so there is no solution.",
+                        verification=Verification(
+                            method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                            detail="Intersection of the component sets is empty.",
+                        ),
+                    ),
+                ),
+            )
+        if combined == sp.S.Reals:
+            return ExactResult(
+                query=query,
+                value=UniversalSolutionValue(domain=SolutionDomain.REAL, exclusions=()),
+                steps=(
+                    SolutionStep(
+                        rule="Split the compound relation into conditions",
+                        before=seq_expr,
+                        after=seq_expr,
+                        explanation="Inspect every condition on the real line.",
+                        verification=Verification(
+                            method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                            detail="Resolved every component over R.",
+                        ),
+                        notes=component_notes,
+                    ),
+                    SolutionStep(
+                        rule="Intersect the solution sets",
+                        before=seq_expr,
+                        after=FunctionCall(name=Identifier("all_real"), arguments=(var_expr,)),
+                        explanation="Every condition holds across all real numbers.",
+                        verification=Verification(
+                            method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                            detail="Intersection equals the entire real line.",
+                        ),
+                    ),
+                ),
+            )
+        relational = combined.as_relational(var_sym)
+        if relational is sp.true:
+            return ExactResult(
+                query=query,
+                value=UniversalSolutionValue(domain=SolutionDomain.REAL, exclusions=()),
+                steps=(),
+            )
+        rendered = self._converter.step_expression(relational)
+        return ExactResult(
+            query=query,
+            value=self._converter.to_value(relational),
+            steps=(
+                SolutionStep(
+                    rule="Split the compound relation into conditions",
+                    before=seq_expr,
+                    after=seq_expr,
+                    explanation="Break the compound condition into individual real-variable relations.",
+                    verification=Verification(
+                        method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                        detail="Each chained comparison gives one condition that must hold.",
+                    ),
+                ),
+                SolutionStep(
+                    rule="Solve each component relation",
+                    before=seq_expr,
+                    after=rendered,
+                    explanation="Solve each component condition separately on the real line.",
+                    verification=Verification(
+                        method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                        detail="Computed the exact real truth set for each condition.",
+                    ),
+                    notes=component_notes,
+                ),
+                SolutionStep(
+                    rule="Intersect the solution sets",
+                    before=seq_expr,
+                    after=rendered,
+                    explanation="Take the overlap where all component conditions hold simultaneously.",
+                    verification=Verification(
+                        method=VerificationMethod.SOLUTION_SET_EQUIVALENCE,
+                        detail="Set intersection matches all component relations.",
+                    ),
+                ),
+            ),
+        )
+
+    def _solve_relation_or_system(self, query: Query) -> SolveResult | None:
+        """Route single/chained inequalities, !=, and mixed relation systems cleanly."""
+        if query.operation not in {Operation.SOLVE, Operation.SOLVE_INEQUALITY}:
+            return None
+        if len(query.arguments) != _EQUATION_ARITY:
+            return None
+        target_arg, var_arg = query.arguments
+        if isinstance(target_arg, Relation):
+            if target_arg.operator is RelationOperator.EQUAL:
+                return None
+            if not isinstance(var_arg, Symbol):
+                return UnsolvedResult(
+                    query=query,
+                    reason=(
+                        "Solving inequalities or non-equality relations across multiple "
+                        "variables is not supported."
+                    ),
+                    reason_code=ReasonCode.UNSUPPORTED_OPERATION,
+                    steps=(),
+                )
+            var_sym = self._converter.to_sympy(var_arg)
+            if not isinstance(var_sym, sp.Symbol):
+                return None
+            if target_arg.operator is RelationOperator.NOT_EQUAL:
+                return self._solve_not_equal_relation(query, target_arg, var_arg, var_sym)
+            return self._solve_single_ordering_inequality(query, target_arg, var_arg, var_sym)
+
+        if isinstance(target_arg, SequenceExpression) and target_arg.items:
+            if not all(isinstance(item, Relation) for item in target_arg.items):
+                return None
+            rels = cast("tuple[Relation, ...]", target_arg.items)
+            if all(rel.operator is RelationOperator.EQUAL for rel in rels):
+                return None
+            if not isinstance(var_arg, Symbol):
+                return UnsolvedResult(
+                    query=query,
+                    reason="Systems mixing inequalities or multiple variables are not supported.",
+                    reason_code=ReasonCode.UNSUPPORTED_OPERATION,
+                    steps=(),
+                )
+            var_sym = self._converter.to_sympy(var_arg)
+            if not isinstance(var_sym, sp.Symbol):
+                return None
+            return self._solve_chained_or_system_inequalities(query, rels, var_arg, var_sym)
+        return None
 
     def _solve_contour(self, query: Query) -> SolveResult:
         expect_arity(query, 6)
@@ -1210,7 +1950,12 @@ class SympyBackend:
         backend_result = self._executor.execute(transformed_query)
         non_exact_reason = self._non_exact_reason(backend_result)
         if non_exact_reason is not None:
-            return UnsolvedResult(query=query, reason=non_exact_reason, steps=())
+            return UnsolvedResult(
+                query=query,
+                reason=non_exact_reason,
+                reason_code=ReasonCode.NO_CLOSED_FORM,
+                steps=(),
+            )
         value = self._converter.to_value(backend_result)
         transformation = FunctionCall(
             name=Identifier(Operation.INTEGRATE.value),

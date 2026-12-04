@@ -187,12 +187,30 @@ class _Parser:
             _TokenKind.GREATER: RelationOperator.GREATER,
             _TokenKind.GREATER_EQUAL: RelationOperator.GREATER_EQUAL,
         }
+        chainable = {
+            RelationOperator.LESS,
+            RelationOperator.LESS_EQUAL,
+            RelationOperator.GREATER,
+            RelationOperator.GREATER_EQUAL,
+        }
         operator = relation_operators.get(self._current.kind)
         if operator is None:
             return left
         self._advance()
         right = self._parse_additive()
-        return Relation(operator=operator, left=left, right=right)
+        first_rel = Relation(operator=operator, left=left, right=right)
+        if operator not in chainable:
+            return first_rel
+        chained: list[Relation] = [first_rel]
+        prev_right = right
+        while (next_op := relation_operators.get(self._current.kind)) in chainable:
+            self._advance()
+            next_right = self._parse_additive()
+            chained.append(Relation(operator=next_op, left=prev_right, right=next_right))
+            prev_right = next_right
+        if len(chained) == 1:
+            return first_rel
+        return SequenceExpression(items=tuple(chained))
 
     def _parse_additive(self) -> Expression:
         expression = self._parse_multiplicative()

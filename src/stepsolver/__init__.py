@@ -20,6 +20,7 @@ from stepsolver.ast import (
     SolutionDomain,
 )
 from stepsolver.backend import SymbolicBackend
+from stepsolver.capabilities import capabilities, get_engine_version
 from stepsolver.derivation.geometry_formulas import (
     GeometryFormula,
     get_geometry_formula,
@@ -196,6 +197,7 @@ from stepsolver.results import (
     ParametricSolutionSet,
     PolarComplexNumber,
     PolynomialDivisionResult,
+    ReasonCode,
     ScalarValue,
     SequenceValue,
     SignChartData,
@@ -249,6 +251,8 @@ from stepsolver.scenes import (
 from stepsolver.schemas import SCHEMA_VERSION, error_payload, sanitize_json_value
 from stepsolver.solver import Solver
 from stepsolver.sympy_backend import SympyBackend
+
+__version__ = get_engine_version()
 
 __all__ = [
     "CONVERGENCE_TEST_ORDER",
@@ -356,6 +360,7 @@ __all__ = [
     "QuadricInfo",
     "Query",
     "QueryError",
+    "ReasonCode",
     "RegionMask",
     "ScalarValue",
     "ScenePair",
@@ -396,11 +401,13 @@ __all__ = [
     "VerificationMethod",
     "Viewport",
     "VisualScene",
+    "__version__",
     "algebra_tiles_scene",
     "analyze_conic",
     "analyze_function",
     "bounded_solution",
     "build_step_animation",
+    "capabilities",
     "check_step",
     "classify_quadric",
     "clear_caches",

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import Enum, StrEnum
 from fractions import Fraction
 from typing import TYPE_CHECKING
 
@@ -13,6 +13,50 @@ from stepsolver.ast import SolutionDomain as SolutionDomain
 if TYPE_CHECKING:
     from stepsolver.ast import Expression, Query
     from stepsolver.scenes import VisualScene
+
+
+class ReasonCode(StrEnum):
+    """Typed machine-facing reason codes for non-exact solver results."""
+
+    UNSUPPORTED_FUNCTION = "unsupported_function"
+    UNSUPPORTED_OPERATION = "unsupported_operation"
+    UNSUPPORTED_ARGUMENT = "unsupported_argument"
+    NO_CLOSED_FORM = "no_closed_form"
+    VERIFICATION_FAILED = "verification_failed"
+    DOMAIN_UNDECIDABLE = "domain_undecidable"
+    SIGN_UNDECIDABLE = "sign_undecidable"
+    ZERO_UNDECIDABLE = "zero_undecidable"
+    TIMEOUT = "timeout"
+    LIMIT_EXCEEDED = "limit_exceeded"
+    BACKEND_ERROR = "backend_error"
+    # Existing / domain-specific codes preserved stably
+    TIME_BUDGET_EXCEEDED = "time_budget_exceeded"
+    INVALID_ARITY = "invalid_arity"
+    DIMENSION_MISMATCH = "dimension_mismatch"
+    INVALID_MATRIX = "invalid_matrix"
+    NON_SQUARE_MATRIX = "non_square_matrix"
+    INCONCLUSIVE = "inconclusive"
+    UNSUPPORTED = "unsupported"
+    INCOMPATIBLE_UNIT = "incompatible_unit"
+    NON_POSITIVE_DIMENSION = "non_positive_dimension"
+    INVALID_TRIANGLE = "invalid_triangle"
+    INVALID_ANGLE_SUM = "invalid_angle_sum"
+    DEGENERATE_POLYGON = "degenerate_polygon"
+    UNSUPPORTED_SHAPE = "unsupported_shape"
+    UNSUPPORTED_SHAPE_PARAMETERS = "unsupported_shape_parameters"
+    INVALID_ANGLE = "invalid_angle"
+    INVALID_PART = "invalid_part"
+    UNSUPPORTED_SOLID_PARAMETERS = "unsupported_solid_parameters"
+    UNKNOWN_FORMULA = "unknown_formula"
+    UNKNOWN_VARIABLE = "unknown_variable"
+    NO_POSITIVE_SOLUTION = "no_positive_solution"
+    ZERO_VECTOR = "zero_vector"
+    COLLINEAR_POINTS = "collinear_points"
+    # UndefinedResult reason codes
+    DOMAIN_VIOLATION = "domain_violation"
+    POLE = "pole"
+    DIVISION_BY_ZERO = "division_by_zero"
+    INDETERMINATE = "indeterminate"
 
 
 class VerificationMethod(Enum):
@@ -386,6 +430,8 @@ class UndefinedResult:
     query: Query
     reason: str
     steps: tuple[SolutionStep, ...]
+    reason_code: str | None = None
+    subexpression: Expression | None = None
 
     def to_payload(self, *, include_scenes: bool = False) -> dict[str, object]:
         """Serialize this undefined result into a versioned JSON dictionary."""

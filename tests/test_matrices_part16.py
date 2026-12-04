@@ -167,7 +167,10 @@ def test_transpose_trace_powers_and_matrix_payload(solver: Solver) -> None:
     p_neg = solver.matrix_power([[1, 2], [0, 1]], -2)
     assert isinstance(p_neg, ExactResult)
     assert isinstance(p_neg.value, MatrixValue)
-    assert _matrix_to_fracs(p_neg.value) == [[Fraction(1), Fraction(-4)], [Fraction(0), Fraction(1)]]
+    assert _matrix_to_fracs(p_neg.value) == [
+        [Fraction(1), Fraction(-4)],
+        [Fraction(0), Fraction(1)],
+    ]
 
     p_sing = solver.matrix_power([[1, 2], [2, 4]], -1)
     assert isinstance(p_sing, SingularMatrixResult)
@@ -191,9 +194,7 @@ def test_determinant_and_inverse_methods_registered_and_cross_validated(solver: 
     assert len(inv_derivs) >= _TWO
 
     # 4x4 matrix inverse uses Gauss-Jordan automatically.
-    inv4 = solver.matrix_inverse(
-        [[1, 0, 2, 0], [0, 1, 0, 1], [0, 0, 1, 0], [0, 0, 0, 2]]
-    )
+    inv4 = solver.matrix_inverse([[1, 0, 2, 0], [0, 1, 0, 1], [0, 0, 1, 0], [0, 0, 0, 2]])
     assert isinstance(inv4, ExactResult)
     assert isinstance(inv4.value, MatrixValue)
     assert any("augmented" in step.rule.lower() for step in inv4.steps)
@@ -214,7 +215,11 @@ def test_nullspace_lu_and_matrix_equations(solver: Solver) -> None:
     assert isinstance(l_val, MatrixValue)
     assert isinstance(u_val, MatrixValue)
     assert isinstance(p_val, MatrixValue)
-    a_fracs = [[Fraction(2), Fraction(1), Fraction(1)], [Fraction(4), Fraction(-6), Fraction(0)], [Fraction(-2), Fraction(7), Fraction(2)]]
+    a_fracs = [
+        [Fraction(2), Fraction(1), Fraction(1)],
+        [Fraction(4), Fraction(-6), Fraction(0)],
+        [Fraction(-2), Fraction(7), Fraction(2)],
+    ]
     assert _mat_mul_fracs(_matrix_to_fracs(p_val), a_fracs) == _mat_mul_fracs(
         _matrix_to_fracs(l_val), _matrix_to_fracs(u_val)
     )
@@ -222,7 +227,10 @@ def test_nullspace_lu_and_matrix_equations(solver: Solver) -> None:
     ax_unique = solver.matrix_solve_equation([[2, 1], [1, -1]], [[5, 3], [1, 0]])
     assert isinstance(ax_unique, ExactResult)
     assert isinstance(ax_unique.value, MatrixValue)
-    assert _matrix_to_fracs(ax_unique.value) == [[Fraction(2), Fraction(1)], [Fraction(1), Fraction(1)]]
+    assert _matrix_to_fracs(ax_unique.value) == [
+        [Fraction(2), Fraction(1)],
+        [Fraction(1), Fraction(1)],
+    ]
 
     ax_none = solver.matrix_solve_equation([[1, 1], [1, 1]], [[1], [2]])
     assert isinstance(ax_none, ExactResult)
@@ -389,9 +397,7 @@ def test_compound_matrix_expressions_and_error_branches(solver: Solver) -> None:
     assert isinstance(nested_scalar, ExactResult)
     assert _scalar_from_result(nested_scalar) == Fraction(23)
 
-    det_nested = solver.solve(
-        "det(matrix([[1, 2], [3, 4]]) * transpose(matrix([[1, 0], [2, 1]])))"
-    )
+    det_nested = solver.solve("det(matrix([[1, 2], [3, 4]]) * transpose(matrix([[1, 0], [2, 1]])))")
     assert isinstance(det_nested, ExactResult)
     assert _scalar_from_result(det_nested) == Fraction(-2)
 
@@ -458,9 +464,7 @@ def test_compound_matrix_expressions_and_error_branches(solver: Solver) -> None:
         assert isinstance(err, UnsolvedResult)
         assert err.reason_code == expected_code
 
-    sing_nested = solver.solve(
-        "inverse(matrix([[1, 2], [2, 4]])) * matrix([[1, 0], [0, 1]])"
-    )
+    sing_nested = solver.solve("inverse(matrix([[1, 2], [2, 4]])) * matrix([[1, 0], [0, 1]])")
     assert isinstance(sing_nested, SingularMatrixResult)
 
     non_sq_pow = solver.matrix_power([[1, 2, 3], [4, 5, 6]], 2)
@@ -495,7 +499,12 @@ def test_decomposition_and_system_edge_branches(solver: Solver) -> None:
 
     converter = SympyConverter()
     non_sq_rr = determinant_row_reduction_steps(
-        sp.Matrix([[sp.Integer(1), sp.Integer(2), sp.Integer(3)], [sp.Integer(4), sp.Integer(5), sp.Integer(6)]]),
+        sp.Matrix(
+            [
+                [sp.Integer(1), sp.Integer(2), sp.Integer(3)],
+                [sp.Integer(4), sp.Integer(5), sp.Integer(6)],
+            ]
+        ),
         converter,
     )
     assert isinstance(non_sq_rr, MatrixEvalFailure)
@@ -510,7 +519,12 @@ def test_decomposition_and_system_edge_branches(solver: Solver) -> None:
     assert isinstance(inv_swap.value, MatrixValue)
 
     non_sq_gj = inverse_gauss_jordan_steps(
-        sp.Matrix([[sp.Integer(1), sp.Integer(2), sp.Integer(3)], [sp.Integer(4), sp.Integer(5), sp.Integer(6)]]),
+        sp.Matrix(
+            [
+                [sp.Integer(1), sp.Integer(2), sp.Integer(3)],
+                [sp.Integer(4), sp.Integer(5), sp.Integer(6)],
+            ]
+        ),
         converter,
     )
     assert isinstance(non_sq_gj, MatrixEvalFailure)

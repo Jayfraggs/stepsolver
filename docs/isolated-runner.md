@@ -68,3 +68,10 @@ disconnected worker is destroyed before replacement.
 
 The runner logs nothing to standard output except its response. Operational
 diagnostics belong on standard error and must not include the expression.
+
+
+## Relationship to Error vs Typed Result Contract (ADR 0002)
+
+As documented in [0002-error-and-result-contract.md](decisions/0002-error-and-result-contract.md):
+- The isolated subprocess runner preserves its compact failure wire envelope `{"ok": False, "error": {"code": ..., "message": ...}}` when a request violates transport limits, fails syntax parsing (`ParseError`), or raises a caller contract error (`QueryError`).
+- Valid syntax problems encountering unsupported functions (`unsupported_function`), argument/arity mismatches (`unsupported_argument`), input complexity bounds (`limit_exceeded`), poles (`pole`, `division_by_zero`, `indeterminate`), or real-domain violations (`domain_violation`) serialize cleanly as normal `SolvePayload` responses (`status: "unsolved"` or `status: "undefined"`) carrying their `ReasonCode` and optional `subexpression`.
