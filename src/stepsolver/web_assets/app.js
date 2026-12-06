@@ -208,9 +208,37 @@ function usesMobileKeyboard() {
   return mobileKeyboardQuery.matches;
 }
 
+function isSpecializedKeypadOpen() {
+  return typeof keypadController !== "undefined" && keypadController.isVisible();
+}
+
+function syncMobileKeyboardSuppression() {
+  const open = isSpecializedKeypadOpen();
+  document.documentElement.dataset.keypadOpen = String(open);
+  expressionField.setAttribute("inputmode", "none");
+  if (open) {
+    mobileKeyboardProxy.inputMode = "none";
+    mobileKeyboardProxy.setAttribute("aria-hidden", "true");
+    mobileKeyboardProxy.tabIndex = -1;
+    if (document.activeElement === mobileKeyboardProxy) {
+      mobileKeyboardProxy.blur();
+    }
+    hideMathVirtualKeyboard();
+  } else {
+    mobileKeyboardProxy.inputMode = "text";
+    mobileKeyboardProxy.removeAttribute("aria-hidden");
+    mobileKeyboardProxy.tabIndex = 0;
+  }
+}
+
 function focusMobileKeyboard() {
   if (!usesMobileKeyboard()) return;
   hideMathVirtualKeyboard();
+  if (isSpecializedKeypadOpen()) {
+    mobileKeyboardProxy.blur();
+    showNativeCaret(true);
+    return;
+  }
   mobileKeyboardProxy.focus({ preventScroll: true });
   resetMobileKeyboardProxy();
 }
@@ -307,6 +335,12 @@ mobileKeyboardProxy.addEventListener("pointerdown", (event) => {
   showNativeCaret(true);
 });
 mobileKeyboardProxy.addEventListener("focus", () => {
+  if (isSpecializedKeypadOpen()) {
+    mobileKeyboardProxy.blur();
+    hideMathVirtualKeyboard();
+    showNativeCaret(true);
+    return;
+  }
   expressionField.classList.add("is-mobile-editing");
   resetMobileKeyboardProxy();
   showNativeCaret(true);
@@ -1189,7 +1223,11 @@ function executeKeypadAction(action) {
 
   multiRowEditor.notifyInput(multiRowEditor.getActiveRow());
   const nextActiveField = multiRowEditor.getActiveElement() ?? expressionField;
-  if (!useNativeMobileKeyboard) {
+  if (useNativeMobileKeyboard) {
+    mobileKeyboardProxy.blur();
+    hideMathVirtualKeyboard();
+    if (nextActiveField === expressionField) showNativeCaret(true);
+  } else {
     nextActiveField.focus({ preventScroll: true });
     if (nextActiveField === expressionField) showNativeCaret(true);
   }
@@ -1288,12 +1326,14 @@ hapticsToggle?.addEventListener("click", () => {
 });
 
 applyA11yPreferences(a11yPrefs);
+syncMobileKeyboardSuppression();
 void capabilitiesStore.refresh();
 
 keypadToggle?.addEventListener("click", () => {
   const nextVisible = !keypadController.isVisible();
   keypadController.setVisible(nextVisible);
   keypadToggle.setAttribute("aria-expanded", String(nextVisible));
+  syncMobileKeyboardSuppression();
 });
 
 function showExample(expression) {

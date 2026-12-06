@@ -474,6 +474,7 @@ export function createDomMultiRowEditor(options: DomMultiRowMountOptions): Multi
       field.mathVirtualKeyboardPolicy = "manual";
       field.smartFence = true;
       field.setAttribute("math-virtual-keyboard-policy", "manual");
+      field.setAttribute("inputmode", "none");
       field.setAttribute("smart-fence", "");
       field.setAttribute("aria-label", `Equation row ${String(index + 1)}`);
       field.value = initialLatex;

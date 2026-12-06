@@ -228,6 +228,8 @@ def test_frontend_handles_large_math_and_warms_the_browser_runtime() -> None:
     assert "touch-action: pan-x pan-y pinch-zoom" in stylesheet.text
     assert "touch-action: pan-x;" not in stylesheet.text
     assert "pointer-events: none" in stylesheet.text
+    assert ':root[data-keypad-open="true"] .mobile-keyboard-proxy' in stylesheet.text
+    assert "syncMobileKeyboardSuppression();" in script.text
     assert "user-select: none" in stylesheet.text
     assert "-webkit-overflow-scrolling: touch" in stylesheet.text
 

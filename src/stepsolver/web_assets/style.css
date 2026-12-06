@@ -1670,6 +1670,12 @@ pre { overflow-x: auto; color: var(--muted); font: 12px/1.65 var(--mono); white-
     pointer-events: auto;
     touch-action: manipulation;
   }
+
+  :root[data-keypad-open="true"] .primary-math-field { pointer-events: auto; }
+  :root[data-keypad-open="true"] .mobile-keyboard-proxy {
+    display: none;
+    pointer-events: none;
+  }
 }
 
 .graph-panel {
