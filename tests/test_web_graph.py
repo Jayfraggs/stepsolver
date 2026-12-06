@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import json
+
 from fastapi.testclient import TestClient
 
+from stepsolver.browser import graph_json
 from stepsolver.capabilities import SUPPORTED_FEATURES
 from stepsolver.web import create_app
 
@@ -115,3 +118,23 @@ def test_api_graph_rejects_empty_or_invalid_viewport() -> None:
         },
     )
     assert bad.status_code == _HTTP_UNPROCESSABLE_ENTITY
+
+
+def test_browser_graph_json_supports_pyodide_worker_payload() -> None:
+    """stepsolver.browser.graph_json builds scene markers, asymptotes, and SVG fallback."""
+    raw = graph_json(
+        json.dumps(
+            {
+                "expressions": ["y=x^2-4", "1/(x-2)"],
+                "viewport": {"x_min": -6, "x_max": 6, "y_min": -6, "y_max": 10},
+            }
+        )
+    )
+    payload = json.loads(raw)
+    scene = payload["scene"]
+    assert len(scene["series"]) == _EXPECTED_SERIES_COUNT
+    assert any(
+        ann["kind"] == "asymptote" and ann["label"] == "x = 2"
+        for ann in scene["annotations"]
+    )
+    assert "<svg" in payload["fallback_svg"]

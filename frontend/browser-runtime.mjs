@@ -64,10 +64,29 @@ function solverWorker() {
 }
 
 export function createSolverClient() {
-  function request(message, onProgress = () => {}) {
+  function request(message, onProgress = () => {}, signal) {
+    if (signal?.aborted) {
+      return Promise.reject(new DOMException("Aborted", "AbortError"));
+    }
     const id = nextRequestId++;
     return new Promise((resolve, reject) => {
-      pendingRequests.set(id, { resolve, reject, onProgress });
+      const onAbort = () => {
+        if (pendingRequests.delete(id)) {
+          reject(new DOMException("Aborted", "AbortError"));
+        }
+      };
+      signal?.addEventListener("abort", onAbort, { once: true });
+      pendingRequests.set(id, {
+        resolve: (value) => {
+          signal?.removeEventListener("abort", onAbort);
+          resolve(value);
+        },
+        reject: (err) => {
+          signal?.removeEventListener("abort", onAbort);
+          reject(err);
+        },
+        onProgress
+      });
       solverWorker().postMessage({ id, ...message });
     });
   }
@@ -88,11 +107,14 @@ export function createSolverClient() {
     capabilities() {
       return request({ action: "capabilities" });
     },
-    preview(payload) {
-      return request({ action: "preview", mathJson: payload.math_json });
+    preview(payload, signal) {
+      return request({ action: "preview", mathJson: payload.math_json }, undefined, signal);
     },
     solve(payload, onProgress = () => {}) {
       return request({ action: "solve", mathJson: payload.math_json }, onProgress);
+    },
+    graph(expressions, viewport, signal) {
+      return request({ action: "graph", expressions, viewport }, undefined, signal);
     }
   };
 }

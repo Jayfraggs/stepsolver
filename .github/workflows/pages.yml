@@ -2,7 +2,7 @@ name: Deploy solver
 
 on:
   push:
-    branches: [main]
+    branches: [web-runtime]
   workflow_dispatch:
 
 permissions:

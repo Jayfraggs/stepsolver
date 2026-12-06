@@ -94,6 +94,23 @@ test("warmup exposes shared Python runtime stages before solve", async () => {
   });
   worker.emit("message", { id: 2, type: "result", payload: { schema_version: 1 } });
   assert.deepEqual(await capsPromise, { schema_version: 1 });
+
+  const vp = { x_min: -10, x_max: 10, y_min: -10, y_max: 10 };
+  const graphPromise = secondClient.graph(["y=x^2-4"], vp);
+  assert.deepEqual(worker.messages.at(-1), {
+    id: 3,
+    action: "graph",
+    expressions: ["y=x^2-4"],
+    viewport: vp
+  });
+  worker.emit("message", { id: 3, type: "result", payload: { scene: { series: [] }, fallback_svg: "<svg/>" } });
+  assert.deepEqual(await graphPromise, { scene: { series: [] }, fallback_svg: "<svg/>" });
+
+  const ac = new AbortController();
+  const abortedPromise = secondClient.graph(["1/(x-2)"], vp, ac.signal);
+  ac.abort();
+  await assert.rejects(abortedPromise, { name: "AbortError" });
+
   assert.equal(statuses.filter((status) => status.state === "loading").length, 1);
   unsubscribe();
 });
@@ -124,4 +141,6 @@ test("worker reports each concrete Python initialization phase", () => {
   assert.ok(pydanticInstall >= 0, "the worker should install Pydantic");
   assert.ok(pydanticInstall < stepSolverInstall, "Pydantic should precede StepSolver installation");
   assert.ok(pydanticInstall < stepSolverImport, "Pydantic should precede StepSolver import");
+  assert.match(source, /from stepsolver\.browser import graph_json/);
+  assert.match(source, /data\.action === "graph"/);
 });

@@ -55,6 +55,7 @@ async function createRuntime() {
 from stepsolver.browser import preview_mathjson_json
 from stepsolver.browser import solve_mathjson_json
 from stepsolver.browser import capabilities_json
+from stepsolver.browser import graph_json
 `);
     runtimeStatus("ready", RUNTIME_STAGE_COUNT, "Python solver ready");
     return pyodide;
@@ -86,6 +87,24 @@ self.addEventListener("message", async ({ data }) => {
         self.postMessage({ id: data.id, type: "result", payload });
       } finally {
         getCapabilities.destroy();
+      }
+      return;
+    }
+    if (data.action === "graph") {
+      const buildGraph = pyodide.globals.get("graph_json");
+      try {
+        const result = buildGraph(JSON.stringify({
+          expressions: data.expressions,
+          viewport: data.viewport
+        }));
+        const payload = JSON.parse(result);
+        if (payload.error) {
+          self.postMessage({ id: data.id, type: "error", message: payload.error });
+        } else {
+          self.postMessage({ id: data.id, type: "result", payload });
+        }
+      } finally {
+        buildGraph.destroy();
       }
       return;
     }
