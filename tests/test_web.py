@@ -129,7 +129,7 @@ def test_header_has_a_github_star_link() -> None:
         homepage = client.get("/")
         stylesheet = client.get("/static/style.css")
     assert 'class="github-star"' in homepage.text
-    assert 'href="https://github.com/DavideGalilei/stepsolver"' in homepage.text
+    assert 'href="https://github.com/Jayfraggs/stepsolver"' in homepage.text
     assert 'aria-label="Star StepSolver on GitHub"' in homepage.text
     assert 'target="_blank" rel="noopener noreferrer"' in homepage.text
     assert "Star on GitHub" in homepage.text

@@ -1048,7 +1048,7 @@ function latexToGraphExpression(latex) {
 }
 
 function collectGraphExpressions() {
-  const snapshot = multiRowEditor.getSnapshot();
+  const snapshot = multiRowEditor.computeContentSnapshot();
   const exprs = [];
   for (const row of snapshot.rows) {
     const normalized = latexToGraphExpression(row.latex);
@@ -1095,14 +1095,14 @@ graphCloseButton?.addEventListener("click", () => {
 });
 
 capabilitiesStore.subscribe((state) => {
-  const limits = state.effective.limits;
+  const limits = state.limits;
   activeLimits = limits;
   previewController.setLimits(limits);
   multiRowEditor.configure({
     maxRows: limits.max_rows,
     expressionMaxChars: limits.expression_characters
   });
-  graphCapabilityEnabled = Boolean(state.effective.features?.graph);
+  graphCapabilityEnabled = Boolean(state.features?.graph);
   if (graphToggle) {
     graphToggle.classList.toggle("hidden", !graphCapabilityEnabled);
   }

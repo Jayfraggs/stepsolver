@@ -42,6 +42,7 @@ async function createRuntime() {
 
     runtimeStatus("loading", 3, RUNTIME_STEPS[2]);
     await pyodide.loadPackage("pydantic");
+    await pyodide.loadPackage("sqlite3");
 
     runtimeStatus("loading", 4, RUNTIME_STEPS[3]);
     await pyodide.runPythonAsync('await micropip.install("sympy==1.14.0")');
