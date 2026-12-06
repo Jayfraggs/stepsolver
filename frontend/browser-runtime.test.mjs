@@ -135,7 +135,7 @@ test("worker reports each concrete Python initialization phase", () => {
   }
   assert.match(source, /searchParams\.set\("v", "__STEPSOLVER_WHEEL_VERSION__"\)/);
 
-  const pydanticInstall = source.indexOf('loadPackage("pydantic")');
+  const pydanticInstall = source.indexOf('loadPackage(["pydantic", "sqlite3"])');
   const stepSolverInstall = source.indexOf("micropip.install(stepsolver_wheel_url");
   const stepSolverImport = source.indexOf("from stepsolver.browser import solve_mathjson_json");
   assert.ok(pydanticInstall >= 0, "the worker should install Pydantic");

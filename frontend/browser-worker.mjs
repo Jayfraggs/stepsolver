@@ -37,12 +37,11 @@ async function createRuntime() {
     const pyodide = await loadPyodide({ indexURL: PYODIDE_INDEX });
 
     runtimeStatus("loading", 2, RUNTIME_STEPS[1]);
-    await pyodide.loadPackage("micropip");
+    await pyodide.loadPackage(["micropip"]);
     await pyodide.runPythonAsync("import micropip");
 
     runtimeStatus("loading", 3, RUNTIME_STEPS[2]);
-    await pyodide.loadPackage("pydantic");
-    await pyodide.loadPackage("sqlite3");
+    await pyodide.loadPackage(["pydantic", "sqlite3"]);
 
     runtimeStatus("loading", 4, RUNTIME_STEPS[3]);
     await pyodide.runPythonAsync('await micropip.install("sympy==1.14.0")');
@@ -73,6 +72,9 @@ async function runtime() {
   });
   return runtimePromise;
 }
+
+// Begin preparing the Python runtime immediately as the worker script evaluates.
+void runtime().catch(() => {});
 
 self.addEventListener("message", async ({ data }) => {
   try {
