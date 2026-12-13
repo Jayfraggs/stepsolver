@@ -45,5 +45,11 @@ syntax table.
 
 Call `stepsolver.capabilities()` (schema [`capabilities.schema.json`](schemas/capabilities.schema.json)) to inspect `schema_version`, `engine_version` (`0.2.0`), `DEFAULT_ISOLATED_LIMITS`, and the 41 boolean `features` flags enforced by executable test probes:
 
-- **Enabled (`true`) in `0.2.0`**: `arith`, `fraction`, `power`, `root`, `pi_e`, `infinity`, `abs`, `factorial`, `inequality`, `equation`, `system`, `log`, `ln_exp`, `trig`, `trig_reciprocal`, `trig_inverse`, `hyperbolic`, `hyperbolic_inverse`, `sign`, `subscript`, `limit`, `limit_one_sided`, `derivative`, `derivative_var`, `derivative_nth`, `integral`, `integral_definite`, `sum`, `ode`, `combinatorics`, `complex`, `conjugate`, `matrix`, `determinant`.
-- **Disabled (`false`) in `0.2.0` (fail cleanly as `ParseError` or typed `UnsolvedResult`)**: `mixed_number`, `percent`, `degrees`, `dms`, `function_def`, `list`, `sequence`.
+- **Enabled (`true`) in `0.2.0`**: `arith`, `fraction`, `mixed_number`, `power`, `root`, `percent`, `pi_e`, `infinity`, `abs`, `factorial`, `inequality`, `equation`, `system`, `log`, `ln_exp`, `trig`, `trig_reciprocal`, `trig_inverse`, `hyperbolic`, `hyperbolic_inverse`, `degrees`, `dms`, `sign`, `subscript`, `limit`, `limit_one_sided`, `derivative`, `derivative_var`, `derivative_nth`, `integral`, `integral_definite`, `sum`, `ode`, `combinatorics`, `complex`, `conjugate`, `matrix`, `determinant`.
+- **Disabled (`false`) in `0.2.0` (fail cleanly as `ParseError` or typed `UnsolvedResult`)**: `function_def`, `list`, `sequence`.
+
+### Numeric Literal & Angle Syntax / Precedence (Prompt A)
+
+- **Percent (`%`)**: Postfix operator binding tighter than `^` (at postfix-primary level, same as `!`), so `50%^2 == (50%)^2 == 1/4` and `50^2% == 50^(2%) == 50^(1/50)`. Lowered to `x / 100`. Combining `%` and `°` without parentheses (e.g. `30%°`) or stacking `50%%` without parentheses raises `ParseError`.
+- **Mixed numbers (`W n/d`)**: Whitespace-separated `<int> <int>/<int>` literal parsed before implicit multiplication (`2 1/3` -> `2 + 1/3`, while `2(1/3)` and `2*1/3` remain multiplication). Leading `-` wraps the full mixed number (`-2 1/3` -> `-(2 + 1/3)`).
+- **Degrees (`°` / `deg`) & DMS (`d° m′ s″`, `d° m' s"`, `dd mm ss`)**: Exact `Rational` conversion `(expr) * pi / 180` and `(d + m/60 + s/3600) * pi / 180` (with carries handled algebraically). `SolveOptions.angle_mode` / `preview(..., angle_mode=...)` accepts `"rad"`/`"RADIANS"` (default) and `"deg"`/`"DEGREES"` (converting unmarked forward trig arguments while preserving explicit `°`/`deg`/DMS markers). Preview payloads offer degree-formatted `alternative_latex` for rational `pi`-multiple outputs originating from degree/DMS input.

@@ -31,7 +31,7 @@ from stepsolver.ast import (
 from stepsolver.backend import SymbolicBackend
 from stepsolver.errors import QueryError
 from stepsolver.formatter import format_expression
-from stepsolver.parser import parse, parse_expression
+from stepsolver.parser import _normalize_angle_mode, apply_angle_mode, parse, parse_expression
 from stepsolver.perf import (
     DEFAULT_STAGE_TIME_BUDGET_MS,
     SoftTimeoutError,
@@ -168,16 +168,28 @@ class Solver:
         Omitting it preserves the documented per-operation default.
         """
         t0 = time.perf_counter()
+        eff_angle_mode = _normalize_angle_mode(
+            options.angle_mode if options is not None else None
+        )
         if isinstance(problem, str):
             limit_reason = _exceeds_direct_limits(problem)
             if limit_reason is not None:
                 return _limit_exceeded_result(problem, limit_reason)
             try:
-                query = parse(problem)
+                query = parse(problem, angle_mode=eff_angle_mode)
             except RecursionError:
                 return _limit_exceeded_result(problem, "Input exceeds the parser recursion limit.")
         else:
-            query = problem
+            query = (
+                replace(
+                    problem,
+                    arguments=tuple(
+                        apply_angle_mode(arg, eff_angle_mode) for arg in problem.arguments
+                    ),
+                )
+                if eff_angle_mode == "deg"
+                else problem
+            )
         eff_domain = (
             domain if domain is not None else (options.domain if options is not None else None)
         )
@@ -200,7 +212,7 @@ class Solver:
             (
                 options.mode,
                 options.domain.value if options.domain is not None else None,
-                options.angle_mode,
+                eff_angle_mode,
                 options.precision,
                 options.include_alternatives,
                 options.include_graph,
@@ -212,13 +224,14 @@ class Solver:
         cache_key: tuple[object, ...] | None = None
         if is_default_sympy:
             q_key: object = (
-                (problem, requested.value if requested is not None else None)
+                (problem, requested.value if requested is not None else None, eff_angle_mode)
                 if isinstance(problem, str)
                 else (
                     query.operation.value,
                     query.arguments,
                     query.domain.value if query.domain is not None else None,
                     query.source,
+                    eff_angle_mode,
                 )
             )
             cache_key = (q_key, opts_key)
@@ -281,12 +294,21 @@ class Solver:
         options: SolveOptions | None = None,
     ) -> PreviewPayload:
         """Return the answer-only preview without building any step objects."""
-        _ = angle_mode
-        eff_opts = (
-            replace(options, mode="RESULT_ONLY")
-            if options is not None
-            else SolveOptions(mode="RESULT_ONLY")
-        )
+        if angle_mode is not None:
+            normalized_arg = _normalize_angle_mode(angle_mode)
+            if options is not None:
+                normalized_opt = _normalize_angle_mode(options.angle_mode)
+                if options.angle_mode != "RADIANS" and normalized_opt != normalized_arg:
+                    raise QueryError("angle_mode conflicts with options.angle_mode")
+                eff_opts = replace(options, mode="RESULT_ONLY", angle_mode=normalized_arg)
+            else:
+                eff_opts = SolveOptions(mode="RESULT_ONLY", angle_mode=normalized_arg)
+        else:
+            eff_opts = (
+                replace(options, mode="RESULT_ONLY")
+                if options is not None
+                else SolveOptions(mode="RESULT_ONLY")
+            )
         result = self.solve(problem, domain=domain, options=eff_opts)
         return preview_payload(result)
 

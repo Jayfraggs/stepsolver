@@ -1,6 +1,8 @@
 """Runtime-neutral serialization for graphical StepSolver clients."""
 
+import re
 from dataclasses import asdict, dataclass
+from fractions import Fraction
 from typing import Literal, cast
 
 from stepsolver.ast import FunctionCall, Number, OpaqueExpression, Operation, Relation
@@ -286,14 +288,69 @@ def _explanation_completeness_for_result(result: SolveResult) -> ExplanationComp
     return ExplanationCompleteness.answer_only
 
 
+def _pi_rational_factor(expr: object) -> Fraction | None:
+    """Return rational coefficient k if expr is k * pi (with k != 0), else None."""
+    from stepsolver.ast import (
+        BinaryExpression,
+        BinaryOperator,
+        Constant,
+        ConstantName,
+        UnaryExpression,
+        UnaryOperator,
+    )
+
+    factor: Fraction | None = None
+    if isinstance(expr, Constant) and expr.name is ConstantName.PI:
+        factor = Fraction(1)
+    elif isinstance(expr, UnaryExpression) and expr.operator is UnaryOperator.NEGATIVE:
+        inner = _pi_rational_factor(expr.operand)
+        factor = None if inner is None else -inner
+    elif isinstance(expr, BinaryExpression):
+        if expr.operator is BinaryOperator.MULTIPLY:
+            if isinstance(expr.left, Number):
+                right = _pi_rational_factor(expr.right)
+                factor = None if right is None else expr.left.value * right
+            elif isinstance(expr.right, Number):
+                left = _pi_rational_factor(expr.left)
+                factor = None if left is None else left * expr.right.value
+        elif (
+            expr.operator is BinaryOperator.DIVIDE
+            and isinstance(expr.right, Number)
+            and expr.right.value != 0
+        ):
+            left = _pi_rational_factor(expr.left)
+            factor = None if left is None else left / expr.right.value
+    return factor
+
+
+def _has_degree_or_dms_input(source: str) -> bool:
+    return (
+        any(marker in source for marker in ("°", "\u2032", "\u2033"))
+        or bool(re.search(r"\bdeg\b", source))
+        or bool(re.search(r"\d+(?:\.\d+)?d\s+\d+(?:\.\d+)?m", source))
+    )
+
+
+def _degree_companion_latex(result: ExactResult, expr: object) -> str | None:
+    if not _has_degree_or_dms_input(result.query.source):
+        return None
+    pi_factor = _pi_rational_factor(expr)
+    if pi_factor is None:
+        return None
+    deg_val = pi_factor * 180
+    if deg_val.denominator == 1:
+        return rf"{deg_val.numerator}^{{\circ}}"
+    return rf"\frac{{{deg_val.numerator}}}{{{deg_val.denominator}}}^{{\circ}}"
+
+
 def _alternative_latex(result: SolveResult) -> str | None:
-    """Return a 6-significant-figure decimal approximation when it is helpful."""
-    if not isinstance(result, ExactResult):
+    """Return a degree companion for degree inputs or a 6-sig-fig decimal approximation."""
+    if not isinstance(result, ExactResult) or not isinstance(result.value, ScalarValue):
         return None
-    value = result.value
-    if not isinstance(value, ScalarValue):
-        return None
-    expr = value.expression
+    expr = result.value.expression
+    deg_alt = _degree_companion_latex(result, expr)
+    if deg_alt is not None:
+        return deg_alt
     if isinstance(expr, Number) and expr.value.denominator == 1:
         return None
     try:

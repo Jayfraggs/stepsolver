@@ -29,6 +29,9 @@ All notable changes to the `stepsolver` engine are documented in this file.
 ## Unreleased (V2 Engine Implementation)
 
 ### Added
+- **Numeric Literal Extensions (`Prompt A`)**:
+  - Enabled `percent` (`%` postfix operator binding at postfix-primary level before `^`: `50%^2 = 1/4`, `50^2% = 50^(1/50)`), `mixed_number` (whitespace-separated `W n/d` parsed grammatically as `W + n/d`, distributing unary `-` over the full mixed number), `degrees` (`°` / postfix `deg` lowered at AST level via exact `Rational` `pi/180` arithmetic; dead regex in `_normalize_input` removed), and `dms` (`d° m′ s″`, ASCII `'`/`"`, and `dd mm ss`).
+  - Wired `SolveOptions.angle_mode` and `Solver.preview(..., angle_mode=...)` for `"rad"`/`"RADIANS"` and `"deg"`/`"DEGREES"`, rejecting invalid values with `QueryError`, and added degree-formatted `alternative_latex` companion output for degree/DMS inputs in `preview_payload`.
 - **Public API & Serialization (`Part 28`)**:
   - Top-level functional entrypoints `solve`, `preview`, `explain`, `analyze_function`, `graph`, `convert`, `format_latex`, `clear_caches`, `error_payload`, and `sanitize_json_value` exported cleanly in `stepsolver.__all__`.
   - Versioned `schema_version = 1` payloads across `SolvePayload`, `PreviewPayload`, `MatrixPayload`, `FunctionAnalysis`, `GraphScene`, `VisualScene` subclasses, `UnitConversionResult`, learning results (`PracticeProblem`, `HintResponse`, `StepCheckResult`, `MasteryReport`), and structured error responses; zero SymPy or `NaN`/`Infinity` leaks.
