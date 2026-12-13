@@ -1445,10 +1445,11 @@ def _iterate_recurrence(
     total_iters = target_k - start_k + 1
 
     for idx in range(start_k, target_k + 1):
-        sub_map: dict[sp.Basic, sp.Basic] = {n_sym: sp.Integer(idx)}
-        for prev_idx, prev_val in terms.items():
-            sub_map[seq_fn(sp.Integer(prev_idx))] = prev_val
-        val = sp.simplify(rhs_sym.subs(sub_map))
+        expr_at_idx = rhs_sym.xreplace({n_sym: sp.Integer(idx)})
+        pred_map: dict[sp.Basic, sp.Basic] = {
+            seq_fn(sp.Integer(prev_idx)): prev_val for prev_idx, prev_val in terms.items()
+        }
+        val = sp.simplify(expr_at_idx.subs(pred_map))
         digit_err = _check_int_digits(val, query, final_row_idx)
         if digit_err is not None:
             return None, (), digit_err

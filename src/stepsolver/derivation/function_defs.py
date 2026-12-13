@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
 from stepsolver.ast import (
@@ -21,7 +21,7 @@ from stepsolver.derivation.sequences import solve_recurrence_rows_steps
 from stepsolver.errors import ParseError, QueryError
 from stepsolver.formatter import format_expression
 from stepsolver.functions import SUPPORTED_EXPRESSION_FUNCTION_NAMES
-from stepsolver.parser import parse
+from stepsolver.parser import apply_angle_mode, parse
 from stepsolver.results import (
     DivergentResult,
     ExactResult,
@@ -238,7 +238,15 @@ def _parse_single_row(
     angle_mode: str,
 ) -> tuple[Query, str]:
     if isinstance(row, Query):
-        return row, row.source
+        converted = (
+            replace(
+                row,
+                arguments=tuple(apply_angle_mode(arg, angle_mode) for arg in row.arguments),
+            )
+            if angle_mode == "deg"
+            else row
+        )
+        return converted, row.source
     text = row.strip()
     if not text:
         raise ParseError(_EMPTY_ROW_MSG, position=0, row_index=row_index)
@@ -291,7 +299,8 @@ def _try_solve_equation_system(
         source=raw_source,
         domain=domain,
     )
-    return solver.solve(sys_query, domain=domain, options=options)
+    eff_options = replace(options, angle_mode="rad") if options is not None else None
+    return solver.solve(sys_query, domain=domain, options=eff_options)
 
 
 def _extract_defn_params(
@@ -556,7 +565,8 @@ def _solve_defined_rows(
         source=raw_source,
         domain=domain or last_q.domain,
     )
-    sub_result = solver.solve(target_query, domain=domain, options=options)
+    eff_options = replace(options, angle_mode="rad") if options is not None else None
+    sub_result = solver.solve(target_query, domain=domain, options=eff_options)
     return _with_row_context(sub_result, overall_query, sub_steps)
 
 

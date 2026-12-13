@@ -302,6 +302,23 @@ def test_sequence_generalization_matrix_and_oracle() -> None:
     assert isinstance(over_cap, UnsolvedResult)
     assert over_cap.reason_code == ReasonCode.LIMIT_EXCEEDED
 
+    # Nonlinear concrete iteration beyond 1st step and degree-mode function definitions
+    nonlin_4 = solve_rows(["w(1) = 2", "w(n) = w(n - 1)^2 - 1", "w(4)"])
+    assert isinstance(nonlin_4, ExactResult)
+    assert isinstance(nonlin_4.value, ScalarValue)
+    assert isinstance(nonlin_4.value.expression, Number)
+    expected_w4 = 63
+    assert nonlin_4.value.expression.value == expected_w4
+
+    deg_res = solve_rows(
+        ["f(theta) = 2*sin(theta)", "f(30)"],
+        options=stepsolver.SolveOptions(angle_mode="deg"),
+    )
+    assert isinstance(deg_res, ExactResult)
+    assert isinstance(deg_res.value, ScalarValue)
+    assert isinstance(deg_res.value.expression, Number)
+    assert deg_res.value.expression.value == 1
+
 
 def test_prompt_b_capabilities_flags() -> None:
     """Verify all 41 capability flags are True after Prompt B."""
