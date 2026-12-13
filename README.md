@@ -189,6 +189,7 @@ Supported functions include `sin`, `cos`, `tan`, `sec`, `csc`, `cot`, `asin`, `a
 | Transforms | `laplace`, `inverse_laplace`, `fourier`, `inverse_fourier` |
 | Differential equations and recurrences | `dsolve`, `rsolve` |
 | Number theory | `gcd`, `lcm`, `is_prime`, `prime_factors` |
+| Lists and sequences | `mean`, `median`, `mode`, `min`, `max`, `sum_list`, `sequence_next` |
 | Numerical work | `numeric`, `nsolve` |
 
 Contour integrals use an explicit parameterized path:

@@ -65,6 +65,7 @@ def error_payload(
     *,
     detail: str | None = None,
     position: int | None = None,
+    row_index: int | None = None,
 ) -> dict[str, object]:
     """Build a versioned structured error payload with stable machine-readable code."""
     err: dict[str, object] = {
@@ -74,6 +75,8 @@ def error_payload(
     }
     if position is not None:
         err["position"] = position
+    if row_index is not None:
+        err["row_index"] = row_index
     return {
         "schema_version": SCHEMA_VERSION,
         "ok": False,
@@ -116,6 +119,7 @@ JSON_SCHEMAS: dict[str, dict[str, object]] = {
             "reason": {"type": ["string", "null"]},
             "reason_code": {"type": ["string", "null"]},
             "subexpression": {"type": ["string", "null"]},
+            "row_index": {"type": ["integer", "null"]},
             "explanation_completeness": {
                 "type": "string",
                 "enum": ["complete", "partial", "answer_only", "not_requested"],
@@ -238,6 +242,7 @@ JSON_SCHEMAS: dict[str, dict[str, object]] = {
                     "message": {"type": "string"},
                     "detail": {"type": ["string", "null"]},
                     "position": {"type": ["integer", "null"]},
+                    "row_index": {"type": ["integer", "null"]},
                 },
             },
         },

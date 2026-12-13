@@ -45,8 +45,8 @@ syntax table.
 
 Call `stepsolver.capabilities()` (schema [`capabilities.schema.json`](schemas/capabilities.schema.json)) to inspect `schema_version`, `engine_version` (`0.2.0`), `DEFAULT_ISOLATED_LIMITS`, and the 41 boolean `features` flags enforced by executable test probes:
 
-- **Enabled (`true`) in `0.2.0`**: `arith`, `fraction`, `mixed_number`, `power`, `root`, `percent`, `pi_e`, `infinity`, `abs`, `factorial`, `inequality`, `equation`, `system`, `log`, `ln_exp`, `trig`, `trig_reciprocal`, `trig_inverse`, `hyperbolic`, `hyperbolic_inverse`, `degrees`, `dms`, `sign`, `subscript`, `limit`, `limit_one_sided`, `derivative`, `derivative_var`, `derivative_nth`, `integral`, `integral_definite`, `sum`, `ode`, `combinatorics`, `complex`, `conjugate`, `matrix`, `determinant`.
-- **Disabled (`false`) in `0.2.0` (fail cleanly as `ParseError` or typed `UnsolvedResult`)**: `function_def`, `list`, `sequence`.
+- **Enabled (`true`) in `0.2.0`**: `arith`, `fraction`, `mixed_number`, `power`, `root`, `percent`, `pi_e`, `infinity`, `abs`, `factorial`, `inequality`, `equation`, `system`, `log`, `ln_exp`, `trig`, `trig_reciprocal`, `trig_inverse`, `hyperbolic`, `hyperbolic_inverse`, `degrees`, `dms`, `function_def`, `sign`, `list`, `subscript`, `sequence`, `limit`, `limit_one_sided`, `derivative`, `derivative_var`, `derivative_nth`, `integral`, `integral_definite`, `sum`, `ode`, `combinatorics`, `complex`, `conjugate`, `matrix`, `determinant`.
+- **Disabled (`false`) in `0.2.0`**: none (all 41 capability flags are enabled).
 
 ### Numeric Literal & Angle Syntax / Precedence (Prompt A)
 

@@ -15,6 +15,7 @@ if TYPE_CHECKING:
         graph,
         preview,
         solve,
+        solve_rows,
     )
     from stepsolver.ast import (
         Expression,
@@ -270,6 +271,7 @@ _EXPORTS_BY_MODULE: tuple[tuple[str, tuple[str, ...]], ...] = (
             "graph",
             "preview",
             "solve",
+            "solve_rows",
         ),
     ),
     ("stepsolver.ast", ("Expression", "Number", "Operation", "Query", "SolutionDomain")),
@@ -765,6 +767,7 @@ __all__ = [
     "solve",
     "solve_isolated",
     "solve_payload",
+    "solve_rows",
     "test_series_convergence",
     "transformation_keyframes",
     "validate_solve_request",

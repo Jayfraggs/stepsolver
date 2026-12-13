@@ -40,6 +40,12 @@
             "integer",
             "null"
           ]
+        },
+        "row_index": {
+          "type": [
+            "integer",
+            "null"
+          ]
         }
       }
     }

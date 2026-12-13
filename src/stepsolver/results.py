@@ -32,6 +32,7 @@ class ReasonCode(StrEnum):
     BACKEND_ERROR = "backend_error"
     # Existing / domain-specific codes preserved stably
     TIME_BUDGET_EXCEEDED = "time_budget_exceeded"
+    INVALID_INPUT = "invalid_input"
     INVALID_ARITY = "invalid_arity"
     DIMENSION_MISMATCH = "dimension_mismatch"
     INVALID_MATRIX = "invalid_matrix"
@@ -406,6 +407,7 @@ class UnsolvedResult:
     reason: str
     steps: tuple[SolutionStep, ...]
     reason_code: str | None = None
+    row_index: int | None = None
 
     def to_payload(self, *, include_scenes: bool = False) -> dict[str, object]:
         """Serialize this unsolved result into a versioned JSON dictionary."""
@@ -435,6 +437,7 @@ class UndefinedResult:
     steps: tuple[SolutionStep, ...]
     reason_code: str | None = None
     subexpression: Expression | None = None
+    row_index: int | None = None
 
     def to_payload(self, *, include_scenes: bool = False) -> dict[str, object]:
         """Serialize this undefined result into a versioned JSON dictionary."""

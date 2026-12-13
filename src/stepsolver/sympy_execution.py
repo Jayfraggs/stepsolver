@@ -78,6 +78,15 @@ def _denest_numeric_radical(expression: sp.Basic) -> sp.Basic | None:
     return denested
 
 
+def simplify_expression(
+    expression: sp.Basic,
+    *,
+    domain: SolutionDomain | None = None,
+) -> sp.Basic:
+    """Public wrapper around _simplify_expression for derivation modules."""
+    return _simplify_expression(expression, domain=domain)
+
+
 def _simplify_expression(
     expression: sp.Basic,
     *,
@@ -1128,6 +1137,17 @@ class SympyExecutor:
                 return sp.lcm(
                     self._converter.to_sympy(arguments[0]), self._converter.to_sympy(arguments[1])
                 )
+            case (
+                Operation.MEAN
+                | Operation.MEDIAN
+                | Operation.MODE
+                | Operation.MIN
+                | Operation.MAX
+                | Operation.SUM_LIST
+                | Operation.SEQUENCE_NEXT
+            ):
+                msg = f"Operation '{operation.value}' must be evaluated via SympyBackend."
+                raise BackendError(msg)
             case Operation.IS_PRIME:
                 expect_arity(query, 1)
                 return sp.isprime(expect_integer(arguments[0], role="primality input"))

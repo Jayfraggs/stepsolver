@@ -145,6 +145,7 @@ class SolvePayload:
     steps: tuple[StepPayload, ...]
     reason_code: str | None = None
     subexpression: str | None = None
+    row_index: int | None = None
     explanation_completeness: ExplanationCompleteness = ExplanationCompleteness.partial
     matrix_data: MatrixPayload | None = None
     solution_set: dict[str, object] | None = None
@@ -481,6 +482,7 @@ def solve_payload(result: SolveResult, *, include_scenes: bool = False) -> Solve
             reason=result.reason,
             reason_code=getattr(result, "reason_code", None),
             subexpression=format_expression(subexpr) if subexpr is not None else None,
+            row_index=getattr(result, "row_index", None),
             steps=steps,
             explanation_completeness=completeness,
         )
@@ -502,6 +504,7 @@ def solve_payload(result: SolveResult, *, include_scenes: bool = False) -> Solve
         reason=result.reason,
         steps=steps,
         reason_code=getattr(result, "reason_code", None),
+        row_index=getattr(result, "row_index", None),
         explanation_completeness=completeness,
     )
 

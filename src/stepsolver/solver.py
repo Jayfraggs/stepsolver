@@ -29,6 +29,7 @@ from stepsolver.ast import (
     UnaryOperator,
 )
 from stepsolver.backend import SymbolicBackend
+from stepsolver.derivation.function_defs import solve_rows_impl, split_top_level_semicolons
 from stepsolver.errors import QueryError
 from stepsolver.formatter import format_expression
 from stepsolver.parser import _normalize_angle_mode, apply_angle_mode, parse, parse_expression
@@ -155,6 +156,38 @@ class Solver:
 
     backend: SymbolicBackend = field(default_factory=SympyBackend)
 
+    def solve_rows(
+        self,
+        rows: Sequence[str | Query],
+        *,
+        domain: SolutionDomain | str | None = None,
+        options: SolveOptions | None = None,
+    ) -> SolveResult:
+        """Solve a sequence of related rows (definitions, recurrences, or equations)."""
+        eff_angle_mode = _normalize_angle_mode(
+            options.angle_mode if options is not None else None
+        )
+        eff_domain = (
+            domain if domain is not None else (options.domain if options is not None else None)
+        )
+        requested = self._coerce_domain(eff_domain) if eff_domain is not None else None
+        budget_ms = options.time_budget_ms if options is not None else None
+        if budget_ms is not None and budget_ms <= 0:
+            return UnsolvedResult(
+                query=Query(operation=Operation.SIMPLIFY, arguments=(), source="; ".join(str(r) for r in rows)),
+                reason="Solve skipped because caller time budget is non-positive.",
+                steps=(),
+                reason_code="time_budget_exceeded",
+            )
+        return solve_rows_impl(
+            rows,
+            solver=self,
+            converter=SympyConverter(),
+            domain=requested,
+            options=options,
+            angle_mode=eff_angle_mode,
+        )
+
     def solve(
         self,
         problem: str | Query,
@@ -175,6 +208,9 @@ class Solver:
             limit_reason = _exceeds_direct_limits(problem)
             if limit_reason is not None:
                 return _limit_exceeded_result(problem, limit_reason)
+            parts = split_top_level_semicolons(problem)
+            if len(parts) > 1:
+                return self.solve_rows(parts, domain=domain, options=options)
             try:
                 query = parse(problem, angle_mode=eff_angle_mode)
             except RecursionError:

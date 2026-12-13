@@ -28,6 +28,15 @@ from stepsolver.ast import (
     UnaryOperator,
 )
 from stepsolver.derivation.equations_support import original_denominator_restrictions
+from stepsolver.derivation.lists import (
+    check_sequence_limits,
+    evaluate_list_function_result,
+    expand_list_calls_in_expression,
+    has_embedded_list_or_sequence_call,
+    is_list_query,
+    prepend_steps_to_result,
+    simplify_list_result,
+)
 from stepsolver.derivation.matrix_algebra import (
     MatrixEvalFailure,
     contains_matrix_call,
@@ -43,6 +52,7 @@ from stepsolver.derivation.matrix_decompositions import (
     nullspace_steps,
     solve_matrix_equation,
 )
+from stepsolver.derivation.sequences import sequence_next_steps
 from stepsolver.derivation.series_convergence import (
     test_series_convergence as evaluate_series_convergence,
 )
@@ -520,12 +530,19 @@ class SympyBackend:
         """Handle undefined cases before backend execution."""
         if query.operation is Operation.CONTOUR_INTEGRATE:
             return self._solve_contour(query)
+        for arg in query.arguments:
+            seq_limit = check_sequence_limits(arg, query)
+            if seq_limit is not None:
+                return seq_limit
         undefined_sum = self._undefined_sum_result(query)
         if undefined_sum is not None:
             return undefined_sum
         undefined_division = self._undefined_division_result(query)
         if undefined_division is not None:
             return undefined_division
+        list_or_seq = self._list_or_sequence_result(query)
+        if list_or_seq is not None:
+            return list_or_seq
         pole_finding = inspect_query_poles(query, self._converter)
         if pole_finding is not None:
             return UndefinedResult(
@@ -665,6 +682,49 @@ class SympyBackend:
                 ),
             )
         return cast("sp.Matrix", outcome.value), outcome.steps, None
+
+    def _list_or_sequence_result(self, query: Query) -> SolveResult | None:
+        """Handle list simplification, list aggregates, sequence_next, and embedded calls."""
+        if is_list_query(query):
+            if query.operation is Operation.SIMPLIFY and isinstance(
+                query.arguments[0], SequenceExpression
+            ):
+                return simplify_list_result(
+                    query, query.arguments[0], self._converter, query.domain
+                )
+            return evaluate_list_function_result(query, self._converter, query.domain)
+
+        if query.operation is Operation.SEQUENCE_NEXT:
+            if len(query.arguments) != 1:
+                return UnsolvedResult(
+                    query=query,
+                    reason="Operation 'sequence_next' expects 1 list argument.",
+                    reason_code=ReasonCode.UNSUPPORTED_ARGUMENT,
+                    steps=(),
+                )
+            return sequence_next_steps(query.arguments[0], query=query)
+
+        if any(has_embedded_list_or_sequence_call(arg) for arg in query.arguments):
+            rewritten_args: list[Expression] = []
+            steps: list[SolutionStep] = []
+            for arg in query.arguments:
+                new_arg, arg_steps, err = expand_list_calls_in_expression(
+                    arg, query, self._converter, query.domain
+                )
+                if err is not None:
+                    return err
+                rewritten_args.append(new_arg)
+                steps.extend(arg_steps)
+            rewritten_query = Query(
+                operation=query.operation,
+                arguments=tuple(rewritten_args),
+                source=query.source,
+                domain=query.domain,
+            )
+            sub_res = self._solve(rewritten_query)
+            return prepend_steps_to_result(sub_res, query, tuple(steps))
+
+        return None
 
     def _matrix_operation_result(self, query: Query) -> SolveResult | None:
         """Handle matrix expressions and Part 16 linear-algebra operations with explained errors."""

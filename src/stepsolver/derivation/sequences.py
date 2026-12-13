@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from fractions import Fraction
-from typing import cast
+from itertools import pairwise
+from typing import TYPE_CHECKING, cast
 
 import sympy as sp
 
@@ -21,19 +22,26 @@ from stepsolver.ast import (
     RelationOperator,
     SequenceExpression,
     Symbol,
+    UnaryExpression,
+    UnaryOperator,
 )
 from stepsolver.derivation.vectors import ScalarInput, coerce_scalar
+from stepsolver.errors import BackendError, QueryError
 from stepsolver.parser import parse_expression
 from stepsolver.results import (
     DivergenceKind,
     DivergentResult,
     ExactResult,
+    InlineMath,
     MappingEntry,
     MappingValue,
     MathValue,
+    ReasonCode,
     ScalarValue,
     SequenceValue,
+    SolutionDomain,
     SolutionStep,
+    SolveOptions,
     SolveResult,
     StepNote,
     UnsolvedResult,
@@ -41,6 +49,12 @@ from stepsolver.results import (
     VerificationMethod,
 )
 from stepsolver.sympy_conversion import SympyConverter
+from stepsolver.sympy_equivalence import expressions_equivalent
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from stepsolver.solver import Solver
 
 _ZERO = sp.Integer(0)
 _ONE = sp.Integer(1)
@@ -1004,4 +1018,766 @@ def linear_recurrence_solve_steps(
             ]
         ),
         steps=steps,
+    )
+
+
+_MIN_SEQ_TERMS = 2
+_MAX_INLINE_STEPS = 8
+_MAX_SEQ_ITEMS = 64
+_MAX_RECURRENCE_TERMS = 10_000
+_MAX_INT_DIGITS = 100
+_ALLOWED_MAX_SHIFT = 2
+
+
+def _extract_mapping_entry(mapping: MappingValue, key_name: str) -> MathValue | None:
+    for entry in mapping.entries:
+        if isinstance(entry.key, Symbol) and entry.key.name == key_name:
+            return entry.value
+    return None
+
+
+def _finite_difference_next(
+    sym_items: list[sp.Basic],
+    converter: SympyConverter,
+    query: Query,
+) -> ExactResult | None:
+    table: list[list[sp.Basic]] = [sym_items]
+    while len(table[-1]) >= _MIN_SEQ_TERMS:
+        curr = table[-1]
+        diffs = [sp.simplify(b - a) for a, b in pairwise(curr)]
+        table.append(diffs)
+        if len(diffs) >= _MIN_SEQ_TERMS and all(
+            expressions_equivalent(d, diffs[0]) for d in diffs[1:]
+        ):
+            next_sym = sp.simplify(sum((row[-1] for row in table), _ZERO))
+            order = len(table) - 1
+            seq_ast = SequenceExpression(
+                items=tuple(converter.from_sympy(item) for item in sym_items)
+            )
+            diffs_ast = SequenceExpression(
+                items=tuple(converter.from_sympy(item) for item in diffs)
+            )
+            next_ast = converter.from_sympy(next_sym)
+            step_diff = SolutionStep(
+                rule=f"Compute order-{order} finite differences",
+                before=seq_ast,
+                after=diffs_ast,
+                explanation=(
+                    f"Take successive differences {order} time(s) until a constant row appears."
+                ),
+                explanation_parts=(
+                    f"Taking order-{order} differences of ",
+                    InlineMath(expression=seq_ast),
+                    " yields constant row ",
+                    InlineMath(expression=diffs_ast),
+                    ".",
+                ),
+                verification=Verification(
+                    method=VerificationMethod.EXACT_ARITHMETIC,
+                    detail=f"Order-{order} differences are all equal to {diffs[0]}.",
+                ),
+            )
+            step_next = SolutionStep(
+                rule="Extend the difference table by one term",
+                before=diffs_ast,
+                after=next_ast,
+                explanation=(
+                    "Add the last entry of each difference row to project the next sequence term."
+                ),
+                explanation_parts=(
+                    "Summing the trailing entries gives next term ",
+                    InlineMath(expression=next_ast),
+                    ".",
+                ),
+                verification=Verification(
+                    method=VerificationMethod.EXACT_ARITHMETIC,
+                    detail=f"Projected next term equals {next_sym}.",
+                ),
+            )
+            return ExactResult(
+                query=query,
+                value=ScalarValue(expression=next_ast),
+                steps=(step_diff, step_next),
+            )
+    return None
+
+
+def _coerce_seq_next_items(
+    expr_or_items: Expression | Sequence[ScalarInput],
+    query: Query,
+) -> tuple[tuple[Expression, ...], UnsolvedResult | None]:
+    if (
+        isinstance(expr_or_items, FunctionCall)
+        and str(expr_or_items.name) == "sequence_next"
+        and len(expr_or_items.arguments) == 1
+    ):
+        expr_or_items = expr_or_items.arguments[0]
+
+    raw_items: tuple[Expression | ScalarInput, ...]
+    if isinstance(expr_or_items, SequenceExpression):
+        raw_items = expr_or_items.items
+    elif isinstance(expr_or_items, (list, tuple)):
+        raw_items = tuple(expr_or_items)
+    else:
+        return (), UnsolvedResult(
+            query=query,
+            reason="sequence_next expects a list of sequence terms.",
+            reason_code=ReasonCode.UNSUPPORTED_ARGUMENT,
+            steps=(),
+        )
+
+    if len(raw_items) > _MAX_SEQ_ITEMS:
+        return (), UnsolvedResult(
+            query=query,
+            reason=f"Sequence has {len(raw_items)} items, exceeding limit {_MAX_SEQ_ITEMS}.",
+            reason_code=ReasonCode.LIMIT_EXCEEDED,
+            steps=(),
+        )
+    if len(raw_items) < _MIN_SEQ_TERMS:
+        return (), UnsolvedResult(
+            query=query,
+            reason="sequence_next requires at least 2 terms to identify a pattern.",
+            reason_code=ReasonCode.UNSUPPORTED_ARGUMENT,
+            steps=(),
+        )
+
+    ast_items: list[Expression] = []
+    for item in raw_items:
+        if isinstance(item, SequenceExpression):
+            return (), UnsolvedResult(
+                query=query,
+                reason="sequence_next requires scalar sequence terms, not nested lists.",
+                reason_code=ReasonCode.UNSUPPORTED_ARGUMENT,
+                steps=(),
+            )
+        ast_items.append(
+            parse_expression(str(item))
+            if isinstance(item, (str, int, float, Fraction))
+            else item
+        )
+    return tuple(ast_items), None
+
+
+def sequence_next_steps(
+    expr_or_items: Expression | Sequence[ScalarInput],
+    *,
+    query: Query | None = None,
+) -> SolveResult:
+    """Identify arithmetic, geometric, polynomial, or linear-recurrence next term."""
+    eff_query = query or _dummy_query("sequence_next")
+    ast_items, err = _coerce_seq_next_items(expr_or_items, eff_query)
+    if err is not None:
+        return err
+
+    converter = SympyConverter()
+    sym_items: list[sp.Basic] = []
+    for item in ast_items:
+        try:
+            sym = sp.simplify(converter.to_sympy(item))
+        except (BackendError, QueryError, TypeError, ValueError) as exc:
+            return UnsolvedResult(
+                query=eff_query,
+                reason=str(exc),
+                reason_code=ReasonCode.UNSUPPORTED_ARGUMENT,
+                steps=(),
+            )
+        if sym.has(sp.zoo, sp.nan, sp.oo, -sp.oo):
+            return UnsolvedResult(
+                query=eff_query,
+                reason="Sequence terms must be finite values.",
+                reason_code=ReasonCode.UNSUPPORTED_ARGUMENT,
+                steps=(),
+            )
+        sym_items.append(sym)
+
+    ident = identify_sequence_steps(list(ast_items))
+    if isinstance(ident, ExactResult) and isinstance(ident.value, MappingValue):
+        kind_val = _extract_mapping_entry(ident.value, "kind")
+        next_val = _extract_mapping_entry(ident.value, "next_term")
+        kind_name = (
+            kind_val.expression.name
+            if isinstance(kind_val, ScalarValue) and isinstance(kind_val.expression, Symbol)
+            else ""
+        )
+        if kind_name in {"arithmetic", "geometric"} and isinstance(next_val, ScalarValue):
+            return ExactResult(query=eff_query, value=next_val, steps=ident.steps)
+
+    poly_res = _finite_difference_next(sym_items, converter, eff_query)
+    if poly_res is not None:
+        return poly_res
+
+    if isinstance(ident, ExactResult) and isinstance(ident.value, MappingValue):
+        kind_val = _extract_mapping_entry(ident.value, "kind")
+        next_val = _extract_mapping_entry(ident.value, "next_term")
+        kind_name = (
+            kind_val.expression.name
+            if isinstance(kind_val, ScalarValue) and isinstance(kind_val.expression, Symbol)
+            else ""
+        )
+        if kind_name == "linear_recurrence" and isinstance(next_val, ScalarValue):
+            return ExactResult(query=eff_query, value=next_val, steps=ident.steps)
+
+    return UnsolvedResult(
+        query=eff_query,
+        reason=(
+            "Could not determine a unique arithmetic, geometric, polynomial, or recurrence rule."
+        ),
+        reason_code=ReasonCode.UNSUPPORTED_ARGUMENT,
+        steps=(),
+    )
+
+
+def _check_int_digits(sym: sp.Basic, query: Query, row_index: int) -> UnsolvedResult | None:
+    for atom in sym.atoms(sp.Integer):
+        if len(str(abs(int(str(atom))))) > _MAX_INT_DIGITS:
+            return UnsolvedResult(
+                query=query,
+                reason=f"Sequence term exceeds the {_MAX_INT_DIGITS}-digit integer limit.",
+                reason_code=ReasonCode.LIMIT_EXCEEDED,
+                row_index=row_index,
+                steps=(),
+            )
+    return None
+
+
+def _collect_recurrence_shifts(
+    expr: Expression,
+    seq_name: str,
+    n_sym: sp.Symbol,
+    converter: SympyConverter,
+) -> tuple[set[int], str | None]:
+    shifts: set[int] = set()
+    if isinstance(expr, FunctionCall):
+        if str(expr.name) == seq_name:
+            if len(expr.arguments) != 1:
+                return set(), f"Sequence '{seq_name}' must take exactly 1 index argument."
+            try:
+                arg_sym = sp.simplify(converter.to_sympy(expr.arguments[0]))
+            except (BackendError, QueryError, TypeError, ValueError) as exc:
+                return set(), str(exc)
+            diff = sp.simplify(n_sym - arg_sym)
+            if not isinstance(diff, sp.Integer) or int(diff) <= 0:
+                return set(), (
+                    f"Recurrence reference '{seq_name}(...)' must use a positive backward shift."
+                )
+            shifts.add(int(diff))
+            return shifts, None
+        for arg in expr.arguments:
+            sub, err = _collect_recurrence_shifts(arg, seq_name, n_sym, converter)
+            if err is not None:
+                return set(), err
+            shifts.update(sub)
+    elif isinstance(expr, UnaryExpression):
+        return _collect_recurrence_shifts(expr.operand, seq_name, n_sym, converter)
+    elif isinstance(expr, (BinaryExpression, Relation)):
+        sub_l, err_l = _collect_recurrence_shifts(expr.left, seq_name, n_sym, converter)
+        if err_l is not None:
+            return set(), err_l
+        sub_r, err_r = _collect_recurrence_shifts(expr.right, seq_name, n_sym, converter)
+        if err_r is not None:
+            return set(), err_r
+        shifts.update(sub_l)
+        shifts.update(sub_r)
+    elif isinstance(expr, SequenceExpression):
+        for item in expr.items:
+            sub, err = _collect_recurrence_shifts(item, seq_name, n_sym, converter)
+            if err is not None:
+                return set(), err
+            shifts.update(sub)
+    return shifts, None
+
+
+def _expr_to_rsolve_sympy(
+    expr: Expression,
+    seq_name: str,
+    seq_fn: sp.FunctionClass,
+    converter: SympyConverter,
+) -> sp.Basic:
+    if isinstance(expr, FunctionCall) and str(expr.name) == seq_name and len(expr.arguments) == 1:
+        idx_sym = converter.to_sympy(expr.arguments[0])
+        return cast("sp.Basic", seq_fn(idx_sym))
+    if isinstance(expr, UnaryExpression):
+        inner = _expr_to_rsolve_sympy(expr.operand, seq_name, seq_fn, converter)
+        return -inner if expr.operator is UnaryOperator.NEGATIVE else inner
+    if isinstance(expr, BinaryExpression):
+        left = _expr_to_rsolve_sympy(expr.left, seq_name, seq_fn, converter)
+        right = _expr_to_rsolve_sympy(expr.right, seq_name, seq_fn, converter)
+        match expr.operator:
+            case BinaryOperator.ADD:
+                return left + right
+            case BinaryOperator.SUBTRACT:
+                return left - right
+            case BinaryOperator.MULTIPLY:
+                return left * right
+            case BinaryOperator.DIVIDE:
+                return left / right
+            case BinaryOperator.POWER:
+                return left**right
+    return converter.to_sympy(expr)
+
+
+def _extract_homogeneous_coeffs(
+    rhs_sym: sp.Basic,
+    seq_fn: sp.FunctionClass,
+    n_sym: sp.Symbol,
+    order: int,
+) -> list[sp.Basic] | None:
+    if order > _ALLOWED_MAX_SHIFT or order < 1:
+        return None
+    expanded = sp.expand(rhs_sym)
+    shifted = [seq_fn(n_sym - k) for k in range(1, order + 1)]
+    coeffs: list[sp.Basic] = []
+    remainder = expanded
+    for term in shifted:
+        c = sp.simplify(expanded.coeff(term))
+        if c.has(n_sym, seq_fn):
+            return None
+        coeffs.append(c)
+        remainder = sp.simplify(remainder - c * term)
+    if remainder != _ZERO:
+        return None
+    return coeffs
+
+
+def _try_recurrence_closed_form(
+    seq_name: str,
+    var_name: str,
+    rhs_expr: Expression,
+    base_cases: dict[int, sp.Basic],
+    *,
+    order: int,
+    converter: SympyConverter,
+) -> tuple[sp.Basic | None, tuple[SolutionStep, ...]]:
+    n_sym = cast("sp.Symbol", converter.to_sympy(Symbol(name=Identifier(var_name))))
+    seq_fn = sp.Function(seq_name)
+    try:
+        rhs_sym = _expr_to_rsolve_sympy(rhs_expr, seq_name, seq_fn, converter)
+    except (BackendError, QueryError, TypeError, ValueError):
+        return None, ()
+
+    min_base = min(base_cases)
+    init_vals = [base_cases[min_base + k] for k in range(order)]
+    coeffs = _extract_homogeneous_coeffs(rhs_sym, seq_fn, n_sym, order)
+    if coeffs is not None:
+        lin_res = linear_recurrence_solve_steps(
+            [converter.from_sympy(c) for c in coeffs],
+            [converter.from_sympy(v) for v in init_vals],
+            var=var_name,
+            start_index=min_base,
+        )
+        if isinstance(lin_res, ExactResult) and isinstance(lin_res.value, MappingValue):
+            cf_entry = _extract_mapping_entry(lin_res.value, "closed_form")
+            if isinstance(cf_entry, ScalarValue):
+                return converter.to_sympy(cf_entry.expression), lin_res.steps
+
+    try:
+        init_map: dict[sp.Basic, sp.Basic] = {
+            seq_fn(sp.Integer(k)): v for k, v in base_cases.items()
+        }
+        rsolve_fn = cast(
+            "Callable[[sp.Basic, sp.Basic, dict[sp.Basic, sp.Basic]], sp.Basic | None]",
+            sp.rsolve,
+        )
+        solved = rsolve_fn(seq_fn(n_sym) - rhs_sym, seq_fn(n_sym), init_map)
+    except (ValueError, TypeError, NotImplementedError):
+        return None, ()
+    if solved is None or solved.has(seq_fn, sp.RootOf, sp.zoo, sp.nan):
+        return None, ()
+
+    for idx, val in base_cases.items():
+        if not expressions_equivalent(solved.xreplace({n_sym: sp.Integer(idx)}), val):
+            return None, ()
+
+    rhs_sub = rhs_sym
+    for shift in range(1, order + 1):
+        rhs_sub = rhs_sub.subs(seq_fn(n_sym - shift), solved.xreplace({n_sym: n_sym - shift}))
+    if sp.simplify(solved - rhs_sub) != _ZERO:
+        return None, ()
+
+    cf_ast = converter.from_sympy(solved)
+    rule_ast = Relation(
+        operator=RelationOperator.EQUAL,
+        left=FunctionCall(name=Identifier(seq_name), arguments=(Symbol(name=Identifier(var_name)),)),
+        right=rhs_expr,
+    )
+    steps = (
+        SolutionStep(
+            rule="Solve the recurrence relation for a closed form",
+            before=rule_ast,
+            after=cf_ast,
+            explanation=(
+                "Find the closed-form solution matching both the recurrence equation and initial "
+                "conditions."
+            ),
+            explanation_parts=(
+                "Solving ",
+                InlineMath(expression=rule_ast),
+                " with initial conditions yields ",
+                InlineMath(expression=cf_ast),
+                ".",
+            ),
+            verification=Verification(
+                method=VerificationMethod.SUBSTITUTION,
+                detail="Verified closed form satisfies all initial conditions and the recurrence.",
+            ),
+        ),
+    )
+    return solved, steps
+
+
+def _iterate_recurrence(
+    seq_name: str,
+    var_name: str,
+    rhs_expr: Expression,
+    base_cases: dict[int, sp.Basic],
+    *,
+    target_k: int,
+    converter: SympyConverter,
+    query: Query,
+    final_row_idx: int,
+) -> tuple[sp.Basic | None, tuple[SolutionStep, ...], UnsolvedResult | None]:
+    n_sym = cast("sp.Symbol", converter.to_sympy(Symbol(name=Identifier(var_name))))
+    seq_fn = sp.Function(seq_name)
+    rhs_sym = _expr_to_rsolve_sympy(rhs_expr, seq_name, seq_fn, converter)
+    terms = dict(base_cases)
+    start_k = max(base_cases) + 1
+    steps: list[SolutionStep] = []
+    total_iters = target_k - start_k + 1
+
+    for idx in range(start_k, target_k + 1):
+        sub_map: dict[sp.Basic, sp.Basic] = {n_sym: sp.Integer(idx)}
+        for prev_idx, prev_val in terms.items():
+            sub_map[seq_fn(sp.Integer(prev_idx))] = prev_val
+        val = sp.simplify(rhs_sym.subs(sub_map))
+        digit_err = _check_int_digits(val, query, final_row_idx)
+        if digit_err is not None:
+            return None, (), digit_err
+        terms[idx] = val
+        if total_iters <= _MAX_INLINE_STEPS or idx in {start_k, start_k + 1, target_k}:
+            call_ast = FunctionCall(
+                name=Identifier(seq_name),
+                arguments=(Number(value=Fraction(idx)),),
+            )
+            val_ast = converter.from_sympy(val)
+            steps.append(
+                SolutionStep(
+                    rule=f"Compute {seq_name}({idx}) from earlier terms",
+                    before=call_ast,
+                    after=val_ast,
+                    explanation=f"Substitute known predecessor values into the recurrence for n = {idx}.",
+                    explanation_parts=(
+                        "Substitute predecessors to evaluate ",
+                        InlineMath(expression=call_ast),
+                        " = ",
+                        InlineMath(expression=val_ast),
+                        ".",
+                    ),
+                    verification=Verification(
+                        method=VerificationMethod.EXACT_ARITHMETIC,
+                        detail=f"Evaluated {seq_name}({idx}) = {val}.",
+                    ),
+                )
+            )
+    return terms[target_k], tuple(steps), None
+
+
+def _parse_recurrence_rows(
+    rows_asts: Sequence[Query],
+    converter: SympyConverter,
+) -> tuple[
+    str | None,
+    str,
+    Expression | None,
+    dict[int, sp.Basic],
+    int,
+    UnsolvedResult | None,
+]:
+    def_rows = list(rows_asts[:-1])
+    seq_name: str | None = None
+    var_name = "n"
+    rhs_rule: Expression | None = None
+    rule_idx = -1
+    base_cases: dict[int, sp.Basic] = {}
+
+    for idx, row_q in enumerate(def_rows):
+        if len(row_q.arguments) != 1 or not isinstance(row_q.arguments[0], Relation):
+            return None, var_name, None, {}, -1, None
+        rel = row_q.arguments[0]
+        if rel.operator is not RelationOperator.EQUAL or not isinstance(rel.left, FunctionCall):
+            return None, var_name, None, {}, -1, None
+        if len(rel.left.arguments) != 1:
+            return None, var_name, None, {}, -1, None
+        fname = str(rel.left.name)
+        if seq_name is None:
+            seq_name = fname
+        elif fname != seq_name:
+            return None, var_name, None, {}, -1, None
+
+        arg = rel.left.arguments[0]
+        if isinstance(arg, Symbol):
+            if rhs_rule is not None:
+                return (
+                    seq_name,
+                    var_name,
+                    None,
+                    {},
+                    idx,
+                    UnsolvedResult(
+                        query=row_q,
+                        reason=f"Duplicate recurrence rule for '{seq_name}'.",
+                        reason_code=ReasonCode.INVALID_INPUT,
+                        row_index=idx,
+                        steps=(),
+                    ),
+                )
+            var_name = arg.name
+            rhs_rule = rel.right
+            rule_idx = idx
+        else:
+            try:
+                arg_sym = sp.simplify(converter.to_sympy(arg))
+                rhs_sym = sp.simplify(converter.to_sympy(rel.right))
+            except (BackendError, QueryError, TypeError, ValueError) as exc:
+                return (
+                    seq_name,
+                    var_name,
+                    None,
+                    {},
+                    idx,
+                    UnsolvedResult(
+                        query=row_q,
+                        reason=str(exc),
+                        reason_code=ReasonCode.INVALID_INPUT,
+                        row_index=idx,
+                        steps=(),
+                    ),
+                )
+            if not isinstance(arg_sym, sp.Integer):
+                return (
+                    seq_name,
+                    var_name,
+                    None,
+                    {},
+                    idx,
+                    UnsolvedResult(
+                        query=row_q,
+                        reason=f"Base case index '{arg}' must be an integer.",
+                        reason_code=ReasonCode.INVALID_INPUT,
+                        row_index=idx,
+                        steps=(),
+                    ),
+                )
+            base_cases[int(arg_sym)] = rhs_sym
+
+    return seq_name, var_name, rhs_rule, base_cases, rule_idx, None
+
+
+def _has_function_call(expr: Expression, fn_name: str) -> bool:
+    if isinstance(expr, FunctionCall):
+        if str(expr.name) == fn_name:
+            return True
+        return any(_has_function_call(arg, fn_name) for arg in expr.arguments)
+    if isinstance(expr, UnaryExpression):
+        return _has_function_call(expr.operand, fn_name)
+    if isinstance(expr, (BinaryExpression, Relation)):
+        return _has_function_call(expr.left, fn_name) or _has_function_call(expr.right, fn_name)
+    if isinstance(expr, SequenceExpression):
+        return any(_has_function_call(item, fn_name) for item in expr.items)
+    return False
+
+
+def solve_recurrence_rows_steps(
+    rows_asts: Sequence[Query],
+    final_row_expr: Expression,
+    *,
+    raw_source: str,
+    converter: SympyConverter,
+    solver: Solver,
+    domain: SolutionDomain | None = None,
+    options: SolveOptions | None = None,
+) -> SolveResult | None:
+    """Solve a multi-row sequence recurrence (base cases + recurrence + query row)."""
+    seq_name, var_name, rhs_rule, base_cases, rule_idx, parse_err = _parse_recurrence_rows(
+        rows_asts, converter
+    )
+    if parse_err is not None:
+        return parse_err
+    if seq_name is None or rhs_rule is None:
+        return None
+
+    n_sym = cast("sp.Symbol", converter.to_sympy(Symbol(name=Identifier(var_name))))
+    if not base_cases and not _has_function_call(rhs_rule, seq_name):
+        return None
+    shifts, shift_err = _collect_recurrence_shifts(rhs_rule, seq_name, n_sym, converter)
+    final_idx = len(rows_asts) - 1
+    final_query = Query(
+        operation=rows_asts[-1].operation,
+        arguments=rows_asts[-1].arguments,
+        source=raw_source,
+        domain=domain,
+    )
+    if shift_err is not None or not shifts:
+        return UnsolvedResult(
+            query=final_query,
+            reason=shift_err or f"Recurrence rule for '{seq_name}' must reference earlier terms.",
+            reason_code=ReasonCode.INVALID_INPUT,
+            row_index=rule_idx,
+            steps=(),
+        )
+    if not base_cases:
+        return UnsolvedResult(
+            query=final_query,
+            reason=f"Recurrence '{seq_name}' requires at least {max(shifts)} base case(s).",
+            reason_code=ReasonCode.INVALID_INPUT,
+            row_index=rule_idx,
+            steps=(),
+        )
+
+    order = max(shifts)
+    min_base = min(base_cases)
+    for k in range(min_base, min_base + order):
+        if k not in base_cases:
+            return UnsolvedResult(
+                query=final_query,
+                reason=f"Missing base case {seq_name}({k}) for order-{order} recurrence.",
+                reason_code=ReasonCode.INVALID_INPUT,
+                row_index=rule_idx,
+                steps=(),
+            )
+
+    if not (
+        isinstance(final_row_expr, FunctionCall)
+        and str(final_row_expr.name) == seq_name
+        and len(final_row_expr.arguments) == 1
+    ):
+        return None
+
+    target_arg = final_row_expr.arguments[0]
+    closed_form, cf_steps = _try_recurrence_closed_form(
+        seq_name, var_name, rhs_rule, base_cases, order=order, converter=converter
+    )
+    if isinstance(target_arg, Symbol):
+        if closed_form is None:
+            return UnsolvedResult(
+                query=final_query,
+                reason=f"No closed-form expression could be determined for '{seq_name}'.",
+                reason_code=ReasonCode.NO_CLOSED_FORM,
+                row_index=final_idx,
+                steps=(),
+            )
+        t_sym = cast("sp.Symbol", converter.to_sympy(target_arg))
+        cf_sub = sp.simplify(closed_form.subs(n_sym, t_sym))
+        cf_ast = converter.from_sympy(cf_sub)
+        return ExactResult(
+            query=final_query,
+            value=ScalarValue(expression=cf_ast),
+            steps=cf_steps,
+        )
+
+    try:
+        target_sym = sp.simplify(converter.to_sympy(target_arg))
+    except (BackendError, QueryError, TypeError, ValueError) as exc:
+        return UnsolvedResult(
+            query=final_query,
+            reason=str(exc),
+            reason_code=ReasonCode.INVALID_INPUT,
+            row_index=final_idx,
+            steps=(),
+        )
+    if not isinstance(target_sym, sp.Integer) or int(target_sym) < min_base:
+        return UnsolvedResult(
+            query=final_query,
+            reason=(
+                f"Index {target_arg} must be an integer >= {min_base} for sequence '{seq_name}'."
+            ),
+            reason_code=ReasonCode.INVALID_INPUT,
+            row_index=final_idx,
+            steps=(),
+        )
+
+    target_k = int(target_sym)
+    if target_k in base_cases:
+        val_ast = converter.from_sympy(base_cases[target_k])
+        step = SolutionStep(
+            rule="Apply the given initial condition",
+            before=final_row_expr,
+            after=val_ast,
+            explanation=f"Read {seq_name}({target_k}) directly from the stated initial condition.",
+            explanation_parts=(
+                "By the given initial condition, ",
+                InlineMath(expression=final_row_expr),
+                " = ",
+                InlineMath(expression=val_ast),
+                ".",
+            ),
+            verification=Verification(
+                method=VerificationMethod.EXACT_ARITHMETIC,
+                detail=f"Initial condition gives {seq_name}({target_k}) = {base_cases[target_k]}.",
+            ),
+        )
+        return ExactResult(query=final_query, value=ScalarValue(expression=val_ast), steps=(step,))
+
+    if target_k - min_base + 1 > _MAX_RECURRENCE_TERMS:
+        return UnsolvedResult(
+            query=final_query,
+            reason=(
+                f"Target index {target_k} exceeds the {_MAX_RECURRENCE_TERMS}-term recurrence limit."
+            ),
+            reason_code=ReasonCode.LIMIT_EXCEEDED,
+            row_index=final_idx,
+            steps=(),
+        )
+
+    if closed_form is not None:
+        val_sym = sp.simplify(closed_form.xreplace({n_sym: sp.Integer(target_k)}))
+        digit_err = _check_int_digits(val_sym, final_query, final_idx)
+        if digit_err is not None:
+            return digit_err
+        val_ast = converter.from_sympy(val_sym)
+        sub_step = SolutionStep(
+            rule=f"Evaluate the closed form at {var_name} = {target_k}",
+            before=converter.from_sympy(closed_form),
+            after=val_ast,
+            explanation=f"Substitute {var_name} = {target_k} into the closed-form formula.",
+            explanation_parts=(
+                f"Substituting {var_name} = {target_k} yields ",
+                InlineMath(expression=final_row_expr),
+                " = ",
+                InlineMath(expression=val_ast),
+                ".",
+            ),
+            verification=Verification(
+                method=VerificationMethod.EXACT_ARITHMETIC,
+                detail=f"Evaluated closed form at {target_k} = {val_sym}.",
+            ),
+        )
+        return ExactResult(
+            query=final_query,
+            value=ScalarValue(expression=val_ast),
+            steps=(*cf_steps, sub_step),
+        )
+
+    iter_val, iter_steps, iter_err = _iterate_recurrence(
+        seq_name,
+        var_name,
+        rhs_rule,
+        base_cases,
+        target_k=target_k,
+        converter=converter,
+        query=final_query,
+        final_row_idx=final_idx,
+    )
+    if iter_err is not None or iter_val is None:
+        return iter_err or UnsolvedResult(
+            query=final_query,
+            reason=f"Failed to iterate recurrence for '{seq_name}'.",
+            reason_code=ReasonCode.INCONCLUSIVE,
+            row_index=final_idx,
+            steps=(),
+        )
+    del solver, options
+    return ExactResult(
+        query=final_query,
+        value=ScalarValue(expression=converter.from_sympy(iter_val)),
+        steps=iter_steps,
     )

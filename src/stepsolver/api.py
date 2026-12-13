@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, cast
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Mapping, Sequence
 
     from stepsolver.ast import Expression, Query, SolutionDomain
     from stepsolver.graph import GraphScene, Viewport
@@ -29,6 +29,18 @@ def solve(
     from stepsolver.solver import Solver
 
     return Solver().solve(problem, domain=domain, options=options)
+
+
+def solve_rows(
+    rows: Sequence[str | Query],
+    *,
+    domain: SolutionDomain | str | None = None,
+    options: SolveOptions | None = None,
+) -> SolveResult:
+    """Solve multiple related rows (definitions, recurrences, or equations)."""
+    from stepsolver.solver import Solver
+
+    return Solver().solve_rows(rows, domain=domain, options=options)
 
 
 def preview(
